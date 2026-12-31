@@ -332,7 +332,7 @@ install.packages("showtext")    # 図の中に日本語を表示するための�
 misaki <- read_csv("misaki_employees.csv")
 
 # ファイルが見つからないと言われたら、Web上のファイルを直接読み込んでもよい
-# misaki <- read_csv("https://munetomoando.github.io/labor24/misaki_employees.csv")</textarea></div>
+# misaki <- read_csv("https://munetomoando.github.io/labor/2026/24/misaki_employees.csv")</textarea></div>
     <div class="tip"><span class="label">Excel版を使う場合</span>配布した <code>misaki_employees.xlsx</code> を使うなら、<code>library(readxl)</code> のあとに <code>misaki <- read_excel("misaki_employees.xlsx")</code> とする（readxl は tidyverse と一緒にインストールされている）。</div>
     <div class="code" data-where="Rのコード" data-needs="tidyverse" data-pre="misaki"><textarea rows="2">View(misaki)      # 表として眺める
 glimpse(misaki)   # 変数の一覧と、それぞれの最初のほうの値</textarea></div>
@@ -878,7 +878,7 @@ options(width = 80, warn = 1)
 
 /* ---------- webR の起動と実行 ---------- */
 const DATA_FILE = 'misaki_employees.csv';
-const DATA_URL = 'https://munetomoando.github.io/labor24/' + DATA_FILE;
+const DATA_URL = 'https://munetomoando.github.io/labor/2026/24/' + DATA_FILE;
 async function fetchData() {
   for (const u of [DATA_FILE, DATA_URL]) {
     try {

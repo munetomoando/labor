@@ -301,14 +301,14 @@ a.btn { display: inline-block; text-decoration: none; }
     <div class="prose">
       <p>前回と同じ三崎実業（架空の会社・架空のデータ）の社員120人のデータを使う。授業中は、下のコードをそのまま「▶ ブラウザで実行」すればよい（パッケージとデータはこのページが自動で用意する）。</p>
     </div>
-    <div class="note"><span class="label">データのファイル</span><ul><li><b>授業中（▶ ブラウザで実行）：</b>ダウンロードは不要。データはこのページが自動で用意する</li><li><b>復習（RStudio）：</b>配布した <code>misaki_employees.csv</code> を使う。手元にない人は <a href="https://munetomoando.github.io/labor24/misaki_employees.csv" download>ここからダウンロード</a> し、Rスクリプトと同じフォルダに保存し、作業ディレクトリにしておく（右下の <b>Files</b> タブ → 歯車マーク → <b>Set As Working Directory</b>）</li></ul></div>
+    <div class="note"><span class="label">データのファイル</span><ul><li><b>授業中（▶ ブラウザで実行）：</b>ダウンロードは不要。データはこのページが自動で用意する</li><li><b>復習（RStudio）：</b>配布した <code>misaki_employees.csv</code> を使う。手元にない人は <a href="https://munetomoando.github.io/labor/2026/24/misaki_employees.csv" download>ここからダウンロード</a> し、Rスクリプトと同じフォルダに保存し、作業ディレクトリにしておく（右下の <b>Files</b> タブ → 歯車マーク → <b>Set As Working Directory</b>）</li></ul></div>
     <div class="code" data-where="Rのコード" data-needs="tidyverse"><textarea rows="7">library(tidyverse)   # パッケージを読み込む（RStudioを起動するたびに必要）
 
 # 作業ディレクトリにある CSV ファイルを読み込み、misaki という名前を付ける
 misaki <- read_csv("misaki_employees.csv")
 
 # ファイルが見つからないと言われたら、Web上のファイルを直接読み込んでもよい
-# misaki <- read_csv("https://munetomoando.github.io/labor24/misaki_employees.csv")</textarea></div>
+# misaki <- read_csv("https://munetomoando.github.io/labor/2026/24/misaki_employees.csv")</textarea></div>
     <div class="code" data-where="Rのコード（RStudioを起動するたびに実行）" data-needs="tidyverse"><textarea rows="6">library(showtext)
 font_add_google("Noto Sans JP", "notosansjp")   # 日本語フォントを取り込み、notosansjp として登録
 showtext_auto()                                  # 登録したフォントを図で使えるようにする
@@ -783,7 +783,7 @@ summary(model_D)   # いちばん大きいモデルの結果</textarea></div>
     <div class="prose">
       <p>前回の応用課題で使った、ある会社の社員50人のデータ（<code>wagedata01.csv</code>、架空のデータ）で、今日と同じ分析をしてみよう。前回の課題6では、性別を加えると「男性の方が約3.9%高い（P値0.057）」という結果だった。</p>
     </div>
-    <div class="note"><span class="label">データのファイル</span><ul><li><b>授業中（▶ ブラウザで実行）：</b>ダウンロードは不要。データはこのページが自動で用意する</li><li><b>復習（RStudio）：</b><a href="https://munetomoando.github.io/labor25/wagedata01.csv" download>ここから wagedata01.csv をダウンロード</a> し、作業ディレクトリに保存しておく</li></ul></div>
+    <div class="note"><span class="label">データのファイル</span><ul><li><b>授業中（▶ ブラウザで実行）：</b>ダウンロードは不要。データはこのページが自動で用意する</li><li><b>復習（RStudio）：</b><a href="https://munetomoando.github.io/labor/2026/25/wagedata01.csv" download>ここから wagedata01.csv をダウンロード</a> し、作業ディレクトリに保存しておく</li></ul></div>
     <div class="code" data-where="Rのコード" data-needs="tidyverse"><textarea rows="12"># 50人のデータを読み込み、前回と同じ変数を作る
 df_wage <- read_csv("wagedata01.csv") |>
   mutate(
@@ -1019,8 +1019,8 @@ options(width = 80, warn = 1)
 /* ---------- webR の起動と実行 ---------- */
 // ブラウザ版Rの作業ディレクトリに置いておくデータ（ページと同じ場所 → 予備のURL の順に探す）
 const DATA_FILES = [
-  ['misaki_employees.csv', 'https://munetomoando.github.io/labor24/misaki_employees.csv'],
-  ['wagedata01.csv', 'https://munetomoando.github.io/labor25/wagedata01.csv'],
+  ['misaki_employees.csv', 'https://munetomoando.github.io/labor/2026/24/misaki_employees.csv'],
+  ['wagedata01.csv', 'https://munetomoando.github.io/labor/2026/25/wagedata01.csv'],
 ];
 async function fetchData(name, fallback) {
   for (const u of [name, fallback]) {

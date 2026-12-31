@@ -378,7 +378,7 @@ median(others)                     # 2人を除いた中央値</textarea></div>
     <div class="prose">
       <p><code>read.csv()</code> でCSVファイルを読み込み、<code>mw</code>（minimum wage の略）という名前をつける。インターネット上のファイルも、URLを指定すれば直接読み込める。</p>
     </div>
-    <div class="code" data-where="Rのコード"><textarea rows="1">mw <- read.csv("https://munetomoando.github.io/labor23/minwage2026.csv")</textarea></div>
+    <div class="code" data-where="Rのコード"><textarea rows="1">mw <- read.csv("https://munetomoando.github.io/labor/2026/23/minwage2026.csv")</textarea></div>
     <p class="prose">何も表示されなければ成功である（RStudioでは、右上のEnvironmentに <code>mw</code>（47 obs. of 9 variables）が現れる）。まず中身を確かめよう。</p>
     <div class="code" data-where="Rのコード" data-pre="mw"><textarea rows="1">head(mw)</textarea></div>
     <div class="code" data-where="Rのコード" data-pre="mw"><textarea rows="1">str(mw)</textarea></div>
@@ -577,7 +577,7 @@ head(mw[order(mw$mw2026, decreasing = TRUE), c("pref", "mw2026")], 5)</textarea>
     <div class="prose">
       <p>ブラウザ版のRとRStudioのRは別々に動いているので、第1部で読み込んだ <code>mw</code> はRStudioにはない。次の3行をスクリプトに書き（「コピー」して貼り付けてよい）、まとめて選択して実行しよう。右上のEnvironmentに <code>mw</code> が現れ、Consoleに平均値と中央値が表示されれば成功である。</p>
     </div>
-    <div class="code" data-where="スクリプトに書いて実行"><textarea rows="3">mw <- read.csv("https://munetomoando.github.io/labor23/minwage2026.csv")
+    <div class="code" data-where="スクリプトに書いて実行"><textarea rows="3">mw <- read.csv("https://munetomoando.github.io/labor/2026/23/minwage2026.csv")
 mean(mw$mw2026)
 median(mw$mw2026)</textarea></div>
     <p class="prose">ここまで書いたら、スクリプトを保存しておこう（例：<code>20261111.R</code>）。第3部のコードも、このスクリプトに書き足していく。</p>
@@ -963,7 +963,7 @@ async function condText(o) {
 
 // ブロックの前提となるデータ（先に実行していなくても、ブラウザ版では自動で用意する）
 const PRE_CODE = {
-  mw: 'mw <- read.csv("https://munetomoando.github.io/labor23/minwage2026.csv")',
+  mw: 'mw <- read.csv("https://munetomoando.github.io/labor/2026/23/minwage2026.csv")',
   grads: 'grads <- fivethirtyeight::college_recent_grads',
   shopA: 'shopA <- c(1300, 1480, 1490, 1500, 1500, 1510, 1520, 1700); shopB <- c(1300, 1350, 1400, 1450, 1550, 1600, 1650, 1700)',
   graduates: 'set.seed(1); others <- pmin(pmax(rnorm(1998, mean = 450, sd = 150), 200), 1500); stars <- c(2000000, 330000); graduates <- c(others, stars)',
