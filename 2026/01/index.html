@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>最大化問題 丸わかり資料｜労働経済論</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+  chtml: { scale: 1.05 }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+<style>
+  :root {
+    --ink: #1f2937;
+    --ink-soft: #4b5563;
+    --muted: #6b7280;
+    --accent: #1e3a8a;       /* ネイビー：本文アクセント */
+    --accent-2: #0e7490;     /* ティール：Step1 */
+    --accent-3: #b45309;     /* アンバー：Step2 */
+    --bg: #fafaf7;
+    --surface: #ffffff;
+    --line: #e5e7eb;
+    --line-soft: #f1f1ec;
+    --highlight: #fef3c7;
+    --good: #047857;
+    --danger: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-feature-settings: "palt";
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 880px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  /* ===== ヘッダー ===== */
+  .cover {
+    border-left: 6px solid var(--accent);
+    padding: 20px 24px;
+    background: linear-gradient(180deg, #ffffff 0%, #f5f7fc 100%);
+    border-radius: 4px 14px 14px 4px;
+    margin-bottom: 32px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+  }
+  .cover .eyebrow {
+    font-size: 12px; letter-spacing: .2em; color: var(--muted);
+    font-weight: 700; text-transform: uppercase;
+  }
+  .cover h1 {
+    margin: 6px 0 4px;
+    font-size: 28px; font-weight: 900; letter-spacing: .02em;
+    color: var(--accent);
+  }
+  .cover .sub { font-size: 14px; color: var(--ink-soft); }
+
+  /* ===== セクション ===== */
+  section { margin: 40px 0; }
+  h2.section-title {
+    font-size: 22px; font-weight: 900;
+    margin: 0 0 16px; padding-bottom: 10px;
+    border-bottom: 2px solid var(--line);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .step-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 36px; height: 28px; padding: 0 10px;
+    border-radius: 999px;
+    font-size: 12px; font-weight: 700; letter-spacing: .08em;
+    color: white;
+  }
+  .step-badge.step1 { background: var(--accent-2); }
+  .step-badge.step2 { background: var(--accent-3); }
+  .step-badge.intro { background: var(--accent); }
+
+  h3 {
+    font-size: 17px; font-weight: 700; margin: 28px 0 10px;
+    color: var(--accent);
+  }
+  p { margin: 10px 0; color: var(--ink-soft); }
+  ul, ol { padding-left: 22px; color: var(--ink-soft); }
+  ul li, ol li { margin: 4px 0; }
+  strong { color: var(--ink); font-weight: 700; }
+
+  /* ===== カード類 ===== */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin: 16px 0;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .04);
+  }
+  .note {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 14px 0;
+    font-size: 14.5px;
+  }
+  .note .tag {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em;
+    color: #92400e; margin-right: 8px;
+  }
+  .callout {
+    background: #ecfeff;
+    border-left: 4px solid var(--accent-2);
+    padding: 12px 16px; border-radius: 4px 10px 10px 4px;
+    margin: 14px 0;
+  }
+  .callout.step2 { background: #fff7ed; border-left-color: var(--accent-3); }
+
+  /* ===== インタラクティブグラフ ===== */
+  .graph-wrap {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    margin: 18px 0;
+  }
+  .graph-title {
+    font-size: 13px; font-weight: 700; color: var(--muted);
+    letter-spacing: .06em; margin-bottom: 10px;
+  }
+  canvas {
+    display: block; width: 100%; max-width: 100%;
+    background: #fcfcfa;
+    border-radius: 8px;
+    border: 1px solid var(--line-soft);
+    cursor: crosshair;
+  }
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 16px 24px;
+    margin-top: 14px; align-items: center;
+  }
+  .control {
+    display: flex; flex-direction: column; gap: 4px;
+    min-width: 180px; flex: 1;
+  }
+  .control label {
+    font-size: 12px; font-weight: 700; color: var(--ink-soft);
+    letter-spacing: .04em;
+  }
+  .control input[type=range] {
+    width: 100%; accent-color: var(--accent);
+  }
+  .readout {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px; color: var(--ink);
+    background: #f5f5ef; border-radius: 6px; padding: 3px 8px;
+    display: inline-block;
+  }
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 12px 18px;
+    font-size: 12.5px; color: var(--muted); margin-top: 10px;
+  }
+  .legend .sw {
+    display: inline-block; width: 14px; height: 3px; border-radius: 2px;
+    vertical-align: middle; margin-right: 6px;
+  }
+  .legend .dot {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    vertical-align: middle; margin-right: 6px;
+  }
+
+  /* ===== 数式ブロック ===== */
+  .math-block {
+    background: #f8f8f3;
+    border: 1px dashed #d6d3c7;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 16px;
+    overflow-x: auto;
+  }
+
+  /* ===== 表 ===== */
+  table {
+    border-collapse: collapse; width: 100%;
+    font-size: 14px; margin: 12px 0;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 8px 10px; text-align: center;
+  }
+  th { background: #f5f5ef; font-weight: 700; color: var(--ink); }
+  td.highlight { background: var(--highlight); font-weight: 700; color: var(--ink); }
+
+  /* ===== ステップバッジ列 ===== */
+  .toc {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    margin: 20px 0 30px;
+  }
+  .toc a {
+    display: block; padding: 16px 18px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 12px; text-decoration: none; color: var(--ink);
+    transition: all .15s;
+  }
+  .toc a:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(30,58,138,.08); }
+  .toc a .num {
+    font-size: 11px; font-weight: 700; letter-spacing: .12em;
+    color: var(--muted); display: block;
+  }
+  .toc a .ttl {
+    font-size: 15px; font-weight: 700; margin-top: 4px; color: var(--accent);
+  }
+  .toc a .desc {
+    font-size: 12.5px; color: var(--muted); margin-top: 4px;
+  }
+
+  /* ===== フッター ===== */
+  footer {
+    margin-top: 60px; padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 12px; color: var(--muted); text-align: center;
+  }
+
+  /* ===== 静的な説明用グラフ ===== */
+  .static-graph {
+    background: #fcfcfa;
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    padding: 12px;
+    margin: 14px 0;
+  }
+  .static-graph svg {
+    display: block; width: 100%; max-width: 520px; height: auto;
+    margin: 0 auto;
+  }
+
+  /* ===== イントロの長方形イラスト ===== */
+  .intro-illust {
+    margin-top: 14px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .intro-illust svg {
+    display: block; width: 100%; max-width: 380px; height: auto;
+    margin: 0 auto;
+  }
+  .illust-ctrl {
+    margin-top: 10px;
+  }
+  .illust-ctrl label {
+    display: block; font-size: 13px; color: var(--ink-soft); margin-bottom: 6px;
+  }
+  .illust-ctrl input[type=range] {
+    width: 100%; accent-color: var(--accent);
+  }
+
+  @media (max-width: 620px) {
+    .page { padding: 20px 14px 60px; }
+    .cover h1 { font-size: 22px; }
+    h2.section-title { font-size: 19px; }
+    .toc { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow">労働経済論 I ／ サポート資料</div>
+    <h1>最大化問題 丸わかり</h1>
+    <div class="sub">上に凸の2次関数から、導関数を使う一般的な解法まで</div>
+  </div>
+
+  <!-- 目次 -->
+  <div class="toc">
+    <a href="#intro">
+      <span class="num">INTRO</span>
+      <span class="ttl">なぜ最大化問題を解くのか</span>
+      <span class="desc">労働経済学における意思決定</span>
+    </a>
+    <a href="#step1">
+      <span class="num">STEP 1</span>
+      <span class="ttl">2つの根の中点で解く</span>
+      <span class="desc">上に凸の2次関数の場合</span>
+    </a>
+    <a href="#step2">
+      <span class="num">STEP 2</span>
+      <span class="ttl">導関数で傾きゼロを探す</span>
+      <span class="desc">一般の関数でも通用する方法</span>
+    </a>
+    <a href="#summary">
+      <span class="num">SUMMARY</span>
+      <span class="ttl">まとめと次の一歩</span>
+      <span class="desc">2つの道具の使い分け</span>
+    </a>
+  </div>
+
+  <!-- イントロ -->
+  <section id="intro">
+    <h2 class="section-title"><span class="step-badge intro">INTRO</span>なぜ最大化問題を解くのか</h2>
+    <p>労働経済学では「人は何時間働くのか」「企業は何人雇うのか」といった意思決定を扱います。こうした意思決定は、多くの場合、<strong>効用や利潤を最大にする</strong>選択として定式化されます。つまり <em>最大化問題</em> を解くことが、理論分析の中心的な道具になります。</p>
+    <p>この資料では、簡単な <strong>長方形の面積問題</strong> を題材に、最大化問題の2つの解き方を学びます。</p>
+
+    <div class="callout">
+      <strong>導入の問題：</strong> 縦の長さ $x$ と横の長さ $y$ の和が 10 m の長方形を考える。面積が最大になるのは、縦の長さ $x$ がいくつのとき？
+      <div class="intro-illust">
+        <svg id="rect-illust" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg" aria-label="長方形の図" preserveAspectRatio="xMidYMid meet">
+          <!-- 矢印マーカー定義 -->
+          <defs>
+            <marker id="arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 z" fill="#1e3a8a"/>
+            </marker>
+          </defs>
+          <!-- 制約式 -->
+          <text x="150" y="18" text-anchor="middle" font-size="12.5" fill="#6b7280">制約：x + y = 10（縦横は同スケール）</text>
+          <!-- 外枠ガイド（最大領域 10m × 10m＝200×200px） -->
+          <rect x="50" y="50" width="200" height="200" fill="none" stroke="#e5e7eb" stroke-dasharray="4 4"/>
+          <!-- 塗りつぶし長方形 -->
+          <rect id="illust-rect" x="50" y="190" width="140" height="60" fill="#e0f2fe" stroke="#0e7490" stroke-width="2"/>
+          <!-- 縦寸法矢印（長方形の左側、x m） -->
+          <line id="illust-v-arrow" x1="36" y1="190" x2="36" y2="250" stroke="#1e3a8a" stroke-width="1.4" marker-start="url(#arr)" marker-end="url(#arr)"/>
+          <text id="illust-x-label" x="22" y="224" font-size="13" fill="#1e3a8a" font-weight="700">x m</text>
+          <!-- 横寸法矢印（長方形の下側、y m） -->
+          <line id="illust-h-arrow" x1="50" y1="266" x2="190" y2="266" stroke="#1e3a8a" stroke-width="1.4" marker-start="url(#arr)" marker-end="url(#arr)"/>
+          <text id="illust-y-label" x="120" y="278" text-anchor="middle" font-size="13" fill="#1e3a8a" font-weight="700">y m</text>
+          <!-- 面積ラベル -->
+          <text id="illust-area" x="120" y="224" text-anchor="middle" font-size="14" fill="#0e7490" font-weight="700">面積 = xy</text>
+        </svg>
+        <div class="illust-ctrl">
+          <label>$x$ を動かして形を確かめる：<span class="readout" id="illust-x-read">3.0</span> m
+            　／　$y = 10 - x = $ <span class="readout" id="illust-y-read">7.0</span> m
+            　／　面積 = <span class="readout" id="illust-area-read">21.00</span> m²
+          </label>
+          <input type="range" id="illust-slider" min="0" max="10" step="0.1" value="3">
+        </div>
+      </div>
+    </div>
+
+    <h3>最大化問題として書いてみる</h3>
+    <p>この問題は、「$x$ と $y$ を選ぶが、$x + y = 10$ という<strong>制約</strong>のもとで、目的関数 $xy$ を最大にする」と読み替えられます。経済学では、目的式の下に制約式を並べて次のように書きます。</p>
+    <div class="math-block">
+      $$\begin{aligned}
+      \max_{x,\,y} \;\; & xy \\
+      \text{s.t.} \;\; & x + y = 10 \\
+      & x \ge 0,\;\; y \ge 0
+      \end{aligned}$$
+    </div>
+    <p>「s.t.」は <em>subject to</em>（〜という条件のもとで）の略で、制約条件を表します。変数が2つ（$x, y$）ある最大化問題は、そのままだと扱いにくいので、制約を使って変数を1つに減らします。</p>
+
+    <h3>制約を使って変数を1つに減らす（代入法）</h3>
+    <p>制約式 $x + y = 10$ を $y$ について解くと、</p>
+    <div class="math-block">
+      $$y = 10 - x$$
+    </div>
+    <p>これを目的関数 $xy$ に代入すると、$y$ が消えて $x$ だけの関数になります。</p>
+    <div class="math-block">
+      $$xy \;=\; x \cdot (10 - x) \;=\; x(10 - x)$$
+    </div>
+    <p>結果として、当初の問題は以下のように <strong>$x$ についての 1 変数最大化問題</strong> に書き換えられます。</p>
+    <div class="math-block">
+      $$\max_{x \in [0,\,10]} \; x(10 - x)$$
+    </div>
+    <p>あとはこの 1 変数の関数 $f(x) = x(10 - x)$ の最大値を探すだけ。ここから 2 つの解き方を順に学びます。</p>
+  </section>
+
+  <!-- Step 1 -->
+  <section id="step1">
+    <h2 class="section-title"><span class="step-badge step1">STEP 1</span>2つの根の中点で解く</h2>
+
+    <p>まずは <strong>上に凸の2次関数</strong>（$\cap$ の形）に限定して、素早く解く方法を学びます。上に凸なら、最大値は「一番高いところ（頂点）」ですから、頂点の $x$ 座標が分かれば終わりです。</p>
+
+    <div class="callout">
+      <strong>コツ：</strong> 上に凸の2次関数で、$y = 0$ となる $x$（＝ 2 つの根）が $\alpha$ と $\beta$ なら、<br>
+      最大値をとる $x$ は、その <strong>中点</strong>：
+      <div class="math-block">
+        $$x^{*} = \frac{\alpha + \beta}{2}$$
+      </div>
+      これは、上に凸の放物線が <strong>頂点を通る縦軸に関して左右対称</strong> だからです。
+    </div>
+
+    <h3>なぜ中点なのか？</h3>
+    <p>面積 $f(x) = x(10-x)$ を展開すると $f(x) = -x^2 + 10x$ となり、これは上に凸の放物線です。$x = 0$ と $x = 10$ で $y = 0$ になります。</p>
+
+    <div class="static-graph">
+      <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" aria-label="f(x)=x(10-x) のグラフ">
+        <defs>
+          <marker id="ax-arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 z" fill="#6b7280"/>
+          </marker>
+        </defs>
+        <!-- プロット領域：左50, 右390, 上30, 下210（横340px=10単位, 縦180px=30単位ぶん） -->
+        <!-- 目盛グリッド（薄い縦線：x=1〜10） -->
+        <g stroke="#eceae3" stroke-width="1">
+          <line x1="84" y1="30" x2="84" y2="210"/>
+          <line x1="118" y1="30" x2="118" y2="210"/>
+          <line x1="152" y1="30" x2="152" y2="210"/>
+          <line x1="186" y1="30" x2="186" y2="210"/>
+          <line x1="220" y1="30" x2="220" y2="210"/>
+          <line x1="254" y1="30" x2="254" y2="210"/>
+          <line x1="288" y1="30" x2="288" y2="210"/>
+          <line x1="322" y1="30" x2="322" y2="210"/>
+          <line x1="356" y1="30" x2="356" y2="210"/>
+          <!-- 目盛グリッド（薄い横線：y=5,10,15,20,25） -->
+          <line x1="50" y1="180" x2="390" y2="180"/>
+          <line x1="50" y1="150" x2="390" y2="150"/>
+          <line x1="50" y1="120" x2="390" y2="120"/>
+          <line x1="50" y1="90"  x2="390" y2="90"/>
+          <line x1="50" y1="60"  x2="390" y2="60"/>
+        </g>
+        <!-- 軸 -->
+        <line x1="50" y1="210" x2="395" y2="210" stroke="#6b7280" stroke-width="1.2" marker-end="url(#ax-arr)"/>
+        <line x1="50" y1="215" x2="50" y2="25"  stroke="#6b7280" stroke-width="1.2" marker-end="url(#ax-arr)"/>
+        <!-- 軸ラベル -->
+        <text x="398" y="225" font-size="12" fill="#374151" font-weight="700">x</text>
+        <text x="38"  y="22"  font-size="12" fill="#374151" font-weight="700">f(x)</text>
+        <!-- x目盛文字 -->
+        <g font-size="11" fill="#4b5563" text-anchor="middle" font-family="JetBrains Mono, monospace">
+          <text x="50"  y="224">0</text>
+          <text x="118" y="224">2</text>
+          <text x="186" y="224">4</text>
+          <text x="220" y="224" fill="#b91c1c" font-weight="700">5</text>
+          <text x="254" y="224">6</text>
+          <text x="322" y="224">8</text>
+          <text x="390" y="224">10</text>
+        </g>
+        <!-- y目盛文字 -->
+        <g font-size="11" fill="#4b5563" text-anchor="end" font-family="JetBrains Mono, monospace">
+          <text x="46" y="213">0</text>
+          <text x="46" y="183">5</text>
+          <text x="46" y="153">10</text>
+          <text x="46" y="123">15</text>
+          <text x="46" y="93">20</text>
+          <text x="46" y="63" fill="#b91c1c" font-weight="700">25</text>
+        </g>
+        <!-- 対称軸（x=5 の縦破線） -->
+        <line x1="220" y1="30" x2="220" y2="210" stroke="#fca5a5" stroke-width="1.2" stroke-dasharray="3 4"/>
+        <text x="226" y="44" font-size="11" fill="#b91c1c" font-weight="700">対称軸 x = 5</text>
+        <!-- 曲線：f(x) = x(10-x) の正確な描画
+             座標変換: px_x = 50 + x*34, px_y = 210 - f(x)*6
+             二次ベジエ曲線は数学的に放物線と一致する。
+             (0,0)→(10,0) で頂点 (5,25) を通る放物線の制御点 P1 は (5, 50)
+             → SVG座標では (220, -90) -->
+        <path d="M 50,210 Q 220,-90 390,210"
+              fill="none" stroke="#0e7490" stroke-width="2.4" stroke-linejoin="round"/>
+        <!-- 塗りつぶし（半透明で視認性up） -->
+        <path d="M 50,210 Q 220,-90 390,210 Z"
+              fill="#0e7490" fill-opacity="0.06" stroke="none"/>
+        <!-- 左根 (0, 0) -->
+        <circle cx="50" cy="210" r="5" fill="#3b82f6" stroke="#fff" stroke-width="2"/>
+        <text x="56" y="205" font-size="11" fill="#1e3a8a" font-weight="700">(0, 0) 根</text>
+        <!-- 右根 (10, 0) -->
+        <circle cx="390" cy="210" r="5" fill="#3b82f6" stroke="#fff" stroke-width="2"/>
+        <text x="340" y="205" font-size="11" fill="#1e3a8a" font-weight="700" text-anchor="end">(10, 0) 根</text>
+        <!-- 頂点 (5, 25) -->
+        <circle cx="220" cy="60" r="6" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+        <text x="230" y="58" font-size="12" fill="#b91c1c" font-weight="700">頂点 (5, 25) ← 中点</text>
+        <!-- 左右対称を示す横の両矢印（根→対称軸, 対称軸→根） -->
+        <g stroke="#9ca3af" stroke-width="1">
+          <line x1="50"  y1="240" x2="220" y2="240" marker-start="url(#ax-arr)" marker-end="url(#ax-arr)"/>
+          <line x1="220" y1="240" x2="390" y2="240" marker-start="url(#ax-arr)" marker-end="url(#ax-arr)"/>
+        </g>
+        <text x="135" y="254" font-size="11" fill="#6b7280" text-anchor="middle">距離 5</text>
+        <text x="305" y="254" font-size="11" fill="#6b7280" text-anchor="middle">距離 5</text>
+      </svg>
+    </div>
+
+    <p>放物線には <strong>左右対称</strong> という重要な性質があります。$y = 0$ となる 2 つの点（根）から等距離にある縦軸について、グラフは鏡写しの関係になっています。つまり、頂点は必ず <strong>2 つの根のちょうど真ん中（中点）</strong> にあります。</p>
+    <p>根が $x = 0$ と $x = 10$ なので、中点は</p>
+    <div class="math-block">
+      $$x^{*} = \frac{0 + 10}{2} = 5, \qquad f(5) = 5 \times (10 - 5) = 25$$
+    </div>
+
+    <h3>インタラクティブ：頂点で何が起きているかを観察する（Step 2 への導入）</h3>
+    <p>中点が最大点であることは分かりました。では、その <strong>頂点で何が起きているのか</strong> をグラフで確かめてみましょう。横軸は $x$、縦軸は面積 $f(x) = x(10 - x)$ です。グラフは固定したまま、スライダー（または Canvas のクリック）で $x$ を動かし、グラフ上の点における <strong>接線の傾き</strong> に注目してください。</p>
+
+    <div class="graph-wrap">
+      <div class="graph-title">GRAPH 1 ／ $f(x) = x(10 - x)$ の上を $x$ が動く</div>
+      <canvas id="g1" width="820" height="380"></canvas>
+      <div class="controls">
+        <div class="control">
+          <label>$x$ の値：<span class="readout" id="g1-x">2.0</span></label>
+          <input type="range" id="g1-slider" min="0" max="10" step="0.05" value="2">
+        </div>
+        <div class="control" style="min-width: 260px;">
+          <label>現在の点の情報</label>
+          <div style="font-size: 13.5px; color: var(--ink); line-height: 1.9;">
+            面積 $f(x) = $ <span class="readout" id="g1-fx">16.00</span><br>
+            接線の傾き = <span class="readout" id="g1-slope">6.00</span>
+            <span id="g1-slope-tag" style="margin-left:6px; font-size:12px; font-weight:700;"></span>
+          </div>
+        </div>
+      </div>
+      <div class="legend">
+        <span><span class="sw" style="background:#0e7490;"></span>$f(x) = x(10-x)$</span>
+        <span><span class="dot" style="background:#3b82f6;"></span>根（$x = 0,\, 10$）</span>
+        <span><span class="dot" style="background:#dc2626;"></span>現在の点 $(x,\, f(x))$</span>
+        <span><span class="sw" style="background:#dc2626; height:2px;"></span>接線</span>
+        <span><span class="dot" style="background:#059669;"></span>頂点 $x=5$（傾き $=0$）</span>
+      </div>
+    </div>
+
+    <h3>観察：傾きの符号が、$x=5$ を境に切り替わる</h3>
+    <p>スライダーを $x = 0$ から $x = 10$ へ動かすと、接線は次のように変化します。</p>
+    <table>
+      <tr><th>$x$ の範囲</th><th>接線の傾き</th><th>グラフの動き</th></tr>
+      <tr><td>$0 \le x < 5$</td><td style="color:#059669; font-weight:700;">正（＋）</td><td>右に進むほど面積は<strong>増える</strong></td></tr>
+      <tr><td class="highlight">$x = 5$</td><td class="highlight">ゼロ（0）</td><td class="highlight">頂点＝<strong>最大点</strong></td></tr>
+      <tr><td>$5 < x \le 10$</td><td style="color:#b91c1c; font-weight:700;">負（−）</td><td>右に進むほど面積は<strong>減る</strong></td></tr>
+    </table>
+    <p>「増えている」区間と「減っている」区間の<strong>境目</strong>がちょうど $x = 5$。この点で接線の傾きは $0$ になります。</p>
+
+    <div class="callout">
+      <strong>Step 2 へのつながり：</strong> 上に凸の2次関数では「中点ルール」で最大点を求められました。しかし一般の関数では、根が使えるとは限りません。そこで、<strong>頂点では接線の傾きがゼロになる</strong>という今の観察結果を手がかりに、「<strong>導関数＝0 の点を探す</strong>」という一般的な方法（Step 2）へ進みます。
+    </div>
+
+    <h3>練習：因数分解できれば一瞬で解ける</h3>
+    <p>次の関数の最大値をとる $x$ はいくつでしょうか。</p>
+    <table>
+      <tr><th>関数</th><th>根 $\alpha, \beta$</th><th>最大点 $x^{*}$</th><th>最大値</th></tr>
+      <tr><td>$-x(x-6)$</td><td>$0, 6$</td><td class="highlight">$3$</td><td>$9$</td></tr>
+      <tr><td>$(x-2)(8-x)$</td><td>$2, 8$</td><td class="highlight">$5$</td><td>$9$</td></tr>
+      <tr><td>$-2x^2 + 12x$</td><td>$0, 6$</td><td class="highlight">$3$</td><td>$18$</td></tr>
+    </table>
+
+    <div class="note">
+      <span class="tag">注意</span>この方法は <strong>上に凸の2次関数で、かつ2つの実数根をもつ場合</strong> に限って有効です。3次関数や、根をもたない場合には使えません。
+    </div>
+  </section>
+
+  <!-- Step 2 -->
+  <section id="step2">
+    <h2 class="section-title"><span class="step-badge step2">STEP 2</span>導関数で傾きゼロを探す</h2>
+
+    <p>Step 1 の「中点ルール」は強力ですが、相手が3次関数や、より複雑な関数だと使えません。そこで一般に通用する方法として、<strong>微分</strong> を使います。</p>
+
+    <div class="callout step2">
+      <strong>考え方：</strong>
+      <ul>
+        <li>上に凸でも下に凸でも、<strong>関数の頂点（極値）では、グラフの接線の傾きがゼロ</strong>。</li>
+        <li>接線の傾き ＝ 関数を微分した <strong>導関数 $f'(x)$</strong>。</li>
+        <li>したがって、$f'(x) = 0$ となる $x$ を探せば、極値の候補が見つかる。</li>
+      </ul>
+    </div>
+
+    <h3>微分の定義と導関数</h3>
+    <p>関数 $f(x)$ の $x = a$ における微分係数（その点の接線の傾き）は、次の極限で定義されます。</p>
+    <div class="math-block">
+      $$f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}$$
+    </div>
+
+    <div class="callout step2">
+      <strong>例題①：$f(x) = x^2$ の $x = 1$ における微分係数を、定義通りに計算してみる</strong>
+      <p style="margin:8px 0;">$f(1) = 1^2 = 1$、$f(1 + h) = (1 + h)^2$ なので、定義式にあてはめると：</p>
+      <div class="math-block" style="margin:8px 0;">
+        $$\begin{aligned}
+        f'(1) &= \lim_{h \to 0} \frac{f(1 + h) - f(1)}{h} \\
+              &= \lim_{h \to 0} \frac{(1 + h)^2 - 1}{h} \\
+              &= \lim_{h \to 0} \frac{1 + 2h + h^2 - 1}{h} \\
+              &= \lim_{h \to 0} \frac{2h + h^2}{h} \\
+              &= \lim_{h \to 0} (2 + h) \;=\; 2
+        \end{aligned}$$
+      </div>
+      <p style="margin:8px 0 0;">つまり、$y = x^2$ のグラフの $x = 1$ の点では、接線の傾きがちょうど <strong>2</strong>。これが「その 1 点における傾き」＝ <strong>微分係数</strong> です。</p>
+    </div>
+
+    <p>ところが、点を変えるたびに極限から計算し直すのは大変です。そこで、$x = 1$ のような特定の点に固定せず、$x$ のままで計算しておけば、<strong>$x$ がどんな値であっても、その $x$ を代入するだけで傾きが求められる「傾きの式」</strong> が得られます。これを <strong>導関数 $f'(x)$</strong> といいます。</p>
+
+    <div class="callout step2">
+      <strong>例題②：$f(x) = x^2$ の導関数を、定義通りに計算してみる</strong>
+      <p style="margin:8px 0;">今度は $x = 1$ のような特定の値に固定せず、<strong>$x$ のまま</strong> で同じ計算をします。$f(x) = x^2$、$f(x + h) = (x + h)^2$ なので：</p>
+      <div class="math-block" style="margin:8px 0;">
+        $$\begin{aligned}
+        f'(x) &= \lim_{h \to 0} \frac{f(x + h) - f(x)}{h} \\
+              &= \lim_{h \to 0} \frac{(x + h)^2 - x^2}{h} \\
+              &= \lim_{h \to 0} \frac{x^2 + 2xh + h^2 - x^2}{h} \\
+              &= \lim_{h \to 0} \frac{2xh + h^2}{h} \\
+              &= \lim_{h \to 0} (2x + h) \;=\; 2x
+        \end{aligned}$$
+      </div>
+      <p style="margin:8px 0 0;">これで、$f(x) = x^2$ の <strong>導関数</strong> は $f'(x) = 2x$ だと分かりました。実際、例題①で求めた $f'(1) = 2$ も、この導関数に $x = 1$ を代入すれば $2 \cdot 1 = 2$ として再現できます。</p>
+    </div>
+
+    <div class="note">
+      <span class="tag">違いの整理</span>
+      <ul style="margin:6px 0 0;">
+        <li><strong>微分係数 $f'(a)$</strong>：ある <em>1 点</em> $x = a$ における接線の傾き（＝数値）。例題①の「$f'(1) = 2$」。</li>
+        <li><strong>導関数 $f'(x)$</strong>：どんな $x$ の値でも、そこに代入すれば傾きが求められる <em>傾きの式</em>。例題②の「$f'(x) = 2x$」。</li>
+        <li>導関数さえ求めておけば、知りたい点の微分係数は、その $x$ の値を代入するだけで出る。だから実務では、まず <strong>導関数を求める</strong>（＝「微分する」）。</li>
+      </ul>
+    </div>
+
+    <p>毎回これを極限から計算するのは大変なので、よく使う公式を覚えておきます。</p>
+    <div class="math-block">
+      $$\left[x^n\right]' = n \, x^{n-1}, \quad [c]' = 0, \quad [f + g]' = f' + g'$$
+    </div>
+    <p>例題②の結果 $[x^2]' = 2x$ は、$n = 2$ として公式 $[x^n]' = n\,x^{n-1}$ を使えば一瞬で得られます。</p>
+
+    <h3>インタラクティブ：接線の傾きを観察する</h3>
+    <p>下のグラフでは、関数を選んで <strong>マウスを動かす（またはスライダーを操作する）</strong> と、その点における <strong>接線</strong> が描かれ、傾き $f'(x)$ が表示されます。<strong>傾きがゼロになる点</strong>（＝ 極値）を探してみましょう。</p>
+
+    <div class="graph-wrap">
+      <div class="graph-title">GRAPH 2 ／ 接線の傾きを見る</div>
+      <canvas id="g2" width="820" height="420"></canvas>
+      <div class="controls">
+        <div class="control">
+          <label>関数を選ぶ</label>
+          <select id="g2-fn" style="padding:6px 10px; border-radius:6px; border:1px solid var(--line); font-size:14px;">
+            <option value="rect">$f(x) = x(10 - x)$ ［Step 1 と同じ2次関数］</option>
+            <option value="cubic" selected>$f(x) = x^3 - 6x^2 + 9x$ ［3次関数・極値が2つ］</option>
+            <option value="cubic2">$f(x) = -\tfrac{1}{3}x^3 + 2x^2$ ［3次関数］</option>
+          </select>
+        </div>
+        <div class="control">
+          <label>評価点 $x$：<span class="readout" id="g2-x">1.00</span></label>
+          <input type="range" id="g2-slider" min="-1" max="6" step="0.01" value="1.00">
+        </div>
+        <div class="control" style="min-width: 220px;">
+          <label>接線の傾き $f'(x)$</label>
+          <div style="font-size: 15px; font-weight: 700;" id="g2-slope-box">
+            <span id="g2-slope" class="readout">3.00</span>
+            <span id="g2-zero-tag" style="margin-left:8px; font-size:12px; color: var(--good); display:none;">← 極値の候補！</span>
+          </div>
+        </div>
+      </div>
+      <div class="legend">
+        <span><span class="sw" style="background:#b45309;"></span>$f(x)$</span>
+        <span><span class="sw" style="background:#64748b; height:2px;"></span>$f'(x)$（導関数）</span>
+        <span><span class="sw" style="background:#dc2626; height:2px;"></span>接線</span>
+        <span><span class="dot" style="background:#dc2626;"></span>現在の点 $(x, f(x))$</span>
+        <span><span class="dot" style="background:#059669;"></span>$f'(x) = 0$ の点</span>
+      </div>
+    </div>
+
+    <h3>例で解いてみる：3次関数 $f(x) = x^3 - 6x^2 + 9x$</h3>
+    <p>Step 1 の中点ルールは通用しません。導関数を求めて $f'(x) = 0$ を解きます。</p>
+    <div class="math-block">
+      $$f'(x) = 3x^2 - 12x + 9 = 3(x-1)(x-3)$$
+      $$f'(x) = 0 \;\;\Longleftrightarrow\;\; x = 1 \;\text{または}\; x = 3$$
+    </div>
+    <p>グラフを見ると、$x = 1$ は <strong>極大</strong>（$f(1) = 4$）、$x = 3$ は <strong>極小</strong>（$f(3) = 0$）と分かります。どちらも「傾きがゼロ」の点ですが、最大か最小かはグラフの形（または2階微分）で判別します。</p>
+
+    <div class="note">
+      <span class="tag">ポイント</span>$f'(x) = 0$ を解くと、最大値・最小値の <strong>候補</strong> が見つかります。候補の中から本当の最大点を選ぶには、2階微分や端点の値を比較します。Step 1 の中点ルールは、じつはこの手順を省略して答えにたどり着く「近道」だったわけです。
+    </div>
+
+    <h3>Step 1 の面積問題を Step 2 の手法で解いてみる</h3>
+    <p>$f(x) = x(10 - x) = -x^2 + 10x$ を微分すると、</p>
+    <div class="math-block">
+      $$f'(x) = -2x + 10 = 0 \;\;\Longleftrightarrow\;\; x = 5$$
+    </div>
+    <p>Step 1 で出した答え（$x^{*} = 5$）とぴったり一致します。一般の方法（Step 2）は、特殊な場合の近道（Step 1）を <strong>包み込んでいる</strong> わけです。</p>
+  </section>
+
+  <!-- Summary -->
+  <section id="summary">
+    <h2 class="section-title"><span class="step-badge intro">SUMMARY</span>まとめと次の一歩</h2>
+
+    <table>
+      <tr><th>手法</th><th>使える場面</th><th>手順</th></tr>
+      <tr>
+        <td><strong>Step 1</strong><br>中点ルール</td>
+        <td>上に凸の2次関数で、2 つの実数根がある場合</td>
+        <td>根 $\alpha, \beta$ の中点 $(\alpha+\beta)/2$ が答え</td>
+      </tr>
+      <tr>
+        <td><strong>Step 2</strong><br>導関数＝0</td>
+        <td>一般の関数（3次以上・対数・指数など）</td>
+        <td>$f'(x)=0$ を解き、候補から最大点を特定</td>
+      </tr>
+    </table>
+
+    <div class="callout">
+      <strong>労働経済論での応用：</strong>効用関数 $U(\ell, c)$ の最大化、利潤関数 $\pi(L)$ の最大化など、今後扱うモデルはすべて Step 2 の考え方で解きます。今のうちに「傾きがゼロの点を探す」感覚をつかんでおきましょう。
+    </div>
+
+    <h3>自分で試してみよう</h3>
+    <ol>
+      <li>$f(x) = -2x^2 + 8x + 3$ の最大値をとる $x$ を、<strong>中点ルール</strong>と <strong>微分</strong>の両方で求めよ。（答：$x=2$、最大値 $11$）</li>
+      <li>$f(x) = x^3 - 3x$ の極値をとる $x$ を微分で求めよ。（答：$x = \pm 1$）</li>
+      <li>時給 $w = 1{,}000$ 円、1 日に $T = 10$ 時間のうち $h$ 時間働き、収入 $wh$ を使って効用 $U = \sqrt{wh} + (T - h)$ を得る。最適労働時間 $h^{*}$ を求めよ。（ヒント：$U$ を $h$ で微分して $= 0$ とおく）</li>
+    </ol>
+  </section>
+
+  <footer>
+    労働経済論 I サポート資料 ／ 安藤至大（日本大学経済学部）<br>
+    第1回講義「最大化問題の解き方」補助教材
+  </footer>
+</div>
+
+<script>
+/* =========================================================
+   共通ユーティリティ：座標変換付きの軽量プロッタ
+   ========================================================= */
+function makePlot(canvas, opts) {
+  const dpr = Math.max(1, window.devicePixelRatio || 1);
+  const cssW = canvas.clientWidth;
+  const cssH = canvas.clientHeight;
+  canvas.width = cssW * dpr;
+  canvas.height = cssH * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const pad = { l: 52, r: 18, t: 18, b: 40 };
+  const W = cssW, H = cssH;
+  const plotW = W - pad.l - pad.r;
+  const plotH = H - pad.t - pad.b;
+
+  const { xmin, xmax, ymin, ymax } = opts;
+  const xToPx = x => pad.l + (x - xmin) / (xmax - xmin) * plotW;
+  const yToPx = y => pad.t + (1 - (y - ymin) / (ymax - ymin)) * plotH;
+  const pxToX = px => xmin + (px - pad.l) / plotW * (xmax - xmin);
+
+  function clear() {
+    ctx.clearRect(0, 0, W, H);
+  }
+
+  function grid() {
+    ctx.save();
+    ctx.strokeStyle = '#eceae3';
+    ctx.lineWidth = 1;
+    const xStep = opts.xStep || 1;
+    const yStep = opts.yStep || 5;
+    ctx.beginPath();
+    for (let x = Math.ceil(xmin / xStep) * xStep; x <= xmax; x += xStep) {
+      ctx.moveTo(xToPx(x), pad.t);
+      ctx.lineTo(xToPx(x), H - pad.b);
+    }
+    for (let y = Math.ceil(ymin / yStep) * yStep; y <= ymax; y += yStep) {
+      ctx.moveTo(pad.l, yToPx(y));
+      ctx.lineTo(W - pad.r, yToPx(y));
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function axes() {
+    ctx.save();
+    ctx.strokeStyle = '#6b7280';
+    ctx.lineWidth = 1.2;
+    ctx.fillStyle = '#4b5563';
+    ctx.font = '11px "JetBrains Mono", monospace';
+    // X軸
+    const y0 = yToPx(0);
+    ctx.beginPath();
+    ctx.moveTo(pad.l, y0); ctx.lineTo(W - pad.r, y0); ctx.stroke();
+    // Y軸
+    const x0 = xToPx(0);
+    if (x0 >= pad.l && x0 <= W - pad.r) {
+      ctx.beginPath();
+      ctx.moveTo(x0, pad.t); ctx.lineTo(x0, H - pad.b); ctx.stroke();
+    }
+    // X軸ラベル
+    const xStep = opts.xStep || 1;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    for (let x = Math.ceil(xmin / xStep) * xStep; x <= xmax; x += xStep) {
+      if (Math.abs(x) < 1e-9) continue;
+      ctx.fillText(Number(x.toFixed(2)), xToPx(x), y0 + 4);
+    }
+    // Y軸ラベル
+    const yStep = opts.yStep || 5;
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    for (let y = Math.ceil(ymin / yStep) * yStep; y <= ymax; y += yStep) {
+      if (Math.abs(y) < 1e-9) continue;
+      ctx.fillText(Number(y.toFixed(2)), (x0 >= pad.l ? x0 : pad.l) - 4, yToPx(y));
+    }
+    // 軸名
+    ctx.fillStyle = '#374151';
+    ctx.font = 'bold 12px "Noto Sans JP", sans-serif';
+    ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+    ctx.fillText('x', W - pad.r + 2, y0 - 3);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText('y', (x0 >= pad.l ? x0 : pad.l) + 4, pad.t - 2);
+    ctx.restore();
+  }
+
+  function curve(fn, color, width = 2.4) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    const steps = 400;
+    let started = false;
+    for (let i = 0; i <= steps; i++) {
+      const x = xmin + (xmax - xmin) * i / steps;
+      const y = fn(x);
+      if (!isFinite(y)) { started = false; continue; }
+      const px = xToPx(x), py = yToPx(y);
+      if (py < pad.t - 200 || py > H - pad.b + 200) { started = false; continue; }
+      if (!started) { ctx.moveTo(px, py); started = true; }
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function point(x, y, color, r = 5, label = null) {
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(xToPx(x), yToPx(y), r, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    if (label) {
+      ctx.fillStyle = '#111827';
+      ctx.font = 'bold 12px "Noto Sans JP", sans-serif';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+      ctx.fillText(label, xToPx(x) + 8, yToPx(y) - 6);
+    }
+    ctx.restore();
+  }
+
+  function vLine(x, color, dash = []) {
+    ctx.save();
+    ctx.strokeStyle = color; ctx.lineWidth = 1.2;
+    ctx.setLineDash(dash);
+    ctx.beginPath();
+    ctx.moveTo(xToPx(x), pad.t); ctx.lineTo(xToPx(x), H - pad.b);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function tangent(x0, y0, slope, color, dash = [6, 4]) {
+    // y - y0 = slope * (x - x0) で、プロット範囲を横断する線を描く
+    ctx.save();
+    ctx.strokeStyle = color; ctx.lineWidth = 2;
+    ctx.setLineDash(dash);
+    const x1 = xmin, x2 = xmax;
+    const y1 = y0 + slope * (x1 - x0);
+    const y2 = y0 + slope * (x2 - x0);
+    ctx.beginPath();
+    ctx.moveTo(xToPx(x1), yToPx(y1));
+    ctx.lineTo(xToPx(x2), yToPx(y2));
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  return { ctx, W, H, pad, xToPx, yToPx, pxToX,
+           clear, grid, axes, curve, point, vLine, tangent,
+           xmin, xmax, ymin, ymax };
+}
+
+/* =========================================================
+   イントロ：長方形イラスト（x を動かすと形と面積が変わる）
+   ========================================================= */
+(function() {
+  const slider = document.getElementById('illust-slider');
+  const rectEl = document.getElementById('illust-rect');
+  const xLabel = document.getElementById('illust-x-label');
+  const yLabel = document.getElementById('illust-y-label');
+  const areaText = document.getElementById('illust-area');
+  const vArrow = document.getElementById('illust-v-arrow');
+  const hArrow = document.getElementById('illust-h-arrow');
+  const xRead = document.getElementById('illust-x-read');
+  const yRead = document.getElementById('illust-y-read');
+  const aRead = document.getElementById('illust-area-read');
+
+  // 縦横同一スケール：1 m = 20 px
+  // 左下の固定アンカー (boxLeft=50, boxBottom=250)
+  // 最大領域 10m × 10m = 200 × 200 px
+  const SCALE = 20;
+  const boxLeft = 50;
+  const boxBottom = 250;
+
+  function draw() {
+    const x = parseFloat(slider.value);
+    const y = 10 - x;
+    const area = x * y;
+
+    const w = y * SCALE; // 横＝y方向
+    const h = x * SCALE; // 縦＝x方向
+
+    rectEl.setAttribute('x', boxLeft);
+    rectEl.setAttribute('y', boxBottom - h);
+    rectEl.setAttribute('width', w);
+    rectEl.setAttribute('height', h);
+
+    // 縦寸法矢印（長方形の左側、x m）
+    vArrow.setAttribute('y1', boxBottom - h);
+    vArrow.setAttribute('y2', boxBottom);
+    xLabel.setAttribute('y', boxBottom - h / 2 + 4);
+
+    // 横寸法矢印（長方形の下側、y m）
+    hArrow.setAttribute('x1', boxLeft);
+    hArrow.setAttribute('x2', boxLeft + w);
+    yLabel.setAttribute('x', boxLeft + w / 2);
+
+    // 面積ラベル（長方形の中央）。退化して狭い場合は外に置く
+    if (w > 50 && h > 22) {
+      areaText.setAttribute('x', boxLeft + w / 2);
+      areaText.setAttribute('y', boxBottom - h / 2 + 5);
+      areaText.textContent = `面積 = ${area.toFixed(2)}`;
+      areaText.setAttribute('fill', '#0e7490');
+    } else {
+      areaText.setAttribute('x', 150);
+      areaText.setAttribute('y', 120);
+      areaText.textContent = `面積 = ${area.toFixed(2)} m²`;
+      areaText.setAttribute('fill', '#6b7280');
+    }
+
+    xRead.textContent = x.toFixed(1);
+    yRead.textContent = y.toFixed(1);
+    aRead.textContent = area.toFixed(2);
+  }
+
+  slider.addEventListener('input', draw);
+  draw();
+})();
+
+/* =========================================================
+   GRAPH 1 : f(x) = x(10 - x) を固定、x を動かして接線の傾きを観察
+   ========================================================= */
+(function() {
+  const canvas = document.getElementById('g1');
+  const slider = document.getElementById('g1-slider');
+  const xOut = document.getElementById('g1-x');
+  const fxOut = document.getElementById('g1-fx');
+  const slopeOut = document.getElementById('g1-slope');
+  const slopeTag = document.getElementById('g1-slope-tag');
+
+  const L = 10;
+  const f = x => x * (L - x);
+  const df = x => L - 2 * x;
+
+  function draw() {
+    const x = parseFloat(slider.value);
+    const y = f(x);
+    const slope = df(x);
+
+    const plot = makePlot(canvas, {
+      xmin: -1, xmax: 11,
+      ymin: -6, ymax: 32,
+      xStep: 1, yStep: 5
+    });
+    plot.clear(); plot.grid(); plot.axes();
+
+    // 固定の放物線
+    plot.curve(f, '#0e7490', 2.6);
+
+    // 根
+    plot.point(0, 0, '#3b82f6', 5);
+    plot.point(10, 0, '#3b82f6', 5);
+
+    // 頂点（傾き=0の基準点）
+    plot.point(5, f(5), '#059669', 5);
+
+    // 接線（現在の x における）
+    plot.tangent(x, y, slope, '#dc2626', []);
+
+    // 現在の x の縦線
+    plot.vLine(x, '#fca5a5', [2, 4]);
+
+    // 現在の点
+    plot.point(x, y, '#dc2626', 6);
+
+    // 読み取り
+    xOut.textContent = x.toFixed(2);
+    fxOut.textContent = y.toFixed(2);
+    slopeOut.textContent = (slope >= 0 ? '+' : '') + slope.toFixed(2);
+
+    if (Math.abs(slope) < 0.08) {
+      slopeTag.textContent = '← 傾きゼロ＝頂点！';
+      slopeTag.style.color = '#059669';
+    } else if (slope > 0) {
+      slopeTag.textContent = '（正：右上がり）';
+      slopeTag.style.color = '#059669';
+    } else {
+      slopeTag.textContent = '（負：右下がり）';
+      slopeTag.style.color = '#b91c1c';
+    }
+  }
+
+  slider.addEventListener('input', draw);
+  window.addEventListener('resize', draw);
+
+  // Canvas 上のマウス／タッチで x を動かせるようにする
+  function setXFromEvent(ev) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = (ev.touches ? ev.touches[0].clientX : ev.clientX);
+    const plot = makePlot(canvas, { xmin: -1, xmax: 11, ymin: -6, ymax: 32 });
+    const x = plot.pxToX(clientX - rect.left);
+    const clamped = Math.max(0, Math.min(10, x));
+    slider.value = clamped.toFixed(2);
+    draw();
+  }
+  let dragging = false;
+  canvas.addEventListener('mousedown', e => { dragging = true; setXFromEvent(e); });
+  canvas.addEventListener('mousemove', e => { if (dragging) setXFromEvent(e); });
+  window.addEventListener('mouseup', () => { dragging = false; });
+  canvas.addEventListener('touchstart', e => { dragging = true; setXFromEvent(e); e.preventDefault(); }, { passive: false });
+  canvas.addEventListener('touchmove', e => { if (dragging) { setXFromEvent(e); e.preventDefault(); } }, { passive: false });
+  canvas.addEventListener('touchend', () => { dragging = false; });
+
+  draw();
+})();
+
+/* =========================================================
+   GRAPH 2 : 導関数で接線の傾きを観察
+   ========================================================= */
+(function() {
+  const canvas = document.getElementById('g2');
+  const slider = document.getElementById('g2-slider');
+  const fnSel = document.getElementById('g2-fn');
+  const xOut = document.getElementById('g2-x');
+  const slopeOut = document.getElementById('g2-slope');
+  const zeroTag = document.getElementById('g2-zero-tag');
+
+  const FUNCS = {
+    rect: {
+      f: x => x * (10 - x),
+      df: x => 10 - 2 * x,
+      range: { xmin: -1, xmax: 11, ymin: -10, ymax: 32, xStep: 1, yStep: 5 },
+      sliderRange: { min: -1, max: 11, step: 0.01, init: 3 },
+      zeros: [5]
+    },
+    cubic: {
+      f: x => x*x*x - 6*x*x + 9*x,
+      df: x => 3*x*x - 12*x + 9,
+      range: { xmin: -1, xmax: 5.2, ymin: -6, ymax: 8, xStep: 1, yStep: 2 },
+      sliderRange: { min: -1, max: 5.2, step: 0.01, init: 1 },
+      zeros: [1, 3]
+    },
+    cubic2: {
+      f: x => -x*x*x/3 + 2*x*x,
+      df: x => -x*x + 4*x,
+      range: { xmin: -2, xmax: 6, ymin: -4, ymax: 12, xStep: 1, yStep: 2 },
+      sliderRange: { min: -2, max: 6, step: 0.01, init: 2 },
+      zeros: [0, 4]
+    }
+  };
+
+  function draw() {
+    const key = fnSel.value;
+    const F = FUNCS[key];
+    const x = parseFloat(slider.value);
+    const y = F.f(x);
+    const slope = F.df(x);
+
+    const plot = makePlot(canvas, F.range);
+    plot.clear(); plot.grid(); plot.axes();
+
+    // 導関数（薄くグレーで）
+    plot.curve(F.df, '#64748b', 1.6);
+    // 本体の関数
+    plot.curve(F.f, '#b45309', 2.8);
+
+    // 傾きゼロの点（$f'(x)=0$の解）に小さいマーカー
+    F.zeros.forEach(z => {
+      plot.point(z, F.f(z), '#059669', 5);
+    });
+
+    // 接線
+    plot.tangent(x, y, slope, '#dc2626', [6, 4]);
+    // 現在点
+    plot.point(x, y, '#dc2626', 6);
+
+    // 読み取り更新
+    xOut.textContent = x.toFixed(2);
+    slopeOut.textContent = slope.toFixed(2);
+    zeroTag.style.display = Math.abs(slope) < 0.08 ? 'inline' : 'none';
+  }
+
+  function updateSliderRange() {
+    const F = FUNCS[fnSel.value];
+    slider.min = F.sliderRange.min;
+    slider.max = F.sliderRange.max;
+    slider.step = F.sliderRange.step;
+    slider.value = F.sliderRange.init;
+  }
+
+  fnSel.addEventListener('change', () => { updateSliderRange(); draw(); });
+  slider.addEventListener('input', draw);
+  window.addEventListener('resize', draw);
+
+  // Canvas 上のマウス／タッチで x を動かす
+  function setXFromEvent(ev) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = (ev.touches ? ev.touches[0].clientX : ev.clientX);
+    const px = clientX - rect.left;
+    const F = FUNCS[fnSel.value];
+    const plot = makePlot(canvas, F.range); // 座標変換のためだけ（再描画前）
+    const x = plot.pxToX(px);
+    const clamped = Math.max(F.sliderRange.min, Math.min(F.sliderRange.max, x));
+    slider.value = clamped.toFixed(2);
+    draw();
+  }
+  let dragging = false;
+  canvas.addEventListener('mousedown', e => { dragging = true; setXFromEvent(e); });
+  canvas.addEventListener('mousemove', e => { if (dragging) setXFromEvent(e); });
+  window.addEventListener('mouseup', () => { dragging = false; });
+  canvas.addEventListener('touchstart', e => { dragging = true; setXFromEvent(e); e.preventDefault(); }, { passive: false });
+  canvas.addEventListener('touchmove', e => { if (dragging) { setXFromEvent(e); e.preventDefault(); } }, { passive: false });
+  canvas.addEventListener('touchend', () => { dragging = false; });
+
+  updateSliderRange();
+  draw();
+})();
+</script>
+</body>
+</html>

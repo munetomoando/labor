@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>雇用契約の原型 丸わかり | 労働経済論 第4回</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+  chtml: { scale: 1.05 }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+<style>
+:root {
+  --ink: #1f2937;
+  --ink-soft: #4b5563;
+  --muted: #6b7280;
+  --accent: #1e3a8a;
+  --accent-2: #0e7490;
+  --accent-3: #b45309;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --line: #e5e7eb;
+  --line-soft: #f1f1ec;
+  --highlight: #fef3c7;
+  --good: #047857;
+  --danger: #b91c1c;
+}
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "palt";
+  color: var(--ink-soft);
+  background: var(--bg);
+  line-height: 1.75;
+}
+.page { max-width: 880px; margin: 0 auto; padding: 32px 24px 80px; }
+@media (max-width: 620px) { .page { padding: 20px 14px 60px; } }
+
+.cover {
+  border-left: 6px solid var(--accent);
+  padding: 20px 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7fc 100%);
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+  margin-bottom: 24px;
+}
+.cover .eyebrow {
+  font-size: 11px; font-weight: 700; color: var(--muted);
+  letter-spacing: .2em; margin-bottom: 6px;
+}
+.cover h1 {
+  font-size: 28px; font-weight: 900;
+  color: var(--accent);
+  margin: 0 0 6px;
+  line-height: 1.3; letter-spacing: .02em;
+}
+.cover .sub { font-size: 14px; color: var(--muted); }
+
+section { margin: 40px 0; }
+.section-title {
+  font-size: 22px; font-weight: 900;
+  color: var(--ink);
+  margin: 0 0 16px; padding-bottom: 10px;
+  border-bottom: 2px solid var(--line);
+  display: flex; align-items: center; gap: 10px;
+  line-height: 1.3; letter-spacing: .02em;
+}
+h3 {
+  font-size: 17px; font-weight: 700;
+  color: var(--accent);
+  margin: 28px 0 10px;
+  line-height: 1.3;
+}
+h4 {
+  font-size: 15px; font-weight: 700;
+  color: var(--ink);
+  margin: 18px 0 8px;
+}
+p { margin: 10px 0; font-size: 15px; }
+strong { color: var(--ink); }
+ul, ol { padding-left: 20px; }
+li { margin: 4px 0; font-size: 15px; }
+
+.step-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 56px; height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: .12em;
+  color: white;
+}
+.step-badge.intro { background: var(--accent); }
+.step-badge.step1 { background: var(--accent-2); }
+.step-badge.step2 { background: var(--accent-3); }
+.step-badge.step3 { background: var(--accent-3); }
+.step-badge.summary { background: var(--accent); }
+.step-badge.submit { background: #475569; }
+
+.toc {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  margin: 20px 0 8px;
+}
+@media (max-width: 620px) { .toc { grid-template-columns: 1fr; } }
+.toc a {
+  display: block; padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-decoration: none; color: var(--ink);
+  transition: all .15s;
+}
+.toc a:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(30, 58, 138, .08);
+  border-color: #c7d2fe;
+}
+.toc .num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px; font-weight: 700; color: var(--muted);
+  letter-spacing: .2em;
+}
+.toc .ttl { font-size: 15px; font-weight: 700; color: var(--accent); margin: 4px 0 2px; }
+.toc .desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin: 16px 0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .04);
+}
+.callout {
+  background: #ecfeff;
+  border-left: 4px solid var(--accent-2);
+  border-radius: 4px 10px 10px 4px;
+  padding: 12px 16px;
+  margin: 14px 0;
+}
+.callout.step2 { background: #fff7ed; border-left-color: var(--accent-3); }
+.callout.intro { background: #eef2ff; border-left-color: var(--accent); }
+.callout p { margin: 6px 0; font-size: 14.5px; }
+.callout ul { margin: 6px 0; }
+
+.note {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 14.5px;
+  margin: 14px 0;
+}
+.note .tag {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; letter-spacing: .1em;
+  color: #92400e; margin-right: 8px;
+}
+.note p { margin: 4px 0; }
+
+.math-block {
+  background: #f8f8f3;
+  border: 1px dashed #d6d3c7;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0;
+  font-size: 16px;
+  overflow-x: auto;
+}
+
+/* 話し合いボックス */
+.discuss {
+  background: #ecfeff;
+  border-left: 4px solid var(--accent-2);
+  border-radius: 4px 12px 12px 4px;
+  padding: 14px 18px;
+  margin: 18px 0;
+}
+.discuss-head {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 8px;
+}
+.discuss-tag {
+  font-size: 11px; font-weight: 700; letter-spacing: .12em;
+  color: #fff; background: var(--accent-2);
+  padding: 3px 10px; border-radius: 999px;
+}
+.discuss-time {
+  font-size: 12px; font-weight: 700; color: var(--muted);
+  letter-spacing: .04em;
+}
+.discuss-q { font-size: 15px; font-weight: 700; color: var(--ink); margin: 4px 0; line-height: 1.7; }
+.discuss-hint { font-size: 13.5px; color: var(--ink-soft); margin-top: 6px; }
+.discuss-hint details { margin-top: 6px; }
+.discuss-hint summary {
+  cursor: pointer; font-weight: 700; color: var(--accent-2);
+  font-size: 13px;
+}
+.discuss-hint summary:hover { color: var(--accent); }
+.discuss-hint .body { padding: 8px 0 0; font-size: 13.5px; }
+
+/* 回答記入欄 */
+.answer-box {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+.answer-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 8px;
+}
+.answer-tag {
+  font-size: 11px; font-weight: 700; letter-spacing: .12em;
+  color: #92400e; background: #fef3c7;
+  padding: 3px 10px; border-radius: 999px;
+}
+.answer-id {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px; font-weight: 700; color: var(--accent-3);
+  letter-spacing: .06em;
+}
+.answer-q { font-size: 14px; color: var(--ink); margin: 4px 0 8px; line-height: 1.7; font-weight: 500;}
+textarea.answer-input {
+  width: 100%; min-height: 90px;
+  padding: 10px 12px;
+  border: 1px solid #e5d99c;
+  border-radius: 8px;
+  background: #fffef9;
+  font-family: inherit;
+  font-size: 14px; color: var(--ink);
+  resize: vertical;
+  line-height: 1.6;
+}
+textarea.answer-input:focus {
+  outline: none;
+  border-color: var(--accent-3);
+  background: #ffffff;
+}
+.answer-save {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11.5px; color: var(--muted);
+}
+.answer-save.saved { color: var(--good); font-weight: 700; }
+
+/* インタラクティブ図 */
+.graph-wrap {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 18px 0;
+}
+.graph-title {
+  font-size: 13px; font-weight: 700;
+  color: var(--muted);
+  letter-spacing: .06em;
+  margin-bottom: 10px;
+}
+canvas { display: block; width: 100%; height: 380px; background: #fff; }
+
+.controls {
+  display: flex; flex-wrap: wrap; gap: 14px 24px;
+  margin-top: 14px; padding: 12px 14px;
+  background: #fafaf7; border-radius: 10px;
+}
+.control {
+  display: flex; flex-direction: column; gap: 4px;
+  min-width: 180px; flex: 1;
+}
+.control label {
+  font-size: 12px; font-weight: 700; color: var(--ink-soft);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.control input[type=range] {
+  width: 100%; accent-color: var(--accent);
+}
+.readout {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12.5px; color: var(--ink);
+  background: #f5f5ef; border-radius: 6px; padding: 2px 7px;
+  display: inline-block;
+}
+.readout-panel {
+  display: flex; flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 10px 14px;
+  margin-top: 10px;
+  background: #f8fafc;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.readout-panel .item { display: inline-flex; gap: 6px; align-items: center; }
+.readout-panel .k { font-weight: 700; color: var(--ink-soft); }
+
+.verdict {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: #ecfeff;
+  border: 1px solid #a5f3fc;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.verdict strong { color: var(--accent); }
+.verdict .ok { color: var(--good); font-weight: 700; }
+.verdict .ng { color: var(--danger); font-weight: 700; }
+
+.numline-wrap {
+  margin-top: 14px;
+  padding: 14px 16px 18px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.numline-wrap .nltitle {
+  font-size: 12.5px; font-weight: 700; color: var(--muted);
+  letter-spacing: .06em; margin-bottom: 8px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%; font-size: 14px;
+  margin: 14px 0;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: center;
+}
+th { background: #f5f5ef; font-weight: 700; }
+td.highlight { background: var(--highlight); font-weight: 700; }
+
+.static-graph {
+  background: #fcfcfa;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: 12px;
+  margin: 14px 0;
+}
+.static-graph svg {
+  display: block; width: 100%; max-width: 540px;
+  height: auto; margin: 0 auto;
+}
+.caption {
+  font-size: 12.5px; color: var(--muted);
+  text-align: center; margin-top: 6px;
+}
+
+/* 提出フォーム */
+.submit-form {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7fc 100%);
+  border: 1px solid #c7d2fe;
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin: 18px 0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+}
+.submit-form .row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 14px; margin-bottom: 14px;
+}
+@media (max-width: 620px) { .submit-form .row { grid-template-columns: 1fr; } }
+.submit-form label {
+  display: block; font-size: 12px; font-weight: 700;
+  color: var(--ink-soft); margin-bottom: 4px;
+}
+.submit-form input[type=text] {
+  width: 100%; padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: inherit; font-size: 14px;
+  background: #ffffff;
+}
+.submit-form input[type=text]:focus {
+  outline: none; border-color: var(--accent);
+}
+.submit-buttons {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin: 14px 0;
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 18px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  font-family: inherit; font-size: 14px; font-weight: 700;
+  color: #ffffff; background: var(--accent);
+  cursor: pointer;
+  transition: all .15s;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(30, 58, 138, .15); }
+.btn.secondary {
+  background: #ffffff; color: var(--accent);
+}
+.btn.secondary:hover { background: #f5f7fc; }
+.preview {
+  background: #ffffff;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+  max-height: 320px;
+  overflow-y: auto;
+  line-height: 1.5;
+}
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  padding: 10px 20px;
+  background: var(--accent); color: #fff;
+  border-radius: 999px;
+  font-size: 13px; font-weight: 700;
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s;
+  z-index: 100;
+}
+.toast.show { opacity: 1; }
+
+.goal-list {
+  list-style: none; padding: 0; margin: 12px 0;
+}
+.goal-list li {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 8px 0;
+  font-size: 14px;
+}
+.goal-list li .gnum {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px; font-weight: 700;
+  color: #fff; background: var(--accent);
+  padding: 2px 8px; border-radius: 999px;
+  margin-right: 8px; letter-spacing: .04em;
+}
+
+.footer {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.link-button {
+  display: inline-block;
+  padding: 14px 24px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 12px;
+  font-size: 15px; font-weight: 700;
+  text-decoration: none;
+  letter-spacing: .04em;
+  margin: 10px 0;
+  transition: all .15s;
+}
+.link-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(30, 58, 138, .15);
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="eyebrow">労働経済論 第4回 補助教材</div>
+  <h1>雇用契約の原型 丸わかり</h1>
+  <div class="sub">賃金はどう決まる？ — 限界生産性・成果給・補償賃金・効率賃金</div>
+</div>
+
+<!-- TOC -->
+<nav class="toc">
+  <a href="#intro">
+    <div class="num">00 / INTRO</div>
+    <div class="ttl">雇用契約はどう決まるのか</div>
+    <div class="desc">前回の復習と本日のゴール</div>
+  </a>
+  <a href="#step1">
+    <div class="num">01 / STEP 1</div>
+    <div class="ttl">限界生産性で決まる賃金</div>
+    <div class="desc">企業が払える上限、労働者が受け入れる下限</div>
+  </a>
+  <a href="#step2">
+    <div class="num">02 / STEP 2</div>
+    <div class="ttl">成果給を使うとき</div>
+    <div class="desc">インセンティブ制約と参加制約</div>
+  </a>
+  <a href="#step3">
+    <div class="num">03 / STEP 3</div>
+    <div class="ttl">補償賃金仮説と効率賃金仮説</div>
+    <div class="desc">同じ努力なのに賃金が違う理由</div>
+  </a>
+  <a href="#summary">
+    <div class="num">04 / SUMMARY</div>
+    <div class="ttl">考えてみよう</div>
+    <div class="desc">自分の賃金交渉に活かす</div>
+  </a>
+</nav>
+
+<!-- INTRO -->
+<section id="intro">
+  <h2 class="section-title"><span class="step-badge intro">INTRO</span>雇用契約はどう決まるのか</h2>
+
+  <p>前回は、二人が分業と交換をすることで両方が得をする「比較優位の原理」を学んだ。今回は、その先にある問いに進む — <strong>企業が労働者を雇うとき、賃金はどのように決まるのか</strong>。</p>
+
+  <p>賃金は、一見すると「能力」や「努力」で決まりそうに思える。しかし経済学では、もう少し具体的な仕組みで考える。本日はそのコアを 3 つに分解して理解する。</p>
+
+  <h3>前回の復習：比較優位</h3>
+  <p>前回は、A さん（木の実 3 個/h、魚 2 匹/h）と B さん（木の実 2 個/h、魚 1 匹/h）の例で、すべての面で劣る B さんにも比較優位がある — つまり「相対的に得意な分野」が存在する、ということを学んだ。これを応用すると、雇用関係でも「ある人を雇うと利益が増えるか？」を考えることができる。</p>
+
+  <h4>復習練習問題：A さん・B さんの家事分担</h4>
+  <p>いま同居している二人（A さんと B さん）が、掃除と料理という二つの家事をするケースを考えます。まず「自分のことは自分でやる」場合に、それぞれの家事労働に 1 日あたりどのくらいの時間がかかるかをまとめたものが下の表です。</p>
+
+  <table>
+    <tr><th></th><th>A さん</th><th>B さん</th></tr>
+    <tr><td>掃除</td><td>40 分</td><td>30 分</td></tr>
+    <tr><td>料理</td><td>50 分</td><td>20 分</td></tr>
+    <tr><td>合計時間</td><td>90 分</td><td>50 分</td></tr>
+  </table>
+
+  <p>この表を見ると、掃除でも料理でも、A さんよりも B さんの方が短時間で家事をこなせるという意味で、B さんの方が高い能力を持っています。つまり B さんは掃除も料理でも<strong>絶対優位</strong>となっています。それでは B さんは A さんと協力することで、得できる余地はないのでしょうか。</p>
+
+  <div class="note">
+    <span class="tag">前提</span>
+    <p>二人は、家事はきちんと終わらせたいものの、自分が家事にかける時間をできるだけ短くしたいと考えているとします。また二人分の作業をする場合には、自分の分だけやる場合のちょうど 2 倍の時間がかかるとします。</p>
+  </div>
+
+  <div class="discuss">
+    <div class="discuss-head">
+      <span class="discuss-tag">話し合い</span>
+      <span class="discuss-time">目安：5 分</span>
+    </div>
+    <div class="discuss-q">この数値例を用いて、比較優位の原理とは何かを説明してみよう。B さんは A さんと協力することで得できるだろうか？周りの 3〜4 人で話し合おう。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>考えるヒント</summary>
+        <div class="body">
+          ・A さんの「掃除 1 回」の機会費用は料理何回分？B さんは？<br>
+          ・機会費用が小さい方の家事に特化すると、誰が何を担当する？<br>
+          ・A さんが掃除 2 人分、B さんが料理 2 人分を担当した場合、それぞれの合計時間はどうなる？<br>
+          ・自給自足（90 分・50 分）と比べてみよう。
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q0</span>
+    </div>
+    <div class="answer-q">比較優位の原理をこの数値例で説明し、A さん・B さんが分業すべきかどうかを論じよう。それぞれの機会費用、特化のしかた、分業後の各人の合計時間を含めて書こう。</div>
+    <textarea class="answer-input" data-qid="q0" placeholder="A さんの掃除 1 回の機会費用は料理 …/… = … 回分。&#10;B さんは …。&#10;機会費用が小さい …側に … が、… 側に … が特化すべき。&#10;分業案：A さんは … 分、B さんは … 分。&#10;自給自足と比べて…"></textarea>
+    <span class="answer-save" data-for="q0">未保存</span>
+  </div>
+
+  <details class="hint" style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 14px;margin:10px 0;font-size:13.5px;">
+    <summary style="font-weight:700;cursor:pointer;color:#92400e;padding:4px 0;">解答例（話し合いの後で確認）</summary>
+    <div style="padding:6px 0 8px;line-height:1.75;">
+      <p><strong>機会費用の計算</strong>：A さんが掃除を 1 回するのにかかる時間は 40 分。その間に料理なら 40/50 = 0.8 回できる。つまり A さんの掃除 1 回の機会費用は <strong>料理 0.8 回</strong>。B さんは 30/20 = 1.5 回。よって<strong>掃除の機会費用は A さんの方が低い</strong> → A さんが掃除に特化、B さんが料理に特化。</p>
+      <p><strong>分業案</strong>：A さんが二人分の掃除（40 × 2 = 80 分）、B さんが二人分の料理（20 × 2 = 40 分）を担当。</p>
+      <p><strong>比較</strong>：A さん 90 → 80 分（−10 分）、B さん 50 → 40 分（−10 分）。<strong>すべての面で劣る A さんも、相対的に得意な家事（掃除）に特化することで、両者にとって時間の節約ができる</strong>。これが比較優位の原理。</p>
+    </div>
+  </details>
+
+  <h3>本日のゴール</h3>
+  <ol class="goal-list">
+    <li><span class="gnum">G1</span><strong>限界生産性</strong>が賃金の<strong>上限</strong>になる理由を、数値例で説明できる</li>
+    <li><span class="gnum">G2</span>努力が見えないとき、<strong>成果給</strong>でどう動機づけるかを <strong>IC（インセンティブ制約）</strong>と<strong>PC（参加制約）</strong>から計算できる</li>
+    <li><span class="gnum">G3</span>同じ努力量でも仕事によって賃金が違う理由を、<strong>補償賃金仮説</strong>と<strong>効率賃金仮説</strong>で説明できる</li>
+  </ol>
+</section>
+
+<!-- STEP 1 -->
+<section id="step1">
+  <h2 class="section-title"><span class="step-badge step1">STEP 1</span>限界生産性で決まる賃金</h2>
+
+  <h3>X 社のいま</h3>
+  <p>創業者 A さんがひとりで経営する X 社。1 年間の収支を整理すると、次のようになっている。</p>
+
+  <table>
+    <tr><th>項目</th><th>金額</th></tr>
+    <tr><td>売上高</td><td>1200 万円</td></tr>
+    <tr><td>経費（賃金以外）</td><td>400 万円</td></tr>
+    <tr><td>A さん自身の賃金</td><td>600 万円</td></tr>
+    <tr><td class="highlight">残った利益</td><td class="highlight">200 万円</td></tr>
+  </table>
+
+  <p>※ 税金や社会保険料は話を簡単にするため無視する。</p>
+
+  <h3>B さんを雇いたい</h3>
+  <p>仕事の依頼が増えてきたので、A さんは新しく B さんを雇うことを検討している。事前の見積もりでは、B さんを雇うと、</p>
+  <ul>
+    <li>売上高が <strong>+800 万円</strong> 増える</li>
+    <li>賃金以外の経費が <strong>+300 万円</strong> 増える</li>
+  </ul>
+
+  <div class="discuss">
+    <div class="discuss-head">
+      <span class="discuss-tag">話し合い 1</span>
+      <span class="discuss-time">目安：3 分</span>
+    </div>
+    <div class="discuss-q">A さんは B さんに、最大いくらまで賃金を払えるでしょうか？また、その金額は何と呼ばれるでしょうか？数字を計算してみよう。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>ヒント</summary>
+        <div class="body">
+          ・B さんを雇って、A さんの利益が「雇う前より下がってしまう」のはダメ<br>
+          ・B さんの賃金を引く前の段階で、利益はいくら？<br>
+          ・「雇う前の利益（200 万円）と同じ」になる賃金水準が、A さんが払える上限
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q1</span>
+    </div>
+    <div class="answer-q">A さんが B さんに払える上限はいくら？計算過程も書こう。</div>
+    <textarea class="answer-input" data-qid="q1" placeholder="例：B 雇用後の売上は 1200+800=…、経費は …、利益は …、B への賃金は最大 … 万円。&#10;この金額を経済学では … と呼ぶ。"></textarea>
+    <span class="answer-save" data-for="q1">未保存</span>
+  </div>
+
+  <h3>計算してみよう</h3>
+  <div class="math-block">
+    $$\text{B の人件費を引く前の利益} = 1200 + 800 - (400 + 600) - 300 = 700 \text{ 万円}$$
+  </div>
+  <p>つまり B さんを雇うことで、賃金以外の段階では <strong>700 − 200 = 500 万円</strong> だけ利益が増える。この <strong>500 万円</strong> が、A さんが B さんに支払える賃金の上限になる。</p>
+
+  <div class="callout">
+    <p><strong>限界生産性</strong>とは：労働者を 1 人増やしたとき、その人の<strong>賃金を引く前の</strong>利益がどれだけ増えるか。</p>
+    <p>X 社の場合、$\text{限界生産性} = \text{売上増} - \text{経費増} = 800 - 300 = 500$ 万円。</p>
+  </div>
+
+  <h3>B さんはいくらで受け入れる？</h3>
+  <p>B さんは、X 社で働かなくても、他の会社や個人事業で <strong>最大 400 万円</strong> の収入を得られるとする。これを <strong>外部機会</strong>（または留保水準）という。</p>
+
+  <ul>
+    <li>X 社が <strong>400 万円超</strong>を提示すれば、B さんは X 社で働く方が得</li>
+    <li>X 社が <strong>500 万円</strong>払えるが、それを超えると A さんに損</li>
+    <li>つまり賃金は <strong>400 〜 500 万円</strong> の範囲で決まる</li>
+  </ul>
+
+  <h3>賃金交渉シミュレーター</h3>
+  <p>条件を変えて、賃金が決まる範囲がどう動くか見てみよう。</p>
+
+  <div class="graph-wrap">
+    <div class="graph-title">賃金が成立する範囲（数直線）</div>
+    <canvas id="canvas1"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>B 雇用による売上増 <span class="readout" id="r-rev">800 万</span></label>
+        <input type="range" id="s-rev" min="200" max="1500" step="50" value="800">
+      </div>
+      <div class="control">
+        <label>B 雇用による経費増 <span class="readout" id="r-cost">300 万</span></label>
+        <input type="range" id="s-cost" min="0" max="800" step="50" value="300">
+      </div>
+      <div class="control">
+        <label>B の外部機会 <span class="readout" id="r-out">400 万</span></label>
+        <input type="range" id="s-out" min="0" max="1200" step="50" value="400">
+      </div>
+    </div>
+    <div class="readout-panel">
+      <span class="item"><span class="k">限界生産性（上限）：</span><span class="readout" id="r-mpl">500 万</span></span>
+      <span class="item"><span class="k">外部機会（下限）：</span><span class="readout" id="r-low">400 万</span></span>
+      <span class="item"><span class="k">交渉幅：</span><span class="readout" id="r-band">100 万</span></span>
+    </div>
+    <div class="verdict" id="v1">下限 400 万 〜 上限 500 万円の間で賃金が決まる。<strong>競争が激しい</strong>場合は上限近くに、<strong>労働力が余っている</strong>場合は下限近くに張り付く。</div>
+  </div>
+
+  <h3>市場で見ると</h3>
+  <p>同じ B さんを雇った場合の限界生産性が、X 社では 500 万、Y 社では 450 万、Z 社では 480 万だったとする。複数の企業が B さんを奪い合うと、<strong>最も高い限界生産性に近い賃金</strong>が市場賃金として決まる。</p>
+
+  <div class="callout">
+    <p><strong>まとめ</strong>：賃金の上限は<strong>企業の限界生産性</strong>、下限は<strong>労働者の外部機会</strong>。企業間で人材獲得競争があれば、賃金は上限に近づく。</p>
+  </div>
+</section>
+
+<!-- STEP 2 -->
+<section id="step2">
+  <h2 class="section-title"><span class="step-badge step2">STEP 2</span>成果給を使うとき</h2>
+
+  <p>STEP 1 では「賃金総額の上限と下限」を考えた。しかし<strong>賃金の中身</strong>は、固定給だけでなく、業績給（ボーナス・歩合給）も含まれる。なぜ固定給だけでなく業績給が使われるのか？</p>
+
+  <h3>努力水準に基づく契約は書けない</h3>
+  <p>労働者が真面目に働いているかを使用者が観察でき、しかも裁判所に立証できるなら、<strong>努力水準に基づく賃金契約</strong>が可能だ。</p>
+
+  <div class="callout">
+    <p>例：努力費用が 10 万円相当。外部機会が 20 万円。努力した場合 30 万円、しなかった場合 0 円とすれば、労働者は努力する。</p>
+  </div>
+
+  <p>しかし現実には、努力水準は把握が難しく、裁判所などの第三者に立証するのは不可能なことが多い（＝<strong>情報の非対称性</strong>）。</p>
+
+  <div class="discuss">
+    <div class="discuss-head">
+      <span class="discuss-tag">話し合い 2</span>
+      <span class="discuss-time">目安：4 分</span>
+    </div>
+    <div class="discuss-q">「あの社員は努力していなかった」と、第三者（裁判所）に証明することは可能だろうか？できない場合、何が起こるか考えてみよう。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>ヒント</summary>
+        <div class="body">
+          ・「努力」をどう測る？時間？汗の量？結果？<br>
+          ・本人が「努力した」と言い、会社が「していない」と言ったらどうなる？<br>
+          ・水掛け論になる → 真面目に働いても得にならないなら…
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <h3>結果に基づく契約（成果給）</h3>
+  <p>努力水準は見えなくても、<strong>結果（良い結果が出たか／悪い結果が出たか）</strong>は観察できることが多い。そこで結果に応じて賃金を変える契約を考えてみよう。</p>
+
+  <table>
+    <tr><th></th><th>良い結果が出る</th><th>悪い結果が出る</th></tr>
+    <tr><td>努力する</td><td>80%</td><td>20%</td></tr>
+    <tr><td>努力しない</td><td>30%</td><td>70%</td></tr>
+  </table>
+
+  <ul>
+    <li>努力すると成功確率が 50% 上昇する</li>
+    <li>努力費用は 10 万円相当</li>
+    <li>労働者は「平均的に受け取れる賃金 − 努力費用」を最大化したい（リスク中立的）</li>
+    <li>良い結果のときの賃金 $w_H$、悪い結果のときの賃金 $w_L$ とする</li>
+  </ul>
+
+  <h3>IC（インセンティブ制約）の導出</h3>
+  <p>「努力する方が得」になる条件を式で表してみよう。</p>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q2</span>
+    </div>
+    <div class="answer-q">努力する場合の期待利得（賃金 − 努力費用）と、努力しない場合の期待利得をそれぞれ式で書こう。そこから、「努力する方が得」となる条件（IC）を導いてみよう。</div>
+    <textarea class="answer-input" data-qid="q2" placeholder="努力する場合：0.8 × wH + 0.2 × wL − …&#10;努力しない場合：…&#10;IC（前者 ≥ 後者）：…"></textarea>
+    <span class="answer-save" data-for="q2">未保存</span>
+  </div>
+
+  <div class="math-block">
+    \begin{aligned}
+    \text{努力する：} \quad & 0.8 w_H + 0.2 w_L - 10 \\
+    \text{努力しない：} \quad & 0.3 w_H + 0.7 w_L \\
+    \text{IC：} \quad & 0.8 w_H + 0.2 w_L - 10 \geq 0.3 w_H + 0.7 w_L \\
+    & 0.5 (w_H - w_L) \geq 10 \\
+    & w_H - w_L \geq 20
+    \end{aligned}
+  </div>
+
+  <p>つまり結果による<strong>賃金の差を 20 万円以上</strong>つける必要がある。これが努力水準に基づく契約（差は 10 万円でよかった）より大きいのは、結果が確率的にしか努力を反映しないためだ。</p>
+
+  <h3>PC（参加制約）</h3>
+  <p>労働者が X 社で働くには、外部機会（20 万円、努力なしで確実にもらえる）以上の期待利得が必要。</p>
+
+  <div class="math-block">
+    \begin{aligned}
+    \text{PC：} \quad & 0.8 w_H + 0.2 w_L - 10 \geq 20 \\
+    & 0.8 w_H + 0.2 w_L \geq 30
+    \end{aligned}
+  </div>
+
+  <h3>一般形に書き直すと</h3>
+  <p>努力時の成功確率を $p_w$、非努力時の成功確率を $p_s$（ただし $p_w > p_s$）、努力費用を $c$、外部機会を $u_o$ とすると、IC と PC は次のように書ける。</p>
+
+  <div class="math-block">
+    \begin{aligned}
+    \text{IC：} \quad & w_H - w_L \geq \frac{c}{p_w - p_s} \\
+    \text{PC：} \quad & p_w w_H + (1 - p_w) w_L \geq u_o + c
+    \end{aligned}
+  </div>
+
+  <p>両方を等号で結ぶと、最小コストで成果給を機能させる賃金組合せは次のようになる。</p>
+
+  <div class="math-block">
+    \begin{aligned}
+    w_L^* &= u_o - c \cdot \frac{p_s}{p_w - p_s} \\
+    w_H^* &= u_o + c \cdot \frac{1 - p_s}{p_w - p_s}
+    \end{aligned}
+  </div>
+
+  <p>先ほどの数値（$p_w = 0.8, p_s = 0.3, c = 10, u_o = 20$）を代入すれば $(w_L^*, w_H^*) = (14, 34)$ となる。</p>
+
+  <h3>IC × PC グラフ：確率を動かすと制約と最適点はどう動く？</h3>
+  <p>下のグラフでは、確率 $p_w$ と $p_s$ をスライダーで動かすと、IC・PC の直線がどう動き、最適な賃金組合せ $(w_L^*, w_H^*)$ がどう移動するかを観察できる（$c = 10, u_o = 20$ は固定）。</p>
+
+  <div class="graph-wrap">
+    <div class="graph-title">IC（青）と PC（橙）の両方を満たす領域・最適点（緑）</div>
+    <canvas id="canvas2"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>努力時の成功確率 $p_w$ <span class="readout" id="r-pw">0.80</span></label>
+        <input type="range" id="s-pw" min="0.01" max="0.99" step="0.01" value="0.80">
+      </div>
+      <div class="control">
+        <label>非努力時の成功確率 $p_s$ <span class="readout" id="r-ps">0.30</span></label>
+        <input type="range" id="s-ps" min="0.01" max="0.99" step="0.01" value="0.30">
+      </div>
+    </div>
+    <div class="readout-panel">
+      <span class="item"><span class="k">確率差 $\Delta p$：</span><span class="readout" id="r-dp">0.50</span></span>
+      <span class="item"><span class="k">必要な賃金差 $c/\Delta p$：</span><span class="readout" id="r-gap">20.0 万</span></span>
+      <span class="item"><span class="k">最適 $(w_H^*, w_L^*)$：</span><span class="readout" id="r-opt">(34.0, 14.0)</span></span>
+      <span class="item"><span class="k">期待賃金：</span><span class="readout" id="r-ew">30.0 万</span></span>
+    </div>
+    <div class="verdict" id="v2">$\Delta p = p_w - p_s = 0.50$ → IC が要求する賃金差は $c/\Delta p = 20$ 万円。最適点は $(w_L^*, w_H^*) = (14, 34)$、企業の期待賃金は 30 万円。</div>
+  </div>
+
+  <div class="callout step2">
+    <p><strong>動かして確かめよう</strong></p>
+    <ul>
+      <li>$p_w$ を上げる（努力が結果に強く反映される） → IC 線（青）が左へシフトし、PC 線（橙）の傾きが急に → $w_L^*$ が上がり $w_H^*$ が下がる</li>
+      <li>$p_s$ を下げる（サボリ時の成功確率が下がる） → PC 線は動かず IC 線（青）だけが左へシフト → $w_L^*$ が上がる</li>
+      <li>$p_w$ と $p_s$ を近づける（$\Delta p$ が小さい） → IC 線が右へ大きく動き、必要な賃金差 $c/\Delta p$ が急増 → 成果給の運用が高コストに</li>
+    </ul>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q3</span>
+    </div>
+    <div class="answer-q">最小の $(w_L, w_H)$ はいくつ？そこに到達するまでの考え方（どの制約を等号で結ぶか）を書こう。</div>
+    <textarea class="answer-input" data-qid="q3" placeholder="IC を等号で結ぶと wH = wL + 20、これを PC の左辺に代入して…&#10;答え：(wL, wH) = (…, …)"></textarea>
+    <span class="answer-save" data-for="q3">未保存</span>
+  </div>
+
+  <h3>リスク回避的な労働者なら？</h3>
+  <p>これまでは労働者がリスク中立（平均値だけ気にする）と仮定していた。実際には、ほとんどの人は<strong>リスク回避的</strong>（確実な 30 万円のほうが、確率 1/2 で 60 万円・1/2 で 0 円の組み合わせより嬉しい）だ。</p>
+
+  <div class="callout step2">
+    <p>効用関数を $u(w) = \sqrt{w}$ とする（リスク回避の典型）。努力費用は効用単位で 10。確率は (2/3, 1/3) と (1/3, 2/3)。外部効用は 20。</p>
+  </div>
+
+  <div class="math-block">
+    \begin{aligned}
+    \text{IC：} \quad & \tfrac{2}{3}\sqrt{w_H} + \tfrac{1}{3}\sqrt{w_L} - 10 \geq \tfrac{1}{3}\sqrt{w_H} + \tfrac{2}{3}\sqrt{w_L} \\
+    & \sqrt{w_H} - \sqrt{w_L} \geq 30 \\
+    \text{PC：} \quad & \tfrac{2}{3}\sqrt{w_H} + \tfrac{1}{3}\sqrt{w_L} - 10 \geq 20 \\
+    & 2\sqrt{w_H} + \sqrt{w_L} \geq 90
+    \end{aligned}
+  </div>
+
+  <p>IC を等号で結び $\sqrt{w_H} = \sqrt{w_L} + 30$ として PC に代入すると、$3\sqrt{w_L} + 60 \geq 90$、つまり $\sqrt{w_L} \geq 10$。最小では $\sqrt{w_L} = 10$、$\sqrt{w_H} = 40$、すなわち $(w_L, w_H) = (100, 1600)$ 万円。</p>
+
+  <div class="note">
+    <span class="tag">ポイント</span>
+    <p>リスク中立では差が 20 万円で済んでいたのに、リスク回避だと差が 1500 万円必要 — <strong>リスク回避度が高いほど、企業が支払う期待賃金も増える</strong>。</p>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q4</span>
+    </div>
+    <div class="answer-q">リスク回避的な労働者を成果給で動機づけると、なぜ企業のコスト（期待賃金）が増えるのか？あなたの言葉で説明してみよう。</div>
+    <textarea class="answer-input" data-qid="q4" placeholder="リスクが大きい賃金体系を労働者に受け入れてもらうには、…"></textarea>
+    <span class="answer-save" data-for="q4">未保存</span>
+  </div>
+
+  <h3>成果給を使うべき場合・使わないべき場合</h3>
+  <ul>
+    <li><strong>使うべき</strong>：努力の観察・立証が難しく、成果給が努力に繋がりやすい仕事（営業職、研究職など）</li>
+    <li><strong>使わないべき</strong>：努力水準が会社側にわかりやすい仕事（製造ラインなど） → 固定給で十分</li>
+  </ul>
+</section>
+
+<!-- STEP 3 -->
+<section id="step3">
+  <h2 class="section-title"><span class="step-badge step3">STEP 3</span>補償賃金仮説と効率賃金仮説</h2>
+
+  <p>ここまで「ある労働者にいくら払うか」を考えた。最後に、<strong>異なる仕事の間で賃金が違う理由</strong>を見ていく。</p>
+
+  <h3>補償賃金仮説</h3>
+  <p>もしコンビニのアルバイトと引越し手伝いが、ともに時給 1100 円だったら、あなたはどちらで働きたいだろうか？</p>
+
+  <div class="discuss">
+    <div class="discuss-head">
+      <span class="discuss-tag">話し合い 3</span>
+      <span class="discuss-time">目安：3 分</span>
+    </div>
+    <div class="discuss-q">同じ時給 1100 円なら、コンビニと引越し、どちらで働きたい？なぜそう思う？他の人にも聞いてみよう。</div>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q5</span>
+    </div>
+    <div class="answer-q">話し合いの結果、多くの人はどちらを選ぶ？その理由は？逆を選ぶ人がいるとすれば、それはどんな人？</div>
+    <textarea class="answer-input" data-qid="q5" placeholder="多くの人は…を選ぶと思う。その理由は…&#10;逆に…を選ぶ人がいるとすれば、それは…"></textarea>
+    <span class="answer-save" data-for="q5">未保存</span>
+  </div>
+
+  <h3>労働の費用（＝ダメージ）</h3>
+  <p>働くこと自体には「ダメージ」（時間を取られる、体力を消耗する、ストレス）がある。これを金額に換算したものを<strong>労働の費用</strong>と呼ぶ。労働時間が増えるとダメージは累積的に増える（凸関数）。</p>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 540 320" xmlns="http://www.w3.org/2000/svg">
+      <!-- 軸 -->
+      <line x1="60" y1="280" x2="500" y2="280" stroke="#4b5563" stroke-width="1.2"/>
+      <line x1="60" y1="280" x2="60" y2="30" stroke="#4b5563" stroke-width="1.2"/>
+      <!-- 矢印 -->
+      <polygon points="500,280 492,276 492,284" fill="#4b5563"/>
+      <polygon points="60,30 56,38 64,38" fill="#4b5563"/>
+      <!-- ラベル -->
+      <text x="510" y="284" font-size="12" fill="#4b5563">労働時間</text>
+      <text x="48" y="22" font-size="12" fill="#4b5563">金額</text>
+      <!-- 軸目盛り 1,2,3 -->
+      <text x="170" y="298" font-size="11" fill="#6b7280" font-family="JetBrains Mono, monospace" text-anchor="middle">1</text>
+      <text x="280" y="298" font-size="11" fill="#6b7280" font-family="JetBrains Mono, monospace" text-anchor="middle">2</text>
+      <text x="390" y="298" font-size="11" fill="#6b7280" font-family="JetBrains Mono, monospace" text-anchor="middle">3</text>
+      <text x="48" y="284" font-size="11" fill="#6b7280" font-family="JetBrains Mono, monospace" text-anchor="end">0</text>
+      <line x1="170" y1="276" x2="170" y2="284" stroke="#4b5563"/>
+      <line x1="280" y1="276" x2="280" y2="284" stroke="#4b5563"/>
+      <line x1="390" y1="276" x2="390" y2="284" stroke="#4b5563"/>
+      <!-- 仕事 B（楽な仕事＝コンビニ：y = 30 * x^2） -->
+      <path d="M 60 280 Q 170 270 280 220 T 500 60" fill="none" stroke="#0e7490" stroke-width="2.6"/>
+      <text x="410" y="115" font-size="13" font-weight="700" fill="#0e7490">B（楽）</text>
+      <!-- 仕事 A（キツい仕事＝引越し：y = 60 * x^2） -->
+      <path d="M 60 280 Q 170 240 280 140 T 500 -120" fill="none" stroke="#b45309" stroke-width="2.8"/>
+      <text x="320" y="115" font-size="13" font-weight="700" fill="#b45309">A（キツい）</text>
+      <!-- 補助線：1 時間時点での費用 800 / 1500 -->
+      <line x1="170" y1="240" x2="60" y2="240" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 4"/>
+      <line x1="170" y1="190" x2="60" y2="190" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="50" y="244" font-size="11" fill="#0e7490" font-family="JetBrains Mono, monospace" text-anchor="end">800</text>
+      <text x="50" y="194" font-size="11" fill="#b45309" font-family="JetBrains Mono, monospace" text-anchor="end">1500</text>
+      <line x1="170" y1="280" x2="170" y2="190" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 4"/>
+    </svg>
+    <div class="caption">仕事 A（キツい）と仕事 B（楽な）の労働の費用曲線。1 時間時点で A の費用は 1500 円、B の費用は 800 円。</div>
+  </div>
+
+  <p>同じ 1 時間の労働でも、ダメージが違う。引越し（A）が 1500 円ぶんのダメージなら、コンビニ（B）の 800 円より <strong>差額 700 円以上</strong>時給が高くないと、誰も引越しを選ばない。</p>
+
+  <div class="callout step2">
+    <p><strong>補償賃金仮説</strong>：仕事のキツさのダメージ差を補うように賃金差が決まる、という考え方。</p>
+  </div>
+
+  <h3>効率賃金仮説</h3>
+  <p>もう一つ別の理由で、賃金が高くなる仕事がある。<strong>不適切な行動を抑止したい</strong>場合だ。</p>
+
+  <p>例えば、銀行員や公務員は仕事のキツさの割に賃金が高いと言われる。なぜか？</p>
+
+  <ul>
+    <li>金銭の横領、顧客情報の漏洩などの不適切行動による会社の損害が大きい</li>
+    <li>会社は労働者に「同じキツさの他の仕事よりも高い賃金」を払う</li>
+    <li>労働者が不適切行動で解雇されると、次の仕事では賃金が下がる</li>
+    <li>この賃金水準の低下が<strong>ペナルティ</strong>として抑止力になる</li>
+  </ul>
+
+  <div class="callout step2">
+    <p><strong>効率賃金仮説</strong>：監視が難しい仕事で、不適切行動を抑止するために高賃金を払う。監視するより安上がりだから「効率的」なやり方。</p>
+  </div>
+
+  <div class="discuss">
+    <div class="discuss-head">
+      <span class="discuss-tag">話し合い 4</span>
+      <span class="discuss-time">目安：4 分</span>
+    </div>
+    <div class="discuss-q">身近な仕事（アルバイト、家族の職業、ニュースで聞く仕事）で、「効率賃金仮説で説明できそう」なものを 1〜2 個挙げて、なぜそう思うかを話し合おう。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>ヒント</summary>
+        <div class="body">
+          ・労働者が悪いことをしたときに会社にダメージが大きいか？<br>
+          ・監視が難しい仕事か？<br>
+          ・解雇されると本人の次の仕事の賃金が下がりそうか？
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q6</span>
+    </div>
+    <div class="answer-q">効率賃金仮説で説明できそうな仕事を挙げて、なぜそう言えるかを書こう。</div>
+    <textarea class="answer-input" data-qid="q6" placeholder="例：○○の仕事。理由は…"></textarea>
+    <span class="answer-save" data-for="q6">未保存</span>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <h2 class="section-title"><span class="step-badge summary">SUMMARY</span>考えてみよう</h2>
+
+  <h3>ここまでの流れ</h3>
+  <ul>
+    <li><strong>労働者にどのような賃金を支払うか</strong>
+      <ul>
+        <li>企業側から払える上限：<strong>限界生産性</strong></li>
+        <li>労働者側が最低欲しい：<strong>外部機会</strong></li>
+      </ul>
+    </li>
+    <li><strong>努力の有無を労働者が選べるとき</strong>
+      <ul>
+        <li>努力を会社側が確認できるなら、努力に応じて賃金を変える</li>
+        <li>努力は見えないが成果は見えるなら、結果に応じて賃金を変える（業績給）<br>→ IC（インセンティブ制約）と PC（参加制約）に注意</li>
+      </ul>
+    </li>
+    <li><strong>異なる仕事間で賃金が違う理由</strong>
+      <ul>
+        <li>仕事のキツさを補う：<strong>補償賃金仮説</strong></li>
+        <li>不適切行動を抑止する：<strong>効率賃金仮説</strong></li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>自分の賃金交渉に活かす</h3>
+  <p>大学卒業後の就職を考えてみよう。賃金が高い仕事・低い仕事の違いは、本日学んだ枠組みで説明できる。さらに、入社後に「賃金を上げてほしい」と交渉するなら、どう言うのが経済学的に妥当だろう？</p>
+
+  <ul>
+    <li>「私は頑張っているのだから賃金を上げてください」</li>
+    <li>「他の会社では初任給が 40 万円です！」</li>
+    <li>「会社は儲かっているんだから社員の給料も増やしてください」</li>
+  </ul>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q7</span>
+    </div>
+    <div class="answer-q">上の 3 つの主張のうち、経済学的に最も説得力があるのはどれか？選んだ理由を、本日学んだ概念（限界生産性、外部機会、IC、PC、補償賃金、効率賃金）の少なくとも 1 つを使って 4〜6 行で説明しよう。</div>
+    <textarea class="answer-input" data-qid="q7" placeholder="私は「…」が最も説得力があると考える。理由は…&#10;なぜなら、本日学んだ…の考え方によれば…"></textarea>
+    <span class="answer-save" data-for="q7">未保存</span>
+  </div>
+
+  <h3>次回までの課題</h3>
+  <div class="note">
+    <span class="tag">事前学習</span>
+    <p>自宅または大学の近くにある複数のコンビニエンスストアのアルバイト時給について調査し、なぜそのような時給になっているのかを考察してくる。次回は「競争的な労働市場における賃金決定」を、アルバイト時給を題材に学ぶ。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">メモ</span>
+    <p>各セクションに記入した内容はブラウザ内（localStorage）に自動で保存されます。同じ端末・同じブラウザでこのページを再度開けば、続きから読み直すことができます。</p>
+  </div>
+</section>
+
+<div class="footer">
+  労働経済論 第4回「雇用契約の原型」補助教材<br>
+  日本大学 経済学部 / 安藤至大
+</div>
+
+</div>
+
+<script>
+/* =========================================
+   localStorage への保存 / 読み込み
+   ========================================= */
+const STORAGE_KEY = "labor-lecture-s04-answers";
+function loadAnswers() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  } catch { return {}; }
+}
+function saveAnswers(obj) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+}
+
+const answers = loadAnswers();
+document.querySelectorAll("textarea.answer-input").forEach(t => {
+  const qid = t.dataset.qid;
+  if (answers[qid]) t.value = answers[qid];
+  const indicator = document.querySelector(`.answer-save[data-for="${qid}"]`);
+  let saveTimer;
+  const setIndicator = (state) => {
+    if (!indicator) return;
+    if (state === "saved") { indicator.textContent = "保存済み"; indicator.classList.add("saved"); }
+    else if (state === "saving") { indicator.textContent = "保存中…"; indicator.classList.remove("saved"); }
+    else { indicator.textContent = "未保存"; indicator.classList.remove("saved"); }
+  };
+  if (t.value) setIndicator("saved");
+  t.addEventListener("input", () => {
+    setIndicator("saving");
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      const a = loadAnswers();
+      a[qid] = t.value;
+      saveAnswers(a);
+      setIndicator("saved");
+    }, 350);
+  });
+});
+
+/* =========================================
+   Canvas 1：賃金交渉シミュレーター（数直線）
+   ========================================= */
+(function() {
+  const canvas = document.getElementById("canvas1");
+  if (!canvas) return;
+  const dpr = window.devicePixelRatio || 1;
+  function resize() {
+    const cssW = canvas.clientWidth;
+    const cssH = canvas.clientHeight;
+    canvas.width = cssW * dpr;
+    canvas.height = cssH * dpr;
+  }
+  const sRev = document.getElementById("s-rev");
+  const sCost = document.getElementById("s-cost");
+  const sOut = document.getElementById("s-out");
+  const rRev = document.getElementById("r-rev");
+  const rCost = document.getElementById("r-cost");
+  const rOut = document.getElementById("r-out");
+  const rMpl = document.getElementById("r-mpl");
+  const rLow = document.getElementById("r-low");
+  const rBand = document.getElementById("r-band");
+  const v1 = document.getElementById("v1");
+
+  function draw() {
+    resize();
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const W = canvas.clientWidth, H = canvas.clientHeight;
+    ctx.clearRect(0, 0, W, H);
+    const rev = +sRev.value, cost = +sCost.value, out = +sOut.value;
+    const mpl = rev - cost;
+    rRev.textContent = rev + " 万";
+    rCost.textContent = cost + " 万";
+    rOut.textContent = out + " 万";
+    rMpl.textContent = mpl + " 万";
+    rLow.textContent = out + " 万";
+    const padL = 60, padR = 30, padT = 110, padB = 50;
+    const x0 = padL, x1 = W - padR;
+    const max = 1500;
+    const xOf = v => x0 + (x1 - x0) * v / max;
+    ctx.font = "13px 'Noto Sans JP', sans-serif";
+    ctx.fillStyle = "#1f2937";
+    ctx.fillText("賃金が決まる範囲（数直線、単位：万円）", padL, 30);
+    ctx.fillStyle = "#6b7280";
+    ctx.font = "12px 'Noto Sans JP', sans-serif";
+    ctx.fillText("下限：B さんの外部機会 = " + out + " 万", padL, 60);
+    ctx.fillText("上限：限界生産性（売上増 − 経費増）= " + mpl + " 万", padL, 80);
+    const baseY = padT + 80;
+    ctx.strokeStyle = "#94a3b8";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x0, baseY); ctx.lineTo(x1, baseY);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x1 - 10, baseY - 6); ctx.lineTo(x1, baseY); ctx.lineTo(x1 - 10, baseY + 6);
+    ctx.stroke();
+    for (let v = 0; v <= max; v += 250) {
+      const x = xOf(v);
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.beginPath(); ctx.moveTo(x, baseY - 5); ctx.lineTo(x, baseY + 5); ctx.stroke();
+      ctx.fillStyle = "#6b7280";
+      ctx.font = "11px 'JetBrains Mono', monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(String(v), x, baseY + 22);
+    }
+    ctx.textAlign = "left";
+    const xLow = xOf(out), xHigh = xOf(mpl);
+    if (mpl > out) {
+      ctx.fillStyle = "rgba(14, 116, 144, 0.15)";
+      ctx.fillRect(xLow, baseY - 20, xHigh - xLow, 40);
+      ctx.strokeStyle = "#0e7490";
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(xLow, baseY); ctx.lineTo(xHigh, baseY); ctx.stroke();
+      rBand.textContent = (mpl - out) + " 万";
+      v1.innerHTML = '下限 <strong>' + out + ' 万</strong> 〜 上限 <strong>' + mpl + ' 万</strong>円の範囲で賃金が決まる。<strong>競争が激しい</strong>場合は上限近く、<strong>労働力が余っている</strong>場合は下限近くに張り付く。';
+    } else {
+      rBand.textContent = "成立しない";
+      v1.innerHTML = '<span class="ng">この条件では雇用が成立しない</span>：B さんの外部機会（' + out + ' 万）が、A さんの限界生産性（' + mpl + ' 万）を上回っている。';
+    }
+    function pin(x, color, label, val) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(x, baseY, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fff";
+      ctx.beginPath();
+      ctx.arc(x, baseY, 3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = color;
+      ctx.font = "11px 'JetBrains Mono', monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(label, x, baseY - 18);
+      ctx.fillText(val, x, baseY - 30);
+      ctx.textAlign = "left";
+    }
+    pin(xLow, "#b45309", "下限", String(out));
+    pin(xHigh, "#1e3a8a", "上限", String(mpl));
+  }
+  [sRev, sCost, sOut].forEach(s => s.addEventListener("input", draw));
+  window.addEventListener("resize", draw);
+  draw();
+})();
+
+/* =========================================
+   Canvas 2：IC × PC グラフ（確率を動かす）
+   ========================================= */
+(function() {
+  const canvas = document.getElementById("canvas2");
+  if (!canvas) return;
+  const dpr = window.devicePixelRatio || 1;
+  function resize() {
+    const cssW = canvas.clientWidth;
+    const cssH = canvas.clientHeight;
+    canvas.width = cssW * dpr;
+    canvas.height = cssH * dpr;
+  }
+  const C = 10;     // 努力費用
+  const U_O = 20;   // 外部機会
+  const sPw = document.getElementById("s-pw");
+  const sPs = document.getElementById("s-ps");
+  const rPw = document.getElementById("r-pw");
+  const rPs = document.getElementById("r-ps");
+  const rDp = document.getElementById("r-dp");
+  const rGap = document.getElementById("r-gap");
+  const rOpt = document.getElementById("r-opt");
+  const rEw = document.getElementById("r-ew");
+  const v2 = document.getElementById("v2");
+
+  function draw() {
+    resize();
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const W = canvas.clientWidth, H = canvas.clientHeight;
+    ctx.clearRect(0, 0, W, H);
+    const pw = +sPw.value;
+    const ps = +sPs.value;
+    rPw.textContent = pw.toFixed(2);
+    rPs.textContent = ps.toFixed(2);
+    const dp = pw - ps;
+    rDp.textContent = dp.toFixed(2);
+
+    // p_w > p_s のときだけ最適解が存在する
+    const pcRHS = U_O + C;
+    const icGap = dp > 0 ? C / dp : Infinity;
+    const wLstar = dp > 0 ? (U_O - C * ps / dp) : -Infinity;
+    const wHstar = dp > 0 ? wLstar + icGap : Infinity;
+    const ew = dp > 0 ? (pw * wHstar + (1 - pw) * wLstar) : NaN;
+
+    rGap.textContent = isFinite(icGap) ? icGap.toFixed(1) + " 万" : "—";
+    rOpt.textContent = (isFinite(wLstar) && isFinite(wHstar))
+      ? "(" + wHstar.toFixed(1) + ", " + wLstar.toFixed(1) + ")" : "—";
+    rEw.textContent = isFinite(ew) ? ew.toFixed(1) + " 万" : "—";
+
+    // x 軸：wH（0..80）、y 軸：wL（0..40）
+    const xMax = 80, yMax = 40;
+    const padL = 60, padR = 22, padT = 24, padB = 44;
+    const x0 = padL, x1 = W - padR;
+    const y0 = H - padB, y1 = padT;
+    const xOf = v => x0 + (x1 - x0) * v / xMax;
+    const yOf = v => y0 - (y0 - y1) * v / yMax;
+
+    // 軸
+    ctx.strokeStyle = "#94a3b8";
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0, y1); ctx.stroke();
+
+    // グリッド
+    ctx.strokeStyle = "#eceae3";
+    for (let v = 0; v <= xMax; v += 10) {
+      const x = xOf(v);
+      ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke();
+    }
+    for (let v = 0; v <= yMax; v += 10) {
+      const y = yOf(v);
+      ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
+    }
+    // 軸目盛り
+    ctx.fillStyle = "#6b7280";
+    ctx.font = "11px 'JetBrains Mono', monospace";
+    ctx.textAlign = "center";
+    for (let v = 0; v <= xMax; v += 20) ctx.fillText(String(v), xOf(v), y0 + 16);
+    ctx.textAlign = "right";
+    for (let v = 0; v <= yMax; v += 10) ctx.fillText(String(v), x0 - 6, yOf(v) + 4);
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#4b5563";
+    ctx.font = "12px 'Noto Sans JP', sans-serif";
+    ctx.fillText("wH", x1 - 20, y0 + 32);
+    ctx.fillText("wL", x0 - 38, y1 + 8);
+
+    // 枠内クリップ
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x0, y1, x1 - x0, y0 - y1);
+    ctx.clip();
+
+    // 領域：両方を満たす
+    // x 軸 wH、y 軸 wL の平面で：
+    //   IC: wL ≤ wH − icGap（IC 線の下側）
+    //   PC: wL ≥ (pcRHS − pw·wH) / (1−pw)（PC 線の上側）
+    // 実行可能領域は wH ≥ wHstar の範囲で、PC 線と IC 線に挟まれた帯
+    if (dp > 0 && wHstar < xMax) {
+      ctx.fillStyle = "rgba(14, 116, 144, 0.08)";
+      ctx.beginPath();
+      const startWH = Math.max(wHstar, 0);
+      const N = 100;
+      // 上側境界（IC 線）：wL = wH − icGap
+      for (let i = 0; i <= N; i++) {
+        const wh = startWH + (xMax - startWH) * i / N;
+        const wl = wh - icGap;
+        if (i === 0) ctx.moveTo(xOf(wh), yOf(wl));
+        else ctx.lineTo(xOf(wh), yOf(wl));
+      }
+      // 下側境界（PC 線、右から左へ）：wL = (pcRHS − pw·wH) / (1−pw)
+      for (let i = 0; i <= N; i++) {
+        const wh = xMax - (xMax - startWH) * i / N;
+        const wl = (pcRHS - pw * wh) / (1 - pw);
+        ctx.lineTo(xOf(wh), yOf(wl));
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // IC ライン: wL = wH − icGap （Δp > 0 のときのみ描画）
+    if (isFinite(icGap)) {
+      ctx.strokeStyle = "#0e7490";
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      // (wH=icGap, wL=0) から (wH=xMax, wL=xMax−icGap) まで（クリップ任せ）
+      ctx.moveTo(xOf(icGap), yOf(0));
+      ctx.lineTo(xOf(xMax), yOf(xMax - icGap));
+      ctx.stroke();
+      ctx.fillStyle = "#0e7490";
+      ctx.font = "12px 'Noto Sans JP', sans-serif";
+      // ラベル：IC 線の可視部分の中ほどに配置
+      const icVisLo = Math.max(icGap, 0);
+      const icVisHi = Math.min(xMax, icGap + yMax);
+      if (icVisLo < icVisHi - 4) {
+        const labelWH = icVisLo + (icVisHi - icVisLo) * 0.75;
+        const labelWL = labelWH - icGap;
+        ctx.fillText("IC: wH − wL = " + icGap.toFixed(1), xOf(labelWH) - 95, yOf(labelWL) - 8);
+      }
+    }
+
+    // PC ライン: wL = (pcRHS − pw·wH) / (1−pw)
+    ctx.strokeStyle = "#b45309";
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    const pcAt0 = pcRHS / (1 - pw);             // wH = 0 のときの wL
+    const pcAtMax = (pcRHS - pw * xMax) / (1 - pw);  // wH = xMax のときの wL
+    ctx.moveTo(xOf(0), yOf(pcAt0));
+    ctx.lineTo(xOf(xMax), yOf(pcAtMax));
+    ctx.stroke();
+    ctx.fillStyle = "#b45309";
+    // PC ラベル：可視範囲内の点に配置
+    const pcLabelWL = yMax * 0.55;
+    const pcLabelWH = (pcRHS - (1 - pw) * pcLabelWL) / pw;
+    if (pcLabelWH >= 0 && pcLabelWH <= xMax) {
+      ctx.fillText("PC", xOf(pcLabelWH) + 6, yOf(pcLabelWL) + 4);
+    }
+
+    // 最適点（緑）at (wHstar, wLstar)
+    if (wLstar >= 0 && wLstar <= yMax && wHstar >= 0 && wHstar <= xMax) {
+      ctx.fillStyle = "#059669";
+      ctx.beginPath();
+      ctx.arc(xOf(wHstar), yOf(wLstar), 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#fff";
+      ctx.beginPath();
+      ctx.arc(xOf(wHstar), yOf(wLstar), 2.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#047857";
+      ctx.font = "11px 'JetBrains Mono', monospace";
+      ctx.fillText("(wH*, wL*) = (" + wHstar.toFixed(1) + ", " + wLstar.toFixed(1) + ")", xOf(wHstar) + 10, yOf(wLstar) - 8);
+    }
+
+    ctx.restore();
+
+    // verdict
+    let msg;
+    if (dp <= 0) {
+      msg = '<span class="ng">$\\Delta p = p_w - p_s \\leq 0$</span>：努力と非努力で結果の確率に差がないと、いかなる賃金組合せでも労働者に努力させることはできない（IC 不成立）。$p_w > p_s$ となるようにスライダーを動かそう。';
+    } else {
+      msg = '$\\Delta p = p_w - p_s = ' + dp.toFixed(2) +
+        '$ → IC が要求する賃金差は $c/\\Delta p = ' + icGap.toFixed(1) + '$ 万円。';
+      if (wLstar < 0) {
+        msg += ' <span class="ng">最適 $w_L^*$ が負</span>になっている。実際には $w_L \\geq 0$ という追加制約があるため、PC のみが等号で成り立つ点が最適となる（成果給を機能させるよりも、ボーナス側に集中して払う形）。';
+      } else if (wHstar > xMax) {
+        msg += ' <span class="ng">$w_H^*$ が画面外</span>になるほど大きい。$\\Delta p$ が小さいと成果給の運用は非常に高コストになることが分かる。';
+      } else {
+        msg += ' 最適点は $(w_H^*, w_L^*) = (' + wHstar.toFixed(1) + ', ' + wLstar.toFixed(1) + ')$、企業の期待賃金は ' + ew.toFixed(1) + ' 万円。';
+      }
+    }
+    v2.innerHTML = msg;
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([v2]);
+    }
+  }
+  // p_w は p_s を下回れない / p_s は p_w を上回れない
+  // 相手スライダーは触らず、入力された側の値だけクランプ
+  sPw.addEventListener("input", () => {
+    const pwVal = +sPw.value;
+    const psVal = +sPs.value;
+    if (pwVal < psVal) sPw.value = psVal.toFixed(2);
+    draw();
+  });
+  sPs.addEventListener("input", () => {
+    const pwVal = +sPw.value;
+    const psVal = +sPs.value;
+    if (psVal > pwVal) sPs.value = pwVal.toFixed(2);
+    draw();
+  });
+  window.addEventListener("resize", draw);
+  setTimeout(draw, 50);
+})();
+</script>
+</body>
+</html>

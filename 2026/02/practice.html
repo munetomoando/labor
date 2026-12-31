@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>消費余暇モデル 練習問題 | 労働経済論 第2回</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+  chtml: { scale: 1.05 }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+<style>
+:root {
+  --ink: #1f2937;
+  --ink-soft: #4b5563;
+  --muted: #6b7280;
+  --accent: #1e3a8a;
+  --accent-2: #0e7490;
+  --accent-3: #b45309;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --line: #e5e7eb;
+  --line-soft: #f1f1ec;
+  --highlight: #fef3c7;
+  --good: #047857;
+  --danger: #b91c1c;
+}
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "palt";
+  color: var(--ink-soft);
+  background: var(--bg);
+  line-height: 1.75;
+}
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+@media (max-width: 620px) { .page { padding: 20px 14px 60px; } }
+
+/* Cover */
+.cover {
+  border-left: 6px solid var(--accent);
+  padding: 20px 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7fc 100%);
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+  margin-bottom: 16px;
+}
+.cover .eyebrow {
+  font-size: 11px; font-weight: 700; color: var(--muted);
+  letter-spacing: .2em; margin-bottom: 6px;
+}
+.cover h1 {
+  font-size: 28px; font-weight: 900;
+  color: var(--accent);
+  margin: 0 0 6px;
+  line-height: 1.3; letter-spacing: .02em;
+}
+.cover .sub { font-size: 14px; color: var(--muted); }
+
+/* Back link */
+.back-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 16px 0 24px;
+  font-size: 13px;
+}
+.back-link a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  transition: all .15s;
+}
+.back-link a:hover {
+  border-color: #c7d2fe;
+  box-shadow: 0 2px 8px rgba(30, 58, 138, .08);
+}
+
+/* Sections */
+section { margin: 40px 0; }
+.section-title {
+  font-size: 22px; font-weight: 900;
+  color: var(--ink);
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--line);
+  display: flex; align-items: center; gap: 10px;
+  line-height: 1.3; letter-spacing: .02em;
+}
+h3 {
+  font-size: 17px; font-weight: 700;
+  color: var(--accent);
+  margin: 28px 0 10px;
+  line-height: 1.3;
+}
+h4 {
+  font-size: 15px; font-weight: 700;
+  color: var(--accent-3);
+  margin: 20px 0 8px;
+  line-height: 1.3;
+}
+p { margin: 10px 0; font-size: 15px; }
+strong { color: var(--ink); }
+ul, ol { padding-left: 20px; }
+li { margin: 4px 0; font-size: 15px; }
+
+/* Step badges */
+.step-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 64px; height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: .12em;
+  color: white;
+}
+.step-badge.q { background: #475569; }
+.step-badge.qopt { background: #94a3b8; }
+.step-badge.intro { background: var(--accent); }
+.step-badge.summary { background: var(--accent); }
+
+/* TOC */
+.toc {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0 8px;
+}
+@media (max-width: 620px) { .toc { grid-template-columns: 1fr; } }
+.toc a {
+  display: block;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-decoration: none; color: var(--ink);
+  transition: all .15s;
+}
+.toc a:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(30, 58, 138, .08);
+  border-color: #c7d2fe;
+}
+.toc .num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px; font-weight: 700; color: var(--muted);
+  letter-spacing: .2em;
+}
+.toc .ttl { font-size: 14.5px; font-weight: 700; color: var(--accent); margin: 3px 0 2px; }
+.toc .desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* Card */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin: 16px 0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .04);
+}
+
+/* Question prompt box */
+.prompt {
+  background: #f8fafc;
+  border-left: 4px solid var(--accent);
+  border-radius: 4px 10px 10px 4px;
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+.prompt p { margin: 6px 0; }
+
+/* Details / solution */
+details {
+  margin: 14px 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+details[open] {
+  border-color: #c7d2fe;
+  box-shadow: 0 2px 8px rgba(30, 58, 138, .06);
+}
+details > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 16px;
+  font-size: 13px; font-weight: 700;
+  color: var(--accent);
+  background: #eef2ff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before {
+  content: "▶";
+  font-size: 10px;
+  transition: transform .15s;
+}
+details[open] > summary::before { transform: rotate(90deg); }
+details.hint > summary { background: #fffbeb; color: #92400e; }
+details.solution > summary { background: #ecfdf5; color: #065f46; }
+details > div.body { padding: 14px 18px; font-size: 14px; }
+details > div.body p { font-size: 14px; margin: 8px 0; }
+
+/* Callout */
+.callout {
+  background: #ecfeff;
+  border-left: 4px solid var(--accent-2);
+  border-radius: 4px 10px 10px 4px;
+  padding: 12px 16px;
+  margin: 14px 0;
+}
+.callout.amber { background: #fff7ed; border-left-color: var(--accent-3); }
+.callout.navy { background: #eef2ff; border-left-color: var(--accent); }
+.callout p { margin: 6px 0; }
+
+/* Note */
+.note {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 14.5px;
+  margin: 14px 0;
+}
+.note .tag {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; letter-spacing: .1em;
+  color: #92400e; margin-right: 8px;
+}
+
+/* Math */
+.math-block {
+  background: #f8f8f3;
+  border: 1px dashed #d6d3c7;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0;
+  font-size: 16px;
+  overflow-x: auto;
+}
+
+/* Graph wrapper */
+.graph-wrap {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 18px 0;
+}
+.graph-title {
+  font-size: 13px; font-weight: 700;
+  color: var(--muted);
+  letter-spacing: .06em;
+  margin-bottom: 10px;
+}
+canvas { display: block; width: 100%; height: 380px; background: #fff; }
+
+/* Controls */
+.controls {
+  display: flex; flex-wrap: wrap;
+  gap: 14px 24px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: #fafaf7;
+  border-radius: 10px;
+}
+.control {
+  display: flex; flex-direction: column; gap: 4px;
+  min-width: 180px; flex: 1;
+}
+.control label {
+  font-size: 12px; font-weight: 700; color: var(--ink-soft);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.control input[type=range] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.readout {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12.5px;
+  color: var(--ink);
+  background: #f5f5ef;
+  border-radius: 6px;
+  padding: 2px 7px;
+  display: inline-block;
+}
+
+/* Legend */
+.legend {
+  display: flex; flex-wrap: wrap;
+  gap: 10px 18px;
+  font-size: 12.5px; color: var(--muted);
+  margin-top: 10px;
+}
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend .sw { width: 14px; height: 3px; border-radius: 2px; }
+.legend .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* Readout panel */
+.readout-panel {
+  display: flex; flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 10px 14px;
+  margin-top: 10px;
+  background: #f8fafc;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.readout-panel .item { display: inline-flex; gap: 6px; align-items: center; }
+.readout-panel .k { font-weight: 700; color: var(--ink-soft); }
+
+/* Static SVG */
+.static-graph {
+  background: #fcfcfa;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 14px 0;
+}
+.static-graph svg {
+  display: block; width: 100%; max-width: 620px;
+  height: auto; margin: 0 auto;
+}
+.caption {
+  font-size: 12.5px; color: var(--muted);
+  text-align: center; margin-top: 6px;
+}
+
+/* Table */
+table {
+  border-collapse: collapse;
+  width: 100%; font-size: 14px;
+  margin: 14px 0;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: center;
+}
+th { background: #f5f5ef; font-weight: 700; }
+td.highlight { background: var(--highlight); font-weight: 700; }
+
+/* Answer area (student's work) */
+.answer-area {
+  margin: 14px 0;
+  padding: 14px 18px;
+  background: #fafcff;
+  border: 1px dashed #bfdbfe;
+  border-radius: 10px;
+}
+.answer-area h5 {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 8px;
+  letter-spacing: .12em;
+  text-transform: none;
+}
+.answer-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  margin: 8px 0;
+}
+.answer-row label {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.answer-row input[type="number"],
+.answer-row input[type="text"] {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  padding: 5px 9px;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  width: 110px;
+  background: #ffffff;
+  transition: border-color .15s, background .15s;
+}
+.answer-row input[type="number"]:focus,
+.answer-row input[type="text"]:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.answer-row input.correct {
+  border-color: var(--good);
+  background: #f0fdf4;
+}
+.answer-row input.wrong {
+  border-color: var(--danger);
+  background: #fef2f2;
+}
+.answer-area textarea {
+  width: 100%;
+  min-height: 90px;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  background: #ffffff;
+  resize: vertical;
+  box-sizing: border-box;
+}
+.answer-area textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.check-btn {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 14px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.check-btn:hover { background: #1e2e6e; }
+.feedback {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+.feedback:empty { padding: 0; }
+.feedback.correct { background: #dcfce7; color: #065f46; }
+.feedback.wrong { background: #fee2e2; color: #b91c1c; }
+.feedback.neutral { background: #fef3c7; color: #92400e; }
+
+/* Persistence info bar */
+.persistence-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 20px;
+  padding: 8px 14px;
+  background: #f8fafc;
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.reset-btn {
+  font-size: 12px;
+  padding: 4px 12px;
+  background: #ffffff;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.reset-btn:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* Footer */
+.footer {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+.footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="eyebrow">労働経済論 第2回 補助教材 ②</div>
+  <h1>消費余暇モデル 練習問題</h1>
+  <div class="sub">自分の手で解いて、「型」を体に染み込ませる</div>
+</div>
+
+<!-- BACK LINK -->
+<div class="back-link">
+  <a href="index.html">&larr; 本編（丸わかり）に戻る</a>
+  <span style="color:var(--muted);font-size:12px">全 7 題（必須 5 ＋ 任意 2）／目安 30 〜 50 分</span>
+</div>
+
+<!-- INTRO -->
+<section id="intro">
+  <h2 class="section-title"><span class="step-badge intro">INTRO</span>解く前に：3 点セットの復習</h2>
+  <p>本編で学んだように、労働者の意思決定は次の形で定式化できます。</p>
+  <div class="math-block">
+    $$\max_{c,\ell}\; u(c,\ell) \quad \text{s.t.} \quad c = w(t-\ell) + y$$
+  </div>
+  <p>そして基本的な道具立ては次の 3 ステップ。</p>
+  <ol>
+    <li><strong>代入</strong>：制約式を目的関数に入れて 1 変数問題にする</li>
+    <li><strong>微分</strong>：$\ell$ で微分して導関数 $U'(\ell)$ を求める</li>
+    <li><strong>0 に等号</strong>：$U'(\ell) = 0$ を解いて最適 $\ell^*$ を得る</li>
+  </ol>
+  <div class="note">
+    <p><span class="tag">覚えておく</span>$u(c,\ell) = c\ell$ のときの最適解は $\displaystyle\ell^{*} = \frac{t}{2} + \frac{y}{2w}$。本問題群ではこれを「ベースの答え」として、さまざまな変形や拡張で揺さぶります。</p>
+  </div>
+</section>
+
+<!-- TOC -->
+<nav class="toc">
+  <a href="#q1"><div class="num">Q1 / 必須</div><div class="ttl">ウォームアップ</div><div class="desc">数値を入れて最適解を求める</div></a>
+  <a href="#q2"><div class="num">Q2 / 必須</div><div class="ttl">不労所得ショック</div><div class="desc">$y$ が増えると $\ell^*$ はどう動く？</div></a>
+  <a href="#q3"><div class="num">Q3 / 必須</div><div class="ttl">効用関数の指数を変える</div><div class="desc">$u = c^2\ell$ の性質と最適解</div></a>
+  <a href="#q4"><div class="num">Q4 / 必須</div><div class="ttl">時給変化の特殊性</div><div class="desc">$y = 0$ だと $\ell^*$ が動かない謎</div></a>
+  <a href="#q5"><div class="num">Q5 / 必須</div><div class="ttl">留保賃金（コーナー解）</div><div class="desc">働かない選択はいつ発生するか</div></a>
+  <a href="#q6"><div class="num">Q6 / 任意</div><div class="ttl">残業割増（キンク）</div><div class="desc">折れた予算線の最適化</div></a>
+  <a href="#q7"><div class="num">Q7 / 任意</div><div class="ttl">3 財への拡張（論述）</div><div class="desc">睡眠を加えるとなぜ解けなくなるか</div></a>
+</nav>
+
+<!-- Persistence bar -->
+<div class="persistence-bar">
+  <span>各問題の解答欄・メモは<strong>自動保存</strong>されます（ブラウザの localStorage 使用）。ページを閉じても復元されます。</span>
+  <button class="reset-btn" onclick="resetAllAnswers()">解答を全て消去</button>
+</div>
+
+<!-- ============================== Q1 ============================== -->
+<section id="q1">
+  <h2 class="section-title"><span class="step-badge q">Q1</span>ウォームアップ：数値で再確認</h2>
+  <div class="card">
+    <div class="prompt">
+      <p><strong>問題</strong>：効用関数 $u(c, \ell) = c\,\ell$、時間制約 $t = 16$ 時間（1 日のうち働ける時間の上限）、時給 $w = 1{,}000$ 円、労働以外の収入 $y = 0$ 円のとき、最適な $\ell^{*}, h^{*}, c^{*}$ を求めなさい。</p>
+    </div>
+
+    <div class="answer-area">
+      <h5>解答を入力</h5>
+      <div class="answer-row">
+        <label>$\ell^*$ (時間) = <input type="number" step="any" id="ans-q1-lstar"></label>
+        <label>$h^*$ (時間) = <input type="number" step="any" id="ans-q1-hstar"></label>
+        <label>$c^*$ (円) = <input type="number" step="any" id="ans-q1-cstar"></label>
+      </div>
+      <div class="answer-row">
+        <button class="check-btn" onclick="checkProblem('q1')">答え合わせ</button>
+        <span class="feedback" id="fb-q1"></span>
+      </div>
+      <h5 style="margin-top:12px">メモ・途中式（3 ステップの導出）</h5>
+      <textarea id="notes-q1" placeholder="ステップ 1（代入）、ステップ 2（微分して導関数を求める）、ステップ 3（U'(ℓ)=0 を解く）の過程を書き留めておけます。"></textarea>
+    </div>
+
+    <details class="hint">
+      <summary>ヒントを見る</summary>
+      <div class="body">
+        <p><strong>覚えておくこと</strong>：この問題は「公式に代入」だけでも解けますが、公式そのものを<strong>毎回自分で導出する</strong>癖をつけましょう。手順は本編と同じ 3 ステップ：</p>
+        <ol>
+          <li><strong>代入</strong>：制約式 $c = w(t - \ell) + y$ を目的関数 $c\ell$ に入れる</li>
+          <li><strong>微分して導関数を求める</strong>：できた $U(\ell)$ を $\ell$ で微分して、導関数 $U'(\ell)$ を得る</li>
+          <li><strong>0 に等号</strong>：$U'(\ell) = 0$ を $\ell$ について解く</li>
+        </ol>
+        <p>最後に最適解から $h^{*} = t - \ell^{*}$ と $c^{*} = wh^{*} + y$ も出しておきましょう。</p>
+      </div>
+    </details>
+
+    <details class="solution">
+      <summary>解答を見る（3 ステップで解く）</summary>
+      <div class="body">
+        <p><strong>ステップ 1 ：代入</strong></p>
+        <p>数値 $t = 16, w = 1000, y = 0$ を制約式に入れると：</p>
+        <div class="math-block">
+          $$c = 1000\,(16 - \ell) + 0 = 16000 - 1000\,\ell$$
+        </div>
+        <p>これを目的関数 $u = c\,\ell$ に代入：</p>
+        <div class="math-block">
+          $$U(\ell) = (16000 - 1000\,\ell)\,\ell = 16000\,\ell - 1000\,\ell^{2}$$
+        </div>
+        <p>2 変数（$c, \ell$）＋制約 の問題が、<strong>1 変数（$\ell$ だけ）</strong>の問題に変わりました。</p>
+
+        <p><strong>ステップ 2 ：微分して導関数を求める</strong></p>
+        <p>$U(\ell)$ を $\ell$ で微分します。$\ell$ の 2 次式なので、$\ell^{2}$ の項は $2 \cdot 1000\,\ell = 2000\,\ell$、$\ell$ の項は $16000$。</p>
+        <div class="math-block">
+          $$U'(\ell) = 16000 - 2000\,\ell$$
+        </div>
+        <p>これが $U(\ell)$ の<strong>導関数</strong>です。<em>点ごとの微分係数</em>を $\ell$ の関数として並べたもので、各 $\ell$ に対して「そこでの接線の傾き」を返します。次のステップでこれを使って「傾きがゼロの $\ell$」を探します。</p>
+
+        <p><strong>ステップ 3 ：$U'(\ell) = 0$ を解く</strong></p>
+        <p>放物線の頂点（接線の傾きがゼロの点）が最適解。</p>
+        <div class="math-block">
+          \begin{aligned}
+          16000 - 2000\,\ell &= 0 \\[2pt]
+          2000\,\ell &= 16000 \\[2pt]
+          \ell^{*} &= 8 \text{ 時間}
+          \end{aligned}
+        </div>
+
+        <p><strong>労働時間と消費の計算</strong></p>
+        <div class="math-block">
+          \begin{aligned}
+          h^{*} &= t - \ell^{*} = 16 - 8 = 8 \text{ 時間} \\[2pt]
+          c^{*} &= w\,h^{*} + y = 1000 \cdot 8 + 0 = 8{,}000 \text{ 円} \\[2pt]
+          u^{*} &= c^{*}\,\ell^{*} = 8000 \cdot 8 = 64{,}000
+          \end{aligned}
+        </div>
+
+        <div class="callout">
+          <p><strong>公式で検算</strong>：本編で導いた公式 $\ell^{*} = \dfrac{t}{2} + \dfrac{y}{2w} = \dfrac{16}{2} + \dfrac{0}{2000} = 8$ と一致。<br>
+          公式は便利ですが、出発点は常に「代入 → 微分して導関数を求める → $U'(\ell) = 0$ を解く」の 3 ステップ。公式を忘れても、この手順があれば必ず解けます。</p>
+        </div>
+
+        <p><strong>解釈</strong>：不労所得がないとき、利用可能時間の<strong>ちょうど半分</strong>を働き、半分を余暇にするのが最適。これは効用関数 $u = c\ell$ が消費と余暇を対称に扱っているから（指数が両方 1 で対等）。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============================== Q2 ============================== -->
+<section id="q2">
+  <h2 class="section-title"><span class="step-badge q">Q2</span>不労所得ショック</h2>
+  <div class="card">
+    <div class="prompt">
+      <p><strong>問題</strong>：Q1 と同じ設定（$t = 16, w = 1{,}000, u = c\ell$）で、労働以外の収入を $y = 4{,}000$ 円に変更する。</p>
+      <ol>
+        <li>新しい $\ell^{*}, h^{*}, c^{*}$ を求めよ。</li>
+        <li>$y = 0$ と $y = 4{,}000$ を比べて、$\Delta \ell^{*}$（余暇の変化）と $\Delta h^{*}$（労働の変化）を計算せよ。</li>
+        <li>$y$ の増加が労働時間に与える効果を、一般式の形で表せ。</li>
+      </ol>
+    </div>
+
+    <div class="answer-area">
+      <h5>解答を入力</h5>
+      <div class="answer-row">
+        <label>(1) 新しい $\ell^*$ = <input type="number" step="any" id="ans-q2-lstar"></label>
+        <label>新しい $h^*$ = <input type="number" step="any" id="ans-q2-hstar"></label>
+        <label>新しい $c^*$ = <input type="number" step="any" id="ans-q2-cstar"></label>
+      </div>
+      <div class="answer-row">
+        <label>(2) $\Delta \ell^*$ = <input type="number" step="any" id="ans-q2-dlstar"></label>
+        <label>$\Delta h^*$ = <input type="number" step="any" id="ans-q2-dhstar"></label>
+      </div>
+      <div class="answer-row">
+        <button class="check-btn" onclick="checkProblem('q2')">答え合わせ</button>
+        <span class="feedback" id="fb-q2"></span>
+      </div>
+      <h5 style="margin-top:12px">(3) 一般式と経済的解釈（自由記述）</h5>
+      <textarea id="notes-q2" placeholder="y が Δy 増えたとき、ℓ* は何だけ増えるか？ 一般式で書いて、その経済的な意味（所得効果）も簡潔に説明してください。"></textarea>
+    </div>
+
+    <details class="solution">
+      <summary>解答を見る</summary>
+      <div class="body">
+        <p><strong>(1)</strong> 公式に代入：</p>
+        <div class="math-block">
+          $$\ell^{*} = \frac{16}{2} + \frac{4000}{2 \cdot 1000} = 8 + 2 = 10 \text{ 時間}$$
+          $$h^{*} = 16 - 10 = 6 \text{ 時間}$$
+          $$c^{*} = 1000 \cdot 6 + 4000 = 10{,}000 \text{ 円}$$
+        </div>
+        <p><strong>(2)</strong> $\Delta \ell^{*} = 10 - 8 = +2$ 時間、$\Delta h^{*} = 6 - 8 = -2$ 時間。<br>不労所得 4,000 円が入ったぶん、働く時間を 2 時間減らして余暇にあてる。</p>
+        <p><strong>(3)</strong> $\ell^{*} = \dfrac{t}{2} + \dfrac{y}{2w}$ なので、$y$ が $\Delta y$ 増えると $\ell^{*}$ は $\dfrac{\Delta y}{2w}$ 増える。$w = 1000$ で $\Delta y = 4000$ なら $\dfrac{4000}{2000} = 2$。計算結果と一致。</p>
+        <p><strong>経済的解釈</strong>：これは<strong>所得効果</strong>の典型例。働かなくても手に入るお金が増えると、その分「時間を売ってお金にする必要」が減り、余暇が増える。余暇は<strong>正常財</strong>として振る舞っている。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============================== Q3 ============================== -->
+<section id="q3">
+  <h2 class="section-title"><span class="step-badge q">Q3</span>効用関数の指数を変える</h2>
+
+  <p>問題に入る前に、効用関数 $u(c, \ell) = c^2 \ell$ がどんな性質を持つのかを調べておきます。<strong>計算する前に図と式で納得</strong>する、という習慣が大事です。</p>
+
+  <h3>3-a. $u = c^2\ell$ はどういう効用関数か</h3>
+
+  <h4>（イ）Cobb-Douglas 型</h4>
+  <p>$u = c^{\alpha} \ell^{\beta}$ の形を<strong>Cobb-Douglas 型効用関数</strong>と呼びます。$u = c\ell$ は $\alpha = \beta = 1$、$u = c^2\ell$ は $\alpha = 2, \beta = 1$ に相当します。</p>
+  <p>指数の比 $\alpha : \beta$ はその人の<strong>消費と余暇の重視度合い</strong>を表します。$u = c^2\ell$ は、消費を余暇より重視する人の効用関数。</p>
+
+  <h4>（ロ）限界代替率 (MRS) の比較</h4>
+  <p>限界代替率は「余暇 1 単位を得るために手放してよい消費額」を表します。</p>
+  <div class="math-block">
+    \begin{aligned}
+    u = c\ell & : \quad \mathrm{MRS}_{\ell, c} = \frac{\partial u / \partial \ell}{\partial u / \partial c} = \frac{c}{\ell} \\[4pt]
+    u = c^2\ell & : \quad \mathrm{MRS}_{\ell, c} = \frac{c^2}{2c\ell} = \frac{c}{2\ell}
+    \end{aligned}
+  </div>
+  <p>同じ点 $(c, \ell)$ で比較すると、$u = c^2\ell$ の MRS は $u = c\ell$ の<strong>ちょうど半分</strong>。「余暇 1 時間増のために手放せる消費額」が半分しかない ＝ <strong>余暇の主観的価値が相対的に低い</strong>。</p>
+
+  <h4>（ハ）無差別曲線の形</h4>
+  <p>効用水準 $K$ の無差別曲線は：</p>
+  <div class="math-block">
+    \begin{aligned}
+    u = c\ell = K &\;\Longrightarrow\; c = \frac{K}{\ell} \quad \text{（反比例、急な双曲線）} \\[4pt]
+    u = c^2\ell = K &\;\Longrightarrow\; c = \sqrt{\frac{K}{\ell}} \quad \text{（平方根、緩やかな曲線）}
+    \end{aligned}
+  </div>
+  <p>原点に凸になる点は共通ですが、<strong>$c^2\ell$ の方が傾きが緩やか</strong>（MRS が小さいから）。図で見比べてみましょう。</p>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 620 360" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrA" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+          <path d="M0,0 L8,5 L0,10 z" fill="#4b5563"/>
+        </marker>
+      </defs>
+      <!-- axes -->
+      <line x1="60" y1="320" x2="600" y2="320" stroke="#4b5563" stroke-width="1.2" marker-end="url(#arrA)"/>
+      <line x1="60" y1="320" x2="60" y2="20" stroke="#4b5563" stroke-width="1.2" marker-end="url(#arrA)"/>
+      <!-- grid -->
+      <g stroke="#eceae3" stroke-width="1">
+        <line x1="60" y1="270" x2="600" y2="270"/>
+        <line x1="60" y1="220" x2="600" y2="220"/>
+        <line x1="60" y1="170" x2="600" y2="170"/>
+        <line x1="60" y1="120" x2="600" y2="120"/>
+        <line x1="60" y1="70" x2="600" y2="70"/>
+        <line x1="130" y1="20" x2="130" y2="320"/>
+        <line x1="200" y1="20" x2="200" y2="320"/>
+        <line x1="270" y1="20" x2="270" y2="320"/>
+        <line x1="340" y1="20" x2="340" y2="320"/>
+        <line x1="410" y1="20" x2="410" y2="320"/>
+        <line x1="480" y1="20" x2="480" y2="320"/>
+        <line x1="550" y1="20" x2="550" y2="320"/>
+      </g>
+      <!-- Labels on axes (l: 0..24 mapped to 60..600 px with 4-unit steps; c: 0..30 mapped to 320..20 px with 6-unit steps) -->
+      <g fill="#6b7280" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="middle">
+        <text x="60" y="338">0</text>
+        <text x="130" y="338">4</text>
+        <text x="200" y="338">8</text>
+        <text x="270" y="338">12</text>
+        <text x="340" y="338">16</text>
+        <text x="410" y="338">20</text>
+        <text x="480" y="338">24</text>
+      </g>
+      <g fill="#6b7280" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="end">
+        <text x="52" y="324">0</text>
+        <text x="52" y="274">6</text>
+        <text x="52" y="224">12</text>
+        <text x="52" y="174">18</text>
+        <text x="52" y="124">24</text>
+        <text x="52" y="74">30</text>
+      </g>
+      <text x="608" y="326" fill="#4b5563" font-family="JetBrains Mono, monospace" font-style="italic" font-size="13">ℓ</text>
+      <text x="48" y="20" fill="#4b5563" font-family="JetBrains Mono, monospace" font-style="italic" font-size="13">c</text>
+      <!-- Curves are populated by script at the end of the document.
+           Coord: xToPx(ℓ) = 60 + ℓ*22.5,  yToPx(c) = 320 - c*10 (ℓ∈[0,24], c∈[0,30])
+           Curve 1: u = cℓ = 144 (teal) — exact 反比例
+           Curve 2: u = c²ℓ = 1728 (amber) — exact 平方根
+      -->
+      <path id="iso-cl" d="" fill="none" stroke="#0e7490" stroke-width="2.8" stroke-linejoin="round"/>
+      <path id="iso-c2l" d="" fill="none" stroke="#b45309" stroke-width="2.8" stroke-linejoin="round"/>
+      <!-- Common point (12, 12) = (330, 200) -->
+      <circle cx="330" cy="200" r="5" fill="#1f2937" stroke="#ffffff" stroke-width="2"/>
+      <text x="340" y="195" fill="#1f2937" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">(12, 12)</text>
+      <!-- Labels on curves -->
+      <text x="235" y="110" fill="#0e7490" font-size="12" font-weight="700">u = cℓ</text>
+      <text x="230" y="200" fill="#b45309" font-size="12" font-weight="700">u = c²ℓ</text>
+    </svg>
+    <div class="caption">
+      同じ点 $(12, 12)$ を通る 2 つの無差別曲線。$u = c\ell$（ティール）は急な双曲線、$u = c^2\ell$（アンバー）は緩やかな平方根曲線。
+    </div>
+  </div>
+
+  <h4>（ニ）結果の予言</h4>
+  <p>一般に Cobb-Douglas $u = c^\alpha \ell^\beta$ の最適解は（計算は後で）：</p>
+  <div class="math-block">
+    $$\ell^{*} = \frac{\beta}{\alpha + \beta}\left(t + \frac{y}{w}\right)$$
+  </div>
+  <p>この式に $\alpha, \beta$ を代入すると：</p>
+  <ul>
+    <li>$u = c\ell$ ($\alpha = \beta = 1$)：$\ell^{*} = \dfrac{1}{2}\left(t + \dfrac{y}{w}\right) = \dfrac{t}{2} + \dfrac{y}{2w}$</li>
+    <li>$u = c^2\ell$ ($\alpha = 2, \beta = 1$)：$\ell^{*} = \dfrac{1}{3}\left(t + \dfrac{y}{w}\right) = \dfrac{t}{3} + \dfrac{y}{3w}$</li>
+  </ul>
+  <p>消費を重視する効用関数だと<strong>余暇は短く、労働は長く</strong>なることが予想できます。下のインタラクティブ図で、指数 $\alpha$ を動かして確かめてみましょう。</p>
+
+  <div class="graph-wrap">
+    <div class="graph-title">図 — 指数 $\alpha$ を動かすと最適点がどう変わるか（$u = c^{\alpha} \ell$、$y = 0$ 固定）</div>
+    <canvas id="cv3"></canvas>
+    <div class="legend">
+      <span><span class="sw" style="background:#1e3a8a"></span>予算線</span>
+      <span><span class="sw" style="background:#b45309"></span>無差別曲線（$u = c^\alpha \ell = K$）</span>
+      <span><span class="dot" style="background:#dc2626"></span>最適点 $(\ell^*, c^*)$</span>
+    </div>
+    <div class="controls">
+      <div class="control">
+        <label>指数 $\alpha$（$c$ の重み） <span class="readout" id="r3a">1.0</span></label>
+        <input type="range" id="s3a" min="0.5" max="3.0" step="0.05" value="1.0">
+      </div>
+      <div class="control">
+        <label>時給 $w$ <span class="readout" id="r3w">1.0</span></label>
+        <input type="range" id="s3w" min="0.3" max="3.0" step="0.05" value="1.0">
+      </div>
+      <div class="control">
+        <label>労働以外の収入 $y$ <span class="readout" id="r3y">0</span></label>
+        <input type="range" id="s3y" min="0" max="30" step="0.5" value="0">
+      </div>
+    </div>
+    <div class="readout-panel">
+      <span class="item"><span class="k">$\ell^{*}$</span><span class="readout" id="r3lstar">—</span></span>
+      <span class="item"><span class="k">$h^{*}$</span><span class="readout" id="r3hstar">—</span></span>
+      <span class="item"><span class="k">$c^{*}$</span><span class="readout" id="r3cstar">—</span></span>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:10px">
+      無差別曲線は<strong>「その人の好み」</strong>を表すので、$\alpha$（消費と余暇の重視度）の値で形が決まります。<br>
+      ・$\alpha$ を動かす → 曲線の<strong>形が変わる</strong>（好みが変わる）<br>
+      ・$w$ や $y$ を動かす → 曲線は<strong>変わらず</strong>、予算線だけが動く（外の条件だけが変わる）<br>
+      $\alpha = 1$ で $\ell^{*} = 12$、$\alpha = 2$ で $\ell^{*} = 8$、$\alpha = 3$ で $\ell^{*} = 6$（ともに $w=1, y=0$）。$\alpha$ を上げると最適点が左上へ（余暇↓、消費↑）動くことを確認。
+    </p>
+  </div>
+
+  <h3>3-b. 問題</h3>
+  <div class="card">
+    <div class="prompt">
+      <p><strong>問題</strong>：効用関数を $u(c, \ell) = c^2 \ell$ に変えた以下の問題を、<strong>代入法＋導関数 = 0</strong> の手順で解きなさい（上で示した一般公式は使わず、自分で導くこと）。</p>
+      <div class="math-block">
+        $$\max_{c, \ell}\; c^2\,\ell \quad \text{s.t.} \quad c = w(t - \ell) + y$$
+      </div>
+      <p>さらに、$t = 24$、$w = 1{,}000$ 円、$y = 0$ 円を代入して $\ell^{*}, h^{*}, c^{*}$ を具体的に求めなさい。</p>
+    </div>
+
+    <div class="answer-area">
+      <h5>解答を入力</h5>
+      <div class="answer-row">
+        <label>$\ell^*$ (時間) = <input type="number" step="any" id="ans-q3-lstar"></label>
+        <label>$h^*$ (時間) = <input type="number" step="any" id="ans-q3-hstar"></label>
+        <label>$c^*$ (円) = <input type="number" step="any" id="ans-q3-cstar"></label>
+      </div>
+      <div class="answer-row">
+        <button class="check-btn" onclick="checkProblem('q3')">答え合わせ</button>
+        <span class="feedback" id="fb-q3"></span>
+      </div>
+      <h5 style="margin-top:12px">代入法 + 導関数=0 の導出（自由記述）</h5>
+      <textarea id="notes-q3" placeholder="U(ℓ) = (w(t-ℓ)+y)² · ℓ を自分で微分して、ℓ* = t/3 + y/(3w) を導いてください。因数分解すると綺麗に解けます。"></textarea>
+    </div>
+
+    <details class="hint">
+      <summary>ヒントを見る</summary>
+      <div class="body">
+        <p>代入後は $U(\ell) = \bigl(w(t-\ell) + y\bigr)^2 \cdot \ell$ となります。$\ell$ で微分するときは<strong>積の微分</strong>と<strong>合成関数の微分</strong>を使いますが、後で因数分解すると綺麗な式にまとまります。</p>
+        <p>余裕があれば共通因子 $\bigl(w(t-\ell) + y\bigr)$ でくくってみると、$U'(\ell) = 0$ が解きやすくなります。</p>
+      </div>
+    </details>
+
+    <details class="solution">
+      <summary>解答を見る</summary>
+      <div class="body">
+        <p><strong>ステップ 1 ：代入</strong></p>
+        <p>制約式 $c = w(t-\ell) + y$ を $u = c^2\ell$ に代入：</p>
+        <div class="math-block">
+          $$U(\ell) = \bigl(w(t-\ell) + y\bigr)^2 \cdot \ell$$
+        </div>
+        <p><strong>ステップ 2 ：微分して導関数を求める</strong></p>
+        <p>$U(\ell)$ を $\ell$ で微分します。積の微分と合成関数の微分を使って：</p>
+        <div class="math-block">
+          \begin{aligned}
+          U'(\ell) &= 2\bigl(w(t-\ell) + y\bigr) \cdot (-w) \cdot \ell + \bigl(w(t-\ell) + y\bigr)^2 \\[4pt]
+          &= \bigl(w(t-\ell) + y\bigr)\Bigl[-2w\ell + \bigl(w(t-\ell) + y\bigr)\Bigr] \\[4pt]
+          &= \bigl(w(t-\ell) + y\bigr)\bigl[wt + y - 3w\ell\bigr]
+          \end{aligned}
+        </div>
+        <p>これが $U(\ell)$ の<strong>導関数</strong> $U'(\ell)$。因数分解された形で出ているので、次のステップの $U'(\ell) = 0$ が解きやすくなります。</p>
+
+        <p><strong>ステップ 3 ：$U'(\ell) = 0$ を解く</strong></p>
+        <p>積がゼロになるには、いずれかの因子がゼロ。$w(t-\ell) + y = 0$ は「消費がゼロ」を意味するので却下。よって：</p>
+        <div class="math-block">
+          $$wt + y - 3w\ell = 0 \;\Longrightarrow\; \ell^{*} = \frac{wt + y}{3w} = \frac{t}{3} + \frac{y}{3w}$$
+        </div>
+        <p><strong>ステップ 4 ：具体数値</strong></p>
+        <p>$t = 24, w = 1000, y = 0$ を代入：</p>
+        <div class="math-block">
+          $$\ell^{*} = \frac{24}{3} + 0 = 8 \text{ 時間}$$
+          $$h^{*} = 24 - 8 = 16 \text{ 時間}$$
+          $$c^{*} = 1000 \cdot 16 + 0 = 16{,}000 \text{ 円}$$
+        </div>
+        <p><strong>確認</strong>：$u = c\ell$ のときは $\ell^{*} = 12$ でしたが、$u = c^2\ell$ だと $\ell^{*} = 8$。予言どおり<strong>余暇が短く、消費が多い</strong>選択になりました。指数 2 で $c$ を重視した効用関数に整合的です。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============================== Q4 ============================== -->
+<section id="q4">
+  <h2 class="section-title"><span class="step-badge q">Q4</span>時給変化と Cobb-Douglas の特殊性</h2>
+  <div class="card">
+    <div class="prompt">
+      <p><strong>問題</strong>：効用関数 $u = c\ell$、時間制約 $t = 24$ で、以下の 2 ケースを比較せよ。</p>
+      <ol>
+        <li>$y = 0$ のとき、$w$ を $w_0$ から $2w_0$ に上げると $\ell^{*}$ はどう変わるか？</li>
+        <li>$y = 12{,}000$ 円のとき、$w$ を 1,000 円から 2,000 円に上げると $\ell^{*}$ はどう変わるか？</li>
+        <li>$y = 0$ では $\ell^{*}$ が $w$ に対して不変なのに、$y > 0$ では $w$ 上昇で $\ell^{*}$ が減少する。この違いを 3 〜 4 行で説明せよ。</li>
+      </ol>
+    </div>
+
+    <div class="answer-area">
+      <h5>解答を入力</h5>
+      <p style="font-size:13px;color:var(--muted);margin:2px 0 8px">
+        $w$ の変化で $\ell^*$ がどう変わるかを比べられるよう、<strong>変化前と変化後</strong>の 2 つの値をそれぞれ記入してください。
+      </p>
+      <div class="answer-row">
+        <label>(1) $y = 0$ のとき、$w = w_0$ のもとで $\ell^*$ は <input type="number" step="any" id="ans-q4-q1a"> 時間</label>
+        <label>$w = 2w_0$ のもとで $\ell^*$ は <input type="number" step="any" id="ans-q4-q1b"> 時間</label>
+      </div>
+      <div class="answer-row">
+        <label>(2) $y = 12000$ のとき、$w = 1000$ のもとで $\ell^*$ は <input type="number" step="any" id="ans-q4-q2a"> 時間</label>
+        <label>$w = 2000$ のもとで $\ell^*$ は <input type="number" step="any" id="ans-q4-q2b"> 時間</label>
+      </div>
+      <div class="answer-row">
+        <button class="check-btn" onclick="checkProblem('q4')">答え合わせ</button>
+        <span class="feedback" id="fb-q4"></span>
+      </div>
+      <h5 style="margin-top:12px">(3) 違いの説明（自由記述・3〜4 行）</h5>
+      <textarea id="notes-q4" placeholder="「所得効果」と「代替効果」の言葉を使って、なぜ y=0 と y>0 で結果が違うのかを説明してください。"></textarea>
+    </div>
+
+    <details class="solution">
+      <summary>解答を見る</summary>
+      <div class="body">
+        <p><strong>(1) $y = 0$ のケース</strong></p>
+        <div class="math-block">
+          $$\ell^{*} = \frac{24}{2} + \frac{0}{2w} = 12 \text{ 時間}$$
+        </div>
+        <p>$w$ がいくらになっても $\ell^{*} = 12$。<strong>変わらない</strong>。</p>
+
+        <p><strong>(2) $y = 12{,}000$ のケース</strong></p>
+        <div class="math-block">
+          \begin{aligned}
+          w = 1000 &: \;\; \ell^{*} = 12 + \frac{12000}{2000} = 12 + 6 = 18 \text{ 時間} \\[4pt]
+          w = 2000 &: \;\; \ell^{*} = 12 + \frac{12000}{4000} = 12 + 3 = 15 \text{ 時間}
+          \end{aligned}
+        </div>
+        <p>$w$ が倍になると $\ell^{*}$ は 18 → 15 と <strong>3 時間減少</strong>、労働時間は 6 → 9 と <strong>3 時間増加</strong>。</p>
+
+        <p><strong>(3) 違いの経済学的解釈</strong></p>
+        <p>賃金上昇には 2 つの効果があります。
+        <strong>代替効果</strong>（余暇の機会費用が高くなったので余暇を減らしたい）と<strong>所得効果</strong>（豊かになったのでゆっくり休みたい）。この 2 つは向きが逆で、労働時間への影響は打ち消し合います。</p>
+        <p>Cobb-Douglas $u = c\ell$ という関数形では、$y = 0$ のときこの 2 つがちょうど<strong>相殺</strong>するので $\ell^{*}$ は $w$ に依存しません（所得のすべてが労働由来＝賃金比例なので、$w$ が何倍になっても「消費と余暇の比率」は変わらない）。</p>
+        <p>$y > 0$ だと、$y$ は $w$ に比例しない<strong>固定金額</strong>なので、$w$ が上がると $y$ の「時間換算価値 $y/w$」が縮む ＝ 不労所得による「買える余暇」が減る。結果、代替効果が勝って $\ell^{*}$ は減少します。</p>
+        <div class="callout amber">
+          <p><strong>現実との対比：</strong>実際の労働供給曲線は、低賃金域では右上がり（$w$ ↑で $h$ ↑）、高賃金域では<strong>後方屈曲</strong>（$w$ ↑で $h$ ↓）することが知られています。本モデルの $y > 0$ の場合は前者、Cobb-Douglas の極端な性質から後者はこのモデル単独では出ません。より柔軟な効用関数を使うと後方屈曲を説明できます。</p>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============================== Q5 ============================== -->
+<section id="q5">
+  <h2 class="section-title"><span class="step-badge q">Q5</span>留保賃金（コーナー解）</h2>
+  <div class="card">
+    <div class="prompt">
+      <p><strong>問題</strong>：効用関数 $u = c\ell$、$t = 16$、$y = 6{,}000$ 円のとき、時給 $w$ がいくら以下なら労働者は<strong>働かない</strong>（$\ell = t = 16$、$h = 0$）ことを選ぶか？ この境目の時給を<strong>留保賃金</strong> $w_{R}$ と呼ぶ。$w_{R}$ を求めよ。</p>
+    </div>
+
+    <div class="answer-area">
+      <h5>解答を入力</h5>
+      <div class="answer-row">
+        <label>留保賃金 $w_R$ (円) = <input type="number" step="any" id="ans-q5-wr"></label>
+      </div>
+      <div class="answer-row">
+        <button class="check-btn" onclick="checkProblem('q5')">答え合わせ</button>
+        <span class="feedback" id="fb-q5"></span>
+      </div>
+      <h5 style="margin-top:12px">導出過程（自由記述）</h5>
+      <textarea id="notes-q5" placeholder="内点解の ℓ* が時間上限 t を超える条件を求めれば、それが「働かない」を選ぶ条件。そこから w の範囲を導いてください。"></textarea>
+    </div>
+
+    <details class="hint">
+      <summary>ヒントを見る</summary>
+      <div class="body">
+        <p>公式 $\ell^{*} = \dfrac{t}{2} + \dfrac{y}{2w}$ を使うと、$w$ が小さいときに $\ell^{*}$ が時間の上限 $t$ を超えてしまうことがあります。その場合、内点解は存在せず<strong>端点解（コーナー解）</strong>で $\ell = t$ になります。</p>
+        <p>$\ell^{*} \ge t$ となる $w$ の条件を求めれば、それが留保賃金の条件です。</p>
+      </div>
+    </details>
+
+    <details class="solution">
+      <summary>解答を見る</summary>
+      <div class="body">
+        <p><strong>内点解の式</strong>：$\ell^{*} = \dfrac{t}{2} + \dfrac{y}{2w} = 8 + \dfrac{3000}{w}$</p>
+        <p>これが $t = 16$ 以上になると、内点解は実現不可能で端点解 $\ell = 16$（働かない）が採用されます。</p>
+        <div class="math-block">
+          \begin{aligned}
+          \ell^{*} \ge 16 &\;\Longleftrightarrow\; 8 + \frac{3000}{w} \ge 16 \\[4pt]
+          &\;\Longleftrightarrow\; \frac{3000}{w} \ge 8 \\[4pt]
+          &\;\Longleftrightarrow\; w \le 375
+          \end{aligned}
+        </div>
+        <div class="math-block">
+          $$\boxed{\;w_{R} = 375 \text{ 円}\;}$$
+        </div>
+        <p><strong>経済的解釈</strong>：時給が 375 円以下なら、働いて得られる「時間あたりの価値」より、不労所得 6,000 円で買える消費と引き換えの余暇 16 時間の方が嬉しい。<br>
+        留保賃金は <strong>「働かない時の効用と、働いて稼ぐ効用の境目」</strong> を表す概念で、現実にも「子育て中の配偶者が働きに出るかどうか」「年金生活者がパートを選ぶか」などの意思決定を説明します。</p>
+        <p><strong>別アプローチ：MRS による解釈</strong>：$\ell = t$ の点での MRS は $\dfrac{c}{\ell} = \dfrac{y}{t} = \dfrac{6000}{16} = 375$。これは「働かない状態で感じる余暇 1 時間の主観的価値」。時給 $w$ がこれを下回ると、働く誘因がなくなる。$w_{R} = 375$ は同じ答え。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============================== Q6 ============================== -->
+<section id="q6">
+  <h2 class="section-title"><span class="step-badge qopt">Q6 任意</span>残業割増：折れた予算線</h2>
+  <div class="card">
+    <div class="prompt">
+      <p><strong>問題</strong>：効用関数 $u = c\ell$、$t = 16$、$y = 0$ で、以下のような割増賃金制度があるとする。</p>
+      <ul>
+        <li>1 日 8 時間までの労働：時給 $w_{1} = 1{,}000$ 円</li>
+        <li>8 時間を超える残業分：時給 $w_{2} = 1{,}250$ 円（25% 割増）</li>
+      </ul>
+      <p>この労働者の最適労働時間 $h^{*}$、余暇 $\ell^{*}$、消費 $c^{*}$ を求めよ。</p>
+    </div>
+
+    <div class="answer-area">
+      <h5>解答を入力</h5>
+      <div class="answer-row">
+        <label>$h^*$ (時間) = <input type="number" step="any" id="ans-q6-hstar"></label>
+        <label>$\ell^*$ (時間) = <input type="number" step="any" id="ans-q6-lstar"></label>
+        <label>$c^*$ (円) = <input type="number" step="any" id="ans-q6-cstar"></label>
+      </div>
+      <div class="answer-row">
+        <button class="check-btn" onclick="checkProblem('q6')">答え合わせ</button>
+        <span class="feedback" id="fb-q6"></span>
+      </div>
+      <h5 style="margin-top:12px">場合分けの途中式（自由記述）</h5>
+      <textarea id="notes-q6" placeholder="ケース A（残業なし, ℓ ≥ 8）とケース B（残業あり, ℓ &lt; 8）それぞれで最適化して、効用値を比較してください。"></textarea>
+    </div>
+
+    <details class="hint">
+      <summary>ヒントを見る</summary>
+      <div class="body">
+        <p>予算線は $h = 8$（$\ell = 8$）のところで傾きが変わる<strong>キンク（折れ曲がり）</strong>を持ちます。以下の 2 ケースに場合分けして考える必要があります。</p>
+        <ul>
+          <li>ケース A：$h \le 8$ つまり $\ell \ge 8$（残業なし）</li>
+          <li>ケース B：$h > 8$ つまり $\ell < 8$（残業あり）</li>
+        </ul>
+        <p>それぞれのケースで内点最適解を求め、効用値を比較して高い方を採用します。</p>
+      </div>
+    </details>
+
+    <details class="solution">
+      <summary>解答を見る</summary>
+      <div class="body">
+        <p><strong>ケース A：$\ell \ge 8$（残業なし）</strong></p>
+        <p>予算線は $c = 1000(16 - \ell)$。$U(\ell) = 1000(16 - \ell)\ell$ を最大化。</p>
+        <div class="math-block">
+          $$U'(\ell) = 1000(16 - 2\ell) = 0 \;\Longrightarrow\; \ell = 8$$
+        </div>
+        <p>ちょうど境界に来ます。$\ell_{A} = 8, h = 8, c = 8{,}000, u_{A} = 64{,}000$。</p>
+
+        <p><strong>ケース B：$\ell < 8$（残業あり）</strong></p>
+        <p>労働時間 $h = 16 - \ell > 8$ のとき、消費は</p>
+        <div class="math-block">
+          $$c = 1000 \cdot 8 + 1250(h - 8) = 8000 + 1250(16 - \ell - 8) = 18{,}000 - 1250\ell$$
+        </div>
+        <p>$U(\ell) = (18000 - 1250\ell)\,\ell$ を最大化。</p>
+        <div class="math-block">
+          $$U'(\ell) = 18000 - 2500\ell = 0 \;\Longrightarrow\; \ell = 7.2$$
+        </div>
+        <p>これは $\ell < 8$ の領域に入っているので有効。$\ell_{B} = 7.2$、$h = 8.8$、$c = 18000 - 1250 \cdot 7.2 = 9{,}000$。</p>
+        <div class="math-block">
+          $$u_{B} = 9000 \cdot 7.2 = 64{,}800$$
+        </div>
+
+        <p><strong>比較と結論</strong></p>
+        <p>$u_{B} = 64{,}800 > u_{A} = 64{,}000$ なので、残業するケース B が最適。</p>
+        <div class="math-block">
+          $$\boxed{\;h^{*} = 8.8 \text{ 時間}, \quad \ell^{*} = 7.2 \text{ 時間}, \quad c^{*} = 9{,}000 \text{ 円}\;}$$
+        </div>
+        <p><strong>経済的解釈</strong>：残業プレミアムがあると、労働者は「割増される高い時給を少しだけ享受する」方向に労働時間を伸ばします。25% の割増が「1 時間の余暇をあきらめる価値」を押し上げたので、余暇が 8 → 7.2 に減り、労働が 8 → 8.8 に増えた。現実の労働基準法で残業割増が定められているのは、こうした労働時間の調整を促す意図があります。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============================== Q7 ============================== -->
+<section id="q7">
+  <h2 class="section-title"><span class="step-badge qopt">Q7 任意</span>3 財への拡張（論述）</h2>
+  <div class="card">
+    <div class="prompt">
+      <p><strong>問題</strong>：消費 $c$・余暇 $\ell$・睡眠 $s$ の 3 つを選ぶ意思決定を考える。効用関数と制約は：</p>
+      <div class="math-block">
+        $$\max_{c, \ell, s}\; u(c, \ell, s) = c \cdot \ell \cdot s \quad \text{s.t.} \quad c = wh + y, \quad t = h + \ell + s$$
+      </div>
+      <p>次の設問に答えよ（計算ではなく<strong>論述中心</strong>）。</p>
+      <ol>
+        <li>時間制約を用いて $h$ を消去し、予算制約を $c, \ell, s$ だけの式に書き換えよ。</li>
+        <li>(1) の制約を目的関数に代入したときの関数を書け。この関数を<strong>本編で学んだ代入法＋導関数 = 0 だけで</strong>解くことはできるか？ できない場合、何が足りないかを 3 行で述べよ。</li>
+        <li>睡眠時間 $s$ を固定値（例：$s = 8$）と置けば、既知の 2 財問題にどう帰着できるかを示せ。</li>
+        <li>現実のモデル化において、「睡眠を内生変数として扱うか、外生の固定値として扱うか」をどう判断すればよいかを 3 〜 5 行で述べよ。</li>
+      </ol>
+    </div>
+
+    <div class="answer-area">
+      <h5>解答を入力（論述）</h5>
+      <textarea id="notes-q7" style="min-height:200px" placeholder="(1) 代入した制約式 / (2) 解けるか、足りないもの / (3) s を固定した場合の帰着 / (4) 内生か外生かの判断基準、の 4 つを順に書いてください。"></textarea>
+    </div>
+
+    <details class="solution">
+      <summary>解答例を見る</summary>
+      <div class="body">
+        <p><strong>(1) 制約の整理</strong></p>
+        <p>$h = t - \ell - s$ を $c = wh + y$ に代入：</p>
+        <div class="math-block">
+          $$c = w(t - \ell - s) + y$$
+        </div>
+
+        <p><strong>(2) 代入後の関数と解き方</strong></p>
+        <div class="math-block">
+          $$U(\ell, s) = \bigl(w(t - \ell - s) + y\bigr) \cdot \ell \cdot s$$
+        </div>
+        <p>これは $\ell, s$ の<strong>2 変数関数</strong>です。本編で学んだ「1 変数の導関数 = 0」だけでは解けません。<strong>偏微分</strong>を使って $\partial U / \partial \ell = 0$ と $\partial U / \partial s = 0$ を連立させるか、あるいは<strong>ラグランジュ乗数法</strong>が必要です。どちらも 2 年後期以降（あるいは解析 2、上級ミクロ）で学ぶ道具。</p>
+
+        <p><strong>(3) 睡眠を固定した場合</strong></p>
+        <p>$s = \bar{s}$ と固定すれば、時間制約は $t - \bar{s} = h + \ell$ に整理でき、「利用可能時間 $t' = t - \bar{s}$」の 2 財問題に帰着します。</p>
+        <div class="math-block">
+          $$\max_{c, \ell}\; c \cdot \ell \cdot \bar{s} \quad \text{s.t.} \quad c = w(t' - \ell) + y, \quad t' = t - \bar{s}$$
+        </div>
+        <p>効用は $\bar{s}$ 倍されるだけで、最適な $\ell$ は変わりません。結局 $\ell^{*} = \dfrac{t'}{2} + \dfrac{y}{2w}$。$t = 24, \bar{s} = 8$ なら $t' = 16$ となり、本編と整合的な形になります。</p>
+
+        <p><strong>(4) モデル化の判断</strong></p>
+        <p>一般には、<strong>分析の目的</strong>と<strong>データの制約</strong>で決めます。睡眠時間が時給変化や政策に強く反応する（例：深夜労働の規制、健康政策）ことを分析したいなら<strong>内生変数として扱う</strong>必要があります。一方、「労働供給が賃金にどう反応するか」を大まかに捉えたいだけなら、睡眠は個人の<strong>生理的必要量で概ね固定</strong>と見なして外生化した方が、モデルが単純になり議論がしやすい。モデル化は「現実の複雑さ」と「解きやすさ・解釈しやすさ」のトレードオフで決まります。</p>
+        <div class="callout navy">
+          <p><strong>モデラーの心得：</strong>変数を増やすほど現実に近づきますが、解けなくなったり解釈が難しくなったりします。<strong>「何を内生化し、何を外生にするか」は研究者の判断</strong>であり、モデルの骨格を決める最重要の決断です。3 年次以降の上級ミクロでは、ラグランジュ乗数法を使って多変数の最適化を扱い、内生変数を増やす訓練をしていきます。</p>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============================== SUMMARY ============================== -->
+<section id="summary">
+  <h2 class="section-title"><span class="step-badge summary">SUMMARY</span>今日学んだ「型」の再確認</h2>
+  <p>本練習を通じて、次のことが確認できたはず。</p>
+  <ul>
+    <li><strong>Q1 〜 Q2</strong>：基本形で代入法＋導関数 = 0 の手順を定着させた</li>
+    <li><strong>Q3</strong>：効用関数の形（指数の比）が最適解を動かす。MRS の違いが図（無差別曲線）にも現れる</li>
+    <li><strong>Q4</strong>：Cobb-Douglas では $y = 0$ で代替効果と所得効果が相殺する特殊性。現実の後方屈曲への伏線</li>
+    <li><strong>Q5</strong>：内点解が成立しないとき、コーナー解（働かない）が最適になる。留保賃金の概念</li>
+    <li><strong>Q6（任意）</strong>：キンクのある予算線では場合分けで攻める</li>
+    <li><strong>Q7（任意）</strong>：変数を増やすと今の道具では解けなくなり、上級ミクロの手法（偏微分・ラグランジュ）への動機になる</li>
+  </ul>
+  <div class="note">
+    <p><span class="tag">次へ</span>次回は「分業と交換の仕組み」に進みます。今日と同じ 3 点セット（目的・制約・選択）で、複数の人の意思決定を組み合わせる問題に挑みます。</p>
+  </div>
+</section>
+
+<!-- BACK LINK (bottom) -->
+<div class="back-link" style="margin-top: 32px">
+  <a href="index.html">&larr; 本編（丸わかり）に戻る</a>
+  <span style="color:var(--muted);font-size:12px">お疲れさまでした</span>
+</div>
+
+<div class="footer">
+  労働経済論 第 2 回 / 練習問題 / 2026 年度 ・
+  <a href="index.html">本編に戻る</a>
+</div>
+
+</div><!-- /.page -->
+
+<script>
+// ==================== Answer checking & auto-save ====================
+(function() {
+  // Expected answers for auto-grading.
+  const expected = {
+    q1: { lstar: 8,    hstar: 8,    cstar: 8000 },
+    q2: { lstar: 10,   hstar: 6,    cstar: 10000, dlstar: 2, dhstar: -2 },
+    q3: { lstar: 8,    hstar: 16,   cstar: 16000 },
+    q4: { q1a: 12,     q1b: 12,     q2a: 18,     q2b: 15 },
+    q5: { wr: 375 },
+    q6: { hstar: 8.8,  lstar: 7.2,  cstar: 9000 }
+  };
+
+  window.checkProblem = function(qid) {
+    const exp = expected[qid];
+    const fbEl = document.getElementById('fb-' + qid);
+    if (!exp || !fbEl) return;
+    let allCorrect = true;
+    let anyInput = false;
+    for (const key in exp) {
+      const input = document.getElementById('ans-' + qid + '-' + key);
+      if (!input) continue;
+      input.classList.remove('correct', 'wrong');
+      if (input.value === '' || isNaN(parseFloat(input.value))) {
+        allCorrect = false;
+        continue;
+      }
+      anyInput = true;
+      const val = parseFloat(input.value);
+      const target = exp[key];
+      const tolerance = Math.max(Math.abs(target) * 0.005, 0.05);
+      if (Math.abs(val - target) <= tolerance) {
+        input.classList.add('correct');
+      } else {
+        input.classList.add('wrong');
+        allCorrect = false;
+      }
+    }
+    if (!anyInput) {
+      fbEl.className = 'feedback neutral';
+      fbEl.textContent = '値を入力してください';
+    } else if (allCorrect) {
+      fbEl.className = 'feedback correct';
+      fbEl.textContent = '全て正解！ 解答例で導出も確認しましょう。';
+    } else {
+      fbEl.className = 'feedback wrong';
+      fbEl.textContent = '惜しい！ ヒントを見て再挑戦を。';
+    }
+  };
+
+  window.resetAllAnswers = function() {
+    if (!confirm('このページの全ての解答欄とメモを消去します。よろしいですか？')) return;
+    document.querySelectorAll('.answer-area input, .answer-area textarea').forEach(el => {
+      el.value = '';
+      el.classList.remove('correct', 'wrong');
+      if (el.id) localStorage.removeItem('practice-' + el.id);
+    });
+    document.querySelectorAll('.feedback').forEach(fb => {
+      fb.textContent = '';
+      fb.className = 'feedback';
+    });
+  };
+
+  // Bind auto-save / restore for all inputs and textareas in answer areas.
+  document.querySelectorAll('.answer-area input, .answer-area textarea').forEach(el => {
+    if (!el.id) return;
+    const key = 'practice-' + el.id;
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved !== null) el.value = saved;
+    } catch (e) { /* localStorage disabled */ }
+    el.addEventListener('input', () => {
+      try { localStorage.setItem(key, el.value); } catch (e) {}
+    });
+  });
+})();
+
+// ==================== Static SVG: Q3 indifference curves ====================
+(function() {
+  const isoCl = document.getElementById('iso-cl');
+  const isoC2l = document.getElementById('iso-c2l');
+  if (!isoCl || !isoC2l) return;
+
+  // Axis mapping: ℓ∈[0, 24] → x∈[60, 600], c∈[0, 30] → y∈[320, 20]
+  const xToPx = l => 60 + l * 22.5;
+  const yToPx = c => 320 - c * 10;
+  const cMax = 30;
+
+  // Build an SVG path string from a curve function c = f(ℓ).
+  // Samples densely enough that straight-line segments look smooth.
+  function buildPath(f, lStart, lEnd, step) {
+    const pts = [];
+    for (let l = lStart; l <= lEnd + 1e-9; l += step) {
+      const c = f(l);
+      if (!isFinite(c) || c > cMax) continue;
+      pts.push(xToPx(l).toFixed(2) + ',' + yToPx(c).toFixed(2));
+    }
+    return pts.length ? 'M ' + pts.join(' L ') : '';
+  }
+
+  // u = cℓ = 144 → c = 144/ℓ. c ≤ 30 means ℓ ≥ 144/30 = 4.8
+  isoCl.setAttribute('d', buildPath(l => 144 / l, 4.8, 24, 0.1));
+
+  // u = c²ℓ = 1728 → c = √(1728/ℓ). c ≤ 30 means ℓ ≥ 1728/900 = 1.92
+  isoC2l.setAttribute('d', buildPath(l => Math.sqrt(1728 / l), 1.92, 24, 0.1));
+})();
+
+// ==================== Plot utility ====================
+function makePlot(canvas) {
+  const dpr = window.devicePixelRatio || 1;
+  const ctx = canvas.getContext('2d');
+  function setup() {
+    const rect = canvas.getBoundingClientRect();
+    const cssW = rect.width;
+    const cssH = 380;
+    canvas.width = Math.floor(cssW * dpr);
+    canvas.height = Math.floor(cssH * dpr);
+    canvas.style.height = cssH + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { W: cssW, H: cssH };
+  }
+  return { ctx, setup };
+}
+
+function drawAxes(ctx, dims, pad, bounds, ticks, labels) {
+  const { W, H } = dims;
+  const { xMin, xMax, yMin, yMax } = bounds;
+  const innerW = W - pad.l - pad.r;
+  const innerH = H - pad.t - pad.b;
+  const xToPx = x => pad.l + (x - xMin) / (xMax - xMin) * innerW;
+  const yToPx = y => pad.t + (1 - (y - yMin) / (yMax - yMin)) * innerH;
+
+  ctx.strokeStyle = '#eceae3';
+  ctx.lineWidth = 1;
+  for (const x of ticks.x) {
+    ctx.beginPath();
+    ctx.moveTo(xToPx(x), yToPx(yMin));
+    ctx.lineTo(xToPx(x), yToPx(yMax));
+    ctx.stroke();
+  }
+  for (const y of ticks.y) {
+    ctx.beginPath();
+    ctx.moveTo(xToPx(xMin), yToPx(y));
+    ctx.lineTo(xToPx(xMax), yToPx(y));
+    ctx.stroke();
+  }
+  ctx.strokeStyle = '#4b5563';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(xToPx(xMin), yToPx(yMin));
+  ctx.lineTo(xToPx(xMax), yToPx(yMin));
+  ctx.moveTo(xToPx(xMin), yToPx(yMin));
+  ctx.lineTo(xToPx(xMin), yToPx(yMax));
+  ctx.stroke();
+
+  ctx.fillStyle = '#6b7280';
+  ctx.font = '11px "JetBrains Mono", monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  for (const x of ticks.x) {
+    ctx.fillText(String(x), xToPx(x), yToPx(yMin) + 6);
+  }
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  for (const y of ticks.y) {
+    ctx.fillText(labels.yFormat ? labels.yFormat(y) : String(y), xToPx(xMin) - 6, yToPx(y));
+  }
+  ctx.fillStyle = '#4b5563';
+  ctx.font = 'italic 600 13px "JetBrains Mono", monospace';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(labels.x || '', xToPx(xMax) + 4, yToPx(yMin));
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'bottom';
+  ctx.fillText(labels.y || '', xToPx(xMin), yToPx(yMax) - 4);
+  return { xToPx, yToPx, innerW, innerH };
+}
+
+function withClip(ctx, xToPx, yToPx, xMin, xMax, yMin, yMax, fn) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(xToPx(xMin), yToPx(yMax), xToPx(xMax) - xToPx(xMin), yToPx(yMin) - yToPx(yMax));
+  ctx.clip();
+  fn();
+  ctx.restore();
+}
+
+// ==================== Interactive Q3: alpha slider ====================
+(function() {
+  const canvas = document.getElementById('cv3');
+  if (!canvas) return;
+  const { ctx, setup } = makePlot(canvas);
+
+  const t = 24;
+  const s_a = document.getElementById('s3a');
+  const s_w = document.getElementById('s3w');
+  const s_y = document.getElementById('s3y');
+  const r_a = document.getElementById('r3a');
+  const r_w = document.getElementById('r3w');
+  const r_y = document.getElementById('r3y');
+  const r_lstar = document.getElementById('r3lstar');
+  const r_hstar = document.getElementById('r3hstar');
+  const r_cstar = document.getElementById('r3cstar');
+
+  function draw() {
+    const dims = setup();
+    const { W, H } = dims;
+    ctx.clearRect(0, 0, W, H);
+
+    const alpha = parseFloat(s_a.value);
+    const w = parseFloat(s_w.value);
+    const y = parseFloat(s_y.value);
+    const pad = { l: 52, r: 22, t: 18, b: 40 };
+
+    const xMin = 0, xMax = 24;
+    const yMin = 0, yMax = 90;
+    const bounds = { xMin, xMax, yMin, yMax };
+    const ticks = {
+      x: [0, 4, 8, 12, 16, 20, 24],
+      y: [0, 15, 30, 45, 60, 75, 90]
+    };
+    const { xToPx, yToPx } = drawAxes(ctx, dims, pad, bounds, ticks, { x: 'ℓ', y: 'c' });
+
+    // Optimal: l* = (wt+y) / ((alpha+1)w), c* = alpha(wt+y)/(alpha+1)
+    const lstar = (w * t + y) / ((alpha + 1) * w);
+    const cstar = alpha * (w * t + y) / (alpha + 1);
+    const hstar = t - lstar;
+
+    // Indifference curves depend only on the person's preferences (α), NOT on w or y.
+    // Anchor the family by fixed c-values at ℓ = 12 so that:
+    //   - Changing α deforms the curves around the same anchor points (preference shape).
+    //   - Changing w or y leaves the curves entirely unchanged (only the budget line moves).
+    const cAnchors = [4, 8, 12, 18, 26];
+    const levels = cAnchors.map(c => Math.pow(c, alpha) * 12);
+
+    withClip(ctx, xToPx, yToPx, xMin, xMax, yMin, yMax, () => {
+      ctx.strokeStyle = '#b45309';
+      ctx.lineWidth = 1.8;
+      ctx.globalAlpha = 0.5;
+      for (const K of levels) {
+        ctx.beginPath();
+        let first = true;
+        for (let lx = 0.05; lx <= xMax; lx += 0.05) {
+          const cy = Math.pow(K / lx, 1 / alpha);
+          if (!isFinite(cy) || cy > yMax * 3) continue;
+          const px = xToPx(lx);
+          const py = yToPx(cy);
+          if (first) { ctx.moveTo(px, py); first = false; }
+          else { ctx.lineTo(px, py); }
+        }
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    });
+
+    // Arrow indicating the direction of higher utility
+    ctx.strokeStyle = '#b45309';
+    ctx.fillStyle = '#b45309';
+    ctx.lineWidth = 1.4;
+    ctx.globalAlpha = 0.8;
+    ctx.beginPath();
+    ctx.moveTo(xToPx(19), yToPx(10));
+    ctx.lineTo(xToPx(22), yToPx(35));
+    ctx.stroke();
+    const aX = xToPx(22), aY = yToPx(35);
+    const ang = Math.atan2(yToPx(35) - yToPx(10), xToPx(22) - xToPx(19));
+    ctx.beginPath();
+    ctx.moveTo(aX, aY);
+    ctx.lineTo(aX - 8 * Math.cos(ang - Math.PI / 7), aY - 8 * Math.sin(ang - Math.PI / 7));
+    ctx.lineTo(aX - 8 * Math.cos(ang + Math.PI / 7), aY - 8 * Math.sin(ang + Math.PI / 7));
+    ctx.closePath();
+    ctx.fill();
+    ctx.font = '600 11px "Noto Sans JP", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('効用 高い', xToPx(22.5), yToPx(38));
+    ctx.globalAlpha = 1;
+
+    // Budget line
+    ctx.strokeStyle = '#1e3a8a';
+    ctx.lineWidth = 2.6;
+    const topC = Math.min(w * t + y, yMax);
+    if (w * t + y <= yMax) {
+      ctx.beginPath();
+      ctx.moveTo(xToPx(0), yToPx(w * t + y));
+      ctx.lineTo(xToPx(t), yToPx(y));
+      ctx.stroke();
+    } else {
+      const xAtYmax = t - (yMax - y) / w;
+      ctx.beginPath();
+      ctx.moveTo(xToPx(xAtYmax), yToPx(yMax));
+      ctx.lineTo(xToPx(t), yToPx(y));
+      ctx.stroke();
+    }
+
+    // Dashed guides
+    if (cstar <= yMax) {
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(xToPx(lstar), yToPx(0));
+      ctx.lineTo(xToPx(lstar), yToPx(cstar));
+      ctx.lineTo(xToPx(0), yToPx(cstar));
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Optimal point
+    if (cstar <= yMax) {
+      ctx.fillStyle = '#dc2626';
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(xToPx(lstar), yToPx(cstar), 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // Labels
+    ctx.fillStyle = '#1e3a8a';
+    ctx.font = '600 11px "JetBrains Mono", monospace';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'bottom';
+    if (w * t + y < yMax) {
+      ctx.fillText('予算線', xToPx(0) + 4, yToPx(w * t + y) - 4);
+    } else {
+      ctx.fillText('予算線', xToPx(1), yToPx(yMax - 6));
+    }
+
+    ctx.fillStyle = '#6b7280';
+    ctx.font = '11px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    if (cstar <= yMax) ctx.fillText('ℓ*', xToPx(lstar), yToPx(0) + 18);
+
+    r_a.textContent = alpha.toFixed(2);
+    r_w.textContent = w.toFixed(2);
+    r_y.textContent = y.toFixed(1);
+    r_lstar.textContent = lstar.toFixed(2) + ' 時間';
+    r_hstar.textContent = hstar.toFixed(2) + ' 時間';
+    r_cstar.textContent = cstar.toFixed(2);
+  }
+
+  s_a.addEventListener('input', draw);
+  s_w.addEventListener('input', draw);
+  s_y.addEventListener('input', draw);
+  window.addEventListener('resize', draw);
+  draw();
+})();
+</script>
+</body>
+</html>

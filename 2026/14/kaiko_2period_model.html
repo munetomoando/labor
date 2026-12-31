@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>解雇リスクと予備的貯蓄 — 2期間の消費・余暇モデル</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --paper:#FAF8F1;
+  --paper-deep:#F3F0E5;
+  --rule:#E3DfD0;
+  --ink:#26292E;
+  --ink-soft:#5A5E66;
+  --marker:#FFE270;
+  --marker-soft:#FFF3B8;
+  --red:#C4483A;
+  --blue:#3B6FB5;
+  --blue-soft:#DCE7F5;
+  --box-shadow:3px 3px 0 rgba(38,41,46,.12);
+  --serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","MS PMincho",serif;
+  --sans:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Meiryo",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.9;
+}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px 96px}
+
+/* ---------- header ---------- */
+header{
+  border-bottom:2px solid var(--ink);
+  padding:56px 0 28px;
+  margin-bottom:48px;
+}
+.eyebrow{
+  font-family:var(--sans);
+  font-size:12px;
+  letter-spacing:.22em;
+  color:var(--ink-soft);
+  margin-bottom:14px;
+}
+h1{
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:clamp(26px,4.4vw,40px);
+  line-height:1.45;
+  letter-spacing:.02em;
+}
+h1 .hl{
+  background:linear-gradient(transparent 62%, var(--marker) 62%, var(--marker) 94%, transparent 94%);
+  padding:0 .08em;
+}
+.lede{
+  margin-top:18px;
+  color:var(--ink-soft);
+  font-size:15px;
+  max-width:640px;
+}
+
+/* ---------- sections ---------- */
+section{margin-bottom:64px}
+h2{
+  font-family:var(--serif);
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:.04em;
+  margin-bottom:22px;
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+}
+h2 .step{
+  font-family:var(--sans);
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.14em;
+  color:var(--paper);
+  background:var(--ink);
+  padding:3px 10px 2px;
+  border-radius:2px;
+  transform:translateY(-3px);
+  white-space:nowrap;
+}
+h3{
+  font-family:var(--sans);
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.06em;
+  margin:26px 0 10px;
+}
+p{margin-bottom:14px}
+p.note{font-size:13.5px;color:var(--ink-soft)}
+em{font-style:normal;font-weight:700}
+.red{color:var(--red)}
+
+/* lined-paper derivation blocks */
+.notepaper{
+  background:
+    repeating-linear-gradient(to bottom, transparent 0, transparent 35px, var(--rule) 35px, var(--rule) 36px),
+    var(--paper-deep);
+  border-left:3px solid var(--rule);
+  padding:22px 26px 16px;
+  margin:20px 0 26px;
+  border-radius:0 4px 4px 0;
+  overflow-x:auto;
+}
+.notepaper p{margin-bottom:8px}
+
+/* hand-drawn equation boxes (the notebook 枠) */
+.eqbox{
+  display:block;
+  border:2px solid var(--ink);
+  border-radius:6px 8px 6px 9px;
+  box-shadow:var(--box-shadow);
+  background:#fff;
+  padding:16px 22px;
+  margin:22px 0;
+  overflow-x:auto;
+  text-align:center;
+}
+.eqbox.keybox{
+  background:linear-gradient(0deg, var(--marker-soft), var(--marker-soft));
+  border-color:var(--ink);
+}
+.eqbox .cap{
+  display:block;
+  font-size:12px;
+  letter-spacing:.14em;
+  color:var(--ink-soft);
+  margin-bottom:6px;
+  text-align:left;
+}
+.katex{font-size:1.06em}
+.katex-display{margin:10px 0}
+
+/* two-state cards */
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
+@media(max-width:640px){.twocol{grid-template-columns:1fr}}
+.state{
+  border:1.5px solid var(--ink);
+  border-radius:5px;
+  background:#fff;
+  box-shadow:var(--box-shadow);
+  padding:18px 20px;
+}
+.state h4{
+  font-family:var(--sans);
+  font-size:13px;
+  letter-spacing:.1em;
+  display:inline-block;
+  padding:2px 10px;
+  margin-bottom:12px;
+  border-radius:2px;
+}
+.state.emp h4{background:var(--blue-soft);color:var(--blue)}
+.state.unemp h4{background:#F6DDD9;color:var(--red)}
+.state p{font-size:14px;margin-bottom:8px}
+
+/* assumption list */
+ul.assume{list-style:none;margin:14px 0 8px}
+ul.assume li{
+  padding-left:26px;
+  position:relative;
+  margin-bottom:10px;
+}
+ul.assume li::before{
+  content:"—";
+  position:absolute;left:2px;
+  color:var(--red);
+  font-weight:700;
+}
+
+/* tree svg */
+.figwrap{margin:22px 0;text-align:center}
+.figwrap svg{max-width:100%;height:auto}
+.figcap{font-size:12.5px;color:var(--ink-soft);margin-top:6px;letter-spacing:.04em}
+
+/* ---------- interactive lab ---------- */
+.lab{
+  border:2px solid var(--ink);
+  border-radius:8px;
+  background:#fff;
+  box-shadow:4px 4px 0 rgba(38,41,46,.15);
+  padding:26px 28px 30px;
+}
+.lab h3{margin-top:0}
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:22px 34px;margin:14px 0 6px}
+@media(max-width:640px){.sliders{grid-template-columns:1fr}}
+.sl label{
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-size:14px;font-weight:700;margin-bottom:4px;
+}
+.sl label span.val{
+  font-family:var(--serif);
+  font-size:19px;color:var(--red);
+  font-variant-numeric:tabular-nums;
+}
+input[type=range]{
+  width:100%;
+  accent-color:var(--red);
+  height:28px;
+  cursor:pointer;
+}
+input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.sl .hint{font-size:12px;color:var(--ink-soft);line-height:1.5}
+
+.readout{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin:22px 0 8px;
+}
+@media(max-width:700px){.readout{grid-template-columns:repeat(2,1fr)}}
+.cell{
+  background:var(--paper-deep);
+  border-radius:4px;
+  padding:12px 14px 10px;
+  border-top:3px solid var(--rule);
+}
+.cell.main{border-top-color:var(--marker);background:var(--marker-soft)}
+.cell .k{font-size:12px;color:var(--ink-soft);letter-spacing:.05em;display:block;line-height:1.5}
+.cell .v{
+  font-family:var(--serif);
+  font-size:24px;
+  font-variant-numeric:tabular-nums;
+  line-height:1.3;
+}
+.cell .v small{font-size:13px;color:var(--ink-soft)}
+
+.flag{
+  display:none;
+  margin-top:14px;
+  font-size:13.5px;
+  background:#F6DDD9;
+  border-left:3px solid var(--red);
+  padding:10px 14px;
+  border-radius:0 4px 4px 0;
+}
+.flag.on{display:block}
+
+/* charts */
+.chartgrid{display:grid;grid-template-columns:1fr;gap:30px;margin-top:26px}
+.chart h4{
+  font-size:14px;font-weight:700;letter-spacing:.06em;margin-bottom:8px;
+}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink-soft);margin-top:6px}
+.legend .sw{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px;transform:translateY(-2px)}
+
+/* time-allocation bars */
+.bars{margin-top:8px}
+.barrow{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.barrow .lab-t{width:110px;font-size:13px;font-weight:700;flex-shrink:0}
+.bar{
+  flex:1;height:30px;display:flex;border:1.5px solid var(--ink);border-radius:3px;overflow:hidden;background:#fff;
+}
+.seg{height:100%;display:flex;align-items:center;justify-content:center;font-size:11.5px;color:#fff;white-space:nowrap;overflow:hidden;transition:width .25s ease}
+@media (prefers-reduced-motion:reduce){.seg{transition:none}}
+.seg.work{background:var(--blue)}
+.seg.save{background:var(--red)}
+.seg.leis{background:#B9B29C;color:#fff}
+.barnote{font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+
+/* implications */
+.imp{counter-reset:imp;margin-top:10px}
+.imp .item{
+  display:grid;grid-template-columns:52px 1fr;gap:16px;
+  padding:20px 0;border-top:1px solid var(--rule);
+}
+.imp .item:last-child{border-bottom:1px solid var(--rule)}
+.imp .num{
+  font-family:var(--serif);font-size:30px;color:var(--red);line-height:1;
+  padding-top:4px;
+}
+.imp .item h4{font-size:15.5px;font-weight:700;margin-bottom:6px}
+.imp .item p{font-size:14.5px;margin-bottom:6px}
+
+footer{
+  margin-top:70px;border-top:2px solid var(--ink);padding-top:16px;
+  font-size:12.5px;color:var(--ink-soft);letter-spacing:.04em;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">労働経済論 ｜ 第14回 補足資料 ｜ 理論分析</div>
+  <h1>解雇リスクと<span class="hl">予備的貯蓄</span><br>— 2期間の消費・余暇モデル —</h1>
+  <p class="lede">解雇される可能性があるとき、労働者は労働時間・消費・貯蓄をどのように選ぶだろうか。標準的な消費余暇モデルを2期間に拡張し、後ろ向き帰納法で解く。</p>
+</header>
+
+<!-- ===================== 1. SETUP ===================== -->
+<section>
+  <h2><span class="step">SETUP</span>モデルの設定</h2>
+  <ul class="assume">
+    <li>2期間モデル：\(t=1,2\)。時間賦存と賃金率はいずれも 1 に基準化し、利子率・割引はゼロとする。</li>
+    <li>各期に時間 1 を労働と余暇 \(\ell_t\) に配分する。労働所得は \(1-\ell_t\)。</li>
+    <li>第1期に収入の一部を貯蓄できる：\(s \ge 0\)（借入は不可）。</li>
+    <li>第2期のはじめに、確率 \(p\) で<em>解雇</em>される。解雇されたら失業し、失業手当 \(b \ge 0\) と貯蓄 \(s\) を消費する。確率 \(1-p\) で仕事を続ける。</li>
+    <li>効用関数は各期の「消費 × 余暇」の積：</li>
+  </ul>
+
+  <span class="eqbox">
+    \(U \;=\; \underbrace{c_1 \times \ell_1}_{u_1(c_1,\ell_1)} \;\times\; \underbrace{c_2 \times \ell_2}_{u_2(c_2,\ell_2)}\)
+  </span>
+
+  <p>各期において消費と余暇のバランスをとるだけでなく、時間を通じた平準化も重視する選好である（確実性の下では対数をとれば加法型と同値になる）。</p>
+
+  <div class="figwrap">
+    <svg viewBox="0 0 640 190" role="img" aria-label="第1期から第2期にかけて、確率pで失業しs+bを消費、確率1-pで仕事を続けるという分岐図">
+      <defs>
+        <marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L7,3 L0,6 z" fill="#26292E"/>
+        </marker>
+      </defs>
+      <!-- timeline -->
+      <line x1="60" y1="40" x2="580" y2="40" stroke="#26292E" stroke-width="1.6" marker-end="url(#ah)"/>
+      <line x1="150" y1="32" x2="150" y2="48" stroke="#26292E" stroke-width="1.6"/>
+      <line x1="400" y1="32" x2="400" y2="48" stroke="#26292E" stroke-width="1.6"/>
+      <text x="150" y="22" text-anchor="middle" font-size="15" font-family="serif">1</text>
+      <text x="400" y="22" text-anchor="middle" font-size="15" font-family="serif">2</text>
+      <!-- branch -->
+      <circle cx="240" cy="115" r="4" fill="#26292E"/>
+      <line x1="244" y1="112" x2="380" y2="82" stroke="#C4483A" stroke-width="1.8" marker-end="url(#ah)"/>
+      <line x1="244" y1="119" x2="380" y2="150" stroke="#3B6FB5" stroke-width="1.8" marker-end="url(#ah)"/>
+      <text x="300" y="86" font-size="13.5" fill="#C4483A" font-weight="bold">p</text>
+      <text x="295" y="150" font-size="13.5" fill="#3B6FB5" font-weight="bold">1−p</text>
+      <text x="394" y="76" font-size="13.5" fill="#26292E">失業して s + b を消費</text>
+      <text x="394" y="156" font-size="13.5" fill="#26292E">仕事をつづける</text>
+    </svg>
+    <div class="figcap">第2期首の不確実性：解雇（確率 p）か雇用継続（確率 1−p）か</div>
+  </div>
+</section>
+
+<!-- ===================== 2. PERIOD 2 ===================== -->
+<section>
+  <h2><span class="step">STEP 1</span>第2期の問題を先に考える</h2>
+  <p>後ろ向き帰納法で解く。第2期の時点では貯蓄 \(s\) は所与（前提）である。</p>
+
+  <div class="twocol">
+    <div class="state emp">
+      <h4>仕事があるとき</h4>
+      <p>予算制約 \(c_2 = (1-\ell_2)\times 1 + s\) のもとで \(c_2 \times \ell_2\) を最大化する：</p>
+      <p style="text-align:center">\(\displaystyle\max_{\ell_2}\;(1-\ell_2+s)\,\ell_2\)</p>
+      <p>一階条件 \(1 - 2\ell_2 + s = 0\) より、</p>
+      <p style="text-align:center">
+        \(\displaystyle \ell_2^{*}=\frac{1+s}{2},\qquad c_2=\frac{1+s}{2}\)
+      </p>
+      <p>第2期の効用（間接効用）は</p>
+      <p style="text-align:center">\(\displaystyle v^{E}(s)=\frac{(1+s)^2}{4}\)</p>
+    </div>
+    <div class="state unemp">
+      <h4>失業しているとき</h4>
+      <p>働けないので余暇は最大：</p>
+      <p style="text-align:center">\(\ell_2 = 1,\qquad c_2 = b+s\)</p>
+      <p>効用水準は</p>
+      <p style="text-align:center">\(v^{U}(s)=(b+s)\times 1 = b+s\)</p>
+      <p class="note">貯蓄 \(s\) と失業手当 \(b\) が唯一の生活原資になる。ここで \(s\) の限界価値は 1 であり、雇用継続時の \(\tfrac{1+s}{2}\)（\(s&lt;1\) なら 1 未満）より高い。この差が予備的貯蓄の源泉となる。</p>
+    </div>
+  </div>
+
+  <span class="eqbox">
+    <span class="cap">第2期の期待値</span>
+    \(\displaystyle (1-p)\,\frac{(1+s)^2}{4} \;+\; p\,(b+s)\)
+  </span>
+</section>
+
+<!-- ===================== 3. PERIOD 1 ===================== -->
+<section>
+  <h2><span class="step">STEP 2</span>次に第1期を考える</h2>
+  <p>第1期の予算制約は \(c_1 = (1-\ell_1) - s\)、つまり労働所得から貯蓄を差し引いた残りを消費する。第1期の効用は \(c_1\ell_1 = (1-\ell_1-s)\,\ell_1\) なので、労働者の問題は次のようになる。</p>
+
+  <span class="eqbox">
+    \(\displaystyle \max_{\ell_1,\,s}\;\;(1-\ell_1-s)\,\ell_1 \times \Bigl[(1-p)\frac{(1+s)^2}{4}+p(b+s)\Bigr]\)
+  </span>
+
+  <p>ポイントは、\(\ell_1\) を選ぶ際には角括弧の中（第2期の期待効用）が<em>単なる定数</em>だということ。そこで \(s\) を前提として \(\ell_1\) のみ最大化すると、</p>
+
+  <div class="notepaper">
+    <p style="text-align:center">\(\displaystyle \max_{\ell_1}\;(1-\ell_1-s)\,\ell_1
+      \;\;\Longrightarrow\;\; 1-2\ell_1-s=0
+      \;\;\Longrightarrow\;\; \ell_1^{*}=\frac{1-s}{2},\quad c_1=\frac{1-s}{2}\)</p>
+    <p class="note" style="text-align:center">貯蓄した分だけ、第1期の消費<em>と</em>余暇を半分ずつ削るのが最適になる。</p>
+  </div>
+
+  <p>これを元の最大化問題に代入すると、問題は貯蓄 \(s\) の一変数最適化に帰着する：</p>
+
+  <span class="eqbox">
+    \(\displaystyle \max_{s}\;\;\Bigl(\frac{1-s}{2}\Bigr)^{2}\times\Bigl[(1-p)\frac{(1+s)^2}{4}+p(b+s)\Bigr]\)
+  </span>
+
+  <p>積の微分の公式を使って一階条件を整理すると、\(s\) についての二次方程式が得られる：</p>
+
+  <div class="notepaper">
+    <p style="text-align:center">\((1-p)\,s^{2}+(1+2p)\,s+(2pb-p)=0\)</p>
+  </div>
+
+  <p>解の公式を利用して、正の根（内点解）を取れば：</p>
+
+  <span class="eqbox keybox">
+    <span class="cap">最適貯蓄（閉形式解）</span>
+    \(\displaystyle s^{*}(b,p)=\frac{-(1+2p)+\sqrt{(1+2p)^2-4(1-p)(2pb-p)}}{2(1-p)}\)
+  </span>
+
+  <p class="note">定数項は \(2pb-p=p(2b-1)\)。したがって \(b\ge\tfrac12\) では正の根が存在せず、端点解 \(s^{*}=0\)（貯蓄ゼロ）となる。失業手当が十分に手厚ければ、自己保険（貯蓄）は公的保険に完全に置き換えられる。また \(p=1\) のときは一次方程式となり \(s^{*}=\tfrac{1-2b}{3}\)（\(b=0\) なら \(s^{*}=\tfrac13\)）。</p>
+</section>
+
+<!-- ===================== 4. LAB ===================== -->
+<section>
+  <h2><span class="step">STEP 3</span>解を動かしてみる</h2>
+
+  <div class="lab">
+    <h3>解雇確率 p と失業手当 b を動かすと、選択はどう変わるか</h3>
+    <div class="sliders">
+      <div class="sl">
+        <label for="pRange">解雇確率 <span>p = <span class="val" id="pVal">0.30</span></span></label>
+        <input type="range" id="pRange" min="0" max="1" step="0.01" value="0.3" aria-label="解雇確率p">
+        <div class="hint">第2期首に職を失う確率</div>
+      </div>
+      <div class="sl">
+        <label for="bRange">失業手当 <span>b = <span class="val" id="bVal">0.10</span></span></label>
+        <input type="range" id="bRange" min="0" max="0.5" step="0.01" value="0.1" aria-label="失業手当b">
+        <div class="hint">失業時に受け取る給付（賃金 1 に対する比率）</div>
+      </div>
+    </div>
+
+    <div class="readout">
+      <div class="cell main"><span class="k">予備的貯蓄 s*</span><span class="v" id="oS">–</span></div>
+      <div class="cell"><span class="k">第1期の労働時間 1−ℓ₁</span><span class="v" id="oH1">–</span></div>
+      <div class="cell"><span class="k">第1期の消費 c₁</span><span class="v" id="oC1">–</span></div>
+      <div class="cell"><span class="k">第2期の労働時間（雇用時）</span><span class="v" id="oH2">–</span></div>
+    </div>
+
+    <div class="flag" id="flagCorner">端点解：<em>s* = 0</em>。失業手当が手厚いため、自分で貯蓄して備える必要がなくなっている（公的保険が自己保険を完全に締め出す）。</div>
+    <div class="flag" id="flagMH">注意：この (p, b) では失業時の効用 <span id="mhU">–</span> が雇用継続時の効用 <span id="mhE">–</span> を上回る。<em>「解雇されたほうが嬉しい」</em>領域であり、失業給付のモラルハザードを議論する入り口になる。</div>
+
+    <div class="chartgrid">
+      <div class="chart">
+        <h4>予備的貯蓄 s*(p)：解雇リスクが高いほど貯蓄する</h4>
+        <svg id="chartS" viewBox="0 0 640 360" role="img" aria-label="解雇確率pに対する最適貯蓄のグラフ。bが小さいほど曲線は高い。"></svg>
+        <div class="legend" id="legendS"></div>
+      </div>
+      <div class="chart">
+        <h4>時間配分：労働の「前倒し」（雇用が続けば 労働₁ + 労働₂ = 1 で一定）</h4>
+        <div class="bars">
+          <div class="barrow">
+            <div class="lab-t">第1期</div>
+            <div class="bar" aria-hidden="true">
+              <div class="seg work" id="segW1">労働</div>
+              <div class="seg leis" id="segL1">余暇</div>
+            </div>
+          </div>
+          <div class="barrow">
+            <div class="lab-t">第2期（雇用時）</div>
+            <div class="bar" aria-hidden="true">
+              <div class="seg work" id="segW2">労働</div>
+              <div class="seg leis" id="segL2">余暇</div>
+            </div>
+          </div>
+          <div class="barnote" id="barNote"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 5. IMPLICATIONS ===================== -->
+<section>
+  <h2><span class="step">RESULTS</span>このモデルから分かること</h2>
+  <div class="imp">
+    <div class="item">
+      <div class="num">1</div>
+      <div>
+        <h4>解雇リスクは予備的貯蓄を生む</h4>
+        <p>失業状態では貯蓄の限界価値が高い（\(v^{U}\) の傾き 1 ＞ \(v^{E}\) の傾き \(\tfrac{1+s}{2}\)）。悪い状態の確率 \(p\) が上がるほど貯蓄の期待リターンが高まり、\(s^{*}\) は \(p\) の増加関数になる。</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">2</div>
+      <div>
+        <h4>現在の消費が減り、現在の労働が増える</h4>
+        <p>貯蓄の増加は \(c_1=\ell_1=\tfrac{1-s}{2}\) を通じて第1期の消費と余暇を同時に圧縮する。つまり労働時間 \(1-\ell_1=\tfrac{1+s}{2}\) は増える。「稼げるうちに稼ぐ」行動が最適反応として出てくる。</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">3</div>
+      <div>
+        <h4>生涯労働は変わらず、前倒しされる</h4>
+        <p>雇用が続く場合、第1期の労働 \(\tfrac{1+s}{2}\) と第2期の労働 \(\tfrac{1-s}{2}\) の合計は常に 1。解雇リスクは（雇用が続く限りの）労働総量を変えず、労働を若い時期に<em>前倒し</em>する異時点間代替として現れる。</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">4</div>
+      <div>
+        <h4>失業給付は自己保険を置き換える — ただし限度がある</h4>
+        <p>\(b\) が大きいほど \(s^{*}\) は低下し、\(b\ge\tfrac12\) で貯蓄はゼロになる（消費平準化を公的保険が担う）。一方で \(b\) が \(v^{E}\) を上回るほど手厚いと「解雇されたほうが効用が高い」逆転が起こり、給付水準の設計にはモラルハザードとの緊張関係があることも読み取れる。</p>
+        <p class="note">解雇規制（\(p\) を下げる政策）と失業保険（\(b\) を上げる政策）は、どちらもこのモデルでは労働者の消費平準化を助け、過剰な予備的行動を緩和する「保険」として現れる。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 6. REGULATION ===================== -->
+<section>
+  <h2><span class="step">EXTENSION</span>解雇規制の効果を入れる</h2>
+
+  <p>講義本編（スライド19–20）の論点をこのモデルに持ち込む。解雇規制は不当な解雇を減らし、労働者から見た解雇確率 \(p\) を引き下げる。しかし規制を強くすると、紛争費用や誤判定を通じて<em>正当な解雇まで難しくなる</em>。その費用は最終的に賃金の低下や雇用機会の減少として労働者側に転嫁されうる。そこで規制の強さを \(x \in [0,1]\) とし、次の2つの経路をもたせる。</p>
+
+  <span class="eqbox">
+    \(\displaystyle p(x) = (1-x)\,p_0
+    \qquad\qquad
+    w(x) = 1 - \kappa x\)
+  </span>
+
+  <p>第1の式が規制の<em>便益</em>（保険機能：解雇リスクの低下）、第2の式が規制の<em>費用</em>（賃金への転嫁）である。パラメータ \(\kappa \ge 0\) は転嫁の強さを表す縮約形で、法学者と経済学者の意見の違いは「\(\kappa\) をどれくらい大きいと見るか」の違いとして解釈できる。</p>
+
+  <p>賃金 \(w\) を一般化しても、これまでと同じ手順で閉形式解が得られる（\(w=1\) で元の式に戻る）：</p>
+
+  <div class="notepaper">
+    <p style="text-align:center">\((1-p)\,s^{2}+w(1+2p)\,s+wp\,(2b-w)=0\)</p>
+    <p class="note" style="text-align:center">第2期（雇用時）：\(\ell_2^{*}=\dfrac{w+s}{2w}\)、第1期：\(\ell_1^{*}=\dfrac{w-s}{2w}\)、\(c_1=\dfrac{w-s}{2}\)。方程式を \(w^2\) で割れば \(s^{*}/w\) が \(p\) と \(b/w\) だけで決まることも分かる。</p>
+  </div>
+
+  <p>規制の強さ \(x\) を動かすと、労働者の生涯期待効用 \(EU^{*}(x)\) はどう変わるか。</p>
+
+  <div class="lab">
+    <h3>規制の強さ x とその副作用 κ を動かす（\(p_0 = 0.5\)、\(b = 0.1\) に固定）</h3>
+    <div class="sliders">
+      <div class="sl">
+        <label for="xRange">規制の強さ <span>x = <span class="val" id="xVal">0.50</span></span></label>
+        <input type="range" id="xRange" min="0" max="1" step="0.01" value="0.5" aria-label="解雇規制の強さx">
+        <div class="hint">x = 0 で無規制、x = 1 で解雇確率ゼロ</div>
+      </div>
+      <div class="sl">
+        <label for="kRange">賃金への転嫁 <span>κ = <span class="val" id="kVal">0.30</span></span></label>
+        <input type="range" id="kRange" min="0" max="0.6" step="0.01" value="0.3" aria-label="規制費用の賃金転嫁κ">
+        <div class="hint">規制費用がどれだけ賃金低下に跳ね返るか</div>
+      </div>
+    </div>
+
+    <div class="readout">
+      <div class="cell"><span class="k">解雇確率 p(x)</span><span class="v" id="rP">–</span></div>
+      <div class="cell"><span class="k">賃金 w(x)</span><span class="v" id="rW">–</span></div>
+      <div class="cell"><span class="k">予備的貯蓄 s*</span><span class="v" id="rS">–</span></div>
+      <div class="cell main"><span class="k">生涯期待効用 EU*</span><span class="v" id="rEU">–</span></div>
+    </div>
+
+    <div class="flag" id="flagKzero">κ = 0（副作用なし）の場合、規制は純粋な保険なので<em>強いほど望ましい</em>。曲線は右上がりになり、内点の最適規制は存在しない。</div>
+
+    <div class="chartgrid">
+      <div class="chart">
+        <h4>規制の強さと労働者の厚生：EU*(x) は山型になる</h4>
+        <svg id="chartR" viewBox="0 0 640 360" role="img" aria-label="規制の強さxに対する生涯期待効用のグラフ。κが正のとき山型になり、内点に最適な規制の強さが存在する。"></svg>
+        <div class="legend" id="legendR"></div>
+        <p class="note" style="margin-top:10px">▲印が現在の κ のもとでの最適な規制の強さ \(x^{*}\)。現在 <span id="optNote"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <h3>読み方</h3>
+  <p><em>κ = 0 なら規制は強いほどよい。</em>解雇リスクの低下は予備的貯蓄と労働の前倒しという歪みを取り除く純粋な保険であり、\(EU^{*}(x)\) は単調増加になる。「不当な解雇が行われないためには正当な解雇が制限されても仕方ない」という法学者的な立場は、\(\kappa \approx 0\) という判断と整合的である。</p>
+  <p><em>κ &gt; 0 なら最適な規制の強さは内点になる。</em>規制を強めるほど保険の限界便益は逓減する一方（\(p\) が下がるほど貯蓄も小さく、取り除くべき歪みが残っていない）、賃金費用は線形にかかり続けるため、\(EU^{*}(x)\) は山型を描く。経済学者が「正当な解雇が難しくなることに伴う損失も考慮する」と言うとき、それはこの右下がり部分の存在を指している。スライド20の「全体のバランスを考えたルール設計」は、このモデルでは山の頂上 \(x^{*}\) を探す問題として定式化される。</p>
+  <p><em>失業保険との関係。</em>\(b\) を引き上げても \(x\) を引き上げても、労働者の消費平準化は改善する。両者は代替的な保険装置であり、手厚い失業保険と緩い解雇規制（いわゆるフレキシキュリティ）か、その逆かという制度の組み合わせの問題として整理できる。</p>
+  <p class="note">注意：\(\kappa\) は企業側の反応（訴訟費用の転嫁、採用抑制、非正規への代替）を1つのパラメータに縮約した簡便な表現であり、本来は企業のゼロ利潤条件から導出すべきものである。また、このモデルの労働者はすでに雇われている「インサイダー」であり、規制強化が未就業者（アウトサイダー）の採用確率を下げる効果は \(\kappa\) の中に暗黙に含めている。年功賃金の後払い部分を守る装置としての解雇規制という側面は、別途扱ったLazear型モデルを参照。</p>
+</section>
+
+<footer>
+  <div>労働経済論（2026年度前期）第14回「雇用関係の終了」補足 — 理論分析</div>
+  <div>手書き講義ノート（2025.7.16）にもとづく</div>
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  // ---- KaTeX auto-render ----
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "\\(", right: "\\)", display: false},
+        {left: "\\[", right: "\\]", display: true}
+      ],
+      throwOnError: false
+    });
+  }
+
+  // ---- model ----
+  function sStar(p, b) {
+    if (p <= 1e-12) return 0;
+    var A = 1 - p, B = 1 + 2 * p, C = 2 * p * b - p;
+    var root;
+    if (A < 1e-9) {                 // p = 1 : linear case
+      root = -C / B;
+    } else {
+      var disc = B * B - 4 * A * C;
+      if (disc < 0) return 0;
+      root = (-B + Math.sqrt(disc)) / (2 * A);
+    }
+    return Math.max(0, root);
+  }
+
+  var pR = document.getElementById("pRange"),
+      bR = document.getElementById("bRange");
+
+  var fmt = function(x, d) { return x.toFixed(d === undefined ? 3 : d); };
+
+  // ---- chart: s*(p) curves for several b ----
+  var svg = document.getElementById("chartS");
+  var W = 640, H = 360, mL = 56, mR = 20, mT = 18, mB = 44;
+  var pw = W - mL - mR, ph = H - mT - mB;
+  var sMax = 0.36;
+  function X(p) { return mL + p * pw; }
+  function Y(s) { return mT + ph - (s / sMax) * ph; }
+
+  var curves = [
+    { b: 0,    color: "#3B6FB5", label: "b = 0" },
+    { b: 0.1,  color: "#D08B27", label: "b = 0.1" },
+    { b: 0.25, color: "#6E8F3C", label: "b = 0.25" },
+    { b: 0.45, color: "#C4483A", label: "b = 0.45" }
+  ];
+
+  function buildChart() {
+    var g = [];
+    // axes
+    g.push('<line x1="' + mL + '" y1="' + (mT + ph) + '" x2="' + (mL + pw) + '" y2="' + (mT + ph) + '" stroke="#26292E" stroke-width="1.4"/>');
+    g.push('<line x1="' + mL + '" y1="' + mT + '" x2="' + mL + '" y2="' + (mT + ph) + '" stroke="#26292E" stroke-width="1.4"/>');
+    // gridlines + ticks
+    [0, 0.1, 0.2, 0.3].forEach(function(s) {
+      g.push('<line x1="' + mL + '" y1="' + Y(s) + '" x2="' + (mL + pw) + '" y2="' + Y(s) + '" stroke="#E3DFD0" stroke-width="1"/>');
+      g.push('<text x="' + (mL - 8) + '" y="' + (Y(s) + 4) + '" text-anchor="end" font-size="12" fill="#5A5E66">' + s.toFixed(1) + '</text>');
+    });
+    [0, 0.2, 0.4, 0.6, 0.8, 1].forEach(function(p) {
+      g.push('<text x="' + X(p) + '" y="' + (mT + ph + 20) + '" text-anchor="middle" font-size="12" fill="#5A5E66">' + p.toFixed(1) + '</text>');
+    });
+    g.push('<text x="' + (mL + pw) + '" y="' + (mT + ph + 38) + '" text-anchor="end" font-size="13" fill="#26292E" font-style="italic">p（解雇確率）</text>');
+    g.push('<text x="' + mL + '" y="' + (mT - 4) + '" font-size="13" fill="#26292E" font-style="italic" text-anchor="start">s*</text>');
+    // curves
+    curves.forEach(function(c) {
+      var d = "";
+      for (var i = 0; i <= 100; i++) {
+        var p = i / 100, s = sStar(p, c.b);
+        d += (i === 0 ? "M" : "L") + X(p).toFixed(1) + "," + Y(s).toFixed(1);
+      }
+      g.push('<path d="' + d + '" fill="none" stroke="' + c.color + '" stroke-width="2.2"/>');
+    });
+    // marker for current (p,b): its own curve + dot
+    g.push('<path id="curCurve" fill="none" stroke="#26292E" stroke-width="1.6" stroke-dasharray="5 4"/>');
+    g.push('<circle id="curDot" r="6" fill="#FFE270" stroke="#26292E" stroke-width="2"/>');
+    svg.innerHTML = g.join("");
+
+    var lg = curves.map(function(c) {
+      return '<span><span class="sw" style="background:' + c.color + '"></span>' + c.label + '</span>';
+    });
+    lg.push('<span><span class="sw" style="background:#26292E"></span>現在の b（破線）と現在の点</span>');
+    document.getElementById("legendS").innerHTML = lg.join("");
+  }
+  buildChart();
+
+  function update() {
+    var p = parseFloat(pR.value), b = parseFloat(bR.value);
+    document.getElementById("pVal").textContent = p.toFixed(2);
+    document.getElementById("bVal").textContent = b.toFixed(2);
+
+    var s = sStar(p, b);
+    var l1 = (1 - s) / 2, h1 = (1 + s) / 2, c1 = (1 - s) / 2;
+    var l2 = (1 + s) / 2, h2 = (1 - s) / 2;
+    var vE = (1 + s) * (1 + s) / 4, vU = b + s;
+
+    document.getElementById("oS").textContent = fmt(s);
+    document.getElementById("oH1").textContent = fmt(h1);
+    document.getElementById("oC1").textContent = fmt(c1);
+    document.getElementById("oH2").textContent = fmt(h2);
+
+    // flags
+    var corner = (s <= 1e-9 && p > 0.005);
+    document.getElementById("flagCorner").classList.toggle("on", corner);
+    var mh = vU > vE + 1e-9;
+    document.getElementById("flagMH").classList.toggle("on", mh);
+    if (mh) {
+      document.getElementById("mhU").textContent = "v(失業) = " + fmt(vU);
+      document.getElementById("mhE").textContent = "v(雇用) = " + fmt(vE);
+    }
+
+    // current curve + dot
+    var d = "";
+    for (var i = 0; i <= 100; i++) {
+      var pp = i / 100;
+      d += (i === 0 ? "M" : "L") + X(pp).toFixed(1) + "," + Y(sStar(pp, b)).toFixed(1);
+    }
+    document.getElementById("curCurve").setAttribute("d", d);
+    var dot = document.getElementById("curDot");
+    dot.setAttribute("cx", X(p));
+    dot.setAttribute("cy", Y(s));
+
+    // time-allocation bars
+    function seg(id, frac, txt) {
+      var el = document.getElementById(id);
+      el.style.width = (frac * 100) + "%";
+      el.textContent = txt + " " + frac.toFixed(2);
+    }
+    seg("segW1", h1, "労働");
+    seg("segL1", l1, "余暇");
+    seg("segW2", h2, "労働");
+    seg("segL2", l2, "余暇");
+    document.getElementById("barNote").textContent =
+      "労働₁ + 労働₂ = " + h1.toFixed(2) + " + " + h2.toFixed(2) +
+      " = 1.00 ／ 第1期の消費のうち s* = " + fmt(s) + " を貯蓄に回している";
+  }
+
+  pR.addEventListener("input", update);
+  bR.addEventListener("input", update);
+  update();
+
+  // ================= regulation extension =================
+  function sStarW(p, b, w) {          // general-wage version
+    if (p <= 1e-12) return 0;
+    var A = 1 - p, B = w * (1 + 2 * p), C = w * p * (2 * b - w);
+    var root;
+    if (A < 1e-9) {
+      root = -C / B;
+    } else {
+      var disc = B * B - 4 * A * C;
+      if (disc < 0) return 0;
+      root = (-B + Math.sqrt(disc)) / (2 * A);
+    }
+    return Math.max(0, root);
+  }
+  function euStar(p, b, w) {          // lifetime expected utility at the optimum
+    var s = sStarW(p, b, w);
+    var u1 = (w - s) * (w - s) / (4 * w);
+    var vE = (w + s) * (w + s) / (4 * w);
+    return u1 * ((1 - p) * vE + p * (b + s));
+  }
+
+  var P0 = 0.5, Bfix = 0.1;
+  var xR = document.getElementById("xRange"),
+      kR = document.getElementById("kRange");
+
+  var svg2 = document.getElementById("chartR");
+  var euMax = 0.075;
+  function X2(x) { return mL + x * pw; }
+  function Y2(u) { return mT + ph - (u / euMax) * ph; }
+
+  var kCurves = [
+    { k: 0,    color: "#3B6FB5", label: "κ = 0（副作用なし）" },
+    { k: 0.15, color: "#6E8F3C", label: "κ = 0.15" },
+    { k: 0.3,  color: "#D08B27", label: "κ = 0.3" },
+    { k: 0.45, color: "#C4483A", label: "κ = 0.45" }
+  ];
+
+  function euOfX(x, k) {
+    var p = (1 - x) * P0;
+    var w = Math.max(1 - k * x, 0.05);
+    return euStar(p, Bfix, w);
+  }
+  function xOpt(k) {
+    var best = 0, bestU = -1;
+    for (var i = 0; i <= 500; i++) {
+      var x = i / 500, u = euOfX(x, k);
+      if (u > bestU) { bestU = u; best = x; }
+    }
+    return { x: best, u: bestU };
+  }
+
+  function buildChartR() {
+    var g = [];
+    g.push('<line x1="' + mL + '" y1="' + (mT + ph) + '" x2="' + (mL + pw) + '" y2="' + (mT + ph) + '" stroke="#26292E" stroke-width="1.4"/>');
+    g.push('<line x1="' + mL + '" y1="' + mT + '" x2="' + mL + '" y2="' + (mT + ph) + '" stroke="#26292E" stroke-width="1.4"/>');
+    [0.02, 0.04, 0.06].forEach(function(u) {
+      g.push('<line x1="' + mL + '" y1="' + Y2(u) + '" x2="' + (mL + pw) + '" y2="' + Y2(u) + '" stroke="#E3DFD0" stroke-width="1"/>');
+      g.push('<text x="' + (mL - 8) + '" y="' + (Y2(u) + 4) + '" text-anchor="end" font-size="12" fill="#5A5E66">' + u.toFixed(2) + '</text>');
+    });
+    [0, 0.2, 0.4, 0.6, 0.8, 1].forEach(function(x) {
+      g.push('<text x="' + X2(x) + '" y="' + (mT + ph + 20) + '" text-anchor="middle" font-size="12" fill="#5A5E66">' + x.toFixed(1) + '</text>');
+    });
+    g.push('<text x="' + (mL + pw) + '" y="' + (mT + ph + 38) + '" text-anchor="end" font-size="13" fill="#26292E" font-style="italic">x（規制の強さ）</text>');
+    g.push('<text x="' + mL + '" y="' + (mT - 4) + '" font-size="13" fill="#26292E" font-style="italic" text-anchor="start">EU*</text>');
+    kCurves.forEach(function(c) {
+      var d = "";
+      for (var i = 0; i <= 100; i++) {
+        var x = i / 100;
+        d += (i === 0 ? "M" : "L") + X2(x).toFixed(1) + "," + Y2(euOfX(x, c.k)).toFixed(1);
+      }
+      g.push('<path d="' + d + '" fill="none" stroke="' + c.color + '" stroke-width="2.2"/>');
+    });
+    g.push('<path id="curCurveR" fill="none" stroke="#26292E" stroke-width="1.6" stroke-dasharray="5 4"/>');
+    g.push('<path id="optMark" d="" fill="#C4483A"/>');
+    g.push('<circle id="curDotR" r="6" fill="#FFE270" stroke="#26292E" stroke-width="2"/>');
+    svg2.innerHTML = g.join("");
+
+    var lg = kCurves.map(function(c) {
+      return '<span><span class="sw" style="background:' + c.color + '"></span>' + c.label + '</span>';
+    });
+    lg.push('<span><span class="sw" style="background:#26292E"></span>現在の κ（破線）と現在の点</span>');
+    document.getElementById("legendR").innerHTML = lg.join("");
+  }
+  buildChartR();
+
+  function updateR() {
+    var x = parseFloat(xR.value), k = parseFloat(kR.value);
+    document.getElementById("xVal").textContent = x.toFixed(2);
+    document.getElementById("kVal").textContent = k.toFixed(2);
+
+    var p = (1 - x) * P0;
+    var w = Math.max(1 - k * x, 0.05);
+    var s = sStarW(p, Bfix, w);
+    var eu = euStar(p, Bfix, w);
+
+    document.getElementById("rP").textContent = fmt(p, 3);
+    document.getElementById("rW").textContent = fmt(w, 3);
+    document.getElementById("rS").textContent = fmt(s, 3);
+    document.getElementById("rEU").textContent = fmt(eu, 4);
+
+    document.getElementById("flagKzero").classList.toggle("on", k <= 1e-9);
+
+    // dashed curve for current k + current dot + optimum marker
+    var d = "";
+    for (var i = 0; i <= 100; i++) {
+      var xx = i / 100;
+      d += (i === 0 ? "M" : "L") + X2(xx).toFixed(1) + "," + Y2(euOfX(xx, k)).toFixed(1);
+    }
+    document.getElementById("curCurveR").setAttribute("d", d);
+    var dot = document.getElementById("curDotR");
+    dot.setAttribute("cx", X2(x));
+    dot.setAttribute("cy", Y2(eu));
+
+    var opt = xOpt(k);
+    var ox = X2(opt.x), oy = Y2(opt.u);
+    document.getElementById("optMark").setAttribute("d",
+      "M" + ox + "," + (oy - 10) + " L" + (ox - 6) + "," + (oy - 20) + " L" + (ox + 6) + "," + (oy - 20) + " Z");
+    var noteTxt = (k <= 1e-9)
+      ? "κ = 0 のため x* = 1（規制は強いほどよい）。"
+      : "x* ≈ " + opt.x.toFixed(2) + "（このときの EU* ≈ " + opt.u.toFixed(4) + "）。";
+    document.getElementById("optNote").textContent = noteTxt;
+  }
+
+  xR.addEventListener("input", updateR);
+  kR.addEventListener("input", updateR);
+  updateR();
+});
+</script>
+</body>
+</html>

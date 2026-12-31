@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>若年者と高齢者の労働 丸わかり | 労働経済論 後期第2回</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+  chtml: { scale: 1.05 }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+<style>
+:root {
+  --ink: #1f2937;
+  --ink-soft: #4b5563;
+  --muted: #6b7280;
+  --accent: #1e3a8a;
+  --accent-2: #0e7490;
+  --accent-3: #b45309;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --line: #e5e7eb;
+  --line-soft: #f1f1ec;
+  --highlight: #fef3c7;
+  --good: #047857;
+  --danger: #b91c1c;
+}
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "palt";
+  color: var(--ink-soft);
+  background: var(--bg);
+  line-height: 1.75;
+}
+.page { max-width: 880px; margin: 0 auto; padding: 32px 24px 80px; }
+@media (max-width: 620px) { .page { padding: 20px 14px 60px; } }
+
+.cover {
+  border-left: 6px solid var(--accent);
+  padding: 20px 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7fc 100%);
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+  margin-bottom: 24px;
+}
+.cover .eyebrow { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .2em; margin-bottom: 6px; }
+.cover h1 { font-size: 28px; font-weight: 900; color: var(--accent); margin: 0 0 6px; line-height: 1.3; letter-spacing: .02em; }
+.cover .sub { font-size: 14px; color: var(--muted); }
+
+section { margin: 40px 0; }
+.section-title {
+  font-size: 22px; font-weight: 900; color: var(--ink);
+  margin: 0 0 16px; padding-bottom: 10px;
+  border-bottom: 2px solid var(--line);
+  display: flex; align-items: center; gap: 10px;
+  line-height: 1.3; letter-spacing: .02em;
+}
+h3 { font-size: 17px; font-weight: 700; color: var(--accent); margin: 28px 0 10px; line-height: 1.3; }
+h4 { font-size: 15px; font-weight: 700; color: var(--ink); margin: 18px 0 8px; }
+p { margin: 10px 0; font-size: 15px; }
+strong { color: var(--ink); }
+ul, ol { padding-left: 20px; }
+li { margin: 4px 0; font-size: 15px; }
+
+.step-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 56px; height: 26px; padding: 0 10px; flex-shrink: 0;
+  border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: white;
+}
+.step-badge.intro   { background: var(--accent); }
+.step-badge.summary { background: var(--accent); }
+.step-badge.s-teal  { background: var(--accent-2); }
+.step-badge.s-amber { background: var(--accent-3); }
+
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0 8px; }
+@media (max-width: 620px) { .toc { grid-template-columns: 1fr; } }
+.toc a {
+  display: block; padding: 14px 16px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 14px;
+  text-decoration: none; color: var(--ink); transition: all .15s;
+}
+.toc a:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(30, 58, 138, .08); border-color: #c7d2fe; }
+.toc .num { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .2em; }
+.toc .ttl { font-size: 15px; font-weight: 700; color: var(--accent); margin: 4px 0 2px; }
+.toc .desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 18px 22px; margin: 16px 0; box-shadow: 0 1px 3px rgba(15, 23, 42, .04);
+}
+.callout { background: #ecfeff; border-left: 4px solid var(--accent-2); border-radius: 4px 10px 10px 4px; padding: 12px 16px; margin: 14px 0; }
+.callout.step2 { background: #fff7ed; border-left-color: var(--accent-3); }
+.callout.intro { background: #eef2ff; border-left-color: var(--accent); }
+.callout p { margin: 6px 0; font-size: 14.5px; }
+.callout ul { margin: 6px 0; }
+
+.note { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 14px 16px; font-size: 14.5px; margin: 14px 0; }
+.note .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; color: #92400e; margin-right: 8px; }
+.note p { margin: 4px 0; }
+.note li { font-size: 14.5px; }
+
+.math-block { background: #f8f8f3; border: 1px dashed #d6d3c7; border-radius: 10px; padding: 14px 18px; margin: 14px 0; font-size: 16px; overflow-x: auto; }
+
+.discuss { background: #ecfeff; border-left: 4px solid var(--accent-2); border-radius: 4px 12px 12px 4px; padding: 14px 18px; margin: 18px 0; }
+.discuss-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.discuss-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #fff; background: var(--accent-2); padding: 3px 10px; border-radius: 999px; }
+.discuss-q { font-size: 15px; font-weight: 700; color: var(--ink); margin: 4px 0; line-height: 1.7; }
+.discuss-hint { font-size: 13.5px; color: var(--ink-soft); margin-top: 6px; }
+.discuss-hint summary { cursor: pointer; font-weight: 700; color: var(--accent-2); font-size: 13px; }
+.discuss-hint summary:hover { color: var(--accent); }
+.discuss-hint .body { padding: 8px 0 0; font-size: 13.5px; }
+.discuss-hint .body p, .discuss-hint .body li { font-size: 13.5px; }
+
+.answer-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
+.answer-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.answer-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #92400e; background: #fef3c7; padding: 3px 10px; border-radius: 999px; }
+.answer-id { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; color: var(--accent-3); letter-spacing: .06em; }
+.answer-q { font-size: 14px; color: var(--ink); margin: 4px 0 8px; line-height: 1.7; font-weight: 500; }
+textarea.answer-input {
+  width: 100%; min-height: 90px; padding: 10px 12px;
+  border: 1px solid #e5d99c; border-radius: 8px; background: #fffef9;
+  font-family: inherit; font-size: 14px; color: var(--ink); resize: vertical; line-height: 1.6;
+}
+textarea.answer-input:focus { outline: none; border-color: var(--accent-3); background: #ffffff; }
+.answer-save { display: inline-block; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+.answer-save.saved { color: var(--good); font-weight: 700; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.legend .item { display: inline-flex; align-items: center; gap: 6px; }
+.legend .sw { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
+.legend .box { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,.08); }
+.legend .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 14px 0; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: center; }
+th { background: #f5f5ef; font-weight: 700; }
+td.lead { text-align: left; font-weight: 700; color: var(--ink); }
+td.left { text-align: left; }
+td.highlight { background: var(--highlight); font-weight: 700; }
+.table-wrap { overflow-x: auto; }
+.num-cell { font-family: "JetBrains Mono", monospace; font-size: 13px; }
+
+.static-graph { background: #fcfcfa; border: 1px solid var(--line-soft); border-radius: 10px; padding: 12px; margin: 14px 0; }
+.static-graph svg { display: block; width: 100%; max-width: 680px; height: auto; margin: 0 auto; }
+.caption { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 6px; }
+.src { font-size: 12px; color: var(--muted); margin-top: 4px; text-align: right; }
+.src a { color: var(--muted); }
+
+.graph-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 18px 0; }
+.graph-title { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .06em; margin-bottom: 10px; }
+.graph-wrap canvas { display: block; width: 100%; height: 320px; touch-action: none; }
+.controls { display: flex; flex-wrap: wrap; gap: 16px 24px; margin-top: 14px; }
+.control { flex: 1 1 200px; display: flex; flex-direction: column; gap: 4px; }
+.control label { font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.control input[type=range] { width: 100%; accent-color: var(--accent); }
+.readout {
+  font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--ink);
+  background: #f5f5ef; border-radius: 6px; padding: 3px 8px; display: inline-block;
+}
+.verdict { margin-top: 12px; font-size: 14px; padding: 10px 14px; border-radius: 10px; background: #f8f8f3; border: 1px solid var(--line); }
+.verdict.good { border-color: #a7f3d0; background: #ecfdf5; }
+.verdict.bad  { border-color: #fecaca; background: #fef2f2; }
+.verdict b.good { color: var(--good); }
+.verdict b.bad  { color: var(--danger); }
+
+.goal-list { list-style: none; padding: 0; margin: 12px 0; }
+.goal-list li { background: #ffffff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; font-size: 14px; }
+.goal-list li .gnum {
+  display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+  color: #fff; background: var(--accent); padding: 2px 8px; border-radius: 999px; margin-right: 8px; letter-spacing: .04em;
+}
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+@media (max-width: 620px) { .split { grid-template-columns: 1fr; } }
+.split .card { margin: 0; }
+.split .card h4 { margin-top: 0; }
+
+.kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+@media (max-width: 620px) { .kv-grid { grid-template-columns: 1fr; } }
+.kv { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.kv .big { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; color: var(--accent-2); }
+.kv .big.amber { color: var(--accent-3); }
+.kv .lbl { font-size: 12.5px; color: var(--muted); }
+
+.fill { display: inline-block; min-width: 60px; border-bottom: 1.5px solid var(--accent-3); text-align: center; color: var(--accent-3); font-weight: 700; padding: 0 4px; }
+.fills-hidden .fill { color: transparent; user-select: none; }
+.toggle-btn {
+  font-family: inherit; font-size: 12.5px; font-weight: 700; color: var(--accent-3);
+  background: #fff7ed; border: 1px solid #fed7aa; border-radius: 999px; padding: 4px 14px; cursor: pointer;
+}
+.toggle-btn:hover { background: #ffedd5; }
+
+.recall { background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 12px; padding: 14px 18px; margin: 14px 0; font-size: 14px; }
+.recall .rtag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--accent); margin-right: 8px; }
+
+.steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+@media (max-width: 620px) { .steps3 { grid-template-columns: 1fr; } }
+.stepbox { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 15px; }
+.stepbox .sn { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; color: var(--accent-2); line-height: 1; }
+.stepbox .st { font-size: 14px; font-weight: 700; color: var(--ink); margin: 5px 0 2px; }
+.stepbox .sd { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+.cand { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+@media (max-width: 620px) { .cand { grid-template-columns: 1fr; } }
+.person { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; box-shadow: 0 1px 3px rgba(15, 23, 42, .04); }
+.person.a { border-top: 4px solid var(--accent-3); }
+.person.b { border-top: 4px solid var(--accent-2); }
+.person .pname { font-size: 15px; font-weight: 900; color: var(--ink); margin-bottom: 4px; }
+.person ul { margin: 6px 0 0; padding-left: 18px; }
+.person li { font-size: 14px; margin: 3px 0; }
+
+.footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); text-align: center; }
+a.inline-link { color: var(--accent-2); }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="eyebrow">労働経済論 後期第2回 補助教材</div>
+  <h1>若年者の労働と高齢者の労働 ― ミスマッチと「働き続ける」理由</h1>
+  <div class="sub">若者はなぜ3年で3割が辞めるのか。それは本当に悪いことなのか。企業はなぜ「能力の高い順」には雇わないのか。そして、65歳を過ぎても働く人が増えているのはなぜか。マッチングの経済学と需要・供給の枠組みを使って、労働市場の「入口」と「出口」にいる人々を読み解く</div>
+</div>
+
+<!-- TOC -->
+<nav class="toc">
+  <a href="#intro">
+    <div class="num">00 / INTRO</div>
+    <div class="ttl">前回の復習と本日のゴール</div>
+    <div class="desc">同一労働同一賃金の穴埋め／本日の見取り図</div>
+  </a>
+  <a href="#youth">
+    <div class="num">01 / 若年者</div>
+    <div class="ttl">若年者とは ― 失業と傷跡効果</div>
+    <div class="desc">15〜24歳という定義／日本の若年失業率の位置</div>
+  </a>
+  <a href="#turnover">
+    <div class="num">02 / 離職</div>
+    <div class="ttl">3年で3割が辞める</div>
+    <div class="desc">離職の理由／避けられるミスマッチ・避けられないミスマッチ</div>
+  </a>
+  <a href="#matching">
+    <div class="num">03 / マッチング</div>
+    <div class="ttl">転職した方が良いケース</div>
+    <div class="desc">経験財としてのマッチング（Jovanovic 1979）を動かす</div>
+  </a>
+  <a href="#hiring">
+    <div class="num">04 / 採用</div>
+    <div class="ttl">若年者の採用とミスマッチ</div>
+    <div class="desc">卒業時の景気と大卒求人倍率／構造的ミスマッチ</div>
+  </a>
+  <a href="#firm">
+    <div class="num">05 / 企業の視点</div>
+    <div class="ttl">企業はどのような若者を雇うのか</div>
+    <div class="desc">採用活動の流れ／能力・相性・定着の数値例</div>
+  </a>
+  <a href="#elderly">
+    <div class="num">06 / 高齢者</div>
+    <div class="ttl">高齢者の雇用 ― 全体像と就業状況</div>
+    <div class="desc">需要・供給・技術・制度の4つの矢印／就業率の推移</div>
+  </a>
+  <a href="#supply">
+    <div class="num">07 / 供給側</div>
+    <div class="ttl">高齢になって働く意味</div>
+    <div class="desc">働く目的・暮らし向き・貯蓄・年金の繰下げ・健康寿命</div>
+  </a>
+  <a href="#demand">
+    <div class="num">08 / 需要側・制度</div>
+    <div class="ttl">人手不足・技術進歩・制度の変化</div>
+    <div class="desc">スポットワーク／高年齢者雇用安定法／(株)高齢社</div>
+  </a>
+  <a href="#task">
+    <div class="num">09 / 検討課題</div>
+    <div class="ttl">検討課題 ― 仕組みを設計する</div>
+    <div class="desc">高齢者雇用の仕組み作り／代替か補完かを調べる</div>
+  </a>
+  <a href="#summary">
+    <div class="num">10 / SUMMARY</div>
+    <div class="ttl">まとめと次回までの課題</div>
+    <div class="desc">本日のポイント／M字カーブの事前学習</div>
+  </a>
+</nav>
+
+<!-- INTRO -->
+<section id="intro">
+  <h2 class="section-title"><span class="step-badge intro">INTRO</span>前回の復習と本日のゴール</h2>
+
+  <p>後期第1回では<strong>同一労働同一賃金</strong>を扱った。「同じ仕事なら同じ賃金」という言葉には少なくとも3つの解釈があり、日本の法律が採用したのは最も緩やかな解釈であった。今回は「多様な働き方」の2回目として、労働市場の<strong>入口にいる若年者</strong>と、<strong>出口に近づいた高齢者</strong>を取り上げる。</p>
+
+  <h3>前回の穴埋め ― 言葉を思い出そう</h3>
+  <p style="margin-bottom:6px;"><button type="button" class="toggle-btn" id="fillToggle">答えを隠す</button></p>
+  <div class="card" id="fillCard">
+    <ul>
+      <li>同一労働同一賃金の法制度は、2020年4月から<span class="fill">大企業</span>が、また2021年4月から<span class="fill">中小企業</span>が対象となった。</li>
+      <li>この法制度は、<span class="fill">非正規雇用労働者</span>の待遇改善に向けた取り組みの一環として議論が始まった。</li>
+      <li>欧州では当然とされている同一労働同一賃金が、日本では導入が難しい理由として、<span class="fill">企業別</span>の労働条件決定や<span class="fill">無限定正社員</span>の存在がある。</li>
+      <li>この法制度は、処遇の<span class="fill">均等・均衡</span>についてだけでなく、企業による<span class="fill">説明義務</span>についても定められている。</li>
+      <li><span class="fill">2026</span>年10月からガイドライン等の見直しも行われた。これは2018年と2020年の<span class="fill">最高裁</span>判例を反映したものである。</li>
+    </ul>
+  </div>
+
+  <div class="callout intro">
+    <p>今回のカギは<strong>「ミスマッチには、避けられるものと避けられないものがある」</strong>ということ。働いてみないとわからない相性は、事前にどれだけ調べても残る。だから<strong>離職＝悪</strong>とは限らない。一方で高齢者については、<strong>「なぜ働くのか（供給）」「なぜ雇うのか（需要）」、そしてそれを後押しする技術と制度</strong>という4つの矢印で整理する ― これが本日の中心テーマである。</p>
+  </div>
+
+  <h3>本日のゴール</h3>
+  <ol class="goal-list">
+    <li><span class="gnum">G1</span>若年者の国際的な定義（15〜24歳）と、若年失業が深刻な問題とされる理由（<strong>傷跡効果</strong>・犯罪率）を説明できる</li>
+    <li><span class="gnum">G2</span>「大卒の3年以内離職率は約3割」という事実と、<strong>避けられるミスマッチ／避けられないミスマッチ</strong>の区別を説明できる</li>
+    <li><span class="gnum">G3</span><strong>経験財としてのマッチング</strong>（Jovanovic 1979）の数値例を使い、転職した方が得になる条件 $c &lt; 2.4$ を導ける</li>
+    <li><span class="gnum">G4</span>企業が「能力が高い順」ではなく、<strong>能力・相性・定着</strong>を総合して採用する理由を、数値例で説明できる</li>
+    <li><span class="gnum">G5</span>高齢者の雇用増加を、<strong>供給側・需要側・技術進歩・制度の変化</strong>の4方向から整理できる</li>
+    <li><span class="gnum">G6</span>高齢者雇用を支える制度（<strong>高年齢者雇用安定法</strong>・年金支給開始年齢・在職老齢年金）の概要を説明できる</li>
+  </ol>
+</section>
+
+<!-- YOUTH -->
+<section id="youth">
+  <h2 class="section-title"><span class="step-badge s-teal">若年者</span>若年者とは ― 失業と傷跡効果</h2>
+
+  <h3>誰を「若年者」と呼ぶのか</h3>
+  <p>ILO や OECD の国際標準の定義では、<strong>15歳から24歳</strong>が若年者（youth）である。日本の統計では「15〜34歳」を若年層とまとめることもあるので、データを見るときはどの定義かを確認しておこう。</p>
+
+  <div class="split">
+    <div class="card">
+      <h4>日本国内で比べると</h4>
+      <p style="font-size:14px;">総務省「労働力調査」の年齢階級別完全失業率を見ると、<strong>15〜24歳の失業率は、どの時期でも他の年齢層より高い</strong>。2000年代初めやリーマンショック後（2010年前後）の不況期には、とくに大きく跳ね上がった。</p>
+    </div>
+    <div class="card">
+      <h4>世界と比べると</h4>
+      <p style="font-size:14px;">一方で G7・OECD 諸国と比べると、<strong>日本の若年失業率は絶対値としては低い</strong>。フランスやイタリアでは若者の失業率が2割前後に達することもある。</p>
+    </div>
+  </div>
+  <p class="src">出典：総務省「労働力調査」（JILPT 早わかりグラフでみる長期労働統計 <a href="https://www.jil.go.jp/kokunai/statistics/timeseries/html/g0303_02.html" target="_blank" rel="noopener">g0303_02</a>）、三菱UFJリサーチ&amp;コンサルティング <a href="https://www.murc.jp/library/column/qmt_240319_02/" target="_blank" rel="noopener">コラム</a></p>
+
+  <h3>なぜ若者の失業は深刻な問題なのか</h3>
+  <p>若者の失業は、多くの国で深刻な社会問題を引き起こすことが知られている。</p>
+  <div class="card">
+    <ul>
+      <li><strong>長期にわたって賃金が低い（傷跡効果 scarring effect）</strong>：キャリアの最初でつまずくと、その影響は一時的な失業期間だけで終わらず、その後何年にもわたって賃金を押し下げる（Mroz and Savage 2006; Liu, Salvanes, and Sørensen 2016）。</li>
+      <li><strong>高い失業率は犯罪率の上昇をもたらす</strong>（Fougère, Kramarz, and Pouget 2009）。</li>
+    </ul>
+  </div>
+  <div class="callout">
+    <p>傷跡効果が生まれる理由は、前期に学んだ<strong>人的資本</strong>の考え方で説明できる。若いうちは仕事を通じて技能を身につける（OJT）時期であり、失業している間はその蓄積が止まる。さらに企業が「卒業直後に就職できなかった」ことを<strong>シグナル</strong>として受け取れば、再就職の条件も不利になる。</p>
+  </div>
+</section>
+
+<!-- TURNOVER -->
+<section id="turnover">
+  <h2 class="section-title"><span class="step-badge s-amber">離職</span>3年で3割が辞める ― 離職は悪いことか</h2>
+
+  <p>日本では、若年者の失業だけでなく<strong>高い離職率</strong>も問題視されている。大学を卒業して就職しても、<strong>3年以内に約3割が辞めてしまう</strong>。しかもこの割合は、1990年代半ば以降、景気の良し悪しにかかわらずほぼ3割前後で推移している。</p>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="大学卒の就職後3年以内離職率の推移（平成28年3月卒から令和6年3月卒）。1年目・2年目・3年目の積み上げ棒グラフ">
+      <g font-family="JetBrains Mono, monospace" font-size="11" fill="#6b7280">
+        <line x1="60" y1="270" x2="660" y2="270" stroke="#9ca3af" stroke-width="1.2"/>
+        <line x1="60" y1="210" x2="660" y2="210" stroke="#eceae3"/>
+        <line x1="60" y1="150" x2="660" y2="150" stroke="#eceae3"/>
+        <line x1="60" y1="90"  x2="660" y2="90"  stroke="#eceae3"/>
+        <line x1="60" y1="30"  x2="660" y2="30"  stroke="#eceae3"/>
+        <text x="52" y="274" text-anchor="end">0</text>
+        <text x="52" y="214" text-anchor="end">10</text>
+        <text x="52" y="154" text-anchor="end">20</text>
+        <text x="52" y="94"  text-anchor="end">30</text>
+        <text x="52" y="34"  text-anchor="end">40</text>
+        <text x="14" y="20" font-size="11">(%)</text>
+      </g>
+      <g id="sepBars"></g>
+      <text x="360" y="318" font-size="11.5" fill="#6b7280" text-anchor="middle">卒業年（3月卒）</text>
+    </svg>
+    <div class="legend" style="justify-content:center;">
+      <span class="item"><span class="box" style="background:#0e7490"></span>1年目の離職</span>
+      <span class="item"><span class="box" style="background:#1e3a8a"></span>2年目の離職</span>
+      <span class="item"><span class="box" style="background:#b45309"></span>3年目の離職</span>
+    </div>
+    <div class="caption">大学卒の就職後3年以内離職率（棒の上の数値は合計）。令和5年卒は2年目まで、令和6年卒は1年目までしか経過していない点に注意</div>
+  </div>
+  <p class="src">出典：厚生労働省「学歴別就職後3年以内離職率の推移」（スライドの数値から平成28〜令和6年3月卒を抜粋して作図）</p>
+
+  <div class="discuss">
+    <div class="discuss-head"><span class="discuss-tag">話し合ってみよう</span></div>
+    <div class="discuss-q">なぜ大卒で就職した若者が、3年以内に離職してしまうのだろうか。自分や周りの人を思い浮かべて、理由を3つ挙げてみよう。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>よく挙がる理由</summary>
+        <div class="body">
+          <ul>
+            <li>働き出してみたら、その仕事が向いていなかった</li>
+            <li>上司や同僚との相性が良くなかった</li>
+            <li>希望した職種や地域に配属されなかった</li>
+            <li>働いてみたい企業や職種での求人を見つけた</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <h3>データで見る ― 入職前の情報と、辞めた理由</h3>
+  <p>労働政策研究・研修機構（JILPT）の調査では、「入職前の情報と入職後3か月間の労働条件が<strong>異なっていた</strong>」と答えた割合を、離職者と勤続者で比べている。どの学歴でも、<strong>離職者は勤続者よりも「労働時間の長さ」が違っていたと答える割合が高い</strong>。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th rowspan="2">大学・大学院卒<br>新卒就職者</th><th colspan="2">男性</th><th colspan="2">女性</th></tr>
+        <tr><th>離職者</th><th>勤続者</th><th>離職者</th><th>勤続者</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="lead">給与の金額</td><td class="num-cell">8.2</td><td class="num-cell">5.1</td><td class="num-cell">8.3</td><td class="num-cell">6.2</td></tr>
+        <tr><td class="lead">労働時間の長さ</td><td class="num-cell highlight">27.4</td><td class="num-cell">11.3</td><td class="num-cell highlight">30.1</td><td class="num-cell">13.7</td></tr>
+        <tr><td class="lead">仕事内容</td><td class="num-cell highlight">14.2</td><td class="num-cell">6.0</td><td class="num-cell">13.1</td><td class="num-cell">9.2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">単位：％（複数回答）。黄色は離職者と勤続者の差が5ポイント以上のもの。出典：JILPT（2019）「調査シリーズNo.191 若年者の離職状況と離職後のキャリア形成Ⅱ」図表1-7②より抜粋</p>
+
+  <p>また、「初めての正社員勤務先」を辞めた理由を勤続期間別に見ると、<strong>早く辞めた人ほど「働いてみて初めてわかる」種類の理由</strong>を挙げていることがわかる。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>勤続1年以内で離職した人の主な理由</th><th>男性</th><th>女性</th></tr></thead>
+      <tbody>
+        <tr><td class="lead">労働時間・休日・休暇の条件がよくなかった</td><td class="num-cell">31.2</td><td class="num-cell highlight">38.1</td></tr>
+        <tr><td class="lead">肉体的・精神的に健康を損ねた</td><td class="num-cell">29.7</td><td class="num-cell highlight">36.1</td></tr>
+        <tr><td class="lead">人間関係がよくなかった</td><td class="num-cell">26.9</td><td class="num-cell highlight">39.4</td></tr>
+        <tr><td class="lead">仕事が上手くできず自信を失った</td><td class="num-cell highlight">25.8</td><td class="num-cell highlight">31.5</td></tr>
+        <tr><td class="lead">自分がやりたい仕事とは異なる内容だった</td><td class="num-cell">26.9</td><td class="num-cell">27.2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">単位：％（複数回答、勤続1年以内の離職者：男性 N=279、女性 N=302）。出典：同上 図表5-2①②より抜粋</p>
+
+  <div class="note">
+    <span class="tag">対比</span>
+    <p>勤続が長くなってから辞めた人では、理由の中身が変わる。男性で勤続5年超の人は「<strong>キャリアアップするため</strong>」（36.7％）、「賃金の条件がよくなかった」（32.4％）、「会社に将来性がない」（31.4％）が多く、女性で勤続5年超の人は「<strong>結婚・出産のため</strong>」（58.9％）が突出している。早期離職は「合わなかった」、遅い離職は「次へ進む・ライフイベント」という違いが見える。</p>
+  </div>
+
+  <h3>離職して再就職するのは、必ずしも悪いことではない</h3>
+  <p>ここで視点を変えよう。最初から完全なマッチングを実現できないのであれば、<strong>事後的に組み替えをしたほうが、本人にとっても社会にとっても良い</strong>可能性がある。問題は「辞めること」そのものではなく、<strong>事前に防げたはずのミスマッチ</strong>で辞めることである。</p>
+
+  <div class="split">
+    <div class="card" style="border-top:4px solid var(--accent-2);">
+      <h4>避けられないミスマッチ</h4>
+      <ul>
+        <li>人間同士の相性</li>
+        <li>仕事への適性</li>
+      </ul>
+      <p style="font-size:13.5px;">働いてみないとわからない。事前の努力には限界がある。</p>
+    </div>
+    <div class="card" style="border-top:4px solid var(--accent-3);">
+      <h4>避けられるミスマッチ</h4>
+      <ul>
+        <li>職種・配属地域・転勤の有無など、<strong>労働条件は事前に調べておく</strong></li>
+        <li><strong>インターンシップ</strong>等を通じて適性を確認する</li>
+        <li>気になる会社があれば、<strong>実際に職場を見に行く</strong>（どんな服装で働いているか、雰囲気はどうか）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p>先ほどの JILPT のデータで「労働時間の長さ」が入職前の情報と違っていたという回答が多かったことを思い出そう。労働時間は、本来<strong>事前に調べられる</strong>情報である。ここに、避けられたはずのミスマッチが含まれている可能性がある。</p>
+  </div>
+</section>
+
+<!-- MATCHING -->
+<section id="matching">
+  <h2 class="section-title"><span class="step-badge s-teal">マッチング</span>転職した方が良いケース</h2>
+
+  <p>「働いてみないとわからない」という性質を、経済学では<strong>経験財（experience good）</strong>と呼ぶ。レストランの味が食べてみるまでわからないのと同じように、仕事との相性も働いてみるまでわからない。Jovanovic（1979）は、労働者と企業の<strong>マッチングを経験財</strong>としてとらえ、転職を「より良い組み合わせを探す行動」として説明した。ここではその考え方を、2期間の数値例で確かめる。</p>
+
+  <div class="card">
+    <h4>設定</h4>
+    <ul>
+      <li>入社時点では、相性が良いか悪いかわからない</li>
+      <li>相性が良い確率は <strong>60％</strong>。良ければ生産性（＝利得）は <strong>10</strong>、悪ければ <strong>6</strong></li>
+      <li>1期目に働いてみると相性が判明する。<strong>転職コスト $c$</strong> を払うと、他社に転職できる（転職先の相性もまた60％で良い）</li>
+    </ul>
+  </div>
+
+  <p><strong>相性が悪かった人</strong>が転職した方が良いのは、どんなときだろうか。留まれば2期目の利得は確実に6。転職すれば、2期目の期待利得は</p>
+  <div class="math-block">
+    $$0.6 \times 10 + 0.4 \times 6 - c = 8.4 - c$$
+  </div>
+  <p>したがって、転職したほうが得になる条件は</p>
+  <div class="math-block">
+    $$8.4 - c > 6 \iff c < 2.4$$
+  </div>
+  <p>である。一般に、相性が良い確率を $p$、良いときと悪いときの生産性の差を $10-6=4$ とすれば、条件は $c &lt; 4p$ と書ける。</p>
+
+  <div class="graph-wrap">
+    <div class="graph-title">転職の判断 ― 相性が良い確率 $p$ と転職コスト $c$</div>
+    <canvas id="jovCanvas" aria-label="横軸に相性が良い確率p、縦軸に転職コストcをとり、転職したほうが得な領域を示す図"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label for="jovP">相性が良い確率 $p$：<span class="readout" id="jovPOut">0.60</span></label>
+        <input type="range" id="jovP" min="0" max="1" step="0.01" value="0.6">
+      </div>
+      <div class="control">
+        <label for="jovC">転職コスト $c$：<span class="readout" id="jovCOut">1.5</span></label>
+        <input type="range" id="jovC" min="0" max="6" step="0.1" value="1.5">
+      </div>
+    </div>
+    <div class="legend">
+      <span class="item"><span class="box" style="background:#ecfeff;border-color:#0e7490"></span>転職したほうが得（$c &lt; 4p$）</span>
+      <span class="item"><span class="sw" style="background:#0e7490"></span>境界線 $c = 4p$</span>
+      <span class="item"><span class="dot" style="background:#dc2626"></span>現在の $(p, c)$（ドラッグでも動かせる）</span>
+    </div>
+    <div class="verdict" id="jovVerdict"></div>
+  </div>
+
+  <div class="callout step2">
+    <p>この数値例から、<strong>社会全体のマッチングを良くするための2つの政策的な含意</strong>が出てくる。</p>
+    <ul>
+      <li><strong>転職コスト $c$ を下げる</strong>と、相性の悪い組み合わせが解消されやすくなり、より効率的になる（転職市場の整備、職業紹介、退職金制度のポータビリティなど）</li>
+      <li><strong>事前の情報収集</strong>でマッチ確率 $p$（ここでは60％）を引き上げられる（企業研究、インターンシップ、職場見学）</li>
+    </ul>
+    <p>スライダーで $p$ を上げると、転職が得になる $c$ の上限 $4p$ も上がることに注意しよう。転職先で良い相性に出会える見込みが高いほど、多少のコストを払ってでも動く価値がある。</p>
+  </div>
+</section>
+
+<!-- HIRING -->
+<section id="hiring">
+  <h2 class="section-title"><span class="step-badge s-amber">採用</span>若年者の採用とミスマッチ</h2>
+
+  <h3>就職のしやすさは、卒業時点の景気に左右される</h3>
+  <p>景気が良ければ新卒求人は多く、悪ければ少ない。リクルートワークス研究所の大卒求人倍率（民間企業就職希望者1人あたりの求人数）を見ると、その振れ幅の大きさがよくわかる。<strong>2027年3月卒の大卒求人倍率は1.62倍</strong>で、建設業・金融業の求人数が増加傾向にある。</p>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="大卒求人倍率の推移（1987年3月卒から2027年3月卒）の折れ線グラフ">
+      <g font-family="JetBrains Mono, monospace" font-size="11" fill="#6b7280">
+        <line x1="50" y1="250" x2="660" y2="250" stroke="#9ca3af" stroke-width="1.2"/>
+        <line x1="50" y1="190" x2="660" y2="190" stroke="#eceae3"/>
+        <line x1="50" y1="130" x2="660" y2="130" stroke="#eceae3"/>
+        <line x1="50" y1="70"  x2="660" y2="70"  stroke="#eceae3"/>
+        <line x1="50" y1="220" x2="660" y2="220" stroke="#6b7280" stroke-dasharray="4 4" stroke-width="1"/>
+        <text x="42" y="254" text-anchor="end">0.5</text>
+        <text x="42" y="194" text-anchor="end">1.5</text>
+        <text x="42" y="134" text-anchor="end">2.5</text>
+        <text x="42" y="74"  text-anchor="end">3.5</text>
+        <text x="42" y="224" text-anchor="end">1.0</text>
+        <text x="14" y="52" font-size="11">(倍)</text>
+      </g>
+      <g id="jobLine"></g>
+      <text x="355" y="292" font-size="11.5" fill="#6b7280" text-anchor="middle">卒業年（3月卒）</text>
+    </svg>
+    <div class="caption">大卒求人倍率の推移。破線は1.0倍（求人数＝就職希望者数）。点にカーソルを合わせると値が表示される</div>
+  </div>
+  <p class="src">出典：リクルートワークス研究所「第43回 ワークス大卒求人倍率調査（2027年卒）」（スライドの数値から作図）</p>
+
+  <div class="kv-grid">
+    <div class="kv"><div class="big">2.86<span style="font-size:13px;"> 倍</span></div><div class="lbl">ピーク：1991年3月卒（バブル期）</div></div>
+    <div class="kv"><div class="big amber">0.99<span style="font-size:13px;"> 倍</span></div><div class="lbl">底：2000年3月卒（就職氷河期）</div></div>
+  </div>
+
+  <div class="note">
+    <span class="tag">つながり</span>
+    <p>卒業時の景気が悪いと、希望の企業に入れず<strong>ミスマッチの大きい就職</strong>をしやすい。その後の離職や、先ほどの<strong>傷跡効果</strong>を通じて、卒業年の景気がその世代の生涯賃金にまで影響しうる。「就職氷河期世代」が今も政策課題になっているのはこのためである。</p>
+  </div>
+
+  <h3>景気だけではない ― 構造的なミスマッチ</h3>
+  <div class="card">
+    <ul>
+      <li><strong>社会で求められる技能や技術の変化</strong>：企業が理系学生を多く求めているのに、大学生のほとんどが文系ならばマッチしない。</li>
+      <li><strong>学生の大企業志望</strong>と、<strong>企業の有力大学出身者を選ぶ行動</strong>：求人倍率が1倍を超えていても、学生が大企業に、企業が特定の大学に集中すれば、双方に「相手が見つからない」状態が残る。</li>
+      <li>そのほかにも、<strong>産業・地域・職種</strong>などについてもミスマッチがある。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FIRM -->
+<section id="firm">
+  <h2 class="section-title"><span class="step-badge s-teal">企業の視点</span>企業はどのような若者を雇うのか</h2>
+
+  <h3>若年者を採用する企業</h3>
+  <p>どのような企業が、なぜ若年者を雇用するのだろうか。スライドで挙げた特徴を、前期に学んだ概念と結びつけて整理しておこう。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>企業の特徴</th><th>若年者を雇う理由</th></tr></thead>
+      <tbody>
+        <tr><td class="lead">肉体的負荷が大きい</td><td class="left">体力のある若い労働者の生産性が高い</td></tr>
+        <tr><td class="lead">将来の企業環境の見通しが明るい</td><td class="left">長く働いてもらう前提で採用・育成できる</td></tr>
+        <tr><td class="lead">企業特殊的スキルが重要</td><td class="left">長い勤続期間で<strong>訓練費用を回収</strong>できる（人的資本投資）</td></tr>
+        <tr><td class="lead">新技術を活用する度合いが高い</td><td class="left">新しい知識・技術を身につけた若者が有利</td></tr>
+        <tr><td class="lead">訓練コストが安い</td><td class="left">白紙の状態から自社のやり方を教えやすい</td></tr>
+        <tr><td class="lead">採用予定人数が多い</td><td class="left">新卒一括採用で効率的にまとめて採れる</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>はじめて新卒採用をする企業 ― 情報の非対称性</h3>
+  <p>皆さんは、就職活動をするのは初めてのはずである。一方で（とくに大手の）企業側は、これまでに何十年にもわたる採用の経験がある。<strong>情報量や経験の面で非対称的な状況</strong>にある。</p>
+  <p>ただし、人手不足の時代には会社側も採用に真剣に取り組んでいる。皆さんが就活サイトなどを参考にしているように、企業側も人材ビジネスのサポートを受けながら採用活動をしている。はじめて新卒採用をする会社向けのサイトを見ると、<strong>採用する側の不安</strong>がよくわかる。</p>
+  <div class="callout">
+    <p>そこから見えてくるのは、<strong>皆さんに求められるのは、採用担当者と企業を安心させること</strong>だということ。企業が何を不安に思っているのかを知れば、何を伝えればよいかもわかる。</p>
+  </div>
+  <p class="src">参考：<a href="https://www.manpowergroup.jp/client/manpowerclip/employ/navigating-newgrad-recruitment.html" target="_blank" rel="noopener">マンパワーグループ「新卒採用」</a>、<a href="https://www.wantedly.com/hiringeek/recruit/newgrads_recruiting_firsttime/" target="_blank" rel="noopener">Wantedly「はじめての新卒採用」</a></p>
+
+  <h3>採用活動の流れ</h3>
+  <div class="table-wrap">
+    <table style="font-size:13px;">
+      <thead><tr><th>フェーズ</th><th>企業</th><th>求職者</th><th>ポイント</th></tr></thead>
+      <tbody>
+        <tr><td class="lead">計画</td><td class="left">自社の人材要件を定義し、その要件にあった求職者を採用するための計画を立案する</td><td class="left">どの企業の採用を受けるとよいか作戦を練ったり、キャリアについて考える</td><td class="left">人材要件に合った求職者を採用するために、採用の戦略とプロセスを設計する</td></tr>
+        <tr><td class="lead">募集</td><td class="left">求人情報を採用サイト等で求職者に知らせ、エントリーを働きかける</td><td class="left">いくつもの求人情報の中から、選考を受けたい企業を見定めてエントリーする</td><td class="left">どうすれば求職者に自社の選考を受けてもらえるか、工夫をこらす</td></tr>
+        <tr><td class="lead">選抜</td><td class="left">応募者が望んでいることや、持っているスキル・知識・態度を見極め、内定を出す</td><td class="left">面接などを通じて「自分がうまくやっていける会社か」見極める</td><td class="left">企業が応募者を選ぶと同時に、応募者に自社を選んでもらえるようにする</td></tr>
+        <tr><td class="lead">フォロー</td><td class="left">内定者に自社への入社を確定してもらうための働きかけを行う</td><td class="left">「本当にこの会社で自分は働きたいのか」を考え抜き、入社を決定する</td><td class="left">内定者の決断を支援する</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">出所：釘崎清秀・伊達洋駆『最高の人材が入社する採用の絶対ルール』（スライドの表を要約）</p>
+  <p>表の「選抜」の行に注目しよう。<strong>企業が選ぶと同時に、企業も選ばれている</strong>。採用は一方的な選別ではなく、お互いが相手を見極める<strong>双方向のマッチング</strong>である。</p>
+
+  <h3>企業は「能力の高い順」に雇うのか？</h3>
+  <p>企業は履歴書を送ってきた求職者の中で、もっとも能力が高いと想定される人を採用するのだろうか。実際には<strong>「オーバースペック」で不採用となるケース</strong>もある。なぜ企業は、能力が高い人を雇わないことがあるのか。</p>
+  <ul>
+    <li>会社の仕事や既存社員とのミスマッチで<strong>活躍できない可能性</strong></li>
+    <li><strong>内定辞退</strong>または<strong>短期間で離職する可能性</strong></li>
+  </ul>
+  <p>企業は<strong>能力が高い・相性が良い・長く働く</strong>という3つの要素を総合的に評価しているはずである。予想される離職確率が低ければ、良い人を雇え、人的資本に投資でき、長期的なプロジェクトを任せられる。予想される離職確率が高い場合は、<strong>定着してくれそうな人を雇う</strong>、人的資本投資をしない、大事な仕事は身内にしか任せない、という行動になる。</p>
+
+  <div class="cand">
+    <div class="person a">
+      <div class="pname">候補者A</div>
+      <ul>
+        <li>生産性 <strong>12</strong></li>
+        <li>年間の離職確率 <strong>30％</strong></li>
+      </ul>
+    </div>
+    <div class="person b">
+      <div class="pname">候補者B</div>
+      <ul>
+        <li>生産性 <strong>10</strong></li>
+        <li>年間の離職確率 <strong>5％</strong></li>
+      </ul>
+    </div>
+  </div>
+  <p style="font-size:14px;">初任給はどちらも <strong>8</strong>、採用時にかかる訓練費用は <strong>20</strong>。1年あたりの企業の利益は A が $12-8=4$、B が $10-8=2$ である。</p>
+
+  <p>毎年、年末に一定の確率で離職するとしよう（割引は考えない）。$T$ 年間を見通したときの企業の期待利益は、1年目は必ず働き、2年目は確率 $(1-q)$、3年目は $(1-q)^2$…で在籍しているので</p>
+  <div class="math-block">
+    $$\text{期待利益}(T) = (\text{生産性} - 8)\times\frac{1-(1-q)^T}{q} - 20$$
+  </div>
+  <p>となる（$q$ は年間の離職確率）。十分長い期間では、期待在籍年数は $1/q$ 年になるので、A は $4 \times 3.33 - 20 \approx -6.7$、B は $2 \times 20 - 20 = 20$ となり、<strong>生産性の低い B を採用したほうが得</strong>である。下の図で、見通す年数と訓練費用を変えてみよう。</p>
+
+  <div class="graph-wrap">
+    <div class="graph-title">候補者A・Bを採用したときの期待利益（見通す年数 $T$ ごと）</div>
+    <canvas id="candCanvas" aria-label="横軸に見通す年数、縦軸に期待利益をとり、候補者AとBの期待利益を比べる図"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label for="candT">見通す年数 $T$：<span class="readout" id="candTOut">10 年</span></label>
+        <input type="range" id="candT" min="1" max="30" step="1" value="10">
+      </div>
+      <div class="control">
+        <label for="candK">訓練費用：<span class="readout" id="candKOut">20</span></label>
+        <input type="range" id="candK" min="0" max="40" step="1" value="20">
+      </div>
+    </div>
+    <div class="legend">
+      <span class="item"><span class="sw" style="background:#b45309"></span><span class="dot" style="background:#b45309;border-radius:2px;"></span>候補者A（生産性12・離職30％）</span>
+      <span class="item"><span class="sw" style="background:#0e7490"></span><span class="dot" style="background:#0e7490"></span>候補者B（生産性10・離職5％）</span>
+    </div>
+    <div class="verdict" id="candVerdict"></div>
+  </div>
+
+  <div class="callout step2">
+    <p>図からわかることは3つある。</p>
+    <ul>
+      <li>見通す期間が<strong>短い</strong>（7年程度まで）なら、1年あたりの利益が大きい A のほうが期待利益は高い。</li>
+      <li>期間が<strong>長く</strong>なると B が逆転する。A はどれだけ長く見通しても期待在籍年数が約3.3年しかないため、<strong>訓練費用20を回収しきれない</strong>。</li>
+      <li>訓練費用は A にも B にも同じだけかかるので、<strong>どちらが得かという順位は訓練費用では変わらない</strong>。変わるのは「そもそも採用して元が取れるか」である。訓練費用が約13.3を超えると、A は何年見通しても赤字になる。<strong>企業特殊的な訓練が重要な企業ほど、定着しそうにない人を雇うこと自体が割に合わなくなり、「長く働いてくれそうか」を重視する</strong>ということである。</li>
+    </ul>
+    <p>どんな人が雇われるのかを理解することは、これから就職活動をする学生にとっても有益である。</p>
+  </div>
+  <p class="src">注：期待利益の式と年数による比較は、スライドの数値例（候補者A・B）をもとに本教材で補った計算である。</p>
+</section>
+
+<!-- ELDERLY -->
+<section id="elderly">
+  <h2 class="section-title"><span class="step-badge s-amber">高齢者</span>高齢者の雇用 ― 全体像と就業状況</h2>
+
+  <h3>4つの矢印で整理する</h3>
+  <p>高齢者の雇用は増え続けている。その理由は、労働市場の基本である<strong>需要（企業側）と供給（労働者側）</strong>の両面から考えることができる。さらに、その両方を後押ししているのが<strong>技術の進歩</strong>と<strong>制度の変化</strong>である。</p>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="技術の進歩と制度の変化が、企業側の需要と労働者側の供給を増やし、その結果として高齢者の雇用が増加するという関係図">
+      <defs>
+        <marker id="arE" markerWidth="10" markerHeight="10" refX="7" refY="3.5" orient="auto">
+          <path d="M0,0 L8,3.5 L0,7 z" fill="#4b5563"/>
+        </marker>
+      </defs>
+      <!-- tech -->
+      <rect x="240" y="20" width="200" height="66" rx="12" fill="#eef2ff" stroke="#1e3a8a" stroke-width="1.4"/>
+      <text x="340" y="46" font-size="15" font-weight="700" fill="#1e3a8a" text-anchor="middle">技術の進歩</text>
+      <text x="340" y="70" font-size="12" fill="#4b5563" text-anchor="middle">スポットワーク／支援機器の導入</text>
+      <!-- institutions -->
+      <rect x="220" y="330" width="240" height="66" rx="12" fill="#eef2ff" stroke="#1e3a8a" stroke-width="1.4"/>
+      <text x="340" y="356" font-size="15" font-weight="700" fill="#1e3a8a" text-anchor="middle">制度の変化</text>
+      <text x="340" y="380" font-size="12" fill="#4b5563" text-anchor="middle">雇用確保措置／年金支給年齢の引き上げ</text>
+      <!-- demand -->
+      <rect x="20" y="170" width="170" height="80" rx="12" fill="#ecfeff" stroke="#0e7490" stroke-width="1.6"/>
+      <text x="105" y="200" font-size="15" font-weight="900" fill="#0e7490" text-anchor="middle">需要 ↑</text>
+      <text x="105" y="222" font-size="12.5" fill="#1f2937" text-anchor="middle">（企業側）</text>
+      <text x="105" y="240" font-size="11" fill="#4b5563" text-anchor="middle">人手不足・技能の継承</text>
+      <!-- supply -->
+      <rect x="490" y="170" width="170" height="80" rx="12" fill="#fff7ed" stroke="#b45309" stroke-width="1.6"/>
+      <text x="575" y="200" font-size="15" font-weight="900" fill="#b45309" text-anchor="middle">供給 ↑</text>
+      <text x="575" y="222" font-size="12.5" fill="#1f2937" text-anchor="middle">（労働者側）</text>
+      <text x="575" y="240" font-size="11" fill="#4b5563" text-anchor="middle">生活・生きがい・健康寿命</text>
+      <!-- center -->
+      <rect x="250" y="178" width="180" height="64" rx="12" fill="#ffffff" stroke="#1f2937" stroke-width="1.6"/>
+      <text x="340" y="206" font-size="15" font-weight="900" fill="#1f2937" text-anchor="middle">高齢者の雇用が</text>
+      <text x="340" y="228" font-size="15" font-weight="900" fill="#1f2937" text-anchor="middle">増加</text>
+      <!-- arrows -->
+      <line x1="195" y1="210" x2="243" y2="210" stroke="#4b5563" stroke-width="1.8" marker-end="url(#arE)"/>
+      <line x1="485" y1="210" x2="437" y2="210" stroke="#4b5563" stroke-width="1.8" marker-end="url(#arE)"/>
+      <line x1="250" y1="80" x2="140" y2="164" stroke="#4b5563" stroke-width="1.6" marker-end="url(#arE)"/>
+      <line x1="430" y1="80" x2="540" y2="164" stroke="#4b5563" stroke-width="1.6" marker-end="url(#arE)"/>
+      <line x1="250" y1="336" x2="140" y2="256" stroke="#4b5563" stroke-width="1.6" marker-end="url(#arE)"/>
+      <line x1="430" y1="336" x2="540" y2="256" stroke="#4b5563" stroke-width="1.6" marker-end="url(#arE)"/>
+    </svg>
+    <div class="caption">高齢者の雇用が増える構造（スライドの図を再構成）</div>
+  </div>
+
+  <div class="split">
+    <div class="card" style="border-top:4px solid var(--accent-2);">
+      <h4>需要側：企業は何のために雇うのか</h4>
+      <ul>
+        <li>深刻な人手不足</li>
+        <li>技能の継承</li>
+      </ul>
+      <p style="font-size:13.5px;">→ <a class="inline-link" href="#demand">08 需要側・制度</a></p>
+    </div>
+    <div class="card" style="border-top:4px solid var(--accent-3);">
+      <h4>供給側：高齢者は何のために働くのか</h4>
+      <ul>
+        <li>生活のため</li>
+        <li>生きがいや社会とのつながり</li>
+        <li>なぜ可能に？ → 健康寿命の延伸</li>
+      </ul>
+      <p style="font-size:13.5px;">→ <a class="inline-link" href="#supply">07 供給側</a></p>
+    </div>
+  </div>
+
+  <h3>高齢者の就業状況</h3>
+  <p>65歳以上の就業率は、どの年齢層でも右肩上がりである。<strong>65〜69歳では2025年に54.5％と、半数以上が働いている</strong>。70〜74歳でも3人に1人以上（36.2％）が就業している。</p>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="65〜69歳、70〜74歳、75歳以上の就業率の推移（2016年から2025年）">
+      <g font-family="JetBrains Mono, monospace" font-size="11" fill="#6b7280">
+        <line x1="50" y1="270" x2="560" y2="270" stroke="#9ca3af" stroke-width="1.2"/>
+        <line x1="50" y1="210" x2="560" y2="210" stroke="#eceae3"/>
+        <line x1="50" y1="150" x2="560" y2="150" stroke="#eceae3"/>
+        <line x1="50" y1="90"  x2="560" y2="90"  stroke="#eceae3"/>
+        <line x1="50" y1="30"  x2="560" y2="30"  stroke="#eceae3"/>
+        <text x="42" y="274" text-anchor="end">0</text>
+        <text x="42" y="214" text-anchor="end">15</text>
+        <text x="42" y="154" text-anchor="end">30</text>
+        <text x="42" y="94"  text-anchor="end">45</text>
+        <text x="42" y="34"  text-anchor="end">60</text>
+        <text x="14" y="18" font-size="11">(%)</text>
+      </g>
+      <g id="empLines"></g>
+    </svg>
+    <div class="legend" style="justify-content:center;">
+      <span class="item"><span class="sw" style="background:#1e3a8a"></span>65〜69歳（●）</span>
+      <span class="item"><span class="sw" style="background:#0e7490"></span>70〜74歳（▲）</span>
+      <span class="item"><span class="sw" style="background:#b45309"></span>75歳以上（■）</span>
+    </div>
+    <div class="caption">年齢階級別の就業率（年平均）。点にカーソルを合わせると値が表示される</div>
+  </div>
+  <p class="src">資料：総務省「労働力調査」。出典：内閣府「令和8年版高齢社会白書」<a href="https://www8.cao.go.jp/kourei/whitepaper/w-2026/zenbun/pdf/1s2s_01.pdf" target="_blank" rel="noopener">1s2s_01.pdf</a></p>
+
+  <p>男女別に見ると、<strong>男性は65〜69歳でも6割以上が就業を継続</strong>している。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>就業者の割合</th><th>60〜64歳</th><th>65〜69歳</th><th>70〜74歳</th><th>75歳以上</th></tr></thead>
+      <tbody>
+        <tr><td class="lead">男性</td><td class="num-cell">84.1</td><td class="num-cell highlight">63.4</td><td class="num-cell">44.5</td><td class="num-cell">18.2</td></tr>
+        <tr><td class="lead">女性</td><td class="num-cell">65.8</td><td class="num-cell">46.1</td><td class="num-cell">28.8</td><td class="num-cell">8.8</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">単位：％。出典：内閣府「令和8年版高齢社会白書」</p>
+
+  <p>さらに、働く意欲も高い。内閣府の調査で「何歳ごろまで収入を伴う仕事をしたいか」を尋ねると、<strong>現在収入のある仕事をしている60歳以上の3人に1人（33.5％）が「働けるうちはいつまでも」</strong>と答えている。70歳くらいまで以上を合計すると83.7％にのぼる。</p>
+  <p class="src">出典：内閣府「令和7年版高齢社会白書」図1-2-1-8</p>
+</section>
+
+<!-- SUPPLY -->
+<section id="supply">
+  <h2 class="section-title"><span class="step-badge s-amber">供給側</span>高齢になって働く意味</h2>
+
+  <h3>働く目的は何か</h3>
+  <p>内閣府「国民生活に関する世論調査」で働く目的を尋ねると、全体では「お金を得るために働く」が6割を超える。しかし<strong>年齢が上がるにつれて、お金以外の目的の割合が増えていく</strong>。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>働く目的</th><th>全体</th><th>18〜29歳</th><th>60〜69歳</th><th>70歳以上</th></tr></thead>
+      <tbody>
+        <tr><td class="lead">お金を得るために働く</td><td class="num-cell">63.5</td><td class="num-cell highlight">81.3</td><td class="num-cell">63.6</td><td class="num-cell">41.1</td></tr>
+        <tr><td class="lead">社会の一員として、務めを果たすために働く</td><td class="num-cell">10.7</td><td class="num-cell">2.4</td><td class="num-cell">12.6</td><td class="num-cell">14.5</td></tr>
+        <tr><td class="lead">自分の才能や能力を発揮するために働く</td><td class="num-cell">7.1</td><td class="num-cell">7.3</td><td class="num-cell">7.9</td><td class="num-cell">8.0</td></tr>
+        <tr><td class="lead">生きがいをみつけるために働く</td><td class="num-cell">13.1</td><td class="num-cell">7.6</td><td class="num-cell">13.8</td><td class="num-cell highlight">23.4</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">単位：％。出典：内閣府「国民生活に関する世論調査」（令和7年8月調査）<a href="https://survey.gov-online.go.jp/living/202509/r07/r07-life/#sub24" target="_blank" rel="noopener">図24</a></p>
+
+  <h3>60歳以上の経済状況 ― 平均では見えない格差</h3>
+  <div class="kv-grid">
+    <div class="kv"><div class="big">65.9<span style="font-size:13px;"> ％</span></div><div class="lbl">60歳以上で「心配なく暮らしている」と答えた人（ゆとりあり14.8％＋それほど心配なく51.1％）</div></div>
+    <div class="kv"><div class="big amber">30.8<span style="font-size:13px;"> ％</span></div><div class="lbl">「多少心配」21.8％＋「非常に心配」9.0％</div></div>
+    <div class="kv"><div class="big">56.6<span style="font-size:13px;"> ％</span></div><div class="lbl">公的年金・恩給を受給している高齢者世帯のうち、<strong>年金等以外にも収入がある</strong>世帯（年金等が総所得の100％の世帯は43.4％）</div></div>
+    <div class="kv"><div class="big">1,658<span style="font-size:13px;"> 万円</span></div><div class="lbl">世帯主が65歳以上の世帯の貯蓄現在高の<strong>中央値</strong>（平均値は2,509万円）</div></div>
+  </div>
+  <p class="src">出典：内閣府「令和7年版高齢社会白書」図1-2-1-10、「令和8年版高齢社会白書」</p>
+
+  <div class="note">
+    <span class="tag">平均と中央値</span>
+    <p>65歳以上の世帯の貯蓄は、<strong>平均値2,509万円に対して中央値は1,658万円</strong>と大きく離れている。4,000万円以上の世帯が20.0％ある一方で、100万円未満の世帯も8.1％ある。ごく一部の大きな値が平均を引き上げているため、<strong>「平均的な高齢者」は実際にはあまり多くない</strong>。後期に扱う記述統計の回でも、この点は重要になる。</p>
+  </div>
+
+  <h3>年金の支給開始年齢と、繰上げ・繰下げ</h3>
+  <p>老齢年金は原則65歳から受け取るが、60歳から75歳の間で受給開始を選べる。<strong>早く受け取る（繰上げ）と1か月あたり0.4％減額</strong>され、<strong>遅く受け取る（繰下げ）と1か月あたり0.7％増額</strong>される。減額・増額は一生続くので、「何歳まで生きるか」によって累計の受給額の大小が入れ替わる。</p>
+
+  <div class="graph-wrap">
+    <div class="graph-title">累計受給額の比較 ― 65歳受給開始と、選んだ受給開始年齢</div>
+    <canvas id="penCanvas" aria-label="横軸に年齢、縦軸に累計受給額をとり、65歳から受給した場合と選んだ年齢から受給した場合を比べる図"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label for="penS">受給開始年齢：<span class="readout" id="penSOut">70 歳</span></label>
+        <input type="range" id="penS" min="60" max="75" step="1" value="70">
+      </div>
+    </div>
+    <div class="legend">
+      <span class="item"><span class="sw" style="background:#0e7490"></span>65歳から受給（基準）</span>
+      <span class="item"><span class="sw" style="background:#b45309"></span>選んだ年齢から受給</span>
+      <span class="item"><span class="dot" style="background:#dc2626"></span>累計額が逆転する年齢</span>
+    </div>
+    <div class="verdict" id="penVerdict"></div>
+  </div>
+  <p class="src">注：縦軸は「65歳から受給した場合の年額」を1とした累計額。物価・賃金スライドや税・保険料は考慮していない。スライドの図（出典：Coop共済 <a href="https://coopkyosai.coop/about/lpa/column/fp_230615_01.html" target="_blank" rel="noopener">コラム</a>）では、60歳と65歳は80歳、65歳と70歳は81歳、70歳と75歳は91歳で逆転する。</p>
+
+  <div class="callout">
+    <p>この図を労働供給の話につなげよう。<strong>働いて収入があれば、年金の受給を遅らせて年額を増やす</strong>という選択肢が取りやすくなる。逆に言えば、年金支給開始年齢の引き上げや繰下げ制度は、<strong>高齢期に働き続ける誘因</strong>を強める。前期の<strong>消費余暇モデル</strong>で言えば、労働以外の収入 $y$ が小さいほど、人はより長く働くことを選ぶのであった。</p>
+  </div>
+
+  <h3>なぜ可能になったのか ― 健康寿命の延伸</h3>
+  <p>健康上の問題で日常生活が制限されることなく生活できる期間を<strong>健康寿命</strong>という。2001年から2022年にかけて、健康寿命は男性で約3年、女性で約3年延びた。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>平均寿命 2001</th><th>平均寿命 2022</th><th>健康寿命 2001</th><th>健康寿命 2022</th></tr></thead>
+      <tbody>
+        <tr><td class="lead">男性</td><td class="num-cell">78.07</td><td class="num-cell">81.05</td><td class="num-cell">69.40</td><td class="num-cell highlight">72.57</td></tr>
+        <tr><td class="lead">女性</td><td class="num-cell">84.93</td><td class="num-cell">87.09</td><td class="num-cell">72.65</td><td class="num-cell highlight">75.45</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">単位：年。出典：内閣府「令和8年版高齢社会白書」</p>
+</section>
+
+<!-- DEMAND -->
+<section id="demand">
+  <h2 class="section-title"><span class="step-badge s-teal">需要側・制度</span>人手不足・技術進歩・制度の変化</h2>
+
+  <h3>企業側の需要 ― 正規・非正規の人手不足は高止まり</h3>
+  <p>帝国データバンクの調査では、2026年7月時点で人手不足を感じている企業の割合は<strong>正社員で51.3％、非正社員で28.8％</strong>である。コロナ禍の2020年に一時的に大きく下がった（正社員29.1％、非正社員15.2％）が、その後は過去最高（正社員53.9％：2018年11月）に近い水準で高止まりしている。</p>
+
+  <div class="split">
+    <div class="card">
+      <h4>正社員の人手不足割合（2026年7月）</h4>
+      <table style="margin:6px 0;font-size:13px;">
+        <tbody>
+          <tr><td class="left">1 金融</td><td class="num-cell">67.1</td></tr>
+          <tr><td class="left">2 建設</td><td class="num-cell">66.0</td></tr>
+          <tr><td class="left">3 運輸・倉庫</td><td class="num-cell">65.6</td></tr>
+          <tr><td class="left">4 メンテナンス・警備・検査</td><td class="num-cell">63.8</td></tr>
+          <tr><td class="left">5 放送／情報サービス</td><td class="num-cell">61.9</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h4>非正社員の人手不足割合（2026年7月）</h4>
+      <table style="margin:6px 0;font-size:13px;">
+        <tbody>
+          <tr><td class="left">1 飲食店</td><td class="num-cell">57.7</td></tr>
+          <tr><td class="left">2 メンテナンス・警備・検査</td><td class="num-cell">56.8</td></tr>
+          <tr><td class="left">2 人材派遣・紹介</td><td class="num-cell">56.8</td></tr>
+          <tr><td class="left">4 娯楽サービス</td><td class="num-cell">54.1</td></tr>
+          <tr><td class="left">5 繊維・繊維製品・服飾品小売</td><td class="num-cell">46.6</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="src">単位：％。出典：帝国データバンク「人手不足に対する企業の動向調査（2026年7月）」<a href="https://www.tdb.co.jp/report/economic/20260817-laborshortage202607/" target="_blank" rel="noopener">レポート</a></p>
+
+  <div class="note">
+    <span class="tag">考えてみよう</span>
+    <p>非正社員で人手不足が深刻な「メンテナンス・警備・検査」や「運輸・倉庫」は、高齢者の就業も多い分野である。<strong>若者が集まりにくい仕事を、高齢者が支えている</strong>という構図が見えてくる。このとき高齢者と若年者の労働は、<strong>代替関係</strong>（高齢者が若者の仕事を奪う）にあるのか、<strong>補完関係</strong>（役割を分け合う）にあるのか ― これが検討課題2の問いである。</p>
+  </div>
+
+  <h3>技術進歩と制度の変化</h3>
+  <div class="split">
+    <div class="card">
+      <h4>技術進歩</h4>
+      <ul>
+        <li><strong>労使のマッチングの仕組み → スポットワーク</strong>：これまで高齢者は雇い難かった。高齢者は「体調の良いときのみ働きたい」、企業は「活躍してくれるかわからない」。単発・短時間の仕事をアプリで結びつける仕組みが、この両方の不安を小さくした。</li>
+        <li><strong>就労支援機器の発達</strong>：身体的な負担を減らす機器の導入で、高齢者が担える仕事の範囲が広がった。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>制度の変化</h4>
+      <ul>
+        <li><strong>高年齢者雇用安定法</strong>：65歳までの<strong>雇用確保措置</strong>（定年の引き上げ・継続雇用制度・定年の廃止のいずれか）が義務、70歳までの就業確保が<strong>努力義務</strong>。</li>
+        <li><strong>年金支給年齢の65歳への引き上げ</strong>（男性は引き上げ済み、女性は2030年度に完了）。</li>
+        <li><strong>在職老齢年金制度の見直し</strong>：2026年4月から、年金が減額される基準額が月51万円から65万円に引き上げられた。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout step2">
+    <p>在職老齢年金は、働いて得る賃金と年金の合計が基準額を超えると、年金の一部が支給停止される仕組みである。これは高齢者にとって<strong>働くことへの暗黙の税</strong>のように作用する。基準額の引き上げは、その「税」がかかる範囲を狭め、<strong>高齢者の労働供給を増やす</strong>方向に働く。</p>
+  </div>
+
+  <h3>事例：(株)高齢社の取り組み</h3>
+  <p>(株)高齢社は、<strong>60〜75歳未満の高齢者を対象とした人材派遣会社</strong>である。</p>
+  <div class="card">
+    <ul>
+      <li>登録者は<strong>週に3日程度</strong>の仕事をしたい</li>
+      <li>高齢者が求めているのは、<strong>居場所・生きがい・人とのつながり</strong></li>
+      <li>仕事のやり方は<strong>2人で1人分を受け持ち</strong>、勤務を2人で補完し合う</li>
+      <li>仕事内容は、点検業務や営業巡回、留守番的な窓口対応、コンビニ店員、運転の補助などさまざま</li>
+      <li>給料は時給で賞与なし。年金受給者ならそれでも応じる</li>
+    </ul>
+  </div>
+
+  <div class="discuss">
+    <div class="discuss-head"><span class="discuss-tag">話し合ってみよう</span></div>
+    <div class="discuss-q">「本人、夫や妻、派遣先、そこの社員、高齢社とみんながプラスになる仕組み」とは、どのようなものだろうか。それぞれにとっての「プラス」を挙げてみよう。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>考えるヒント</summary>
+        <div class="body">
+          <ul>
+            <li><strong>高齢者本人</strong>：週3日程度で体力的に無理がなく、居場所と生きがい、収入が得られる。</li>
+            <li><strong>配偶者や家族</strong>：本人が毎日家にいるわけではなく、外で社会とつながっている。</li>
+            <li><strong>派遣先企業</strong>：2人1組なので、1人が休んでも穴が空かない。経験豊富な人材を、賞与なしの時給で確保できる。</li>
+            <li><strong>派遣先の社員</strong>：定型的な業務を任せられ、自分の仕事に集中できる。</li>
+            <li><strong>高齢社</strong>：人手不足の企業と、働きたい高齢者をつなぐことがビジネスになる。</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <h3>高年齢者とうまく働く</h3>
+  <p>皆さんも働き出したら、様々な同僚や上司・部下と仕事を進めていくことになる。高齢者の同僚とどのように付き合っていけば良いのだろうか。人手不足の時代には、<strong>大事にされていないと感じた労働者はすぐに離職してしまう</strong>。それにより、若年者や中堅世代の働き方にも影響がある。高齢者雇用の問題は、<strong>若者自身の問題</strong>でもある。</p>
+</section>
+
+<!-- TASK -->
+<section id="task">
+  <h2 class="section-title"><span class="step-badge s-amber">検討課題</span>検討課題 ― 仕組みを設計する</h2>
+
+  <div class="steps3">
+    <div class="stepbox">
+      <div class="sn">1</div>
+      <div class="st">一人で考える</div>
+      <div class="sd">まず自分の案を回答欄に書き出す。箇条書きでよい。</div>
+    </div>
+    <div class="stepbox">
+      <div class="sn">2</div>
+      <div class="st">グループで比べる</div>
+      <div class="sd">誰の立場から考えた案かを確認しながら、意見を出し合う。</div>
+    </div>
+    <div class="stepbox">
+      <div class="sn">3</div>
+      <div class="st">理論とつなげる</div>
+      <div class="sd">需要・供給、マッチング、代替・補完のどれで説明できるかを考える。</div>
+    </div>
+  </div>
+
+  <h3>検討課題1 ― 高齢者雇用の仕組み作り</h3>
+  <p>人手不足の時代であることを前提に、皆さんなら高齢者雇用に関して、どのような仕組み作りを考えるだろうか。</p>
+  <div class="card">
+    <ul>
+      <li><strong>人手不足対策の視点から</strong>
+        <ul>
+          <li>どんな人にどこで活躍してもらう？</li>
+          <li>企業はどんな点に気をつける必要がある？</li>
+        </ul>
+      </li>
+      <li><strong>お金や生きがいを求めて働きたい高齢者の希望にどう応えるのか</strong>
+        <ul>
+          <li>高齢者に気持ちよく働いてもらうためには？</li>
+          <li>一緒に働く若年層や中堅層も働きやすいようにするためには？</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+  <div class="answer-box">
+    <div class="answer-head"><span class="answer-tag">あなたの案</span><span class="answer-id">TASK 1</span></div>
+    <div class="answer-q">人手不足対策の視点と、高齢者の希望に応える視点の両方から、仕組みのアイデアを書いてみよう。(株)高齢社の「2人で1人分」のような具体的な工夫があるとよい。</div>
+    <textarea class="answer-input" data-qid="t1" placeholder="人手不足対策の視点：&#10;高齢者の希望に応える視点：&#10;若年層・中堅層への配慮："></textarea>
+    <span class="answer-save" data-for="t1">未保存</span>
+  </div>
+
+  <h3>検討課題2 ― 代替関係か、補完関係か</h3>
+  <p>高齢者と若年者の労働が<strong>代替関係</strong>にあるのか、または<strong>補完関係</strong>にあるのかを調べたいとき、どのような取り組みを考えれば良いのだろうか。</p>
+  <div class="card">
+    <ul>
+      <li>アンケート調査</li>
+      <li>政府統計を使った分析</li>
+    </ul>
+    <p style="font-size:14px;">どのような業界、職種でどのような結果が出るのかを予想してみよう。</p>
+  </div>
+  <div class="discuss-hint" style="margin:-4px 0 10px;">
+    <details>
+      <summary>代替・補完とは（前期の労働需要の復習）</summary>
+      <div class="body">
+        <p><strong>代替関係</strong>：一方を多く雇うと、もう一方の需要が減る関係。たとえば同じ定型業務を高齢者と若者のどちらでもこなせるなら、高齢者の雇用が増えると若者の採用は減るかもしれない。</p>
+        <p><strong>補完関係</strong>：一方を多く雇うと、もう一方の需要も増える関係。たとえば経験豊富な高齢者が若手を指導し（技能の継承）、若手の生産性が上がるなら、両者は補い合っている。</p>
+        <p>業界や職種によって答えは違いうる。たとえば、同じ業務内容の多い職場と、経験と体力の役割分担がある職場では、予想される結果が違うはずである。</p>
+      </div>
+    </details>
+  </div>
+  <div class="answer-box">
+    <div class="answer-head"><span class="answer-tag">あなたの予想</span><span class="answer-id">TASK 2</span></div>
+    <div class="answer-q">どのようなデータ（アンケート／政府統計）を使って調べるか。また、どの業界・職種で代替関係、どの業界・職種で補完関係になりそうか、理由とともに予想しよう。</div>
+    <textarea class="answer-input" data-qid="t2" placeholder="調べ方：&#10;代替関係になりそうな業界・職種と理由：&#10;補完関係になりそうな業界・職種と理由："></textarea>
+    <span class="answer-save" data-for="t2">未保存</span>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <h2 class="section-title"><span class="step-badge summary">SUMMARY</span>まとめと次回までの課題</h2>
+
+  <h3>本日の流れ</h3>
+  <ul>
+    <li><strong>若年者</strong>：国際標準では15〜24歳。日本の若年失業率は他の世代より高いが、国際的には低い。若年失業は<strong>傷跡効果</strong>や犯罪率の上昇を通じて長く社会に影響する。</li>
+    <li><strong>離職</strong>：大卒の3年以内離職率は長年<strong>約3割</strong>。離職は必ずしも悪いことではなく、問題は<strong>避けられるミスマッチ</strong>（労働条件の事前確認、インターンシップ、職場見学で防げるもの）である。</li>
+    <li><strong>マッチング</strong>：相性は<strong>経験財</strong>。数値例では、相性が悪かった人は転職コストが $c &lt; 2.4$（一般に $c &lt; 4p$）なら転職したほうが得。転職コストを下げること、事前の情報収集でマッチ確率を上げることが効率を高める。</li>
+    <li><strong>採用</strong>：就職のしやすさは卒業時の景気に左右される（大卒求人倍率は2027年卒で1.62倍）。加えて文系・理系、大企業志望と有力大学志向、産業・地域・職種の<strong>構造的ミスマッチ</strong>がある。</li>
+    <li><strong>企業の視点</strong>：企業は「能力の高い順」ではなく、<strong>能力・相性・定着</strong>を総合評価する。見通す期間が長く、訓練費用が大きい企業ほど、離職確率の低い人材が選ばれる。採用は企業も選ばれる<strong>双方向のマッチング</strong>である。</li>
+    <li><strong>高齢者</strong>：65〜69歳の就業率は54.5％。雇用増加は、<strong>供給側</strong>（生活・生きがい・健康寿命）、<strong>需要側</strong>（人手不足・技能継承）、<strong>技術進歩</strong>（スポットワーク・支援機器）、<strong>制度の変化</strong>（高年齢者雇用安定法・年金制度）の4方向から説明できる。</li>
+  </ul>
+
+  <div class="callout">
+    <p>今回の通奏低音は、<strong>「労働市場はマッチングの場であり、そのマッチングは完全にはなりえない」</strong>ということ。若者の離職も、高齢者の雇用のしにくさも、<strong>お互いのことが事前にはよくわからない</strong>という情報の問題を抱えている。だからこそ、インターンシップやスポットワーク、2人で1人分の働き方のような、<strong>不確実性を小さくする仕組み</strong>が効いてくる。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">次回までの課題</span>
+    <p>次回は、<strong>女性の労働と男性の労働</strong>について考えたい。</p>
+    <p><strong>事前学習：</strong></p>
+    <ul style="margin:6px 0;">
+      <li>女性の労働に関して指摘されることの多い<strong>「M字カーブ」</strong>とは何か、またその時間を通じた変化について調べておく。</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <span class="tag">メモ</span>
+    <p>検討課題の回答欄に記入した内容は、ブラウザ内（localStorage）に自動で保存されます。同じ端末・同じブラウザでこのページを再度開けば、続きから読み直せます。</p>
+  </div>
+</section>
+
+<div class="footer">
+  労働経済論 後期第2回「若年者の労働と高齢者の労働」補助教材<br>
+  日本大学 経済学部 / 安藤至大
+</div>
+
+</div>
+
+<script>
+/* =========================================
+   前回の穴埋め：答えの表示／非表示
+   ========================================= */
+(function () {
+  const btn = document.getElementById("fillToggle");
+  const card = document.getElementById("fillCard");
+  btn.addEventListener("click", () => {
+    const hidden = card.classList.toggle("fills-hidden");
+    btn.textContent = hidden ? "答えを表示する" : "答えを隠す";
+  });
+})();
+
+/* =========================================
+   静的SVGグラフ（データから生成）
+   ========================================= */
+const SVGNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+/* 3年以内離職率（大卒）：[ラベル, 1年目, 2年目, 3年目, 合計] */
+(function () {
+  const data = [
+    ["H28", 11.4, 10.6, 10.0, 32.0], ["H29", 11.6, 11.4, 9.9, 32.8], ["H30", 11.6, 11.3, 8.3, 31.2],
+    ["H31", 11.8, 9.7, 10.0, 31.5], ["R2", 10.6, 11.3, 10.4, 32.3], ["R3", 12.3, 12.3, 10.3, 34.9],
+    ["R4", 12.1, 11.9, 9.9, 33.8], ["R5", 11.0, 10.8, null, 21.8], ["R6", 10.1, null, null, 10.1]
+  ];
+  const g = document.getElementById("sepBars");
+  const x0 = 60, w = 600, base = 270, k = 6; // 1% = 6px
+  const step = w / data.length, bw = 38;
+  const cols = ["#0e7490", "#1e3a8a", "#b45309"];
+  const names = ["1年目", "2年目", "3年目"];
+  data.forEach((d, i) => {
+    const cx = x0 + step * (i + 0.5);
+    let y = base;
+    for (let s = 0; s < 3; s++) {
+      const v = d[s + 1];
+      if (v == null) continue;
+      const h = v * k;
+      const r = el("rect", { x: cx - bw / 2, y: y - h + 1, width: bw, height: h - 2, rx: 2, fill: cols[s] }, g);
+      el("title", {}, r, `${d[0]}年3月卒 ${names[s]}：${v}%`);
+      y -= h;
+    }
+    el("text", { x: cx, y: y - 6, "font-size": 11.5, "font-family": "JetBrains Mono, monospace", fill: "#1f2937", "text-anchor": "middle", "font-weight": 700 }, g, d[4].toFixed(1));
+    el("text", { x: cx, y: base + 16, "font-size": 11, fill: "#6b7280", "text-anchor": "middle" }, g, d[0]);
+  });
+})();
+
+/* 大卒求人倍率 1987〜2027年3月卒 */
+(function () {
+  const vals = [2.34,2.48,2.68,2.77,2.86,2.41,1.91,1.55,1.20,1.08,1.45,1.68,1.25,0.99,1.09,1.33,1.30,1.35,1.37,1.60,
+                1.89,2.14,2.14,1.62,1.28,1.23,1.27,1.28,1.61,1.73,1.74,1.78,1.88,1.83,1.53,1.50,1.58,1.71,1.75,1.66,1.62];
+  const g = document.getElementById("jobLine");
+  const x0 = 60, x1 = 650, n = vals.length;
+  const X = i => x0 + (x1 - x0) * i / (n - 1);
+  const Y = v => 250 - (v - 0.5) * 60; // 0.5→250, 3.5→70
+  el("polyline", { points: vals.map((v, i) => `${X(i)},${Y(v)}`).join(" "), fill: "none", stroke: "#1e3a8a", "stroke-width": 2, "stroke-linejoin": "round" }, g);
+  vals.forEach((v, i) => {
+    const yr = 1987 + i;
+    const hit = el("circle", { cx: X(i), cy: Y(v), r: 7, fill: "transparent" }, g);
+    el("title", {}, hit, `${yr}年3月卒：${v.toFixed(2)}倍`);
+    const key = [1991, 2000, 2008, 2012, 2019, 2027].includes(yr);
+    if (key) {
+      el("circle", { cx: X(i), cy: Y(v), r: 4.5, fill: "#1e3a8a", stroke: "#fff", "stroke-width": 2, "pointer-events": "none" }, g);
+      el("text", { x: X(i), y: yr === 2000 ? Y(v) + 18 : Y(v) - 10, "font-size": 11, "font-family": "JetBrains Mono, monospace", fill: "#1f2937", "text-anchor": "middle", "font-weight": 700 }, g, v.toFixed(2));
+    }
+    if ((yr - 1987) % 5 === 0 || yr === 2027) {
+      el("line", { x1: X(i), y1: 250, x2: X(i), y2: 255, stroke: "#9ca3af" }, g);
+      el("text", { x: X(i), y: 268, "font-size": 11, "font-family": "JetBrains Mono, monospace", fill: "#6b7280", "text-anchor": "middle" }, g, yr);
+    }
+  });
+})();
+
+/* 高齢者の就業率 2016〜2025 */
+(function () {
+  const series = [
+    { name: "65〜69歳", col: "#1e3a8a", shape: "circle", v: [42.8,44.3,46.6,48.4,49.6,50.3,50.8,52.0,53.6,54.5] },
+    { name: "70〜74歳", col: "#0e7490", shape: "tri",    v: [25.0,27.2,30.2,32.2,32.5,32.6,33.5,34.0,35.1,36.2] },
+    { name: "75歳以上", col: "#b45309", shape: "square", v: [8.7,9.0,9.8,10.3,10.4,10.5,11.0,11.4,12.0,12.6] }
+  ];
+  const g = document.getElementById("empLines");
+  const X = i => 70 + 470 * i / 9;
+  const Y = v => 270 - v * 4; // 60→30
+  for (let i = 0; i < 10; i++) {
+    el("text", { x: X(i), y: 290, "font-size": 11, "font-family": "JetBrains Mono, monospace", fill: "#6b7280", "text-anchor": "middle" }, g, 2016 + i);
+  }
+  series.forEach(s => {
+    el("polyline", { points: s.v.map((v, i) => `${X(i)},${Y(v)}`).join(" "), fill: "none", stroke: s.col, "stroke-width": 2 }, g);
+    s.v.forEach((v, i) => {
+      const x = X(i), y = Y(v);
+      let m;
+      if (s.shape === "circle") m = el("circle", { cx: x, cy: y, r: 4.5 }, g);
+      else if (s.shape === "tri") m = el("path", { d: `M${x},${y - 5.5} L${x + 5},${y + 4} L${x - 5},${y + 4} Z` }, g);
+      else m = el("rect", { x: x - 4, y: y - 4, width: 8, height: 8, rx: 1 }, g);
+      m.setAttribute("fill", s.col); m.setAttribute("stroke", "#fff"); m.setAttribute("stroke-width", 1.5);
+      const hit = el("circle", { cx: x, cy: y, r: 9, fill: "transparent" }, g);
+      el("title", {}, hit, `${2016 + i}年 ${s.name}：${v}%`);
+    });
+    const last = s.v[s.v.length - 1];
+    el("text", { x: X(9) + 12, y: Y(last) + 4, "font-size": 12, fill: "#1f2937", "font-weight": 700 }, g, `${s.name} ${last}%`);
+  });
+})();
+
+/* =========================================
+   Canvas 共通プロッタ（DPR対応）
+   ========================================= */
+function makePlot(canvas, o) {
+  const dpr = window.devicePixelRatio || 1;
+  const cssW = canvas.clientWidth, cssH = canvas.clientHeight;
+  canvas.width = cssW * dpr; canvas.height = cssH * dpr;
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const pad = { l: 56, r: 18, t: 18, b: 44 };
+  const W = cssW - pad.l - pad.r, H = cssH - pad.t - pad.b;
+  const xToPx = x => pad.l + (x - o.xmin) / (o.xmax - o.xmin) * W;
+  const yToPx = y => pad.t + (1 - (y - o.ymin) / (o.ymax - o.ymin)) * H;
+  const pxToX = px => o.xmin + (px - pad.l) / W * (o.xmax - o.xmin);
+  const pxToY = py => o.ymin + (1 - (py - pad.t) / H) * (o.ymax - o.ymin);
+  ctx.clearRect(0, 0, cssW, cssH);
+  ctx.font = '11px "JetBrains Mono", monospace';
+  // grid & ticks
+  ctx.strokeStyle = "#eceae3"; ctx.lineWidth = 1; ctx.fillStyle = "#6b7280";
+  o.yticks.forEach(t => {
+    const y = yToPx(t);
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + W, y); ctx.stroke();
+    ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillText(o.yfmt ? o.yfmt(t) : t, pad.l - 6, y);
+  });
+  o.xticks.forEach(t => {
+    const x = xToPx(t);
+    ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t + H); ctx.stroke();
+    ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.fillText(o.xfmt ? o.xfmt(t) : t, x, pad.t + H + 6);
+  });
+  // axes
+  ctx.strokeStyle = "#6b7280"; ctx.lineWidth = 1.2;
+  const y0 = (o.ymin <= 0 && o.ymax >= 0) ? yToPx(0) : pad.t + H;
+  ctx.beginPath(); ctx.moveTo(pad.l, y0); ctx.lineTo(pad.l + W, y0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t + H); ctx.stroke();
+  ctx.font = '12px "Noto Sans JP", sans-serif'; ctx.fillStyle = "#4b5563";
+  ctx.textAlign = "right"; ctx.textBaseline = "bottom"; ctx.fillText(o.xlabel, pad.l + W, pad.t + H + 40);
+  ctx.textAlign = "left"; ctx.textBaseline = "top"; ctx.fillText(o.ylabel, pad.l + 6, pad.t);
+  return { ctx, pad, W, H, xToPx, yToPx, pxToX, pxToY };
+}
+function drawCurve(P, f, x0, x1, col, lw, dash) {
+  const { ctx } = P;
+  ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; if (dash) ctx.setLineDash(dash);
+  ctx.beginPath();
+  const n = 200;
+  for (let i = 0; i <= n; i++) {
+    const x = x0 + (x1 - x0) * i / n, px = P.xToPx(x), py = P.yToPx(f(x));
+    i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+  }
+  ctx.stroke(); ctx.restore();
+}
+function dot(P, x, y, col, r) {
+  const { ctx } = P;
+  ctx.beginPath(); ctx.arc(P.xToPx(x), P.yToPx(y), r || 6, 0, Math.PI * 2);
+  ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#fff"; ctx.stroke();
+}
+
+/* =========================================
+   Jovanovic 数値例：c < 4p
+   ========================================= */
+(function () {
+  const cv = document.getElementById("jovCanvas");
+  const sp = document.getElementById("jovP"), sc = document.getElementById("jovC");
+  const H = 10, L = 6;
+  let P;
+  function draw() {
+    const p = +sp.value, c = +sc.value;
+    document.getElementById("jovPOut").textContent = p.toFixed(2);
+    document.getElementById("jovCOut").textContent = c.toFixed(1);
+    P = makePlot(cv, { xmin: 0, xmax: 1, ymin: 0, ymax: 6, xticks: [0, .2, .4, .6, .8, 1], yticks: [0, 1, 2, 3, 4, 5, 6],
+      xfmt: t => t.toFixed(1), xlabel: "相性が良い確率 p", ylabel: "転職コスト c" });
+    const { ctx } = P;
+    // region c < 4p
+    ctx.beginPath();
+    ctx.moveTo(P.xToPx(0), P.yToPx(0));
+    ctx.lineTo(P.xToPx(1), P.yToPx(4));
+    ctx.lineTo(P.xToPx(1), P.yToPx(0));
+    ctx.closePath(); ctx.fillStyle = "rgba(14,116,144,.10)"; ctx.fill();
+    drawCurve(P, x => (H - L) * x, 0, 1, "#0e7490", 2.4);
+    ctx.font = '12px "Noto Sans JP", sans-serif'; ctx.fillStyle = "#0e7490"; ctx.textAlign = "left";
+    ctx.fillText("転職したほうが得", P.xToPx(0.62), P.yToPx(0.9));
+    ctx.fillStyle = "#b45309";
+    ctx.fillText("留まったほうが得", P.xToPx(0.08), P.yToPx(4.6));
+    // reference point p=0.6, c=2.4
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(P.xToPx(0.6), P.yToPx(0)); ctx.lineTo(P.xToPx(0.6), P.yToPx(2.4)); ctx.lineTo(P.xToPx(0), P.yToPx(2.4)); ctx.stroke();
+    ctx.setLineDash([]);
+    dot(P, 0.6, 2.4, "#059669", 4.5);
+    dot(P, p, c, "#dc2626", 6);
+    const ev = p * H + (1 - p) * L - c, lim = (H - L) * p;
+    const v = document.getElementById("jovVerdict");
+    const better = c < lim;
+    v.className = "verdict " + (better ? "good" : "bad");
+    v.innerHTML = `転職した場合の2期目の期待利得：<span class="readout">${p.toFixed(2)}×10 + ${(1 - p).toFixed(2)}×6 − ${c.toFixed(1)} = ${ev.toFixed(2)}</span>　留まる場合：<span class="readout">6</span><br>` +
+      (better ? `<b class="good">転職したほうが得</b>（$c$ が上限 $4p$ = ${lim.toFixed(2)} より小さい）`
+              : `<b class="bad">留まったほうが得</b>（$c$ が上限 $4p$ = ${lim.toFixed(2)} 以上）`) +
+      `　<span style="color:#6b7280;font-size:12.5px;">緑の点はスライドの数値例（p = 0.6、上限 2.4）</span>`;
+    if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([v]).catch(() => {});
+  }
+  function drag(e) {
+    const r = cv.getBoundingClientRect();
+    const px = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    const py = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+    sp.value = Math.min(1, Math.max(0, P.pxToX(px))).toFixed(2);
+    sc.value = Math.min(6, Math.max(0, P.pxToY(py))).toFixed(1);
+    draw();
+  }
+  let down = false;
+  cv.addEventListener("pointerdown", e => { down = true; cv.setPointerCapture(e.pointerId); drag(e); });
+  cv.addEventListener("pointermove", e => { if (down) drag(e); });
+  cv.addEventListener("pointerup", () => { down = false; });
+  sp.addEventListener("input", draw); sc.addEventListener("input", draw);
+  window.addEventListener("resize", draw);
+  draw();
+})();
+
+/* =========================================
+   候補者A・Bの期待利益
+   ========================================= */
+(function () {
+  const cv = document.getElementById("candCanvas");
+  const sT = document.getElementById("candT"), sK = document.getElementById("candK");
+  const A = { m: 4, q: 0.30 }, B = { m: 2, q: 0.05 };
+  const prof = (c, T, K) => c.m * (1 - Math.pow(1 - c.q, T)) / c.q - K;
+  function draw() {
+    const T = +sT.value, K = +sK.value;
+    document.getElementById("candTOut").textContent = T + " 年";
+    document.getElementById("candKOut").textContent = K;
+    const P = makePlot(cv, { xmin: 0, xmax: 30, ymin: -40, ymax: 40, xticks: [0, 5, 10, 15, 20, 25, 30], yticks: [-40, -20, 0, 20, 40],
+      xlabel: "見通す年数 T", ylabel: "期待利益" });
+    const { ctx } = P;
+    ctx.strokeStyle = "#9ca3af"; ctx.setLineDash([4, 4]); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(P.xToPx(T), P.pad.t); ctx.lineTo(P.xToPx(T), P.pad.t + P.H); ctx.stroke(); ctx.setLineDash([]);
+    drawCurve(P, t => prof(A, t, K), 1, 30, "#b45309", 2.6);
+    drawCurve(P, t => prof(B, t, K), 1, 30, "#0e7490", 2.6);
+    // markers: A square, B circle
+    const a = prof(A, T, K), b = prof(B, T, K);
+    ctx.fillStyle = "#b45309"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.rect(P.xToPx(T) - 5, P.yToPx(a) - 5, 10, 10); ctx.fill(); ctx.stroke();
+    dot(P, T, b, "#0e7490", 5.5);
+    ctx.font = '12px "Noto Sans JP", sans-serif'; ctx.textAlign = "left"; ctx.fillStyle = "#1f2937";
+    ctx.fillText("A", P.xToPx(30) - 14, P.yToPx(prof(A, 30, K)) - 10);
+    ctx.fillText("B", P.xToPx(30) - 14, P.yToPx(prof(B, 30, K)) - 10);
+    const v = document.getElementById("candVerdict");
+    const win = a > b ? "候補者A" : (b > a ? "候補者B" : "同じ");
+    v.className = "verdict";
+    v.innerHTML = `T = ${T} 年での期待利益　A：<span class="readout">${a.toFixed(1)}</span>　B：<span class="readout">${b.toFixed(1)}</span>　→ <b>${win}${win === "同じ" ? "" : "を採用したほうが得"}</b>` +
+      `<br><span style="font-size:12.5px;color:#6b7280;">期待在籍年数の上限　A：${(1 / A.q).toFixed(1)} 年、B：${(1 / B.q).toFixed(0)} 年</span>`;
+  }
+  sT.addEventListener("input", draw); sK.addEventListener("input", draw);
+  window.addEventListener("resize", draw);
+  draw();
+})();
+
+/* =========================================
+   年金の繰上げ・繰下げ
+   ========================================= */
+(function () {
+  const cv = document.getElementById("penCanvas");
+  const sS = document.getElementById("penS");
+  const rate = s => s < 65 ? 1 - 0.004 * 12 * (65 - s) : 1 + 0.007 * 12 * (s - 65);
+  const cum = (s, a) => a <= s ? 0 : rate(s) * (a - s);
+  function draw() {
+    const s = +sS.value, k = rate(s);
+    document.getElementById("penSOut").textContent = s + " 歳";
+    const P = makePlot(cv, { xmin: 60, xmax: 100, ymin: 0, ymax: 50, xticks: [60, 65, 70, 75, 80, 85, 90, 95, 100], yticks: [0, 10, 20, 30, 40, 50],
+      xlabel: "年齢", ylabel: "累計受給額（65歳受給の年額＝1）" });
+    drawCurve(P, a => cum(65, a), 60, 100, "#0e7490", 2.4);
+    if (s !== 65) drawCurve(P, a => cum(s, a), 60, 100, "#b45309", 2.8);
+    const v = document.getElementById("penVerdict");
+    let msg = `年額：65歳受給の <span class="readout">${(k * 100).toFixed(1)}%</span>（${s < 65 ? "繰上げ " + (65 - s) * 12 + " か月 × 0.4%減" : s > 65 ? "繰下げ " + (s - 65) * 12 + " か月 × 0.7%増" : "基準"}）`;
+    if (s !== 65) {
+      const a = s < 65 ? (65 - k * s) / (1 - k) : (k * s - 65) / (k - 1);
+      dot(P, a, cum(65, a), "#dc2626", 6);
+      msg += `<br>累計額が逆転する年齢：<span class="readout">${a.toFixed(1)} 歳</span>　` +
+        (s < 65 ? "それより長生きすると、65歳から受け取ったほうが累計で多くなる"
+                : "それより長生きすると、繰り下げたほうが累計で多くなる");
+    }
+    v.className = "verdict"; v.innerHTML = msg;
+  }
+  sS.addEventListener("input", draw);
+  window.addEventListener("resize", draw);
+  draw();
+})();
+
+/* =========================================
+   localStorage への保存 / 読み込み
+   ========================================= */
+const STORAGE_KEY = "labor-lecture-f02-answers";
+function loadAnswers() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveAnswers(obj) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch { /* 保存できない環境では無視 */ }
+}
+const answers = loadAnswers();
+document.querySelectorAll("textarea.answer-input").forEach(t => {
+  const qid = t.dataset.qid;
+  if (answers[qid]) t.value = answers[qid];
+  const indicator = document.querySelector(`.answer-save[data-for="${qid}"]`);
+  let saveTimer;
+  const setIndicator = (state) => {
+    if (!indicator) return;
+    if (state === "saved") { indicator.textContent = "保存済み"; indicator.classList.add("saved"); }
+    else if (state === "saving") { indicator.textContent = "保存中…"; indicator.classList.remove("saved"); }
+    else { indicator.textContent = "未保存"; indicator.classList.remove("saved"); }
+  };
+  if (t.value) setIndicator("saved");
+  t.addEventListener("input", () => {
+    setIndicator("saving");
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      const a = loadAnswers();
+      a[qid] = t.value;
+      saveAnswers(a);
+      setIndicator("saved");
+    }, 350);
+  });
+});
+</script>
+</body>
+</html>

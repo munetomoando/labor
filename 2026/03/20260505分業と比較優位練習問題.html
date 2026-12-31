@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>分業と比較優位 練習問題 | 労働経済論 第3回</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+  chtml: { scale: 1.05 }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+<style>
+:root {
+  --ink: #1f2937;
+  --ink-soft: #4b5563;
+  --muted: #6b7280;
+  --accent: #1e3a8a;
+  --accent-2: #0e7490;
+  --accent-3: #b45309;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --line: #e5e7eb;
+  --line-soft: #f1f1ec;
+  --highlight: #fef3c7;
+  --good: #047857;
+  --danger: #b91c1c;
+}
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "palt";
+  color: var(--ink-soft);
+  background: var(--bg);
+  line-height: 1.75;
+}
+.page { max-width: 880px; margin: 0 auto; padding: 32px 24px 80px; }
+@media (max-width: 620px) { .page { padding: 20px 14px 60px; } }
+
+.cover {
+  border-left: 6px solid var(--accent);
+  padding: 20px 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7fc 100%);
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+  margin-bottom: 16px;
+}
+.cover .eyebrow {
+  font-size: 11px; font-weight: 700; color: var(--muted);
+  letter-spacing: .2em; margin-bottom: 6px;
+}
+.cover h1 {
+  font-size: 28px; font-weight: 900;
+  color: var(--accent);
+  margin: 0 0 6px;
+  line-height: 1.3; letter-spacing: .02em;
+}
+.cover .sub { font-size: 14px; color: var(--muted); }
+
+.back-link {
+  display: flex; justify-content: space-between; align-items: center;
+  margin: 16px 0 24px; font-size: 13px;
+}
+.back-link a {
+  color: var(--accent); text-decoration: none; font-weight: 700;
+  padding: 6px 12px; border: 1px solid var(--line);
+  border-radius: 999px; background: var(--surface);
+  transition: all .15s;
+}
+.back-link a:hover {
+  border-color: #c7d2fe;
+  box-shadow: 0 2px 8px rgba(30, 58, 138, .08);
+}
+
+section { margin: 40px 0; }
+.section-title {
+  font-size: 22px; font-weight: 900;
+  color: var(--ink);
+  margin: 0 0 16px; padding-bottom: 10px;
+  border-bottom: 2px solid var(--line);
+  display: flex; align-items: center; gap: 10px;
+  line-height: 1.3; letter-spacing: .02em;
+}
+h3 {
+  font-size: 17px; font-weight: 700;
+  color: var(--accent);
+  margin: 28px 0 10px;
+}
+p { margin: 10px 0; font-size: 15px; }
+strong { color: var(--ink); }
+ul, ol { padding-left: 20px; }
+li { margin: 4px 0; font-size: 15px; }
+
+.step-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 64px; height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: .12em;
+  color: white;
+}
+.step-badge.q { background: #475569; }
+.step-badge.qopt { background: #94a3b8; }
+.step-badge.intro { background: var(--accent); }
+.step-badge.summary { background: var(--accent); }
+
+.toc {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  margin: 20px 0 8px;
+}
+@media (max-width: 620px) { .toc { grid-template-columns: 1fr; } }
+.toc a {
+  display: block; padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-decoration: none; color: var(--ink);
+  transition: all .15s;
+}
+.toc a:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(30, 58, 138, .08);
+  border-color: #c7d2fe;
+}
+.toc .num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px; font-weight: 700; color: var(--muted);
+  letter-spacing: .2em;
+}
+.toc .ttl { font-size: 14.5px; font-weight: 700; color: var(--accent); margin: 3px 0 2px; }
+.toc .desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin: 16px 0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .04);
+}
+
+.prompt {
+  background: #f8fafc;
+  border-left: 4px solid var(--accent);
+  border-radius: 4px 10px 10px 4px;
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+.prompt p { margin: 6px 0; }
+
+details {
+  margin: 14px 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+details[open] {
+  border-color: #c7d2fe;
+  box-shadow: 0 2px 8px rgba(30, 58, 138, .06);
+}
+details > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 16px;
+  font-size: 13px; font-weight: 700;
+  color: var(--accent);
+  background: #eef2ff;
+  display: flex; align-items: center; gap: 8px;
+  user-select: none;
+}
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before {
+  content: "▶";
+  font-size: 10px;
+  transition: transform .15s;
+}
+details[open] > summary::before { transform: rotate(90deg); }
+details.hint > summary { background: #fffbeb; color: #92400e; }
+details.solution > summary { background: #ecfdf5; color: #065f46; }
+details > div.body { padding: 14px 18px; font-size: 14px; }
+details > div.body p { font-size: 14px; margin: 8px 0; }
+
+.callout {
+  background: #ecfeff;
+  border-left: 4px solid var(--accent-2);
+  border-radius: 4px 10px 10px 4px;
+  padding: 12px 16px;
+  margin: 14px 0;
+}
+.callout.amber { background: #fff7ed; border-left-color: var(--accent-3); }
+.callout.navy { background: #eef2ff; border-left-color: var(--accent); }
+.callout p { margin: 6px 0; }
+
+.note {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 14.5px;
+  margin: 14px 0;
+}
+.note .tag {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; letter-spacing: .1em;
+  color: #92400e; margin-right: 8px;
+}
+
+.math-block {
+  background: #f8f8f3;
+  border: 1px dashed #d6d3c7;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0;
+  font-size: 16px;
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%; font-size: 14px;
+  margin: 14px 0;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: center;
+}
+th { background: #f5f5ef; font-weight: 700; }
+td.highlight { background: var(--highlight); font-weight: 700; }
+td.lo { background: #ecfdf5; color: var(--good); font-weight: 700; }
+td.hi { background: #fef2f2; color: var(--danger); font-weight: 700; }
+
+.answer-area {
+  margin: 14px 0;
+  padding: 14px 18px;
+  background: #fafcff;
+  border: 1px dashed #bfdbfe;
+  border-radius: 10px;
+}
+.answer-area h5 {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 8px;
+  letter-spacing: .12em;
+  text-transform: none;
+}
+.answer-row {
+  display: flex; flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  margin: 8px 0;
+}
+.answer-row label {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  display: inline-flex; align-items: center;
+  gap: 6px;
+}
+.answer-row input[type="number"],
+.answer-row input[type="text"] {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  padding: 5px 9px;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  width: 110px;
+  background: #ffffff;
+  transition: border-color .15s, background .15s;
+}
+.answer-row input[type="number"]:focus,
+.answer-row input[type="text"]:focus {
+  outline: none; border-color: var(--accent);
+}
+.answer-row input.correct {
+  border-color: var(--good);
+  background: #f0fdf4;
+}
+.answer-row input.wrong {
+  border-color: var(--danger);
+  background: #fef2f2;
+}
+.answer-area textarea {
+  width: 100%;
+  min-height: 90px;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  background: #ffffff;
+  resize: vertical;
+  box-sizing: border-box;
+}
+.answer-area textarea:focus {
+  outline: none; border-color: var(--accent);
+}
+.check-btn {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 14px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.check-btn:hover { background: #1e2e6e; }
+.feedback {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+.feedback:empty { padding: 0; }
+.feedback.correct { background: #dcfce7; color: #065f46; }
+.feedback.wrong { background: #fee2e2; color: #b91c1c; }
+.feedback.neutral { background: #fef3c7; color: #92400e; }
+
+.persistence-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 20px;
+  padding: 8px 14px;
+  background: #f8fafc;
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.reset-btn {
+  font-size: 12px;
+  padding: 4px 12px;
+  background: #ffffff;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.reset-btn:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.footer {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+.footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="eyebrow">労働経済論 第3回 補助教材 ②</div>
+  <h1>分業と比較優位 練習問題</h1>
+  <div class="sub">機会費用 → 比較優位の判定 → 交換の利得 を、自分の手で計算する</div>
+</div>
+
+<!-- BACK LINK -->
+<div class="back-link">
+  <a href="20260505分業と比較優位丸わかり.html">&larr; 本編（丸わかり）に戻る</a>
+  <span style="color:var(--muted);font-size:12px">全 6 題（必須 4 ＋ 任意 2）／目安 30 〜 45 分</span>
+</div>
+
+<!-- INTRO -->
+<section id="intro">
+  <h2 class="section-title"><span class="step-badge intro">INTRO</span>解く前に：道具立ての復習</h2>
+  <p>本編で学んだ 3 つの道具を使い倒します。</p>
+  <ol>
+    <li><strong>機会費用</strong>＝あきらめる別の選択肢の量。「1 単位の財 X を作るために、どれだけの財 Y を諦めるか」で測る。</li>
+    <li><strong>比較優位の判定</strong>＝機会費用が低い側に比較優位がある（絶対優位とは別物）。</li>
+    <li><strong>お得な交換比率の範囲</strong>＝両者の機会費用に挟まれる区間。範囲内ならば両者ともに自給自足より得をする。</li>
+  </ol>
+  <div class="note">
+    <p><span class="tag">手順</span>① 表から 1 単位あたりの機会費用を計算する → ② 機会費用が低い側を「特化させる」 → ③ 自給自足のときの合計と分業 + 交換のときの合計を比べて利得を確認する。同じ手順を、家事・島の生活・国際貿易のすべてに使えます。</p>
+  </div>
+</section>
+
+<!-- TOC -->
+<nav class="toc">
+  <a href="#q1"><div class="num">Q1 / 必須</div><div class="ttl">家事の機会費用を計算</div><div class="desc">A さんと B さんの掃除と料理</div></a>
+  <a href="#q2"><div class="num">Q2 / 必須</div><div class="ttl">分業による節約時間</div><div class="desc">比較優位に従って分担すると何分得するか</div></a>
+  <a href="#q3"><div class="num">Q3 / 必須</div><div class="ttl">お得な交換比率の範囲</div><div class="desc">範囲を不等式で表す</div></a>
+  <a href="#q4"><div class="num">Q4 / 必須</div><div class="ttl">前提が破れるとどうなるか（論述）</div><div class="desc">5 つの前提から 1 つ選んで論じる</div></a>
+  <a href="#q5"><div class="num">Q5 / 任意</div><div class="ttl">取引コストと損益分岐点</div><div class="desc">分業の利得が消える境界線</div></a>
+  <a href="#q6"><div class="num">Q6 / 任意</div><div class="ttl">3 人目への拡張</div><div class="desc">森岡社長にも出番はあるか</div></a>
+</nav>
+
+<!-- Persistence bar -->
+<div class="persistence-bar">
+  <span>各問題の解答欄・メモは<strong>自動保存</strong>されます（ブラウザの localStorage 使用）。ページを閉じても復元されます。</span>
+  <button class="reset-btn" onclick="resetAllAnswers()">解答を全て消去</button>
+</div>
+
+<!-- ============================== Q1 ============================== -->
+<section id="q1">
+  <h2 class="section-title"><span class="step-badge q">Q1</span>家事の機会費用を計算</h2>
+  <div class="card">
+    <div class="prompt">
+      <p>同居している A さんと B さんが、掃除と料理をするケースを考えます。「自分のことは自分でやる」場合に、それぞれの家事に 1 日あたりかかる時間は次の通り。</p>
+      <table>
+        <thead><tr><th></th><th>A さん</th><th>B さん</th></tr></thead>
+        <tbody>
+          <tr><th>掃除（1 回）</th><td>40 分</td><td>30 分</td></tr>
+          <tr><th>料理（1 回）</th><td>50 分</td><td>20 分</td></tr>
+        </tbody>
+      </table>
+      <p>掃除でも料理でも、B さんの方が短時間で終えられる（B さんが両方に絶対優位）。それでも分業の余地はあるかを調べるため、まず<strong>機会費用</strong>を求めます。</p>
+      <p><strong>問題</strong>：以下の 4 つの機会費用を求めなさい（小数 OK、$2/3$ は $0.667$ など）。</p>
+      <ol>
+        <li>A さんの<strong>掃除 1 回</strong>の機会費用（料理 何回分か）</li>
+        <li>A さんの<strong>料理 1 回</strong>の機会費用（掃除 何回分か）</li>
+        <li>B さんの<strong>掃除 1 回</strong>の機会費用（料理 何回分か）</li>
+        <li>B さんの<strong>料理 1 回</strong>の機会費用（掃除 何回分か）</li>
+      </ol>
+    </div>
+
+    <div class="answer-area">
+      <h5>解答を入力</h5>
+      <div class="answer-row">
+        <label>(1) A の掃除 = <input type="number" step="any" id="ans-q1-aclean"> 回分の料理</label>
+        <label>(2) A の料理 = <input type="number" step="any" id="ans-q1-acook"> 回分の掃除</label>
+      </div>
+      <div class="answer-row">
+        <label>(3) B の掃除 = <input type="number" step="any" id="ans-q1-bclean"> 回分の料理</label>
+        <label>(4) B の料理 = <input type="number" step="any" id="ans-q1-bcook"> 回分の掃除</label>
+      </div>
+      <div class="answer-row">
+        <button class="check-btn" onclick="checkProblem('q1')">答え合わせ</button>
+        <span class="feedback" id="fb-q1"></span>
+      </div>
+      <h5 style="margin-top:12px">この結果から、誰が何に比較優位を持つか（自由記述）</h5>
+      <textarea id="notes-q1" placeholder="どちらの機会費用が低いかを比べて、結論を書いてください。"></textarea>
+    </div>
+
+    <details class="hint">
+      <summary>ヒントを見る</summary>
+      <div class="body">
+        <p><strong>機会費用の出し方</strong>：「掃除 1 回」をするのにかかる時間（A は 40 分）を、「料理 1 回」にかかる時間（A は 50 分）で割ると、その時間で何回料理ができたかが分かります。</p>
+        <div class="math-block" style="background:#fff;border-color:#bae6fd">
+          $$\text{A の掃除 1 回の機会費用} = \frac{\text{掃除にかかる時間}}{\text{料理にかかる時間}} = \frac{40}{50}$$
+        </div>
+        <p>機会費用が「低い」側がその仕事に比較優位を持ちます。</p>
+      </div>
+    </details>
+
+    <details class="solution">
+      <summary>解答を見る</summary>
+      <div class="body">
+        <p><strong>(1) A の掃除 1 回の機会費用</strong>： $40 \div 50 = 0.8$ 回分の料理。</p>
+        <p><strong>(2) A の料理 1 回の機会費用</strong>： $50 \div 40 = 1.25$ 回分の掃除。</p>
+        <p><strong>(3) B の掃除 1 回の機会費用</strong>： $30 \div 20 = 1.5$ 回分の料理。</p>
+        <p><strong>(4) B の料理 1 回の機会費用</strong>： $20 \div 30 \approx 0.667$ 回分の掃除。</p>
+
+        <table>
+          <thead><tr><th></th><th>A さん</th><th>B さん</th><th>機会費用が低いのは</th></tr></thead>
+          <tbody>
+            <tr><th>掃除 1 回の機会費用</th><td class="lo">0.8</td><td>1.5</td><td>A さん $\to$ <strong>掃除に比較優位</strong></td></tr>
+            <tr><th>料理 1 回の機会費用</th><td>1.25</td><td class="lo">0.667</td><td>B さん $\to$ <strong>料理に比較優位</strong></td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout">
+          <p><strong>結論</strong>：B さんが両方の家事で絶対優位を持っていても、A さんには<strong>掃除に比較優位</strong>がある。これが「全ての面で劣る人にも出番がある」原理の核心。<br>
+          直感的には「A さんは料理が極端に苦手（B さんの 2.5 倍の時間）」だが「掃除はそこまで苦手ではない（B さんの 1.33 倍）」。だから A さんは<strong>相対的に得意な方</strong>に集中すべき。</p>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============================== Q2 ============================== -->
+<section id="q2">
+  <h2 class="section-title"><span class="step-badge q">Q2</span>分業による節約時間</h2>
+  <div class="card">
+    <div class="prompt">
+      <p>Q1 と同じ設定。2 人は<strong>毎日、掃除 1 回と料理 1 回ずつ</strong>を済ませたい。家事にかける時間はできるだけ短くしたい。<br>「相手の分もまとめてやる」場合は、自分の分だけやる場合の<strong>ちょうど 2 倍の時間</strong>がかかるとします（仕事量に上限がない＝前提 2 が満たされる）。</p>
+      <p><strong>問題</strong>：</p>
+      <ol>
+        <li>「自分のことは自分でやる」場合、A さんと B さんそれぞれの 1 日あたり総作業時間（分）はいくらか？</li>
+        <li>Q1 で求めた比較優位に従って分業したとき（A さんが掃除を 2 人分、B さんが料理を 2 人分）、A さんと B さんそれぞれの総作業時間はいくらか？</li>
+        <li>(2) と (1) を比べて、A さんと B さんそれぞれの<strong>節約時間</strong>を求めなさい。</li>
+      </ol>
+    </div>
+
+    <div class="answer-area">
+      <h5>解答を入力</h5>
+      <div class="answer-row">
+        <label>(1) A 自給自足 = <input type="number" step="any" id="ans-q2-asolo"> 分</label>
+        <label>B 自給自足 = <input type="number" step="any" id="ans-q2-bsolo"> 分</label>
+      </div>
+      <div class="answer-row">
+        <label>(2) A 分業 = <input type="number" step="any" id="ans-q2-aspec"> 分</label>
+        <label>B 分業 = <input type="number" step="any" id="ans-q2-bspec"> 分</label>
+      </div>
+      <div class="answer-row">
+        <label>(3) A 節約 = <input type="number" step="any" id="ans-q2-asav"> 分</label>
+        <label>B 節約 = <input type="number" step="any" id="ans-q2-bsav"> 分</label>
+      </div>
+      <div class="answer-row">
+        <button class="check-btn" onclick="checkProblem('q2')">答え合わせ</button>
+        <span class="feedback" id="fb-q2"></span>
+      </div>
+      <h5 style="margin-top:12px">逆向きの分業（A が料理 2 人分、B が掃除 2 人分）にしたら？</h5>
+      <textarea id="notes-q2" placeholder="この場合、A さんと B さんの作業時間はいくらになりますか？ 自給自足より得か損か、機会費用の差から説明してください。"></textarea>
+    </div>
+
+    <details class="hint">
+      <summary>ヒントを見る</summary>
+      <div class="body">
+        <p>「A さんが掃除を 2 人分」＝ A さん自身の 40 分 ＋ B さん分の 40 分 で <strong>合計 80 分</strong>。</p>
+        <p>「B さんが料理を 2 人分」＝ B さん自身の 20 分 ＋ A さん分の 20 分 で <strong>合計 40 分</strong>。</p>
+        <p>これを「自分のことは自分でやる」と比べてみてください。</p>
+      </div>
+    </details>
+
+    <details class="solution">
+      <summary>解答を見る</summary>
+      <div class="body">
+        <p><strong>(1) 自給自足の総作業時間</strong></p>
+        <ul>
+          <li>A さん：掃除 40 分 ＋ 料理 50 分 ＝ <strong>90 分</strong></li>
+          <li>B さん：掃除 30 分 ＋ 料理 20 分 ＝ <strong>50 分</strong></li>
+        </ul>
+
+        <p><strong>(2) 比較優位に基づく分業</strong>（A が掃除 2 人分、B が料理 2 人分）</p>
+        <ul>
+          <li>A さん：掃除 2 人分 ＝ $40 \times 2 = $ <strong>80 分</strong>（料理は 0 分）</li>
+          <li>B さん：料理 2 人分 ＝ $20 \times 2 = $ <strong>40 分</strong>（掃除は 0 分）</li>
+        </ul>
+
+        <p><strong>(3) 節約時間</strong></p>
+        <ul>
+          <li>A さん：$90 - 80 = $ <strong>10 分</strong>節約</li>
+          <li>B さん：$50 - 40 = $ <strong>10 分</strong>節約</li>
+        </ul>
+
+        <div class="callout">
+          <p><strong>結果</strong>：B さんが両方で絶対優位を持つにもかかわらず、A さんと分業することで<strong>両者ともに 10 分ずつ得をする</strong>。これが比較優位の原理の威力。</p>
+        </div>
+
+        <p><strong>逆向きの分業（A が料理、B が掃除）の場合</strong></p>
+        <ul>
+          <li>A さん：料理 2 人分 ＝ $50 \times 2 = $ <strong>100 分</strong>（自給自足の 90 分から 10 分<em>増</em>）</li>
+          <li>B さん：掃除 2 人分 ＝ $30 \times 2 = $ <strong>60 分</strong>（自給自足の 50 分から 10 分<em>増</em>）</li>
+        </ul>
+        <p>両者ともに損する！ <strong>分業は「比較優位の方向に」しないと、むしろ悪化する</strong>。誰がどちらに比較優位を持つかを正しく判定することが重要。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============================== Q3 ============================== -->
+<section id="q3">
+  <h2 class="section-title"><span class="step-badge q">Q3</span>お得な交換比率の範囲</h2>
+  <div class="card">
+    <div class="prompt">
+      <p>無人島で、新しい設定を考えます。1 日に働ける時間は 8 時間。</p>
+      <table>
+        <thead><tr><th></th><th>大輔くん</th><th>田中さん</th></tr></thead>
+        <tbody>
+          <tr><th>1 時間あたり 木の実</th><td>2 個</td><td>4 個</td></tr>
+          <tr><th>1 時間あたり 魚</th><td>1 匹</td><td>4 匹</td></tr>
+        </tbody>
+      </table>
+      <p>本編の例より大輔の生産性が下がっています。それでも分業の余地はあるはず。</p>
+      <p><strong>問題</strong>：</p>
+      <ol>
+        <li>大輔くんと田中さんが分業 + 交換するとき、両者ともに自給自足より得をする「木の実 1 個あたり魚の交換比率 $p$」の範囲を、不等式で求めなさい。下限・上限を答えよ。</li>
+        <li>その範囲の<strong>中点</strong>を求めなさい。</li>
+        <li>下限・上限はそれぞれ何の値か（経済的解釈）を簡潔に書きなさい。</li>
+      </ol>
+    </div>
+
+    <div class="answer-area">
+      <h5>解答を入力</h5>
+      <div class="answer-row">
+        <label>(1) 範囲の下限 $p_{\min}$ = <input type="number" step="any" id="ans-q3-lo"> 匹/個</label>
+        <label>範囲の上限 $p_{\max}$ = <input type="number" step="any" id="ans-q3-hi"> 匹/個</label>
+      </div>
+      <div class="answer-row">
+        <label>(2) 中点 = <input type="number" step="any" id="ans-q3-mid"> 匹/個</label>
+      </div>
+      <div class="answer-row">
+        <button class="check-btn" onclick="checkProblem('q3')">答え合わせ</button>
+        <span class="feedback" id="fb-q3"></span>
+      </div>
+      <h5 style="margin-top:12px">(3) 下限・上限の経済的解釈（自由記述）</h5>
+      <textarea id="notes-q3" placeholder="$p_{\min}$ はどちらの誰の機会費用か？ なぜそれを下回ると分業が破綻するのか？ 上限についても同様に。"></textarea>
+    </div>
+
+    <details class="hint">
+      <summary>ヒントを見る</summary>
+      <div class="body">
+        <p>大輔くんが 1 時間で釣れる魚の量は 1 匹、拾える木の実は 2 個。だから大輔くんにとって<strong>木の実 1 個の機会費用</strong>は $1 / 2 = 0.5$ 匹。<br>
+        田中さんは 1 時間で 4 匹 vs 4 個。だから機会費用は $4 / 4 = 1$ 匹。</p>
+        <p>分業を成立させるには、<strong>大輔くんが受け取る魚の量 ≥ 自分で取る量</strong>、<strong>田中さんが渡す魚の量 ≤ 自分で木の実を拾うコスト</strong>の両方が満たされる必要があります。</p>
+      </div>
+    </details>
+
+    <details class="solution">
+      <summary>解答を見る</summary>
+      <div class="body">
+        <p><strong>機会費用の計算</strong></p>
+        <ul>
+          <li>大輔くんの木の実 1 個の機会費用 ＝ $1 / 2 = 0.5$ 匹</li>
+          <li>田中さんの木の実 1 個の機会費用 ＝ $4 / 4 = 1$ 匹</li>
+        </ul>
+        <p>大輔の方が機会費用が低い → 大輔は木の実に比較優位、田中は魚に比較優位。分業すると大輔が木の実、田中が魚。</p>
+
+        <p><strong>(1) 範囲の導出</strong></p>
+        <p>木の実 1 個と引き換えに魚 $p$ 匹を受け渡すとする。</p>
+        <ul>
+          <li>大輔くんの条件：木の実 1 個を渡して魚 $p$ 匹をもらうのは、自分で 1 個を拾う代わりに釣れる 0.5 匹より多くなければならない。</li>
+        </ul>
+        <div class="math-block" style="background:#fff;border-color:#bae6fd">
+          $$p \ge 0.5$$
+        </div>
+        <ul>
+          <li>田中さんの条件：木の実 1 個をもらうために魚 $p$ 匹を渡すのは、自分で 1 個拾うコスト 1 匹より少なくなければならない。</li>
+        </ul>
+        <div class="math-block" style="background:#fff;border-color:#bae6fd">
+          $$p \le 1$$
+        </div>
+        <p>合わせて、お得な交換比率の範囲は <strong>$0.5 \le p \le 1$</strong>。</p>
+
+        <p><strong>(2) 中点</strong>：$(0.5 + 1) / 2 = $ <strong>0.75</strong> 匹/個。</p>
+
+        <p><strong>(3) 経済的解釈</strong></p>
+        <ul>
+          <li>下限 $p_{\min} = 0.5$ ＝ 大輔くんの機会費用。<strong>大輔くんが「自分で取った方が得」と思わない最低ライン</strong>。これより低い比率では大輔は分業に応じない。</li>
+          <li>上限 $p_{\max} = 1$ ＝ 田中さんの機会費用。<strong>田中さんが「自分で取った方が得」と思わない最高ライン</strong>。これより高い比率では田中は分業に応じない。</li>
+          <li>範囲の<strong>幅</strong>（$1 - 0.5 = 0.5$）が分業の<strong>利得の大きさ</strong>に対応する。機会費用の差が大きいほど、分業の余地が大きい。</li>
+        </ul>
+
+        <div class="callout">
+          <p><strong>本編の例（大輔 $a_n=3, a_f=2$、田中 $a_n=4, a_f=4$）と比較</strong>：本編では範囲は $2/3 \approx 0.667$ 〜 $1$（幅 0.33）でしたが、今回は幅 0.5。Q3 の方が大輔の生産性が低い分、機会費用の差が大きく、分業の利得も大きい。<strong>能力差が大きい組合せほど、分業の威力が大きくなる</strong>のです。</p>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============================== Q4 ============================== -->
+<section id="q4">
+  <h2 class="section-title"><span class="step-badge q">Q4</span>前提が破れるとどうなるか（論述）</h2>
+  <div class="card">
+    <div class="prompt">
+      <p>本編の LIMITS で扱った<strong>5 つの前提条件</strong>を再掲します。</p>
+      <ol>
+        <li>生産性が相互に既知</li>
+        <li>仕事量に上限がない</li>
+        <li>生産性が時間を通じて不変</li>
+        <li>最終消費量のみが関心事</li>
+        <li>仕事の切り分け・統合が容易</li>
+      </ol>
+      <p><strong>問題</strong>：これら 5 つから 1 つを選び、<strong>その前提が破れたときに分業がどう失敗するか</strong>を、200〜400 字程度で説明しなさい。</p>
+      <ul>
+        <li>具体的な現実の例を 1 つ以上含めること</li>
+        <li>「失業と過労が共存する」という INTRO の問いと結びつけること（任意）</li>
+      </ul>
+    </div>
+
+    <div class="answer-area">
+      <h5>論述（200〜400 字）</h5>
+      <textarea id="notes-q4" placeholder="例：前提 5（仕事の切り分けが容易）が破れる例として ... [現実の例] ... が挙げられる。これにより、本来は分業した方が得な相手同士でも、引き継ぎコストや契約の信頼性の問題で分業が成立しなくなる。結果として ..." style="min-height:160px"></textarea>
+      <div class="answer-row" style="margin-top:8px">
+        <span style="font-size:12px; color:var(--muted)">この問題は論述のみ。下の「解答例を見る」で 5 つの前提それぞれの論述例を確認できます。</span>
+      </div>
+    </div>
+
+    <details class="solution">
+      <summary>解答例を見る（5 つの前提それぞれ）</summary>
+      <div class="body">
+        <p><strong>前提 1（生産性が相互に既知）が破れる場合</strong></p>
+        <p>採用面接や評価面談では、応募者は自分の能力を実際より高く見せようとし、企業は自社の労働環境を実際より良く見せようとする。情報の非対称性があると、本来適切な役割分担を交渉できる相手が見つからず、ミスマッチが発生する。失業中の人と過労の人が同じ会社にいても、人事が「誰が何を担えるか」を正確に把握できないと仕事の再配分が起きない。シグナリング（学歴、資格）や試用期間が解決策の一部だが、コストもかかる。</p>
+
+        <p><strong>前提 2（仕事量に上限がない）が破れる場合</strong></p>
+        <p>無人島の例では木の実が無制限に採れる前提だが、現実の山の広さには限界がある。市場規模・需要に上限があると、効率の良い人だけで仕事が完結し、効率の悪い人の出番が消える。先進国の小規模な国内市場では、輸入品との競争で国内の効率の悪い生産者が淘汰され、構造的な失業が生まれる。これは「比較優位があっても、市場が小さすぎて分業が成立しない」状況。</p>
+
+        <p><strong>前提 3（生産性が時間を通じて不変）が破れる場合</strong></p>
+        <p>実際には、ある仕事を続けると技能が向上する（学習効果）し、使わない技能は劣化する。当初の比較優位に従って完全特化すると、相手から離れたとき自分で逆の仕事をする能力を失っていることがある。たとえば家庭内で長く料理を全くしなかった人が、離婚後に困るケース。長期的にはスキルポートフォリオを保つために、ある程度の「重複」を残す方が安全。</p>
+
+        <p><strong>前提 4（最終消費量のみが関心事）が破れる場合</strong></p>
+        <p>仕事自体に楽しさ・誇り・自己実現を見出す場合、機会費用最小の選択をしないことがある。例えば医師が事務作業を全てアシスタントに任せれば効率的だが、患者との直接対話を重視する医師は意図的に事務作業を残す。会社で言えば「役割の明確化」と「裁量の保護」のバランスが論点になる。本人の希望を無視した分業は離職や燃え尽きを招く。</p>
+
+        <p><strong>前提 5（仕事の切り分け・統合が容易）が破れる場合</strong></p>
+        <p>研究開発やクリエイティブな仕事では、部分に分けて担当者に渡すと統合時の手戻りが大きい。引き継ぎ時の知識ロスも大きい。さらに、約束した交換比率を事後に守らない（ホールドアップ問題）リスクがあると、最初から分業に踏み出せない。これは失業と過労の共存の主要因の 1 つで、「忙しい人の仕事を切り出せないから、暇な人に渡せない」という形で現れる。日本理化学工業の障害者雇用が示すように、<strong>仕事の方を作業者に合わせて作り変える</strong>努力で解決できる場合もある。</p>
+
+        <div class="callout">
+          <p><strong>採点の観点</strong>：(a) どの前提を選んだかの明示、(b) その前提が破れる具体例、(c) 分業の失敗のメカニズム（なぜ分業できなくなるか）、(d) 可能なら現実の制度的な対処（マニュアル化、契約、再分配など）。</p>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============================== Q5 ============================== -->
+<section id="q5">
+  <h2 class="section-title"><span class="step-badge qopt">Q5 任意</span>取引コストと損益分岐点</h2>
+  <div class="card">
+    <div class="prompt">
+      <p>本編の標準設定（大輔 $a_n=3, a_f=2$、田中 $a_n=4, a_f=4$）に戻ります。自給自足の合計は $(28, 24)$、分業 + 交換後の合計は $(30, 26)$。<strong>分業の利得は木の実 +2 個、魚 +2 匹</strong>でした。</p>
+      <p>現実には、交換のたびに「移動・運搬・契約」など<strong>取引コスト</strong>がかかります。ここでは取引コストを「合計生産量から差し引かれる量」として、毎回 $(c_n, c_f)$ 個・匹が失われるとします。</p>
+      <p><strong>問題</strong>：</p>
+      <ol>
+        <li>取引コストが <strong>$(c_n, c_f) = (1, 1)$</strong> のとき、分業 + 交換 + 取引コスト差し引き後の合計から、自給自足の合計を差し引いた<strong>純利得</strong>を求めなさい。</li>
+        <li>取引コストが大きくなると、ある時点で「分業しない方が得」になる。<strong>損益分岐点</strong>（純利得がちょうど 0 になる取引コスト $(c_n^*, c_f^*)$）の値を求めなさい。簡単のため $c_n = c_f$ と仮定する場合の値を答えよ。</li>
+      </ol>
+    </div>
+
+    <div class="answer-area">
+      <h5>解答を入力</h5>
+      <div class="answer-row">
+        <label>(1) $(c_n, c_f) = (1, 1)$ のとき</label>
+      </div>
+      <div class="answer-row">
+        <label>純利得（木の実）= <input type="number" step="any" id="ans-q5-c1n"> 個</label>
+        <label>純利得（魚）= <input type="number" step="any" id="ans-q5-c1f"> 匹</label>
+      </div>
+      <div class="answer-row">
+        <label>(2) 損益分岐点 $c_n^* = c_f^*$ = <input type="number" step="any" id="ans-q5-bn"></label>
+      </div>
+      <div class="answer-row">
+        <button class="check-btn" onclick="checkProblem('q5')">答え合わせ</button>
+        <span class="feedback" id="fb-q5"></span>
+      </div>
+      <h5 style="margin-top:12px">取引コストの存在は、現実のどんな現象と関連するか（自由記述）</h5>
+      <textarea id="notes-q5" placeholder="例：地理的な距離、契約の信頼性、文化的な違い、市場の規模など。「分業しない方が得な状況」とは具体的にどんな状況か。"></textarea>
+    </div>
+
+    <details class="hint">
+      <summary>ヒントを見る</summary>
+      <div class="body">
+        <p>「分業 + 交換」後の合計 $(30, 26)$ から取引コスト $(c_n, c_f)$ を引くと、実質的な合計は $(30 - c_n, 26 - c_f)$。これと自給自足の合計 $(28, 24)$ を比べます。</p>
+        <p>純利得が 0 になるのは、$30 - c_n = 28$ かつ $26 - c_f = 24$ のとき。</p>
+      </div>
+    </details>
+
+    <details class="solution">
+      <summary>解答を見る</summary>
+      <div class="body">
+        <p><strong>(1) $(c_n, c_f) = (1, 1)$ のとき</strong></p>
+        <p>分業後の合計から取引コストを引く：$(30 - 1, 26 - 1) = (29, 25)$。<br>
+        自給自足の合計：$(28, 24)$。<br>
+        純利得：$(29 - 28, 25 - 24) = $ <strong>(+1, +1)</strong>。</p>
+        <p>取引コスト 1 個・1 匹を払っても、まだ木の実 1 個・魚 1 匹だけ得をする。</p>
+
+        <p><strong>(2) 損益分岐点</strong></p>
+        <p>純利得が 0 になるのは：</p>
+        <div class="math-block" style="background:#fff;border-color:#bae6fd">
+          $$30 - c_n^{*} = 28 \quad\text{かつ}\quad 26 - c_f^{*} = 24$$
+        </div>
+        <p>これより $c_n^{*} = 2$、$c_f^{*} = 2$。<strong>損益分岐点 $c_n^{*} = c_f^{*} = $ 2</strong>。</p>
+
+        <div class="callout">
+          <p><strong>解釈</strong>：分業の利得（合計 $(+2, +2)$）が、取引コストでちょうど打ち消される境界。これより取引コストが大きいと、<strong>「分業しない方がマシ」</strong>になる。</p>
+          <p>現実では、取引コストは距離・言語・契約の信頼性・規制などで生じる。これらが小さい環境（同じ家・同じ会社・同じ国・自由貿易圏）では分業の利得が顕在化しやすく、大きい環境（遠隔地・異言語・敵対関係）では自給自足が選ばれやすい。経済学的には、<strong>制度・インフラの整備が「取引コストを下げて分業の余地を広げる」</strong>形で経済厚生に貢献する、と解釈できる。</p>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============================== Q6 ============================== -->
+<section id="q6">
+  <h2 class="section-title"><span class="step-badge qopt">Q6 任意</span>3 人目への拡張</h2>
+  <div class="card">
+    <div class="prompt">
+      <p>大輔くんと田中さんがいる無人島に、新たに<strong>森岡社長</strong>が漂着しました。森岡さんはアウトドアに不慣れで、生産性が低い。</p>
+      <table>
+        <thead><tr><th></th><th>大輔くん</th><th>田中さん</th><th>森岡社長</th></tr></thead>
+        <tbody>
+          <tr><th>1 時間あたり 木の実</th><td>3 個</td><td>4 個</td><td>1 個</td></tr>
+          <tr><th>1 時間あたり 魚</th><td>2 匹</td><td>4 匹</td><td>1 匹</td></tr>
+        </tbody>
+      </table>
+      <p>森岡さんは木の実拾いも魚釣りも、大輔・田中さん両方より遅い（両方に絶対劣位）。</p>
+      <p><strong>問題</strong>：</p>
+      <ol>
+        <li>森岡さんの「木の実 1 個の機会費用」と「魚 1 匹の機会費用」を求めなさい。</li>
+        <li>3 人で分業するとき、誰がどちらに比較優位を持つかを論じなさい（自由記述）。</li>
+        <li>森岡さんに「出番がある」のはどんな状況か論じなさい（自由記述）。</li>
+      </ol>
+    </div>
+
+    <div class="answer-area">
+      <h5>(1) 解答を入力</h5>
+      <div class="answer-row">
+        <label>森岡さんの 木の実 1 個 の機会費用 = <input type="number" step="any" id="ans-q6-ocn"> 匹</label>
+        <label>魚 1 匹 の機会費用 = <input type="number" step="any" id="ans-q6-ocf"> 個</label>
+      </div>
+      <div class="answer-row">
+        <button class="check-btn" onclick="checkProblem('q6')">答え合わせ</button>
+        <span class="feedback" id="fb-q6"></span>
+      </div>
+      <h5 style="margin-top:12px">(2) 比較優位の判定（自由記述）</h5>
+      <textarea id="notes-q6-2" placeholder="3 人それぞれの 木の実 1 個の機会費用を並べてみて、誰が低いかを比較しましょう。森岡さんはどう位置づけられるか。"></textarea>
+      <h5 style="margin-top:12px">(3) 森岡さんの出番（自由記述）</h5>
+      <textarea id="notes-q6-3" placeholder="2 人だけで需要が満たせる場合と満たせない場合の違いを考えてみてください。市場規模・需要・スケールが鍵です。"></textarea>
+    </div>
+
+    <details class="hint">
+      <summary>ヒントを見る</summary>
+      <div class="body">
+        <p><strong>(1)</strong> 森岡さんは 1 時間で木の実 1 個 or 魚 1 匹 → 機会費用は両方とも 1。</p>
+        <p><strong>(2)</strong> 3 人の「木の実 1 個の機会費用」を並べる：大輔 $2/3 \approx 0.67$、田中 $1$、森岡 $1$。最も低いのは大輔。残る田中さんと森岡さんは機会費用が同じ。</p>
+        <p><strong>(3)</strong> 大輔だけで木の実の必要量を満たせるか？ 田中さんだけで魚の必要量を満たせるか？ 必要量が大きいときは森岡さんも生産に参加する必要がある。</p>
+      </div>
+    </details>
+
+    <details class="solution">
+      <summary>解答を見る</summary>
+      <div class="body">
+        <p><strong>(1) 森岡さんの機会費用</strong></p>
+        <ul>
+          <li>木の実 1 個の機会費用 ＝ $1 \div 1 = $ <strong>1 匹</strong></li>
+          <li>魚 1 匹の機会費用 ＝ $1 \div 1 = $ <strong>1 個</strong></li>
+        </ul>
+
+        <p><strong>(2) 比較優位の判定</strong></p>
+        <table>
+          <thead><tr><th></th><th>大輔</th><th>田中</th><th>森岡</th></tr></thead>
+          <tbody>
+            <tr><th>木の実 1 個の機会費用（魚）</th><td class="lo">2/3</td><td>1</td><td>1</td></tr>
+            <tr><th>魚 1 匹の機会費用（木の実）</th><td>3/2</td><td class="lo">1</td><td class="lo">1</td></tr>
+          </tbody>
+        </table>
+        <ul>
+          <li><strong>木の実</strong>：大輔の機会費用が最も低い（$2/3$）→ 大輔が比較優位。</li>
+          <li><strong>魚</strong>：田中と森岡の機会費用がともに 1 で同率最低 → 田中と森岡が比較優位を共有。</li>
+        </ul>
+        <p>3 人で分業するとき、まず大輔は木の実に完全特化。残った魚は田中と森岡で分担する。<strong>森岡さんは「絶対劣位だが比較劣位ではない」</strong>状況で、田中さんと並んで魚生産に参加できる。</p>
+
+        <p><strong>(3) 森岡さんの出番</strong></p>
+        <p>大輔と田中だけで分業すると、最大の生産は (24, 32)（大輔が木の実、田中が魚）。これで需要を満たせれば森岡さんは「いてもいなくても同じ」。</p>
+        <p>しかし、需要がそれを上回る場合（たとえば 3 人分の食料が必要で、人口比に応じた消費を求めたい場合）、田中さんは魚 32 匹で済まないので森岡さんが魚生産に加わる必要がある。あるいは大輔の木の実 24 個では足りなければ、田中さんが木の実生産に時間を回し、その分魚は森岡さんが補う。<strong>需要が大きく、生産能力が逼迫しているときに森岡さんの出番がある</strong>。</p>
+
+        <div class="callout">
+          <p><strong>一般化</strong>：人口が増えたり需要が増えたりすると、生産性の低い人にも仕事が回ってくる。経済成長期の日本で「集団就職」が起きたのは、需要拡大に応えるために地方の若年労働力が動員された側面がある。<strong>需要の規模が、絶対劣位の人を労働市場に引き込むかどうかを決める</strong>のです。<br>
+          一方、需要が縮小する局面では、絶対劣位の人から失業しやすい。これは個人の能力不足というより、<strong>経済全体の規模・需要</strong>の問題でもある。</p>
+        </div>
+
+        <p><strong>第 4 回への布石</strong>：では森岡さんを雇うとして、どんな労働条件を提示すれば森岡さんは真面目に働くか？ — 次回「雇用契約の原型」で扱います。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============================== SUMMARY ============================== -->
+<section id="summary">
+  <h2 class="section-title"><span class="step-badge summary">SUMMARY</span>今日学んだ「型」の再確認</h2>
+  <p>本練習を通じて、次のことが確認できたはず。</p>
+  <ul>
+    <li><strong>Q1</strong>：機会費用 ＝（その仕事にかかる時間）÷（別の仕事にかかる時間）。誰が何に比較優位を持つかは機会費用の比較で決まる。</li>
+    <li><strong>Q2</strong>：比較優位に基づく分業は両者を得させるが、<strong>方向を間違えると両者が損する</strong>。「機会費用が低い側に特化」が鉄則。</li>
+    <li><strong>Q3</strong>：お得な交換比率の範囲は <strong>2 人の機会費用に挟まれる区間</strong>。範囲の幅 ＝ 分業の利得の大きさ。</li>
+    <li><strong>Q4</strong>：原理が成り立つには 5 つの前提が必要。失敗の原因はいつも「どの前提が破れているか」で説明できる。</li>
+    <li><strong>Q5（任意）</strong>：取引コストが大きすぎると分業は割に合わない。<strong>制度・インフラの整備は取引コストを下げて分業の余地を広げる</strong>。</li>
+    <li><strong>Q6（任意）</strong>：絶対劣位の人にも比較優位はある。需要規模が、その人の労働市場参加を決める。</li>
+  </ul>
+  <div class="note">
+    <p><span class="tag">次へ</span>第 4 回は「雇用契約の原型」。分業を実現するには「相手と契約する」という社会的工夫が必要。どんな労働条件であれば真面目に働くか／手抜きをするかを、自分の経験から考えてきてください。</p>
+  </div>
+</section>
+
+<!-- BACK LINK (bottom) -->
+<div class="back-link" style="margin-top: 32px">
+  <a href="20260505分業と比較優位丸わかり.html">&larr; 本編（丸わかり）に戻る</a>
+  <span style="color:var(--muted);font-size:12px">お疲れさまでした</span>
+</div>
+
+<div class="footer">
+  労働経済論 第 3 回 / 練習問題 / 2026 年度 ・
+  <a href="20260505分業と比較優位丸わかり.html">本編に戻る</a>
+</div>
+
+</div><!-- /.page -->
+
+<script>
+(function() {
+  const expected = {
+    q1: { aclean: 0.8, acook: 1.25, bclean: 1.5, bcook: 0.6667 },
+    q2: { asolo: 90, bsolo: 50, aspec: 80, bspec: 40, asav: 10, bsav: 10 },
+    q3: { lo: 0.5, hi: 1, mid: 0.75 },
+    q5: { c1n: 1, c1f: 1, bn: 2 },
+    q6: { ocn: 1, ocf: 1 }
+  };
+
+  window.checkProblem = function(qid) {
+    const exp = expected[qid];
+    const fbEl = document.getElementById('fb-' + qid);
+    if (!exp || !fbEl) return;
+    let allCorrect = true;
+    let anyInput = false;
+    for (const key in exp) {
+      const input = document.getElementById('ans-' + qid + '-' + key);
+      if (!input) continue;
+      input.classList.remove('correct', 'wrong');
+      if (input.value === '' || isNaN(parseFloat(input.value))) {
+        allCorrect = false;
+        continue;
+      }
+      anyInput = true;
+      const val = parseFloat(input.value);
+      const target = exp[key];
+      const tolerance = Math.max(Math.abs(target) * 0.01, 0.01);
+      if (Math.abs(val - target) <= tolerance) {
+        input.classList.add('correct');
+      } else {
+        input.classList.add('wrong');
+        allCorrect = false;
+      }
+    }
+    if (!anyInput) {
+      fbEl.className = 'feedback neutral';
+      fbEl.textContent = '値を入力してください';
+    } else if (allCorrect) {
+      fbEl.className = 'feedback correct';
+      fbEl.textContent = '全て正解！ 解答例で導出も確認しましょう。';
+    } else {
+      fbEl.className = 'feedback wrong';
+      fbEl.textContent = '惜しい！ ヒントを見て再挑戦を。';
+    }
+  };
+
+  window.resetAllAnswers = function() {
+    if (!confirm('このページの全ての解答欄とメモを消去します。よろしいですか？')) return;
+    document.querySelectorAll('.answer-area input, .answer-area textarea').forEach(el => {
+      el.value = '';
+      el.classList.remove('correct', 'wrong');
+      if (el.id) localStorage.removeItem('practice03-' + el.id);
+    });
+    document.querySelectorAll('.feedback').forEach(fb => {
+      fb.textContent = '';
+      fb.className = 'feedback';
+    });
+  };
+
+  document.querySelectorAll('.answer-area input, .answer-area textarea').forEach(el => {
+    if (!el.id) return;
+    const key = 'practice03-' + el.id;
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved !== null) el.value = saved;
+    } catch (e) { /* localStorage disabled */ }
+    el.addEventListener('input', () => {
+      try { localStorage.setItem(key, el.value); } catch (e) {}
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

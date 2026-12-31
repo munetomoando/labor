@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>テレワーク 丸わかり | 労働経済論 後期第7回</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+  chtml: { scale: 1.05 }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+<style>
+:root {
+  --ink: #1f2937;
+  --ink-soft: #4b5563;
+  --muted: #6b7280;
+  --accent: #1e3a8a;
+  --accent-2: #0e7490;
+  --accent-3: #b45309;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --line: #e5e7eb;
+  --line-soft: #f1f1ec;
+  --highlight: #fef3c7;
+  --good: #047857;
+  --danger: #b91c1c;
+}
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "palt";
+  color: var(--ink-soft);
+  background: var(--bg);
+  line-height: 1.75;
+}
+.page { max-width: 880px; margin: 0 auto; padding: 32px 24px 80px; }
+@media (max-width: 620px) { .page { padding: 20px 14px 60px; } }
+
+.cover {
+  border-left: 6px solid var(--accent);
+  padding: 20px 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7fc 100%);
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+  margin-bottom: 24px;
+}
+.cover .eyebrow { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .2em; margin-bottom: 6px; }
+.cover h1 { font-size: 28px; font-weight: 900; color: var(--accent); margin: 0 0 6px; line-height: 1.3; letter-spacing: .02em; }
+.cover .sub { font-size: 14px; color: var(--muted); }
+
+section { margin: 40px 0; }
+.section-title {
+  font-size: 22px; font-weight: 900; color: var(--ink);
+  margin: 0 0 16px; padding-bottom: 10px;
+  border-bottom: 2px solid var(--line);
+  display: flex; align-items: center; gap: 10px;
+  line-height: 1.3; letter-spacing: .02em;
+}
+h3 { font-size: 17px; font-weight: 700; color: var(--accent); margin: 28px 0 10px; line-height: 1.3; }
+h4 { font-size: 15px; font-weight: 700; color: var(--ink); margin: 18px 0 8px; }
+p { margin: 10px 0; font-size: 15px; }
+strong { color: var(--ink); }
+ul, ol { padding-left: 20px; }
+li { margin: 4px 0; font-size: 15px; }
+
+.step-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 56px; height: 26px; padding: 0 10px; flex-shrink: 0;
+  border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: white;
+}
+.step-badge.intro   { background: var(--accent); }
+.step-badge.summary { background: var(--accent); }
+.step-badge.s-teal  { background: var(--accent-2); }
+.step-badge.s-amber { background: var(--accent-3); }
+
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0 8px; }
+@media (max-width: 620px) { .toc { grid-template-columns: 1fr; } }
+.toc a {
+  display: block; padding: 14px 16px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 14px;
+  text-decoration: none; color: var(--ink); transition: all .15s;
+}
+.toc a:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(30, 58, 138, .08); border-color: #c7d2fe; }
+.toc .num { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .2em; }
+.toc .ttl { font-size: 15px; font-weight: 700; color: var(--accent); margin: 4px 0 2px; }
+.toc .desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 18px 22px; margin: 16px 0; box-shadow: 0 1px 3px rgba(15, 23, 42, .04);
+}
+.callout { background: #ecfeff; border-left: 4px solid var(--accent-2); border-radius: 4px 10px 10px 4px; padding: 12px 16px; margin: 14px 0; }
+.callout.step2 { background: #fff7ed; border-left-color: var(--accent-3); }
+.callout.intro { background: #eef2ff; border-left-color: var(--accent); }
+.callout p { margin: 6px 0; font-size: 14.5px; }
+.callout ul { margin: 6px 0; }
+.callout li { font-size: 14.5px; }
+
+.note { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 14px 16px; font-size: 14.5px; margin: 14px 0; }
+.note .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; color: #92400e; margin-right: 8px; }
+.note p { margin: 4px 0; font-size: 14.5px; }
+.note li { font-size: 14.5px; }
+
+.math-block { background: #f8f8f3; border: 1px dashed #d6d3c7; border-radius: 10px; padding: 14px 18px; margin: 14px 0; font-size: 16px; overflow-x: auto; }
+
+.discuss { background: #ecfeff; border-left: 4px solid var(--accent-2); border-radius: 4px 12px 12px 4px; padding: 14px 18px; margin: 18px 0; }
+.discuss-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.discuss-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #fff; background: var(--accent-2); padding: 3px 10px; border-radius: 999px; }
+.discuss ol { margin: 4px 0; }
+.discuss li { font-size: 14.5px; }
+.discuss-hint { font-size: 13.5px; color: var(--ink-soft); margin-top: 6px; }
+.discuss-hint summary { cursor: pointer; font-weight: 700; color: var(--accent-2); font-size: 13px; }
+.discuss-hint summary:hover { color: var(--accent); }
+.discuss-hint .body { padding: 8px 0 0; font-size: 13.5px; }
+.discuss-hint .body p, .discuss-hint .body li { font-size: 13.5px; }
+
+.answer-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
+.answer-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.answer-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #92400e; background: #fef3c7; padding: 3px 10px; border-radius: 999px; }
+.answer-id { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; color: var(--accent-3); letter-spacing: .06em; }
+.answer-q { font-size: 14px; color: var(--ink); margin: 4px 0 8px; line-height: 1.7; font-weight: 500; }
+textarea.answer-input {
+  width: 100%; min-height: 90px; padding: 10px 12px;
+  border: 1px solid #e5d99c; border-radius: 8px; background: #fffef9;
+  font-family: inherit; font-size: 14px; color: var(--ink); resize: vertical; line-height: 1.6;
+}
+textarea.answer-input:focus { outline: none; border-color: var(--accent-3); background: #ffffff; }
+.answer-save { display: inline-block; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+.answer-save.saved { color: var(--good); font-weight: 700; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.legend .item { display: inline-flex; align-items: center; gap: 6px; }
+.legend .sw { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
+.legend .box { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,.08); }
+.legend .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.legend .dot.hollow { background: #fff !important; border: 2px solid; width: 10px; height: 10px; }
+.legend .dia { width: 9px; height: 9px; display: inline-block; transform: rotate(45deg); }
+.legend .dia.hollow { background: #fff !important; border: 2px solid; }
+
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 14px 0; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: center; }
+th { background: #f5f5ef; font-weight: 700; }
+td.lead { text-align: left; font-weight: 700; color: var(--ink); }
+td.left { text-align: left; }
+td.highlight { background: var(--highlight); font-weight: 700; }
+.table-wrap { overflow-x: auto; }
+.num-cell { font-family: "JetBrains Mono", monospace; font-size: 13px; }
+table.raw { font-size: 12.5px; }
+table.raw th, table.raw td { padding: 4px 6px; white-space: nowrap; }
+table.raw tr.hyb td { background: #fff7ed; }
+.raw-scroll { max-height: 420px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+.raw-scroll table { margin: 0; }
+.raw-scroll th { position: sticky; top: 0; z-index: 1; }
+
+.static-graph { background: #fcfcfa; border: 1px solid var(--line-soft); border-radius: 10px; padding: 12px; margin: 14px 0; }
+.static-graph svg { display: block; width: 100%; max-width: 680px; height: auto; margin: 0 auto; }
+.caption { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 6px; }
+.src { font-size: 12px; color: var(--muted); margin-top: 4px; text-align: right; }
+.src a { color: var(--muted); }
+
+.graph-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 18px 0; position: relative; }
+.graph-title { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .06em; margin-bottom: 10px; }
+.graph-wrap canvas { display: block; width: 100%; height: 380px; touch-action: none; }
+.graph-wrap canvas.tall { height: 420px; }
+.graph-wrap canvas.short { height: 230px; }
+.graph-wrap svg { display: block; width: 100%; height: auto; }
+.controls { display: flex; flex-wrap: wrap; gap: 16px 24px; margin-top: 14px; }
+.control { flex: 1 1 200px; display: flex; flex-direction: column; gap: 4px; }
+.control label { font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.control input[type=range] { width: 100%; accent-color: var(--accent); }
+.readout {
+  font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--ink);
+  background: #f5f5ef; border-radius: 6px; padding: 3px 8px; display: inline-block;
+}
+.verdict { margin-top: 12px; font-size: 14px; padding: 10px 14px; border-radius: 10px; background: #f8f8f3; border: 1px solid var(--line); }
+.verdict.good { border-color: #a7f3d0; background: #ecfdf5; }
+.verdict.bad  { border-color: #fecaca; background: #fef2f2; }
+.verdict b.good { color: var(--good); }
+.verdict b.bad  { color: var(--danger); }
+
+.goal-list { list-style: none; padding: 0; margin: 12px 0; }
+.goal-list li { background: #ffffff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; font-size: 14px; }
+.goal-list li .gnum {
+  display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+  color: #fff; background: var(--accent); padding: 2px 8px; border-radius: 999px; margin-right: 8px; letter-spacing: .04em;
+}
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+@media (max-width: 620px) { .split { grid-template-columns: 1fr; } }
+.split .card { margin: 0; }
+.split .card h4 { margin-top: 0; }
+
+.kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+.kv-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+.kv-grid.four { grid-template-columns: 1fr 1fr 1fr 1fr; }
+@media (max-width: 620px) { .kv-grid, .kv-grid.three, .kv-grid.four { grid-template-columns: 1fr 1fr; } }
+.kv { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.kv .big { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; color: var(--accent-2); }
+.kv .big.amber { color: var(--accent-3); }
+.kv .big.navy { color: var(--accent); }
+.kv .big.neg { color: var(--danger); }
+.kv .big.pos { color: var(--good); }
+.kv .lbl { font-size: 12.5px; color: var(--muted); }
+
+.fill { display: inline-block; min-width: 60px; border-bottom: 1.5px solid var(--accent-3); text-align: center; color: var(--accent-3); font-weight: 700; padding: 0 4px; }
+.fills-hidden .fill { color: transparent; user-select: none; }
+.toggle-btn {
+  font-family: inherit; font-size: 12.5px; font-weight: 700; color: var(--accent-3);
+  background: #fff7ed; border: 1px solid #fed7aa; border-radius: 999px; padding: 4px 14px; cursor: pointer;
+}
+.toggle-btn:hover { background: #ffedd5; }
+
+.steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+@media (max-width: 620px) { .steps3 { grid-template-columns: 1fr; } }
+.stepbox { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 15px; }
+.stepbox .sn { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; color: var(--accent-2); line-height: 1; }
+.stepbox .sn.amber { color: var(--accent-3); }
+.stepbox .st { font-size: 14px; font-weight: 700; color: var(--ink); margin: 5px 0 2px; }
+.stepbox .sd { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: #fff; }
+.seg button {
+  font-family: inherit; font-size: 12.5px; font-weight: 700; color: var(--ink-soft);
+  background: transparent; border: 0; padding: 5px 14px; cursor: pointer;
+}
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button.on { background: var(--accent); color: #fff; }
+.seg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 6px 0; }
+.seg-row .seg-lbl { font-size: 12px; font-weight: 700; color: var(--muted); min-width: 64px; letter-spacing: .04em; }
+.chk { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.chk input { accent-color: var(--accent); }
+
+.footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); text-align: center; }
+a.inline-link { color: var(--accent-2); }
+
+/* 研究カード */
+.papers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+@media (max-width: 620px) { .papers { grid-template-columns: 1fr; } }
+.paper { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 15px; }
+.paper .who { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--muted); letter-spacing: .02em; }
+.paper .fig { font-family: "JetBrains Mono", monospace; font-size: 24px; font-weight: 700; line-height: 1.2; margin: 4px 0; }
+.paper .fig.neg { color: var(--accent-3); }
+.paper .fig.pos { color: var(--accent-2); }
+.paper .fig.navy { color: var(--accent); }
+.paper .what { font-size: 13.5px; color: var(--ink); font-weight: 700; }
+.paper .detail { font-size: 13px; color: var(--ink-soft); margin-top: 4px; line-height: 1.65; }
+
+/* 散布図ツールチップ */
+.tip {
+  position: absolute; pointer-events: none; display: none; z-index: 5;
+  background: #ffffff; border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, .10);
+  padding: 8px 10px; font-size: 12px; line-height: 1.55; color: var(--ink); min-width: 170px;
+}
+.tip .tid { font-family: "JetBrains Mono", monospace; font-weight: 700; color: var(--accent); }
+.tip .mono { font-family: "JetBrains Mono", monospace; }
+
+.setting { background: #f8f8f3; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 14px 0; }
+.setting h4 { margin-top: 0; }
+.setting li { font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="eyebrow">労働経済論 後期第7回 補助教材</div>
+  <h1>テレワーク ― 出社とリモートの便益とコストを経済学で考える</h1>
+  <div class="sub">コロナ禍でテレワークは一気に広がり、働く人の8割以上が続けたいと考えている。一方で、世界的にオフィス回帰の流れが強まっている。完全テレワークでは生産性が下がるという研究が積み重なり、現時点の答えは「ハイブリッド勤務」になりつつある。架空の会社「三崎実業」の社員データを散布図で読み解き、「通勤がなくなるなら、時給がどのくらい低くてもテレワークを選ぶか」を消費と余暇の選択モデルで計算する</div>
+</div>
+
+<!-- TOC -->
+<nav class="toc">
+  <a href="#intro">
+    <div class="num">00 / INTRO</div>
+    <div class="ttl">前回の復習と本日のゴール</div>
+    <div class="desc">兼業と副業の穴埋め</div>
+  </a>
+  <a href="#status">
+    <div class="num">01 / 現状</div>
+    <div class="ttl">テレワークで働く</div>
+    <div class="desc">テレワーカーの割合／業種による差／継続意向は8割超</div>
+  </a>
+  <a href="#return">
+    <div class="num">02 / 回帰</div>
+    <div class="ttl">テレワークとオフィス回帰</div>
+    <div class="desc">大企業ほど実施率が低下／空室率1.85％／労働者の反応</div>
+  </a>
+  <a href="#can">
+    <div class="num">03 / 仕事</div>
+    <div class="ttl">テレワークができる仕事とは</div>
+    <div class="desc">米国では37％／日本の産業別導入状況</div>
+  </a>
+  <a href="#prod">
+    <div class="num">04 / 生産性</div>
+    <div class="ttl">完全テレワークでは生産性が低下</div>
+    <div class="desc">ランダム化実験／選択と処置効果／対面の価値</div>
+  </a>
+  <a href="#japan">
+    <div class="num">05 / 日本</div>
+    <div class="ttl">現時点の答えはハイブリッド ― 日本の特殊性</div>
+    <div class="desc">生産性の実感の国際比較／出社の便益とコスト</div>
+  </a>
+  <a href="#misaki">
+    <div class="num">06 / ビジネス課題</div>
+    <div class="ttl">三崎実業の社員データを読む</div>
+    <div class="desc">男女別・年齢別・部署別に散布図を切り替えて比べる</div>
+  </a>
+  <a href="#model">
+    <div class="num">07 / モデル</div>
+    <div class="ttl">テレワークの選択モデル</div>
+    <div class="desc">通勤時間 m がなくなるなら、時給がいくらまで下がってよいか</div>
+  </a>
+  <a href="#task">
+    <div class="num">08 / 検討課題</div>
+    <div class="ttl">社長への報告をまとめる</div>
+    <div class="desc">全員完全出社にすると会社の利益はどうなるか</div>
+  </a>
+  <a href="#summary">
+    <div class="num">09 / SUMMARY</div>
+    <div class="ttl">まとめと次回までの課題</div>
+    <div class="desc">本日のポイント／参考文献／R と RStudio の準備</div>
+  </a>
+</nav>
+
+<!-- INTRO -->
+<section id="intro">
+  <h2 class="section-title"><span class="step-badge intro">INTRO</span>前回の復習と本日のゴール</h2>
+
+  <p>後期第6回では、<strong>兼業・副業</strong>を扱った。今回は、働き方の未来のもう一つの各論として、<strong>テレワーク</strong>を考える。</p>
+
+  <h3>前回の穴埋め ― 言葉を思い出そう</h3>
+  <p style="margin-bottom:6px;"><button type="button" class="toggle-btn" id="fillToggle">答えを隠す</button></p>
+  <div class="card" id="fillCard">
+    <ul>
+      <li>副業とは、本業がある人が、週末や夜間などに働き、本業以外の<span class="fill">収入源</span>を持つこと。</li>
+      <li>副業をしている人は、<span class="fill">低所得層</span>と<span class="fill">高所得層</span>で二極化している。</li>
+      <li>労働者が副業をする理由は、自分がやりたい仕事であること、<span class="fill">スキルアップ</span>、<span class="fill">資格の活用</span>、収入の確保など多様。</li>
+      <li>企業側は、<span class="fill">本業に支障をきたす</span>こと、労働時間の管理や把握が困難になることなどから、労働者の副業に対して積極的ではない。</li>
+      <li>2018年は、モデル就業規則が改定されたこと等から、<span class="fill">副業解禁元年</span>と言われる。</li>
+      <li>副業兼業には、健康を害する<span class="fill">長時間労働</span>の防止、またそのための労働時間の把握といった課題がある。</li>
+      <li>副業には、お金のためややりたかった仕事というだけでなく、<span class="fill">将来のための投資</span>という面がある。</li>
+      <li>欧州では、<span class="fill">技能</span>や<span class="fill">経験</span>が身に付くことやリスク軽減に注目することが多い。</li>
+      <li><span class="fill">日本的雇用慣行</span>の下では、副業・兼業をしなくても、複数の仕事を体験できるという違いがある。</li>
+    </ul>
+  </div>
+
+  <div class="callout intro">
+    <p>副業は「どれだけ働くか」の選択だった。テレワークは「<strong>どこで働くか</strong>」の選択である。テレワークを選ぶと<strong>通勤の時間がなくなる</strong>一方で、<strong>生産性</strong>や<strong>賃金</strong>、<strong>若手の育成</strong>にも影響が出る。労働者と会社の双方にとっての便益とコストを、データと理論で整理しよう。</p>
+  </div>
+
+  <h3>本日のゴール</h3>
+  <ol class="goal-list">
+    <li><span class="gnum">G1</span>テレワーカーの割合と<strong>業種による違い</strong>、<strong>継続意向の高さ</strong>をデータで説明できる</li>
+    <li><span class="gnum">G2</span>日本でも、とくに<strong>大企業でオフィス回帰</strong>が進んでいることを説明できる</li>
+    <li><span class="gnum">G3</span>「テレワークで生産性が上がる」という主張の多くが、<strong>労働時間の増加</strong>や<strong>自己選択</strong>によるものだったことを説明できる</li>
+    <li><span class="gnum">G4</span>現時点の答えが<strong>ハイブリッド勤務</strong>であることと、<strong>日本の特殊性</strong>を説明できる</li>
+    <li><span class="gnum">G5</span>三崎実業のデータで、<strong>同じ生産性でもハイブリッド勤務者の時給が低い</strong>ことを、男女別・年齢別に確かめられる</li>
+    <li><span class="gnum">G6</span><strong>消費と余暇の選択モデル</strong>で、通勤時間がなくなるなら<strong>時給がいくらまで下がってもテレワークを選ぶか</strong>を計算できる</li>
+  </ol>
+</section>
+
+<!-- STATUS -->
+<section id="status">
+  <h2 class="section-title"><span class="step-badge s-teal">現状</span>テレワークで働く</h2>
+
+  <div class="callout">
+    <p>「テレワークとは、<strong>情報通信技術（ICT = Information and Communication Technology）</strong>を活用した、<strong>場所や時間にとらわれない柔軟な働き方</strong>のことです。」（一般社団法人日本テレワーク協会）</p>
+  </div>
+  <p>皆さんは、テレワークを希望するだろうか。どんなときに、なぜ有用だと思うだろうか。まずはデータで現状を確認しよう。</p>
+
+  <h3>テレワーカーの割合 ― コロナ禍で急増し、その後は横ばい</h3>
+  <p>国土交通省「テレワーク人口実態調査」では、会社などに雇われて働く<strong>雇用型</strong>と、自営業などの<strong>自営型</strong>に分けてテレワーカーの割合を調べている。雇用型は令和2年度（2020年度）に<strong>14.8％から23.0％へ急増</strong>し、その後は25％前後で推移している。</p>
+  <div class="graph-wrap">
+    <div class="graph-title">全就業者におけるテレワーカーの割合（平成28〜令和7年度）</div>
+    <div style="margin-bottom:10px;">
+      <div class="seg" id="twSeg">
+        <button type="button" data-k="both" class="on">両方</button>
+        <button type="button" data-k="emp">雇用型</button>
+        <button type="button" data-k="self">自営型</button>
+      </div>
+    </div>
+    <svg id="twChart" viewBox="0 0 680 300" role="img" aria-label="雇用型テレワーカーの割合は平成28年度13.3％から令和2年度23.0％に急増し、令和7年度は25.2％。自営型は令和7年度30.7％"></svg>
+    <div class="legend">
+      <span class="item"><span class="sw" style="background:#0e7490"></span>雇用型テレワーカー</span>
+      <span class="item"><span class="sw" style="background:#b45309"></span>自営型テレワーカー</span>
+      <span class="item"><span class="sw" style="background:#9ca3af"></span>令和3年度に定義を変更（※）</span>
+    </div>
+    <div class="src">出典：国土交通省「令和7年度テレワーク人口実態調査」。※令和3年度に定義を変更したため、それ以前との直接比較は困難</div>
+  </div>
+
+  <h3>業種による違いが大きい</h3>
+  <p>情報通信業では<strong>7割以上</strong>がテレワーカーである一方、宿泊業・飲食業や医療・福祉では<strong>6％程度</strong>しかいない。仕事の内容によって、テレワークができるかどうかが大きく違う。</p>
+  <div class="graph-wrap">
+    <div class="graph-title">業種別テレワーカーの割合（令和5・7年度）</div>
+    <div class="seg-row">
+      <div class="seg" id="indSeg">
+        <button type="button" data-k="emp" class="on">雇用型</button>
+        <button type="button" data-k="self">自営型</button>
+      </div>
+      <div class="seg" id="indSort">
+        <button type="button" data-k="orig" class="on">調査の順</button>
+        <button type="button" data-k="desc">割合の高い順</button>
+      </div>
+    </div>
+    <svg id="indChart" viewBox="0 0 680 560" role="img" aria-label="業種別のテレワーカーの割合。雇用型では情報通信業74.1％、学術研究・専門技術サービス業54.0％が高く、宿泊業・飲食業6.0％、医療・福祉6.4％が低い"></svg>
+    <div class="legend">
+      <span class="item"><span class="box" style="background:#d6a35c"></span>令和5年度</span>
+      <span class="item"><span class="box" style="background:#1e3a8a"></span>令和7年度</span>
+    </div>
+    <div class="src">出典：国土交通省「令和7年度テレワーク人口実態調査」（単数回答）</div>
+  </div>
+
+  <h3>テレワークの継続意向 ― 8割以上が「続けたい」</h3>
+  <p>パーソル総合研究所の調査では、テレワークをしている正社員に今後の希望を聞くと、「続けたい」と「やや続けたい」の合計は<strong>81.6％</strong>だった。2020年後半以降、<strong>高止まりの状態</strong>が続いている。</p>
+  <div class="split">
+    <div class="graph-wrap" style="margin:0;">
+      <div class="graph-title">テレワーク継続希望意向（正社員、n=5,565）</div>
+      <svg id="donut" viewBox="0 0 370 250" role="img" aria-label="続けたい61.0％、やや続けたい20.6％、どちらとも言えない15.2％、あまり続けたくない2.1％、続けたくない1.2％"></svg>
+    </div>
+    <div class="graph-wrap" style="margin:0;">
+      <div class="graph-title">「続けたい＋やや続けたい」の推移（％）</div>
+      <svg id="contTrend" viewBox="0 0 340 250" role="img" aria-label="続けたい計は2020年4月53.2％から2020年11月78.6％に上昇し、2026年7月は81.6％"></svg>
+    </div>
+  </div>
+  <div class="src">出典：パーソル総合研究所「テレワークに関する調査（2026年）」</div>
+</section>
+
+<!-- RETURN -->
+<section id="return">
+  <h2 class="section-title"><span class="step-badge s-amber">回帰</span>テレワークとオフィス回帰</h2>
+
+  <h3>不可逆的に普及したテレワーク、しかしオフィス回帰へ</h3>
+  <div class="card">
+    <ul style="margin:0;">
+      <li>新型コロナウイルス感染症により、<strong>不可逆的に</strong>テレワークが普及した。理由は、<strong>在宅勤務の経験、投資、スティグマの減少、感染リスク、技術進歩</strong>の5点（Barrero, Bloom and Davis, 2021）。</li>
+      <li>しかし、<strong>オフィス回帰の流れ</strong>が強まっている。
+        <ul>
+          <li>米国では9月の第一月曜日がレイバー・デイの祝日で、その後の<strong>オフィス回帰要請</strong>が恒例になっている。2021年以降、毎年のように大きなニュースになる。</li>
+          <li><strong>Amazon</strong>は2025年1月から<strong>週5日</strong>の出社を義務付けた。<strong>Microsoft</strong>も2026年2月から、本社などでは<strong>週3日</strong>の出社。</li>
+          <li>テレワークの象徴だった <strong>Zoom</strong> でも、週に2日の出社を一部社員に要請している。</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <h3>日本でも、大企業ほどテレワーク実施率が下がっている</h3>
+  <p>企業規模別にテレワーク実施率を見ると、従業員1万人以上の企業では2022年2月の<strong>46.9％</strong>をピークに、2026年7月には<strong>32.8％</strong>まで下がった。一方で、従業員100人未満の企業は<strong>13％前後</strong>で横ばいである。線をクリックすると、その規模だけを強調できる。</p>
+  <div class="graph-wrap">
+    <div class="graph-title">企業規模別 テレワーク実施率の推移（正社員ベース、％）</div>
+    <div style="margin-bottom:10px;">
+      <div class="seg" id="sizeSeg">
+        <button type="button" data-k="-1" class="on">すべて</button>
+        <button type="button" data-k="0">1万人以上</button>
+        <button type="button" data-k="1">1000〜1万人未満</button>
+        <button type="button" data-k="2">100〜1000人未満</button>
+        <button type="button" data-k="3">10〜100人未満</button>
+      </div>
+    </div>
+    <svg id="sizeChart" viewBox="0 0 680 320" role="img" aria-label="企業規模別テレワーク実施率。1万人以上は2022年2月46.9％から2026年7月32.8％に低下。10〜100人未満は13％前後"></svg>
+    <div class="verdict" id="sizeVerdict"></div>
+    <div class="src">出典：パーソル総合研究所「テレワークに関する調査（2026年）」</div>
+  </div>
+
+  <h3>オフィスの空室率は1.85％まで低下</h3>
+  <p>東京都心5区のオフィス平均空室率は、コロナ禍で6％台まで上がったが、2024年以降は<strong>出社回帰や採用拡大</strong>で急低下し、2026年9月には<strong>1.85％</strong>になった。需給均衡の目安とされる5％を大きく下回っている。グラフの上をなぞると、各月の値が読める。</p>
+  <div class="graph-wrap">
+    <div class="graph-title">東京都心5区のオフィス平均空室率（月次、2019年12月〜2026年9月）</div>
+    <canvas id="vacCanvas" class="short" aria-label="東京都心5区のオフィス平均空室率。2020年2月1.49％から2022年8月6.49％に上昇し、2026年9月1.85％に低下"></canvas>
+    <div class="legend"><span class="readout" id="vacOut">グラフをなぞると値を表示</span></div>
+    <div class="src">出典：三鬼商事（都心5区＝千代田・中央・港・新宿・渋谷区）。スライドの図から読み取った概数を含む</div>
+  </div>
+
+  <h3>テレワークが廃止されたら、働く人はどうするか</h3>
+  <p>日本生産性本部の調査では、テレワーク制度が制限・廃止された場合、テレワーカーの<strong>16.4％</strong>が「<strong>退職・転職を検討する</strong>」と答えた。管理職の想定（9.6％）よりも高い。会社が思っている以上に、テレワークを理由に辞める人がいるかもしれない。</p>
+  <div class="graph-wrap">
+    <div class="graph-title">自身の勤め先でテレワーク制度が制限もしくは廃止となった場合の考え（％）</div>
+    <svg id="jpcChart" viewBox="0 0 680 170" role="img" aria-label="テレワーカーは今の勤め先で継続58.7％、働き方の変更を検討24.9％、退職転職を検討16.4％。管理職はそれぞれ64.1％、26.3％、9.6％"></svg>
+    <div class="legend">
+      <span class="item"><span class="box" style="background:#1e3a8a"></span>今の勤め先で継続して働く</span>
+      <span class="item"><span class="box" style="background:#d6a35c"></span>継続して働くが、時短勤務など働き方の変更を検討する</span>
+      <span class="item"><span class="box" style="background:#b91c1c"></span>退職、転職を検討する</span>
+    </div>
+    <div class="src">出典：日本生産性本部（2023）「テレワークに関する意識調査」</div>
+  </div>
+</section>
+
+<!-- CAN -->
+<section id="can">
+  <h2 class="section-title"><span class="step-badge s-teal">仕事</span>テレワークができる仕事とは</h2>
+
+  <div class="callout">
+    <p>そもそも、どのくらいの仕事が在宅で行えるのか。米国では<strong>37％</strong>の仕事が在宅で実施可能で、在宅でできる仕事は<strong>できない仕事よりも賃金が高い</strong>。ただし、<strong>都市と産業による差が大きい</strong>（Dingel and Neiman, 2020）。</p>
+  </div>
+
+  <h3>日本の産業別テレワーク導入状況</h3>
+  <p>総務省「通信利用動向調査」によれば、テレワークを導入している企業は全体で約半数。<strong>情報通信業では9割以上</strong>、<strong>金融・保険業でも8割以上</strong>が導入している。一方、運輸・郵便業では3割程度にとどまる。</p>
+  <div class="graph-wrap">
+    <div class="graph-title">テレワークを導入している企業の割合（産業別、％）</div>
+    <div style="margin-bottom:10px;">
+      <div class="seg" id="mocSeg">
+        <button type="button" data-k="0" class="on">産業別の導入状況</button>
+        <button type="button" data-k="1">導入形態</button>
+      </div>
+    </div>
+    <svg id="mocChart" viewBox="0 0 680 330" role="img" aria-label="テレワーク導入企業の割合は令和4年で全体51.7％、情報通信業97.6％、金融・保険業84.3％、運輸・郵便業33.1％。導入企業の91.3％が在宅勤務を導入"></svg>
+    <div class="legend">
+      <span class="item"><span class="box" style="background:#b45309"></span>令和4年</span>
+      <span class="item"><span class="box" style="background:#d1d5db"></span>令和3年</span>
+    </div>
+    <div class="src">出典：総務省「令和4年通信利用動向調査の結果」</div>
+  </div>
+  <div class="note">
+    <span class="tag">ポイント</span>
+    <p>テレワークの導入企業のうち<strong>9割以上が在宅勤務</strong>を導入している。テレワークと言えば、ほとんどの場合は<strong>在宅勤務</strong>のことだと考えてよい。以下では、在宅勤務をテレワークと呼ぶ。</p>
+  </div>
+</section>
+
+<!-- PROD -->
+<section id="prod">
+  <h2 class="section-title"><span class="step-badge s-amber">生産性</span>完全テレワークでは生産性が低下</h2>
+
+  <h3>典型的な意見 ― テレワークを継続すべきか？</h3>
+  <div class="split">
+    <div class="card">
+      <h4>オフィスに戻るべき</h4>
+      <ul style="margin:0;">
+        <li>勤怠管理が難しいから</li>
+        <li>テレワークでは生産性が低下するから</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>テレワークを継続すべき</h4>
+      <ul style="margin:0;">
+        <li>労働者の満足度が高いから</li>
+        <li>生産性に問題があるのは、投資が不十分だから</li>
+      </ul>
+    </div>
+  </div>
+  <p>働き方には、<strong>出社</strong>、<strong>在宅勤務</strong>、その組み合わせである<strong>ハイブリッド</strong>がある。専門家の間でも意見の相違があったが、<strong>世界的に結論が見えてきた</strong>。</p>
+
+  <h3>研究の蓄積 ― 完全テレワークでは生産性が下がる</h3>
+  <div class="papers">
+    <div class="paper">
+      <div class="who">Atkin, Schoar and Shinde (2023)</div>
+      <div class="fig neg">−18%</div>
+      <div class="what">インドのデータ入力労働者をランダムに自宅とオフィスへ</div>
+      <div class="detail">差の<strong>2/3は勤務当初から</strong>発生し、残りはオフィス勤務者の<strong>学習が速い</strong>ことから生まれる。在宅を望む人ほど在宅での低下が大きい（オフィス志向の人は−13％、在宅志向の人は−27％）。</div>
+    </div>
+    <div class="paper">
+      <div class="who">Gibbs, Mengel and Siemroth (2021)</div>
+      <div class="fig neg">−8〜19%</div>
+      <div class="what">アジアのITサービス大手企業</div>
+      <div class="detail">在宅勤務への移行で<strong>労働時間が増え</strong>、時間あたりの生産性は8〜19％低下した。</div>
+    </div>
+    <div class="paper">
+      <div class="who">Bloom, Liang, Roberts and Ying (2015)</div>
+      <div class="fig pos">+13%</div>
+      <div class="what">中国の旅行代理店（Trip.com）のコールセンター</div>
+      <div class="detail">「テレワークで生産性が上がる」話の出どころ。ただし13％のうち<strong>9％は休憩・病欠が減って勤務時間が増えた効果</strong>。しかも在宅の労働者は<strong>昇進確率が半分</strong>になった。</div>
+    </div>
+    <div class="paper">
+      <div class="who">Emanuel and Harrington (2024, AEJ: Applied)</div>
+      <div class="fig navy">+8% → 4%</div>
+      <div class="what">オンライン小売のコールセンター</div>
+      <div class="detail">ワーキングペーパーでは在宅で生産性が8％上昇と報道された。出版版では、出社と在宅の12％の差のうち<strong>4％が在宅の効果</strong>、<strong>8％は生産性の低い人が在宅を選んでいた</strong>ため（自己選択）と修正された。</div>
+    </div>
+  </div>
+
+  <h3>「選択」と「処置効果」を分けて考える</h3>
+  <p>在宅勤務者の生産性が低いのは、<strong>在宅だから生産性が下がる</strong>（処置効果）のか、<strong>もともと生産性の低い人が在宅を選ぶ</strong>（自己選択）のか。Emanuel and Harrington の数字で確かめよう。ボタンで分解を切り替えられる。</p>
+  <div class="graph-wrap">
+    <div class="graph-title">出社と在宅の生産性の差 12％ の分解（Emanuel and Harrington 2024）</div>
+    <div style="margin-bottom:10px;">
+      <div class="seg" id="selSeg">
+        <button type="button" data-k="0" class="on">見かけの差だけ</button>
+        <button type="button" data-k="1">選択と処置効果に分ける</button>
+      </div>
+    </div>
+    <svg id="selChart" viewBox="0 0 680 150" role="img" aria-label="出社と在宅の生産性の差12％のうち、4％が在宅の処置効果、8％が生産性の低い人の自己選択"></svg>
+    <div class="verdict" id="selVerdict"></div>
+  </div>
+  <div class="note">
+    <span class="tag">会社にとっての意味</span>
+    <p>離職率の低下やオフィス賃料の節約は、リモートワークによる生産性へのマイナスの影響を上回る。しかし、<strong>生産性の低い労働者を惹きつけてしまうコスト</strong>は上回らない。後で見る三崎実業のデータでも、<strong>誰がハイブリッドを選んでいるか</strong>に注意しよう。</p>
+  </div>
+
+  <h3>対面で交流することの重要性</h3>
+  <ul>
+    <li>対面だと情報を発信する側のコストが低く、自分の時間を少し犠牲にすることで、同様のタスクを行う<strong>同僚の効率性を高める</strong>（Battiston et al. 2021）。</li>
+    <li>特許のデータから見ても、<strong>距離は重要</strong>（Murata, Nakajima, Okamoto and Tamura 2014）。</li>
+    <li>シリコンバレーにおける<strong>対面の価値</strong>（Atkin, Chen and Popov 2022）。</li>
+    <li>実験では、<strong>オンライン会議では創造的なアイデアの生成が抑制される</strong>（Brucks and Levav 2022）。</li>
+  </ul>
+
+  <h3>完全テレワークを継続すべきか</h3>
+  <div class="card">
+    <p style="margin-top:0;"><strong>「生産性が上がるから」という理由は正当化されない。</strong>生産性は下がり（上がったという結果の多くは労働時間の増加や測り方によるもの）、コミュニケーションが減り、新人の教育にも悪影響がある。</p>
+    <p><strong>継続すべき理由①：労働者が望むから</strong>（ただしハイブリッドの活用が望ましい）</p>
+    <ul>
+      <li>人手不足の時代に労働者を確保するには、望むものを与える必要がある。</li>
+      <li><strong>比較的低賃金でも雇用できる</strong>：コロナ前で<strong>8％</strong>（Mas and Pallais 2017）、コロナ後は週2〜3日の在宅勤務が可能だと<strong>5％</strong>（Aksoy et al. 2022）の賃金低下を受け入れる。<span style="color:var(--muted)">→ この「受け入れる賃金低下」を、後の<a href="#model" class="inline-link">モデル</a>で計算する。</span></li>
+    </ul>
+    <p><strong>継続すべき理由②：オフィススペースの節約とグローバルな雇用</strong>（完全リモートも選択肢。ただし完全対面よりも生産性は<strong>約10％低下</strong>する。Barrero, Bloom and Davis 2023）</p>
+  </div>
+</section>
+
+<!-- JAPAN -->
+<section id="japan">
+  <h2 class="section-title"><span class="step-badge s-teal">日本</span>現時点の答えはハイブリッド ― 日本の特殊性</h2>
+
+  <div class="callout">
+    <p>業種や職種にもよるが、米国の研究では<strong>ハイブリッドの活用</strong>を主張する見解が強い。完全テレワークは生産性の面などでデメリットが大きく、労働者の希望を叶えることは採用・離職抑制・賃金の面で有用である。</p>
+    <p>完全リモートは約10％の生産性低下という見方が主流だが、<strong>週2日程度のハイブリッド</strong>では<strong>業績評価・昇進に差がなく、離職率が3分の1減った</strong>という大規模な実験結果がある（Bloom, Han and Liang 2024, <i>Nature</i>）。</p>
+  </div>
+
+  <h3>日本でもハイブリッド勤務が正解か？ ― 生産性の実感の国際比較</h3>
+  <p>野村総合研究所の調査で、コロナ禍前後（2019年→2022年）の生産性の変化の実感を国際比較すると、日本は<strong>「生産性は上がった」の割合が際立って低い</strong>。テレワーク対象者でも24％で、米国の65％とは大きな差がある。国を選んで比べてみよう。</p>
+  <div class="graph-wrap">
+    <div class="graph-title">コロナ禍前後の生産性変化の実感（2019年→2022年）</div>
+    <div style="margin-bottom:10px;">
+      <div class="seg" id="nriSeg">
+        <button type="button" data-k="all" class="on">全8か国</button>
+        <button type="button" data-k="0">米国と日本</button>
+        <button type="button" data-k="2">ドイツと日本</button>
+      </div>
+    </div>
+    <svg id="nriChart" viewBox="0 0 680 330" role="img" aria-label="生産性は上がったと答えた割合。テレワーク対象者では米国65％、日本24％。日本は比較できない・わからないが多い"></svg>
+    <div class="legend">
+      <span class="item"><span class="box" style="background:#d6a35c"></span>生産性は上がった</span>
+      <span class="item"><span class="box" style="background:#cfe3ee"></span>変化なし</span>
+      <span class="item"><span class="box" style="background:#1e3a8a"></span>生産性は下がった</span>
+      <span class="item"><span class="box" style="background:#e5e7eb"></span>比較できない／わからない</span>
+    </div>
+    <div class="src">出典：野村総合研究所「Withコロナ期における生活実態国際比較調査」</div>
+  </div>
+
+  <h3>日本ではオフィス回帰をより積極的に行うべき理由がある</h3>
+  <p>本人が希望する場合は、テレワークにより従業員の<strong>仕事満足度は上昇</strong>する（コロナ前の全国就業実態パネル調査を用いた Fu 2022）。しかし日本には、オフィス回帰をより積極的に行うべき理由もある。</p>
+  <div class="steps3">
+    <div class="stepbox"><div class="sn amber">1</div><div class="st">人口減少社会</div><div class="sd">人手不足の中で、一人ひとりの人的資本の重要性が高まる。</div></div>
+    <div class="stepbox"><div class="sn amber">2</div><div class="st">新卒一括採用</div><div class="sd">未経験者を採用して社内で育てる雇用慣行では、対面での育成の価値が大きい。</div></div>
+    <div class="stepbox"><div class="sn amber">3</div><div class="st">狭い住居</div><div class="sd">住宅が狭いと、在宅で働く環境を整えにくく、生産性の点でも不利。</div></div>
+  </div>
+
+  <h3>出社の便益とコスト ― 2つの新しい研究</h3>
+  <div class="papers">
+    <div class="paper">
+      <div class="who">Ding, Jin, Ma, Xing and Yang (2024)</div>
+      <div class="what" style="color:var(--accent-3);">コスト：出社義務化で人が辞める</div>
+      <div class="fig neg">+13〜14%</div>
+      <div class="detail">義務化の発表後、<strong>離職率が通常の水準より上昇</strong>。S&amp;P500 のIT・金融大手54社（2020〜23年に義務化）、300万人超の LinkedIn 職歴データ。<strong>女性・上級職・高スキル層ほど辞める</strong>。欠員補充の期間は約23％長く、採用率は17％低下。</div>
+    </div>
+    <div class="paper">
+      <div class="who">Emanuel, Harrington and Pallais（QJE 掲載予定）</div>
+      <div class="what" style="color:var(--accent-2);">便益：近くに座ると若手が育つ</div>
+      <div class="fig pos">+18.3%</div>
+      <div class="detail">チームの近くに座ると、<strong>コードへのフィードバックが増加</strong>。米大手オンライン小売のソフトウェアエンジニア（2019〜24年）。効果は<strong>勤続の短い人・若手に集中</strong>し、ベテランは自分のコード量が減る。在宅可能な職種では、若い大卒者の失業率が高止まり。</div>
+    </div>
+  </div>
+  <div class="callout step2">
+    <p><strong>示唆：</strong>対面は若手の育成に効くが、<strong>一律の出社義務化は経験者の流出を招く</strong>。新卒一括採用の日本では「<strong>誰が・いつ</strong>」出社するかの設計が鍵になる。</p>
+  </div>
+</section>
+
+<!-- MISAKI -->
+<section id="misaki">
+  <h2 class="section-title"><span class="step-badge s-amber">ビジネス課題</span>三崎実業の社員データを読む</h2>
+
+  <p>人事部から経営企画室に届いた、本社正社員120人のデータである（<strong>架空の会社・架空のデータ</strong>）。今回は散布図を見て議論し、そのあと理論モデルを考える。データを使った本格的な分析は次回以降に行う。</p>
+
+  <div class="setting">
+    <h4>設定</h4>
+    <ul style="margin:0;">
+      <li><strong>会社</strong>：三崎実業株式会社は、東京都千代田区神田三崎町に本社を置く中堅の専門商社。本社の正社員は120人。</li>
+      <li><strong>これまでの経緯</strong>：2020年から、<strong>経営企画部・財務経理部・情報システム部・海外事業部</strong>の4部署で<strong>ハイブリッド勤務（週3日出社・週2日在宅）</strong>を認めている。4部署の60人のうち40人がハイブリッド勤務を選び、20人は自分の意思で完全出社を続けている。ほかの4部署は全員が完全出社である。</li>
+      <li><strong>給与</strong>：2022年度から、給与は職務等級の範囲内で本人と個別に決める年俸制になった。ハイブリッド勤務を選んだ社員は、<strong>ハイブリッド勤務を条件とした年俸に本人が合意</strong>している。</li>
+      <li><strong>社長の指示</strong>：2026年10月の経営会議で、社長は「対面でなければ若手は育たないし、在宅では仕事ぶりも見えない。<strong>来年4月から全員完全出社にする</strong>。経営企画室は移行の影響をまとめて報告するように」と指示した。</li>
+      <li><strong>あなたの役割</strong>：あなたは経営企画室の担当者である。このデータを見て、全員を完全出社にすると<strong>会社の利益にどんな影響が出るか</strong>を考え、12月の経営会議に報告する。</li>
+    </ul>
+  </div>
+
+  <details class="discuss-hint" style="margin:8px 0 14px;">
+    <summary>データの見方（クリックで開く）</summary>
+    <div class="body">
+      <ul>
+        <li>1行が社員1人。完全出社80人、ハイブリッド勤務40人。年齢などは2026年4月1日時点。</li>
+        <li><strong>時給</strong>は月給を所定労働時間で割った値。年収＝時給×8時間×220日×1.5（賞与は月給の6か月分）。</li>
+        <li><strong>生産性</strong>は、本人が1時間に生む粗利への貢献額。人事部と経営企画室が、部署をまたいで同じ基準で算出した。出社日も在宅日も含めた年間の実績にもとづく。</li>
+        <li>会社が得る利益は、社員1人1時間あたり「<strong>生産性 − 時給</strong>」と考えてよい。</li>
+        <li><strong>時給÷生産性</strong>は、社員が生んだ粗利のうち給与として支払う割合である。</li>
+        <li>理論モデルの通勤時間 $m$ は1日の往復の時間数である。$m = 2 \times$ 片道通勤時間（分）$\div 60$ で求める。</li>
+        <li>潜在経験年数＝年齢−教育年数−6。教育年数は高校12、短大・高専・専門14、大学16、大学院18。</li>
+        <li>データは Excel 版（misaki_employees.xlsx）と CSV 版（misaki_employees.csv）でも配布する。次回以降の分析で使うので保存しておくこと。</li>
+      </ul>
+    </div>
+  </details>
+
+  <h3>散布図エクスプローラー ― データを切り替えて比べる</h3>
+  <p>上段のボタンで<strong>図の種類</strong>を、下段のボタンで<strong>対象者（男性だけ・女性だけ・40歳以上など）</strong>を切り替えられる。点にカーソルを合わせると、その社員の情報が表示される。直線（曲線）は勤務形態ごとの近似線である。</p>
+  <div class="graph-wrap" id="scWrap">
+    <div class="graph-title" id="scTitle">図1 生産性と時給（勤務形態別）</div>
+    <div class="seg-row">
+      <span class="seg-lbl">図の種類</span>
+      <div class="seg" id="scFig">
+        <button type="button" data-k="f1" class="on">図1 生産性と時給</button>
+        <button type="button" data-k="f3">図3 通勤時間と時給÷生産性</button>
+        <button type="button" data-k="f4">年齢と時給÷生産性</button>
+      </div>
+    </div>
+    <div class="seg-row">
+      <span class="seg-lbl">色分け</span>
+      <div class="seg" id="scColor">
+        <button type="button" data-k="ws" class="on">勤務形態</button>
+        <button type="button" data-k="wsx">勤務形態×性別</button>
+      </div>
+    </div>
+    <div class="seg-row">
+      <span class="seg-lbl">性別</span>
+      <div class="seg" id="scSex">
+        <button type="button" data-k="all" class="on">全員</button>
+        <button type="button" data-k="0">男性だけ</button>
+        <button type="button" data-k="1">女性だけ</button>
+      </div>
+    </div>
+    <div class="seg-row">
+      <span class="seg-lbl">年齢</span>
+      <div class="seg" id="scAge">
+        <button type="button" data-k="all" class="on">全年齢</button>
+        <button type="button" data-k="ge40">40歳以上</button>
+        <button type="button" data-k="lt40">40歳未満</button>
+      </div>
+    </div>
+    <div class="seg-row">
+      <span class="seg-lbl">部署</span>
+      <div class="seg" id="scDept">
+        <button type="button" data-k="all" class="on">全部署</button>
+        <button type="button" data-k="hyb">ハイブリッドを認める4部署</button>
+        <button type="button" data-k="off">全員出社の4部署</button>
+      </div>
+    </div>
+    <div class="seg-row">
+      <span class="seg-lbl">表示</span>
+      <label class="chk"><input type="checkbox" id="scFit" checked>近似線</label>
+      <label class="chk" id="scModelWrap" style="display:none;"><input type="checkbox" id="scModel">理論モデルの予測（ハイブリッド）を重ねる</label>
+    </div>
+    <canvas id="scCanvas" class="tall" aria-label="三崎実業の社員120人の散布図。選んだ図と対象者に応じて表示が変わる"></canvas>
+    <div class="tip" id="scTip"></div>
+    <div class="legend" id="scLegend"></div>
+    <div class="table-wrap"><table id="scStats"></table></div>
+    <div class="verdict" id="scVerdict"></div>
+    <div class="src">図1の近似線は、対数をとった時給を対数をとった生産性に回帰したもの。図3などの直線は回帰直線。</div>
+  </div>
+
+  <div class="discuss">
+    <div class="discuss-head"><span class="discuss-tag">図1 議論のポイント</span></div>
+    <ol>
+      <li>生産性が同じ社員どうしを比べると、どちらの勤務形態の時給が低いか（図を<strong>縦に</strong>見る）。</li>
+      <li>時給が同じ社員どうしを比べると、どちらの勤務形態の生産性が高いか（図を<strong>横に</strong>見る）。</li>
+      <li>会社にとって、どちらの勤務形態の社員を雇うほうが得か。</li>
+    </ol>
+  </div>
+  <div class="discuss">
+    <div class="discuss-head"><span class="discuss-tag">男女別・年齢別 議論のポイント</span></div>
+    <ol>
+      <li>「男性だけ」「女性だけ」で見ても、図1と同じ差があるか。</li>
+      <li>生産性が同じでも、男性と女性で時給の水準は違うか（色分けを「勤務形態×性別」にして見る）。</li>
+      <li>ハイブリッド勤務者には女性が多い（40人中20人、完全出社は80人中24人）。図1の差には、勤務形態の違いではなく<strong>性別の違いによる部分</strong>が混ざっていないか。</li>
+      <li>「40歳以上」「40歳未満」で比べると、差の大きさは変わるか。若手ほど対面での育成が重要だとすると、どう解釈できるか。</li>
+      <li>「ハイブリッドを認める4部署」だけに絞ると、部署の違いによる影響を取り除いた比較になる。それでも差は残るか。</li>
+    </ol>
+    <p style="font-size:13px; color:var(--muted); margin:6px 0 0;">男女間の賃金の差は、後の回でデータを使って分析する。今回は、男女それぞれの中での勤務形態による差に注目する。</p>
+  </div>
+  <div class="discuss">
+    <div class="discuss-head"><span class="discuss-tag">図3 議論のポイント</span></div>
+    <ol>
+      <li>完全出社の社員では、通勤時間と「時給÷生産性」にどんな関係があるか。</li>
+      <li>ハイブリッド勤務の社員ではどうか。</li>
+      <li>通勤時間が長い人ほど、低い時給でもハイブリッド勤務を受け入れてもよいと考えるのはなぜか。通勤にかかる時間が、社員にとってどれだけの価値を持つかを考えよう。</li>
+      <li>社長の方針どおり全員を完全出社にしたら、ハイブリッド勤務の社員はどう行動するだろうか。会社は同じ社員に残ってもらうために、何をする必要があるか。</li>
+    </ol>
+  </div>
+
+  <details class="discuss-hint" style="margin:8px 0;">
+    <summary>生データ（120人分）を表で見る ― 散布図と同じ絞り込みが適用される</summary>
+    <div class="body">
+      <p style="margin:4px 0;">色付きの行はハイブリッド勤務の社員。<span class="readout" id="rawCount"></span></p>
+      <div class="raw-scroll"><table class="raw" id="rawTable"></table></div>
+    </div>
+  </details>
+</section>
+
+<!-- MODEL -->
+<section id="model">
+  <h2 class="section-title"><span class="step-badge s-teal">モデル</span>テレワークの選択モデル</h2>
+
+  <p>スライドの課題：<strong>テレワークを選択すると時給が $w$ から $w_T$ に下がる</strong>。しかし<strong>通勤時間 $m$ がなくなる</strong>というメリットもある。どのようなときにテレワークを選択するか、前期に学んだ<strong>消費と余暇の選択モデル（consumption-leisure model）</strong>で分析してみよう。</p>
+
+  <div class="card">
+    <h4 style="margin-top:0;">モデルの設定</h4>
+    <ul>
+      <li>1日に使える時間を $T$ とする（睡眠などを除いて $T = 16$ 時間を基準にする）。</li>
+      <li><strong>出社</strong>する場合：時間制約は $T = h + m + \ell$（労働 $h$、往復の通勤 $m$、余暇 $\ell$）、時給は $w$、予算制約は $c = wh$。</li>
+      <li><strong>テレワーク</strong>の場合：通勤がないので $T = h + \ell$、時給は $w_T$（$\le w$）。</li>
+      <li>効用関数は講義と同じく $U = c \times \ell$（$c$ は消費）とする。単純化のため、働かなくても得られる所得はゼロとする。</li>
+    </ul>
+  </div>
+  <div class="math-block">$$
+\begin{aligned}
+&\text{出社：}\quad \max_{c,\,\ell}\; c \times \ell\quad \text{s.t.}\quad c = w\,(T - m - \ell) \\
+&\text{テレワーク：}\quad \max_{c,\,\ell}\; c \times \ell\quad \text{s.t.}\quad c = w_T\,(T - \ell)
+\end{aligned}
+$$</div>
+  <p>通勤があると、予算線は<strong>働ける時間が $m$ だけ短くなった分</strong>、左に平行移動したような形になる（働く限り、余暇は最大でも $T - m$）。テレワークでは時給が下がる分だけ<strong>傾きは緩やか</strong>になるが、<strong>時間は $T$ まるごと使える</strong>。</p>
+
+  <div class="graph-wrap">
+    <div class="graph-title">シミュレーター ― 時給がいくらまで下がっても、テレワークを選ぶか</div>
+    <div style="margin-bottom:10px;">
+      <div class="seg" id="mdStyle">
+        <button type="button" data-k="0" class="on">完全テレワーク（通勤ゼロ）</button>
+        <button type="button" data-k="0.6">ハイブリッド（週3出社・週2在宅）</button>
+      </div>
+    </div>
+    <canvas id="mdCanvas" aria-label="横軸に余暇、縦軸に消費をとった出社とテレワークの予算線と無差別曲線"></canvas>
+    <div class="legend">
+      <span class="item"><span class="sw" style="background:#0e7490"></span>出社の予算線（時給 $w$）</span>
+      <span class="item"><span class="sw" style="background:#b45309"></span>テレワークの予算線（提示された時給 $w_T$）</span>
+      <span class="item"><span class="sw" style="background:#9ca3af"></span>留保時給 $w_T^*$ での予算線（破線）</span>
+      <span class="item"><span class="sw" style="background:#64748b"></span>出社の最適点を通る無差別曲線</span>
+    </div>
+    <div class="controls">
+      <div class="control">
+        <label>出社の時給 $w$ <span class="readout" id="mdWOut"></span></label>
+        <input type="range" id="mdW" min="1500" max="5000" step="50" value="3000">
+      </div>
+      <div class="control">
+        <label>テレワークで提示された時給 $w_T$ <span class="readout" id="mdWTOut"></span></label>
+        <input type="range" id="mdWT" min="1000" max="5000" step="10" value="2700">
+      </div>
+      <div class="control">
+        <label>片道の通勤時間 <span class="readout" id="mdMOut"></span></label>
+        <input type="range" id="mdM" min="0" max="120" step="5" value="45">
+      </div>
+      <div class="control">
+        <label>1日に使える時間 $T$ <span class="readout" id="mdTOut"></span></label>
+        <input type="range" id="mdT" min="12" max="18" step="0.5" value="16">
+      </div>
+    </div>
+    <div class="kv-grid four">
+      <div class="kv"><div class="lbl">往復の通勤 m（ハイブリッドは平均）</div><div class="big" id="mdKm"></div></div>
+      <div class="kv"><div class="lbl">留保時給 w<sub>T</sub>*（これ以上ならテレワーク）</div><div class="big amber" id="mdKw"></div></div>
+      <div class="kv"><div class="lbl">受け入れる時給の低下</div><div class="big navy" id="mdKcut"></div></div>
+      <div class="kv"><div class="lbl">労働時間 h（出社 → テレワーク）</div><div class="big" id="mdKh" style="font-size:18px;"></div></div>
+    </div>
+    <div class="verdict" id="mdVerdict"></div>
+  </div>
+
+  <h3>留保時給を式で求める</h3>
+  <p>使える時間を $\bar{T}$（出社なら $T - m$、テレワークなら $T$）、時給を $w$ とする。予算制約を代入すると $U = w(\bar{T} - \ell)\,\ell$ なので、$\ell$ で微分してゼロとおくと $w\bar{T} - 2w\ell = 0$。よって最適な余暇・労働時間・消費は</p>
+  <div class="math-block">$$
+\ell^* = \frac{\bar{T}}{2},\qquad h^* = \bar{T} - \ell^* = \frac{\bar{T}}{2},\qquad c^* = w h^* = \frac{w\bar{T}}{2}
+$$</div>
+  <p>となる。使える時間の半分を働き、半分を余暇にする。そのときの効用は $\;U^* = c^*\ell^* = \dfrac{w\bar{T}^2}{4}\;$ である。テレワークを選ぶのは、テレワークの効用が出社の効用以上になるときだから</p>
+  <div class="math-block">$$
+\frac{w_T\,T^2}{4} \;\ge\; \frac{w\,(T - m)^2}{4}
+\quad\Longleftrightarrow\quad
+\frac{w_T}{w} \;\ge\; \left(\frac{T - m}{T}\right)^{2}
+$$</div>
+  <p>右辺がちょうど<strong>留保時給の比率</strong> $w_T^*/w$ である。例えば $T = 16$、片道45分（$m = 1.5$）なら $(14.5/16)^2 = 0.821$ で、<strong>時給が約18％下がってもテレワークを選ぶ</strong>。ハイブリッド（週2在宅）なら、出社日の平均の通勤は $0.6m$ なので</p>
+  <div class="math-block">$$
+\frac{w_H^*}{w} = \left(\frac{T - m}{T - 0.6\,m}\right)^{2} = \left(\frac{14.5}{15.1}\right)^{2} \approx 0.922
+$$</div>
+  <p>となり、<strong>約8％</strong>の時給の低下を受け入れる。これは、Mas and Pallais（2017）の8％や Aksoy et al.（2022）の5％、そして三崎実業のデータで見た差（約7〜8％）と近い水準である。</p>
+
+  <h3>数値例 ― 通勤時間ごとの「受け入れる時給の低下」</h3>
+  <p>上のシミュレーターの $w$ と $T$ を使って計算している。今の片道通勤時間の行が強調される。</p>
+  <div class="table-wrap"><table id="mdTable"></table></div>
+
+  <div class="callout">
+    <p><strong>モデルから言えること</strong></p>
+    <ul>
+      <li><strong>通勤時間 $m$ が長い人ほど</strong>、テレワークのために大きな時給の低下を受け入れる。</li>
+      <li>$m$ が $T$ に比べて小さいとき、受け入れる時給の低下は $1 - \{(T-m)/T\}^2 \approx 2m/T$。<strong>通勤が1日の使える時間の何％か、の約2倍</strong>まで時給の低下を受け入れる（片道45分なら $2 \times 1.5/16 \approx 19\%$）。</li>
+      <li>留保時給の<strong>比率</strong>は $w$ の水準に依存しない。時給の高い人も低い人も、同じ割合だけ時給の低下を受け入れる。</li>
+      <li>テレワークでは通勤がなくなる分、<strong>労働時間 $h$ が増える</strong>こともある（Gibbs et al. の観察とも整合的）。</li>
+    </ul>
+  </div>
+
+  <h3>社長の方針を評価する ― 全員を完全出社にしたら</h3>
+  <p>三崎実業のハイブリッド勤務者40人について、上のモデル（$T$ はシミュレーターの値）で、<strong>完全出社でも残ってもらうのに必要な賃上げ率</strong> $\;w/w_H^* - 1 = \left(\frac{T - 0.6m}{T - m}\right)^{2} - 1\;$ を一人ずつ計算した。会社が一律の賃上げ率 $r$ を提示したとき、必要な賃上げ率が $r$ を上回る社員は<strong>辞める</strong>と考える。</p>
+  <div class="graph-wrap">
+    <div class="graph-title">ハイブリッド勤務者40人：完全出社で残ってもらうのに必要な賃上げ率</div>
+    <canvas id="poCanvas" class="short" aria-label="ハイブリッド勤務者40人について、片道通勤時間と完全出社で残るのに必要な賃上げ率の関係。提示する賃上げ率を下回る人は残り、上回る人は辞める"></canvas>
+    <div class="legend">
+      <span class="item"><span class="dot" style="background:#0e7490"></span>残る社員</span>
+      <span class="item"><span class="dot" style="background:#b91c1c"></span>辞める社員</span>
+      <span class="item"><span class="sw" style="background:#1e3a8a"></span>会社が提示する賃上げ率 $r$</span>
+    </div>
+    <div class="controls">
+      <div class="control">
+        <label>会社が提示する賃上げ率 $r$ <span class="readout" id="poROut"></span></label>
+        <input type="range" id="poR" min="0" max="20" step="0.5" value="5">
+      </div>
+      <div class="control">
+        <label>完全出社による生産性の変化 <span class="readout" id="poGOut"></span></label>
+        <input type="range" id="poG" min="-5" max="10" step="0.5" value="0">
+      </div>
+      <div class="control">
+        <label>辞めた人の欠員を補充するまでの期間 <span class="readout" id="poVOut"></span></label>
+        <input type="range" id="poV" min="0" max="12" step="1" value="6">
+      </div>
+    </div>
+    <div class="kv-grid four">
+      <div class="kv"><div class="lbl">辞める人数（40人中）</div><div class="big neg" id="poKq"></div></div>
+      <div class="kv"><div class="lbl">現在の年間利益（40人分）</div><div class="big navy" id="poK0" style="font-size:18px;"></div></div>
+      <div class="kv"><div class="lbl">全員出社後の年間利益（1年目）</div><div class="big amber" id="poK1" style="font-size:18px;"></div></div>
+      <div class="kv"><div class="lbl">利益の変化</div><div class="big" id="poKd" style="font-size:18px;"></div></div>
+    </div>
+    <div class="verdict" id="poVerdict"></div>
+    <div class="src">利益は（生産性−時給）×年1,760時間（8時間×220日）。辞めた社員の後任は、欠員期間の後に同じ生産性の人を完全出社の平均的な「時給÷生産性」で雇えると仮定。</div>
+  </div>
+  <div class="note">
+    <span class="tag">注意</span>
+    <p>この計算は、<strong>通勤時間の価値だけ</strong>でハイブリッドの価値を測っている。実際には、育児・介護との両立、在宅での集中しやすさなど、<strong>通勤以外の理由</strong>でハイブリッドを望む人もいる（Ding et al. では女性・上級職・高スキル層ほど辞めた）。一方で、Emanuel, Harrington and Pallais のように、<strong>出社で若手が育つ</strong>という便益もある。生産性の変化のスライダーで、その影響を確かめよう。</p>
+  </div>
+</section>
+
+<!-- TASK -->
+<section id="task">
+  <h2 class="section-title"><span class="step-badge s-amber">検討課題</span>社長への報告をまとめる</h2>
+
+  <div class="steps3">
+    <div class="stepbox"><div class="sn">1</div><div class="st">散布図を読む</div><div class="sd">男女別・年齢別・部署別に切り替え、勤務形態による差が残るかを確かめる。</div></div>
+    <div class="stepbox"><div class="sn">2</div><div class="st">モデルで考える</div><div class="sd">通勤時間がなくなる価値を、受け入れる時給の低下として計算する。</div></div>
+    <div class="stepbox"><div class="sn amber">3</div><div class="st">報告する</div><div class="sd">全員完全出社にしたときの利益への影響と、代わりの提案をまとめる。</div></div>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head"><span class="answer-tag">あなたの考え</span><span class="answer-id">TASK 1</span></div>
+    <div class="answer-q">あなたはテレワーク（在宅勤務）を希望するか。どんなときに、なぜ有用だと思うか。</div>
+    <textarea class="answer-input" data-qid="t1" placeholder="希望する／しない：&#10;有用だと思う場面と理由："></textarea>
+    <span class="answer-save" data-for="t1">未保存</span>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head"><span class="answer-tag">あなたの考え</span><span class="answer-id">TASK 2</span></div>
+    <div class="answer-q">散布図から読み取れることを書こう。同じ生産性なら、どちらの勤務形態の時給が低いか。男性だけ・女性だけ・40歳以上などで見ても差は残るか。</div>
+    <textarea class="answer-input" data-qid="t2" placeholder="図1から：&#10;男女別に見ると：&#10;年齢別・部署別に見ると：&#10;図3から："></textarea>
+    <span class="answer-save" data-for="t2">未保存</span>
+  </div>
+  <div class="discuss-hint" style="margin:-4px 0 10px;">
+    <details>
+      <summary>読み取りの例（自分で考えてから開こう）</summary>
+      <div class="body">
+        <ul>
+          <li><strong>図1</strong>：同じ生産性で比べると、<strong>ハイブリッド勤務者の時給の方が低い</strong>（近似線が下にある）。同じ時給で比べると、ハイブリッド勤務者の生産性の方が高い。会社にとっては、粗利のうち給与に払う割合が低い<strong>ハイブリッド勤務者の方が得</strong>である。</li>
+          <li><strong>男女別</strong>：男性だけ、女性だけで見ても、ハイブリッド勤務者の方が「時給÷生産性」が低い。したがって図1の差は、ハイブリッドに女性が多いことだけでは説明できない。</li>
+          <li><strong>部署別</strong>：ハイブリッドを認める4部署に絞っても差は残る。部署の違いではなく、勤務形態の違いに伴う差だと考えられる。</li>
+          <li><strong>図3</strong>：完全出社の社員では、通勤時間と「時給÷生産性」の関係は弱い。ハイブリッド勤務の社員では、<strong>通勤時間が長い人ほど「時給÷生産性」が低い</strong>。通勤が長い人ほど、在宅日に節約できる時間の価値が大きいので、低い年俸でもハイブリッドを選んで合意したと解釈できる。</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head"><span class="answer-tag">あなたの考え</span><span class="answer-id">TASK 3</span></div>
+    <div class="answer-q">テレワークの選択モデルで、どのようなときにテレワークを選択するか。$w$、$w_T$、$m$、$T$ を使って説明しよう。</div>
+    <textarea class="answer-input" data-qid="t3" placeholder="テレワークを選ぶ条件：&#10;m が長いと：&#10;w の水準が変わると："></textarea>
+    <span class="answer-save" data-for="t3">未保存</span>
+  </div>
+  <div class="discuss-hint" style="margin:-4px 0 10px;">
+    <details>
+      <summary>解答例を見る（自分で考えてから開こう）</summary>
+      <div class="body">
+        <p>$U = c \times \ell$ のとき、最適な労働時間は使える時間の半分（出社なら $h^* = (T-m)/2$、テレワークなら $h^* = T/2$）で、効用は $w\bar{T}^2/4$。したがってテレワークを選ぶ条件は $w_T T^2 \ge w (T-m)^2$、つまり $\dfrac{w_T}{w} \ge \left(\dfrac{T-m}{T}\right)^{2}$。通勤時間 $m$ が長いほど右辺が小さくなり、<strong>より大きな時給の低下を受け入れる</strong>。時給の水準 $w$ は比率に影響しない（時給の高い人も低い人も、同じ割合の低下を受け入れる）。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head"><span class="answer-tag">報告書</span><span class="answer-id">TASK 4</span></div>
+    <div class="answer-q">12月の経営会議への報告：全員を完全出社にすると、会社の利益にどんな影響が出るか。ハイブリッド勤務の社員はどう行動し、会社は同じ社員に残ってもらうために何をする必要があるか。代わりの提案があれば書こう。</div>
+    <textarea class="answer-input" data-qid="t4" style="min-height:130px;" placeholder="結論：&#10;根拠（データ）：&#10;根拠（モデル・研究）：&#10;代わりの提案："></textarea>
+    <span class="answer-save" data-for="t4">未保存</span>
+  </div>
+  <div class="discuss-hint" style="margin:-4px 0 10px;">
+    <details>
+      <summary>考えるヒント</summary>
+      <div class="body">
+        <ul>
+          <li>ハイブリッド勤務者は、ハイブリッドを条件に<strong>低めの年俸に合意</strong>している。完全出社にするなら、その分（通勤の価値）を<strong>賃上げで補償</strong>しないと、通勤時間の長い人から辞めていく（<strong>補償賃金格差</strong>の考え方）。</li>
+          <li>賃上げで引き留めれば人件費が増え、引き留めなければ<strong>離職・欠員・採用</strong>のコストがかかる。Ding et al. では欠員補充の期間が約23％長くなった。</li>
+          <li>社長の言う「若手の育成」には根拠がある（Emanuel, Harrington and Pallais）。しかし三崎実業のデータで、ハイブリッド勤務者に<strong>若手は多いか</strong>。年齢で絞り込んで確かめよう。</li>
+          <li>「全員」ではなく、「<strong>誰が・いつ</strong>」出社するかを設計する提案（若手やそのメンターの出社日をそろえる、週2在宅は維持する など）も考えられる。</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <h2 class="section-title"><span class="step-badge summary">SUMMARY</span>まとめと次回までの課題</h2>
+
+  <h3>本日の流れ</h3>
+  <ul>
+    <li><strong>現状</strong>：雇用型テレワーカーはコロナ禍で急増し、25％前後で推移。業種による差が大きい（情報通信業は7割超、宿泊・飲食や医療・福祉は6％程度）。テレワーク実施者の<strong>8割以上が継続を希望</strong>。</li>
+    <li><strong>回帰</strong>：米国の大手IT企業などで出社の義務化が進む。日本でも<strong>大企業ほど実施率が低下</strong>し、都心のオフィス空室率は1.85％。テレワーカーの16.4％は、廃止されたら退職・転職を検討する。</li>
+    <li><strong>生産性</strong>：<strong>完全テレワークでは生産性が下がる</strong>。「上がった」という結果の多くは、<strong>労働時間の増加</strong>や<strong>自己選択</strong>によるものだった。対面には、同僚への波及や創造性の面での価値がある。</li>
+    <li><strong>ハイブリッド</strong>：週2日程度の在宅なら業績・昇進に差がなく、離職が減る。労働者は在宅のために<strong>5〜8％の賃金低下</strong>を受け入れる。</li>
+    <li><strong>日本</strong>：人口減少、新卒一括採用、狭い住居という特殊性から、オフィス回帰をより積極的に行う理由がある。ただし一律の出社義務化は経験者の流出を招く。</li>
+    <li><strong>三崎実業</strong>：同じ生産性でも、ハイブリッド勤務者の時給は低い。男女別・部署別に見ても差は残り、通勤時間が長い人ほど差が大きい。</li>
+    <li><strong>モデル</strong>：$U = c \times \ell$ のもとで、テレワークを選ぶ条件は $w_T/w \ge \{(T-m)/T\}^{2}$。通勤が長い人ほど、低い時給でもテレワークを選ぶ。</li>
+  </ul>
+
+  <div class="callout">
+    <p>テレワークは、労働者にとっては<strong>通勤時間という「見えない賃金」</strong>であり、会社にとっては<strong>低い賃金で人を雇える手段</strong>でもある。一方で、生産性や若手の育成にはコストがある。「出社かテレワークか」の二択ではなく、<strong>便益とコストを比べて、誰が・いつ出社するか</strong>を設計することが大切である。</p>
+  </div>
+
+  <h3>主要な参考文献</h3>
+  <ul style="font-size:14px;">
+    <li>Aksoy, C. G., J. M. Barrero, N. Bloom, S. J. Davis, M. Dolls and P. Zarate (2022) "Working from Home Around the World," <i>Brookings Papers on Economic Activity</i></li>
+    <li>Atkin, D., A. Schoar and S. Shinde (2023) "Working from Home, Worker Sorting and Development," NBER Working Paper 31515</li>
+    <li>Barrero, J. M., N. Bloom and S. J. Davis (2021) "Why Working from Home Will Stick," NBER Working Paper 28731; (2023) "The Evolution of Work from Home," <i>Journal of Economic Perspectives</i>, 37(4)</li>
+    <li>Bloom, N., J. Liang, J. Roberts and Z. J. Ying (2015) "Does Working from Home Work? Evidence from a Chinese Experiment," <i>Quarterly Journal of Economics</i>, 130(1)</li>
+    <li>Bloom, N., R. Han and J. Liang (2024) "Hybrid Working from Home Improves Retention without Damaging Performance," <i>Nature</i>, 630</li>
+    <li>Ding, Y., Z. Jin, M. Ma, B. Xing and Y. Yang (2024) "Return-to-Office Mandates and Brain Drain," SSRN Working Paper 5031481</li>
+    <li>Dingel, J. I. and B. Neiman (2020) "How Many Jobs Can Be Done at Home?" <i>Journal of Public Economics</i>, 189</li>
+    <li>Emanuel, N. and E. Harrington (2024) "Working Remotely? Selection, Treatment, and the Market for Remote Work," <i>AEJ: Applied Economics</i>, 16(4)</li>
+    <li>Emanuel, N., E. Harrington and A. Pallais, "The Power of Proximity to Coworkers," <i>Quarterly Journal of Economics</i>, forthcoming（NBER WP 31880）</li>
+    <li>Gibbs, M., F. Mengel and C. Siemroth (2021) "Work from Home &amp; Productivity: Evidence from Personnel &amp; Analytics Data on IT Professionals," <i>Journal of Political Economy Microeconomics</i>, 1(1)</li>
+    <li>Mas, A. and A. Pallais (2017) "Valuing Alternative Work Arrangements," <i>American Economic Review</i>, 107(12)</li>
+    <li>Battiston, D., J. Blanes i Vidal and T. Kirchmaier (2021) "Face-to-Face Communication in Organizations," <i>Review of Economic Studies</i>, 88(2)</li>
+    <li>Brucks, M. S. and J. Levav (2022) "Virtual Communication Curbs Creative Idea Generation," <i>Nature</i>, 605</li>
+    <li>国土交通省「令和7年度テレワーク人口実態調査」／総務省「令和4年通信利用動向調査」／パーソル総合研究所「テレワークに関する調査（2026年）」／日本生産性本部「テレワークに関する意識調査」（2023年）／野村総合研究所「Withコロナ期における生活実態国際比較調査」</li>
+  </ul>
+
+  <div class="note">
+    <span class="tag">次回までの課題</span>
+    <p>次回からは、<strong>データ分析の手法</strong>について扱う。今回の三崎実業のデータ（misaki_employees.xlsx／misaki_employees.csv）も使うので、保存しておくこと。</p>
+    <p><strong>事前学習：</strong></p>
+    <ul style="margin:6px 0;">
+      <li><strong>R と RStudio をインストール</strong>しておく。インターネットで検索して、利用しているパソコンが Windows か Mac かに合わせて、インストールの方法も調べた上で対応すること。</li>
+      <li>次週からは、<strong>ノートパソコンを持参する</strong>ことを前提として講義を進める。パソコンが用意できない場合は、教務課に相談すること。</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <span class="tag">メモ</span>
+    <p>検討課題の回答欄に記入した内容は、ブラウザ内（localStorage）に自動で保存されます。同じ端末・同じブラウザでこのページを再度開けば、続きから読み直せます。</p>
+  </div>
+</section>
+
+<div class="footer">
+  労働経済論 後期第7回「テレワーク」補助教材<br>
+  日本大学 経済学部 / 安藤至大
+</div>
+
+</div>
+
+<script>
+/* =========================================
+   共通ユーティリティ
+   ========================================= */
+const SVGNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function clear(g) { while (g.firstChild) g.removeChild(g.firstChild); }
+const fmt = n => Math.round(n).toLocaleString("ja-JP");
+const MONO = "JetBrains Mono, monospace";
+function bindSeg(id, onPick) {
+  const btns = document.querySelectorAll("#" + id + " button");
+  btns.forEach(b => b.addEventListener("click", () => {
+    btns.forEach(x => x.classList.toggle("on", x === b));
+    onPick(b.dataset.k);
+  }));
+}
+function setupCanvas(c) {
+  const dpr = window.devicePixelRatio || 1;
+  const cssW = c.clientWidth, cssH = c.clientHeight;
+  c.width = cssW * dpr; c.height = cssH * dpr;
+  const ctx = c.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cssW, cssH);
+  return { ctx, W: cssW, H: cssH };
+}
+
+/* 前回の穴埋め */
+(function () {
+  const btn = document.getElementById("fillToggle"), card = document.getElementById("fillCard");
+  btn.addEventListener("click", () => {
+    const hidden = card.classList.toggle("fills-hidden");
+    btn.textContent = hidden ? "答えを表示する" : "答えを隠す";
+  });
+})();
+
+/* =========================================
+   テレワーカーの割合（国交省）
+   ========================================= */
+(function () {
+  const g = document.getElementById("twChart");
+  const YR = ["H28", "H29", "H30", "R1", "R2", "R3", "R4", "R5", "R6", "R7"];
+  const EMP = [13.3, 14.8, 16.6, 14.8, 23.0, 27.0, 26.1, 24.8, 24.6, 25.2];
+  const SELF = [21.4, 22.2, 24.0, 20.5, 18.9, 27.3, 26.6, 28.7, 27.9, 30.7];
+  const L = 50, R = 650, T = 16, B = 260, yMax = 35;
+  const X = i => L + (R - L) * (i + .5) / YR.length;
+  const Y = v => B - v / yMax * (B - T);
+  function draw(k) {
+    clear(g);
+    for (let v = 0; v <= yMax; v += 5) {
+      el("line", { x1: L, x2: R, y1: Y(v), y2: Y(v), stroke: "#eceae3" }, g);
+      el("text", { x: L - 8, y: Y(v) + 4, "font-size": 11, fill: "#6b7280", "text-anchor": "end", "font-family": MONO }, g, v + "%");
+    }
+    el("line", { x1: L, x2: R, y1: B, y2: B, stroke: "#6b7280", "stroke-width": 1.2 }, g);
+    YR.forEach((y, i) => el("text", { x: X(i), y: B + 18, "font-size": 11, fill: "#6b7280", "text-anchor": "middle", "font-family": MONO }, g, y));
+    // 定義変更の境界
+    const xb = (X(4) + X(5)) / 2;
+    el("line", { x1: xb, x2: xb, y1: T, y2: B, stroke: "#9ca3af", "stroke-dasharray": "4 4" }, g);
+    el("text", { x: xb + 6, y: T + 10, "font-size": 11, fill: "#6b7280" }, g, "※R3年度から定義変更");
+    const series = [];
+    if (k !== "self") series.push([EMP, "#0e7490", 1]);
+    if (k !== "emp") series.push([SELF, "#b45309", -1]);
+    series.forEach(([d, col, side]) => {
+      [[0, 5], [5, 10]].forEach(([a, b]) => {
+        el("path", { d: d.slice(a, b).map((v, j) => (j ? "L" : "M") + X(a + j).toFixed(1) + "," + Y(v).toFixed(1)).join(" "), fill: "none", stroke: col, "stroke-width": 2.6 }, g);
+      });
+      d.forEach((v, i) => {
+        el("circle", { cx: X(i), cy: Y(v), r: 4.5, fill: col, stroke: "#fff", "stroke-width": 2 }, g);
+        const other = side > 0 ? SELF[i] : EMP[i];
+        let dy = k === "both" ? (v >= other ? -9 : 18) : -9;
+        el("text", { x: X(i), y: Y(v) + dy, "font-size": 11, "font-weight": 700, fill: col, "text-anchor": "middle", "font-family": MONO }, g, v.toFixed(1));
+      });
+    });
+  }
+  bindSeg("twSeg", draw);
+  draw("both");
+})();
+
+/* =========================================
+   業種別テレワーカーの割合
+   ========================================= */
+(function () {
+  const g = document.getElementById("indChart");
+  const D = [
+    ["農林水産・鉱業", 18.4, 24.9, 7.0, 6.6], ["建設業", 26.4, 27.4, 16.7, 22.1], ["製造業", 32.6, 30.6, 22.4, 24.4],
+    ["電気・ガス業", 38.9, 43.2, 40.5, 38.9], ["情報通信業", 72.8, 74.1, 67.9, 73.5], ["運輸業", 14.2, 13.2, 16.0, 11.4],
+    ["卸・小売業", 15.4, 17.2, 19.7, 21.0], ["金融・保険業", 43.7, 42.5, 51.2, 54.9], ["不動産業", 34.4, 35.1, 26.7, 26.5],
+    ["学術研究、専門・技術サービス業", 54.5, 54.0, 55.0, 56.3], ["宿泊業・飲食業", 6.3, 6.0, 5.5, 9.3],
+    ["生活関連サービス業、娯楽業", 14.2, 16.0, 10.2, 11.0], ["教育・学習支援業", 23.7, 23.2, 34.6, 35.3],
+    ["医療、福祉", 5.8, 6.4, 10.4, 11.7], ["複合サービス事業等", 23.0, 23.5, 35.5, 35.9], ["公務", 26.3, 27.8, null, null],
+    ["その他", 20.5, 19.9, 40.7, 45.5]
+  ];
+  let mode = "emp", sort = "orig";
+  const L = 220, R = 640, T = 6, rowH = 32, xMax = 80;
+  const X = v => L + v / xMax * (R - L);
+  function draw() {
+    clear(g);
+    let rows = D.map(d => mode === "emp" ? [d[0], d[1], d[2]] : [d[0], d[3], d[4]]).filter(r => r[1] !== null);
+    if (sort === "desc") rows = rows.slice().sort((a, b) => b[2] - a[2]);
+    const Bt = T + rows.length * rowH;
+    g.setAttribute("viewBox", `0 0 680 ${Bt + 26}`);
+    for (let v = 0; v <= xMax; v += 20) {
+      el("line", { x1: X(v), x2: X(v), y1: T, y2: Bt, stroke: "#eceae3" }, g);
+      el("text", { x: X(v), y: Bt + 16, "font-size": 11, fill: "#6b7280", "text-anchor": "middle", "font-family": MONO }, g, v + "%");
+    }
+    rows.forEach((r, i) => {
+      const y = T + i * rowH;
+      const hi = r[2] >= 50, lo = r[2] < 10;
+      el("text", { x: L - 10, y: y + 20, "font-size": 12, fill: hi ? "#1e3a8a" : lo ? "#b45309" : "#1f2937", "text-anchor": "end", "font-weight": hi || lo ? 700 : 400 }, g, r[0]);
+      el("rect", { x: L, y: y + 4, width: X(r[1]) - L, height: 11, rx: 2, fill: "#d6a35c" }, g);
+      el("rect", { x: L, y: y + 16, width: X(r[2]) - L, height: 11, rx: 2, fill: "#1e3a8a" }, g);
+      el("text", { x: X(r[1]) + 5, y: y + 13.5, "font-size": 10.5, fill: "#92400e", "font-family": MONO }, g, r[1].toFixed(1));
+      el("text", { x: X(r[2]) + 5, y: y + 25.5, "font-size": 10.5, fill: "#1e3a8a", "font-family": MONO, "font-weight": 700 }, g, r[2].toFixed(1));
+    });
+    el("line", { x1: L, x2: L, y1: T, y2: Bt, stroke: "#6b7280", "stroke-width": 1.2 }, g);
+  }
+  bindSeg("indSeg", k => { mode = k; draw(); });
+  bindSeg("indSort", k => { sort = k; draw(); });
+  draw();
+})();
+
+/* =========================================
+   継続意向（ドーナツと推移）
+   ========================================= */
+(function () {
+  const g = document.getElementById("donut");
+  const D = [["続けたい", 61.0, "#b45309"], ["やや続けたい", 20.6, "#d6a35c"], ["どちらとも言えない", 15.2, "#d1d5db"], ["あまり続けたくない", 2.1, "#93a5cf"], ["続けたくない", 1.2, "#1e3a8a"]];
+  const cx = 105, cy = 125, r1 = 90, r0 = 52;
+  let a = -Math.PI / 2;
+  D.forEach(([nm, v, col], i) => {
+    const b = a + v / 100 * Math.PI * 2;
+    const large = b - a > Math.PI ? 1 : 0;
+    const p = (r, t) => [cx + r * Math.cos(t), cy + r * Math.sin(t)];
+    const [x1, y1] = p(r1, a), [x2, y2] = p(r1, b), [x3, y3] = p(r0, b), [x4, y4] = p(r0, a);
+    el("path", { d: `M${x1},${y1} A${r1},${r1} 0 ${large} 1 ${x2},${y2} L${x3},${y3} A${r0},${r0} 0 ${large} 0 ${x4},${y4} Z`, fill: col, stroke: "#fff", "stroke-width": 1.5 }, g);
+    if (v > 10) {
+      const [tx, ty] = p((r0 + r1) / 2, (a + b) / 2);
+      el("text", { x: tx, y: ty + 4, "font-size": 13, "font-weight": 700, fill: i === 0 ? "#fff" : "#1f2937", "text-anchor": "middle", "font-family": MONO }, g, v.toFixed(1));
+    }
+    el("rect", { x: 212, y: 70 + i * 22, width: 10, height: 10, rx: 2, fill: col }, g);
+    el("text", { x: 228, y: 79 + i * 22, "font-size": 11, fill: "#4b5563" }, g, nm + " " + v.toFixed(1));
+    a = b;
+  });
+  el("text", { x: cx, y: cy - 4, "font-size": 11, fill: "#92400e", "text-anchor": "middle", "font-weight": 700 }, g, "続けたい計");
+  el("text", { x: cx, y: cy + 16, "font-size": 18, fill: "#b45309", "text-anchor": "middle", "font-weight": 700, "font-family": MONO }, g, "81.6%");
+
+  const h = document.getElementById("contTrend");
+  const X = ["20/4", "20/5", "20/11", "21/7", "22/2", "22/7", "23/7", "24/7", "25/7", "26/7"];
+  const V = [53.2, 69.4, 78.6, 78.6, 80.2, 80.9, 81.9, 80.9, 82.2, 81.6];
+  const L = 12, R = 332, B = 215, Tt = 20;
+  const step = (R - L) / X.length, bw = 22;
+  V.forEach((v, i) => {
+    const x = L + step * (i + .5), y = B - v / 100 * (B - Tt);
+    el("rect", { x: x - bw / 2, y, width: bw, height: B - y, rx: 2, fill: i === V.length - 1 ? "#b45309" : "#d6a35c" }, h);
+    el("text", { x, y: y - 5, "font-size": 9.5, fill: "#92400e", "text-anchor": "middle", "font-family": MONO, "font-weight": 700 }, h, v.toFixed(1));
+    el("text", { x, y: B + 14, "font-size": 9.5, fill: "#6b7280", "text-anchor": "middle", "font-family": MONO }, h, X[i]);
+  });
+  el("line", { x1: L, x2: R, y1: B, y2: B, stroke: "#6b7280", "stroke-width": 1.2 }, h);
+  el("text", { x: R, y: B + 30, "font-size": 10, fill: "#6b7280", "text-anchor": "end" }, h, "調査時点（年/月）");
+})();
+
+/* =========================================
+   企業規模別 テレワーク実施率
+   ========================================= */
+(function () {
+  const g = document.getElementById("sizeChart");
+  const X = ["20/3", "20/4", "20/5", "20/11", "21/7", "22/2", "22/7", "23/7", "24/7", "25/7", "26/7"];
+  const S = [
+    ["1万人以上", [22.0, 43.0, 42.5, 45.0, 45.5, 46.9, 41.2, 35.4, 38.2, 34.6, 32.8], "#1e3a8a"],
+    ["1000〜1万人未満", [18.1, 38.7, 36.3, 34.2, 37.5, 39.9, 35.4, 31.3, 30.2, 29.9, 28.8], "#0e7490"],
+    ["100〜1000人未満", [12.4, 25.5, 25.3, 22.5, 25.4, 26.1, 24.1, 20.4, 20.1, 20.7, 20.1], "#b45309"],
+    ["10〜100人未満", [7.7, 16.6, 15.5, 13.1, 15.2, 15.4, 14.2, 12.5, 13.2, 13.9, 13.2], "#9ca3af"]
+  ];
+  const L = 40, R = 525, T = 14, B = 280, yMax = 50;
+  const Xp = i => L + (R - L) * (i + .5) / X.length;
+  const Y = v => B - v / yMax * (B - T);
+  function draw(k) {
+    k = +k;
+    clear(g);
+    for (let v = 0; v <= yMax; v += 10) {
+      el("line", { x1: L, x2: R, y1: Y(v), y2: Y(v), stroke: "#eceae3" }, g);
+      el("text", { x: L - 8, y: Y(v) + 4, "font-size": 11, fill: "#6b7280", "text-anchor": "end", "font-family": MONO }, g, v);
+    }
+    el("line", { x1: L, x2: R, y1: B, y2: B, stroke: "#6b7280", "stroke-width": 1.2 }, g);
+    X.forEach((x, i) => el("text", { x: Xp(i), y: B + 18, "font-size": 10.5, fill: "#6b7280", "text-anchor": "middle", "font-family": MONO }, g, x));
+    S.forEach(([nm, d, col], j) => {
+      const on = k < 0 || k === j;
+      const grp = el("g", { opacity: on ? 1 : .18, style: "cursor:pointer" }, g);
+      el("path", { d: d.map((v, i) => (i ? "L" : "M") + Xp(i).toFixed(1) + "," + Y(v).toFixed(1)).join(" "), fill: "none", stroke: col, "stroke-width": on && k >= 0 ? 3.2 : 2.4 }, grp);
+      d.forEach((v, i) => {
+        el("circle", { cx: Xp(i), cy: Y(v), r: 4, fill: col, stroke: "#fff", "stroke-width": 1.5 }, grp);
+        if (k === j) el("text", { x: Xp(i), y: Y(v) - 9, "font-size": 11, "font-weight": 700, fill: col, "text-anchor": "middle", "font-family": MONO }, grp, v.toFixed(1));
+      });
+      el("text", { x: R + 8, y: Y(d[d.length - 1]) + 4 + (j === 1 ? 4 : j === 0 ? -4 : 0), "font-size": 11, "font-weight": 700, fill: col }, grp, nm + " " + d[d.length - 1].toFixed(1));
+      grp.addEventListener("click", () => { document.querySelectorAll("#sizeSeg button")[j + 1].click(); });
+    });
+    const v = document.getElementById("sizeVerdict");
+    if (k < 0) {
+      v.innerHTML = "ピークから2026年7月までの低下幅：" + S.map(([nm, d]) => { const mx = Math.max(...d.slice(1)); return `${nm} <span class="readout">${(d[d.length - 1] - mx).toFixed(1)} pt</span>`; }).join("　");
+    } else {
+      const d = S[k][1], mx = Math.max(...d.slice(1)), at = X[d.indexOf(mx)];
+      v.innerHTML = `${S[k][0]}：ピークは <span class="readout">${at}（${mx.toFixed(1)}％）</span>、2026年7月は <span class="readout">${d[d.length - 1].toFixed(1)}％</span>。ピークから <b>${(mx - d[d.length - 1]).toFixed(1)} ポイント</b> の低下（ピーク時の ${((1 - d[d.length - 1] / mx) * 100).toFixed(0)}％減）。`;
+    }
+  }
+  bindSeg("sizeSeg", draw);
+  draw(-1);
+})();
+
+/* =========================================
+   オフィス空室率（月次、概数）
+   ========================================= */
+(function () {
+  const c = document.getElementById("vacCanvas");
+  const V = [1.55,
+    1.53, 1.49, 1.50, 1.56, 1.64, 1.97, 2.77, 3.07, 3.43, 3.93, 4.33, 4.49,
+    4.82, 5.24, 5.42, 5.65, 5.88, 6.19, 6.29, 6.32, 6.43, 6.47, 6.35, 6.33,
+    6.26, 6.41, 6.37, 6.38, 6.37, 6.40, 6.38, 6.49, 6.47, 6.45, 6.40, 6.47,
+    6.26, 6.15, 6.42, 6.12, 6.16, 6.49, 6.47, 6.42, 6.18, 6.12, 6.05, 6.05,
+    5.82, 5.86, 5.47, 5.38, 5.48, 5.13, 4.98, 4.76, 4.62, 4.49, 4.17, 4.01,
+    3.83, 3.95, 3.86, 3.73, 3.56, 3.38, 3.17, 2.85, 2.70, 2.62, 2.45, 2.23,
+    2.16, 2.20, 2.22, 2.19, 2.08, 2.00, 1.95, 1.88, 1.85];
+  const label = i => { const t = i + 11; return (2019 + Math.floor(t / 12)) + "年" + (t % 12 + 1) + "月"; };
+  let hover = -1;
+  function draw() {
+    const { ctx, W, H } = setupCanvas(c);
+    const pad = { l: 44, r: 16, t: 14, b: 30 }, yMax = 7;
+    const X = i => pad.l + i / (V.length - 1) * (W - pad.l - pad.r);
+    const Y = v => H - pad.b - v / yMax * (H - pad.t - pad.b);
+    ctx.font = "11px JetBrains Mono, monospace"; ctx.fillStyle = "#6b7280"; ctx.strokeStyle = "#eceae3"; ctx.lineWidth = 1;
+    ctx.textAlign = "right";
+    for (let v = 0; v <= yMax; v++) { ctx.beginPath(); ctx.moveTo(pad.l, Y(v)); ctx.lineTo(W - pad.r, Y(v)); ctx.stroke(); ctx.fillText(v + "%", pad.l - 6, Y(v) + 4); }
+    ctx.textAlign = "center";
+    for (let yr = 2020; yr <= 2026; yr++) { const i = (yr - 2020) * 12 + 1; ctx.fillText(yr, X(i), H - pad.b + 16); ctx.beginPath(); ctx.moveTo(X(i), H - pad.b); ctx.lineTo(X(i), H - pad.b + 4); ctx.stroke(); }
+    ctx.setLineDash([5, 4]); ctx.strokeStyle = "#9ca3af";
+    ctx.beginPath(); ctx.moveTo(pad.l, Y(5)); ctx.lineTo(W - pad.r, Y(5)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#6b7280"; ctx.textAlign = "left"; ctx.font = "11px Noto Sans JP, sans-serif";
+    ctx.fillText("需給均衡の目安 5%", pad.l + 6, Y(5) - 5);
+    ctx.strokeStyle = "#0e7490"; ctx.lineWidth = 2.4; ctx.beginPath();
+    V.forEach((v, i) => i ? ctx.lineTo(X(i), Y(v)) : ctx.moveTo(X(i), Y(v))); ctx.stroke();
+    [[2, "1.49%（2020年2月）"], [33, "6.49%（2022年8月）"], [V.length - 1, "1.85%（2026年9月）"]].forEach(([i, t]) => {
+      ctx.beginPath(); ctx.arc(X(i), Y(V[i]), 4.5, 0, Math.PI * 2); ctx.fillStyle = "#b45309"; ctx.fill(); ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = "#92400e"; ctx.font = "bold 11px JetBrains Mono, monospace";
+      ctx.textAlign = i === V.length - 1 ? "right" : i < 5 ? "left" : "center";
+      ctx.fillText(t, X(i) + (i < 5 ? 6 : 0), Y(V[i]) + (i === 33 ? -9 : 16));
+    });
+    if (hover >= 0) {
+      ctx.strokeStyle = "#1e3a8a"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(hover), pad.t); ctx.lineTo(X(hover), H - pad.b); ctx.stroke();
+      ctx.beginPath(); ctx.arc(X(hover), Y(V[hover]), 5, 0, Math.PI * 2); ctx.fillStyle = "#dc2626"; ctx.fill(); ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
+    }
+    c._X = X; c._pad = pad; c._W = W;
+  }
+  function pick(e) {
+    const r = c.getBoundingClientRect(), x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    const i = Math.round((x - c._pad.l) / (c._W - c._pad.l - c._pad.r) * (V.length - 1));
+    hover = Math.max(0, Math.min(V.length - 1, i));
+    document.getElementById("vacOut").textContent = label(hover) + "：" + V[hover].toFixed(2) + "%";
+    draw();
+  }
+  c.addEventListener("mousemove", pick);
+  c.addEventListener("touchmove", e => { e.preventDefault(); pick(e); }, { passive: false });
+  window.addEventListener("resize", draw);
+  draw();
+})();
+
+/* =========================================
+   日本生産性本部：テレワーク廃止時の考え
+   ========================================= */
+(function () {
+  const g = document.getElementById("jpcChart");
+  const D = [["テレワーカー（N=1000）", [58.7, 24.9, 16.4]], ["管理職（N=1000）", [64.1, 26.3, 9.6]]];
+  const COL = ["#1e3a8a", "#d6a35c", "#b91c1c"], TX = ["#fff", "#1f2937", "#fff"];
+  const L = 170, R = 660;
+  for (let v = 0; v <= 100; v += 20) {
+    const x = L + v / 100 * (R - L);
+    el("line", { x1: x, x2: x, y1: 18, y2: 150, stroke: "#eceae3" }, g);
+    el("text", { x, y: 12, "font-size": 11, fill: "#6b7280", "text-anchor": "middle", "font-family": MONO }, g, v + "%");
+  }
+  D.forEach(([nm, vals], i) => {
+    const y = 28 + i * 64;
+    el("text", { x: L - 10, y: y + 26, "font-size": 12.5, fill: "#1f2937", "text-anchor": "end", "font-weight": 700 }, g, nm);
+    let x = L;
+    vals.forEach((v, j) => {
+      const w = v / 100 * (R - L);
+      el("rect", { x, y, width: w, height: 42, fill: COL[j] }, g);
+      el("text", { x: x + w / 2, y: y + 26, "font-size": 13, "font-weight": 700, fill: TX[j], "text-anchor": "middle", "font-family": MONO }, g, v.toFixed(1));
+      x += w;
+    });
+  });
+})();
+
+/* =========================================
+   総務省：産業別のテレワーク導入状況／導入形態
+   ========================================= */
+(function () {
+  const g = document.getElementById("mocChart");
+  const D = [
+    [["全体", 51.7, 51.9], ["建設業", 63.6, 57.9], ["製造業", 57.5, 60.1], ["運輸・郵便業", 33.1, 27.6], ["卸売・小売業", 50.7, 51.2], ["金融・保険業", 84.3, 82.4], ["不動産業", 64.9, 75.1], ["情報通信業", 97.6, 97.7], ["サービス業・その他", 41.9, 41.6]],
+    [["在宅勤務", 91.3, 91.5], ["モバイルワーク", 27.0, 30.5], ["サテライトオフィス勤務", 12.9, 15.2], ["ワーケーション", 0.8, null]]
+  ];
+  const L = 170, R = 630;
+  function draw(k) {
+    clear(g);
+    const rows = D[+k], rowH = +k === 0 ? 34 : 54, T = 22;
+    const Bt = T + rows.length * rowH;
+    g.setAttribute("viewBox", `0 0 680 ${Bt + 8}`);
+    for (let v = 0; v <= 100; v += 20) {
+      const x = L + v / 100 * (R - L);
+      el("line", { x1: x, x2: x, y1: T - 4, y2: Bt, stroke: "#eceae3" }, g);
+      el("text", { x, y: 12, "font-size": 11, fill: "#6b7280", "text-anchor": "middle", "font-family": MONO }, g, v + "%");
+    }
+    rows.forEach((r, i) => {
+      const y = T + i * rowH, bh = +k === 0 ? 12 : 18;
+      el("text", { x: L - 10, y: y + bh + 4, "font-size": 12, fill: "#1f2937", "text-anchor": "end", "font-weight": i === 0 ? 700 : 400 }, g, r[0]);
+      [[r[1], "#b45309", 0, "#92400e"], [r[2], "#d1d5db", bh + 1, "#4b5563"]].forEach(([v, col, off, tc]) => {
+        if (v === null) return;
+        const w = v / 100 * (R - L);
+        el("rect", { x: L, y: y + 2 + off, width: Math.max(w, 1.5), height: bh, rx: 2, fill: col }, g);
+        el("text", { x: L + w + 5, y: y + 2 + off + bh - 2, "font-size": 10.5, fill: tc, "font-family": MONO, "font-weight": off ? 400 : 700 }, g, v.toFixed(1));
+      });
+    });
+    el("line", { x1: L, x2: L, y1: T - 4, y2: Bt, stroke: "#6b7280", "stroke-width": 1.2 }, g);
+  }
+  bindSeg("mocSeg", draw);
+  draw(0);
+})();
+
+/* =========================================
+   選択と処置効果の分解
+   ========================================= */
+(function () {
+  const g = document.getElementById("selChart");
+  const L = 120, R = 640, sc = (R - L) / 14;
+  function draw(k) {
+    clear(g);
+    el("text", { x: L - 10, y: 52, "font-size": 12.5, fill: "#1f2937", "text-anchor": "end", "font-weight": 700 }, g, "出社 − 在宅");
+    for (let v = 0; v <= 14; v += 2) {
+      el("line", { x1: L + v * sc, x2: L + v * sc, y1: 22, y2: 80, stroke: "#eceae3" }, g);
+      el("text", { x: L + v * sc, y: 96, "font-size": 11, fill: "#6b7280", "text-anchor": "middle", "font-family": MONO }, g, v + "%");
+    }
+    if (k === "0") {
+      el("rect", { x: L, y: 30, width: 12 * sc, height: 36, rx: 4, fill: "#9ca3af" }, g);
+      el("text", { x: L + 6 * sc, y: 53, "font-size": 13, "font-weight": 700, fill: "#fff", "text-anchor": "middle" }, g, "見かけの生産性の差 12%");
+    } else {
+      el("rect", { x: L, y: 30, width: 4 * sc, height: 36, rx: 4, fill: "#b45309" }, g);
+      el("rect", { x: L + 4 * sc, y: 30, width: 8 * sc, height: 36, rx: 4, fill: "#1e3a8a" }, g);
+      el("text", { x: L + 2 * sc, y: 53, "font-size": 12, "font-weight": 700, fill: "#fff", "text-anchor": "middle" }, g, "処置 4%");
+      el("text", { x: L + 8 * sc, y: 53, "font-size": 12.5, "font-weight": 700, fill: "#fff", "text-anchor": "middle" }, g, "自己選択 8%");
+    }
+    el("text", { x: L, y: 125, "font-size": 11.5, fill: "#6b7280" }, g, k === "0" ? "出社者と在宅者の1時間あたり処理件数を単純に比べた差" : "処置：在宅になったことで下がった分　／　自己選択：もともと生産性の低い人が在宅を選んだ分");
+    document.getElementById("selVerdict").innerHTML = k === "0"
+      ? "単純に比べると、在宅勤務者の生産性は出社者より <b>12％</b> 低い。これをすべて「在宅だから下がった」と考えてよいだろうか。"
+      : "差の <b>3分の2（8％）</b> は、<strong>生産性の低い人が在宅を選んでいた</strong>ことによる。在宅にしたことで下がったのは <b>4％</b>。会社にとっては、在宅勤務の制度が<strong>どんな人を惹きつけるか</strong>が重要になる。";
+  }
+  bindSeg("selSeg", draw);
+  draw("0");
+})();
+
+/* =========================================
+   野村総研：生産性変化の実感
+   ========================================= */
+(function () {
+  const g = document.getElementById("nriChart");
+  const C = [
+    ["米国", [43, 39, 10, 8], [65, 21, 9, 5]], ["英国", [29, 48, 11, 12], [50, 37, 8, 5]], ["ドイツ", [23, 55, 10, 12], [39, 44, 10, 7]],
+    ["イタリア", [28, 50, 11, 11], [51, 31, 12, 6]], ["ポーランド", [28, 49, 13, 10], [51, 30, 14, 5]], ["スウェーデン", [33, 41, 11, 15], [51, 27, 14, 8]],
+    ["スイス", [27, 50, 11, 12], [42, 44, 10, 4]], ["日本", [9, 39, 20, 32], [24, 37, 20, 19]]
+  ];
+  const COL = ["#d6a35c", "#cfe3ee", "#1e3a8a", "#e5e7eb"], TX = ["#1f2937", "#1f2937", "#fff", "#4b5563"];
+  const L = 44, R = 670, T = 10, B = 270;
+  function draw(k) {
+    clear(g);
+    const list = k === "all" ? C : [C[+k], C[7]];
+    const Y = v => B - v / 100 * (B - T);
+    for (let v = 0; v <= 100; v += 20) {
+      el("line", { x1: L, x2: R, y1: Y(v), y2: Y(v), stroke: "#eceae3" }, g);
+      el("text", { x: L - 6, y: Y(v) + 4, "font-size": 11, fill: "#6b7280", "text-anchor": "end", "font-family": MONO }, g, v + "%");
+    }
+    const gw = (R - L) / list.length, bw = Math.min(gw * .36, 70);
+    list.forEach(([nm, a, b], i) => {
+      const cx = L + gw * (i + .5);
+      [[a, cx - bw - 2, "非対象"], [b, cx + 2, "対象"]].forEach(([vals, x, lb]) => {
+        let acc = 0;
+        vals.forEach((v, j) => {
+          el("rect", { x, y: Y(acc + v), width: bw, height: Y(acc) - Y(acc + v), fill: COL[j], stroke: "#fff", "stroke-width": .8 }, g);
+          if (v >= (k === "all" ? 8 : 4)) el("text", { x: x + bw / 2, y: (Y(acc) + Y(acc + v)) / 2 + 4, "font-size": k === "all" ? 10 : 12, fill: TX[j], "text-anchor": "middle", "font-family": MONO, "font-weight": j === 0 ? 700 : 400 }, g, v);
+          acc += v;
+        });
+        el("text", { x: x + bw / 2, y: B + 14, "font-size": 10, fill: "#6b7280", "text-anchor": "middle" }, g, lb);
+      });
+      el("text", { x: cx, y: B + 32, "font-size": 12.5, "font-weight": 700, fill: nm === "日本" ? "#b45309" : "#1f2937", "text-anchor": "middle" }, g, nm);
+    });
+    el("text", { x: R, y: B + 52, "font-size": 10.5, fill: "#6b7280", "text-anchor": "end" }, g, "左：テレワーク非対象者　右：テレワーク対象者");
+  }
+  bindSeg("nriSeg", draw);
+  draw("all");
+})();
+
+/* =========================================
+   三崎実業データ
+   [id, 部署, 勤務形態(0出社/1ハイブリッド), 性別(0男/1女), 年齢, 学歴, 教育年数, 勤続, 潜在経験, 片道通勤(分), 時給, 生産性]
+   ========================================= */
+const MISAKI = [["M001","総務人事部",0,0,35,"大学",16,10,13,65,3500,5520],["M002","営業第一部",0,0,52,"大学",16,27,30,60,3770,6450],["M003","営業第二部",0,0,45,"大学",16,23,23,20,3910,6620],["M004","営業第二部",0,1,56,"大学",16,31,34,15,4010,6780],["M005","物流管理部",0,1,29,"大学院",18,1,5,20,2790,4820],["M006","財務経理部",1,1,60,"大学",16,38,38,75,3090,5690],["M007","物流管理部",0,0,44,"大学",16,16,22,25,4410,7060],["M008","経営企画部",1,0,41,"大学",16,19,19,70,3570,6130],["M009","物流管理部",0,1,32,"高校",12,14,14,25,3300,5490],["M010","財務経理部",0,1,36,"大学",16,9,14,45,3560,6080],["M011","総務人事部",0,0,59,"大学院",18,33,35,40,4870,7960],["M012","営業第一部",0,0,26,"大学",16,4,4,30,3050,4700],["M013","経営企画部",0,1,41,"大学",16,16,19,45,3850,6570],["M014","物流管理部",0,0,49,"大学院",18,25,25,65,4180,6890],["M015","情報システム部",1,0,49,"大学",16,27,27,50,4810,8160],["M016","営業第一部",0,0,28,"大学院",18,4,4,20,2730,4290],["M017","物流管理部",0,0,26,"大学",16,4,4,40,2710,4440],["M018","財務経理部",0,0,40,"大学",16,18,18,45,3290,5260],["M019","営業第二部",0,0,41,"大学院",18,17,17,45,4380,7120],["M020","財務経理部",0,0,53,"大学",16,31,31,45,4970,7880],["M021","情報システム部",1,1,40,"大学",16,18,18,70,2820,5210],["M022","財務経理部",1,0,44,"大学",16,20,22,25,3870,6630],["M023","営業第二部",0,0,28,"大学",16,6,6,25,2200,3480],["M024","情報システム部",1,1,38,"大学",16,16,16,55,2930,5140],["M025","総務人事部",0,0,27,"大学",16,5,5,40,2490,4200],["M026","総務人事部",0,0,39,"大学",16,8,17,35,3990,6280],["M027","海外事業部",0,1,38,"大学院",18,14,14,40,3420,5890],["M028","海外事業部",0,1,24,"大学",16,2,2,50,2190,3870],["M029","経営企画部",0,0,45,"大学",16,23,23,45,3910,6580],["M030","経営企画部",0,0,51,"大学",16,29,29,50,4810,7940],["M031","営業第二部",0,0,60,"大学",16,38,38,30,4970,8360],["M032","総務人事部",0,1,29,"大学",16,7,7,35,2640,4420],["M033","財務経理部",1,0,40,"大学",16,18,18,50,3590,6010],["M034","営業第一部",0,0,38,"大学",16,12,16,35,3490,5510],["M035","財務経理部",1,1,34,"大学",16,12,12,55,2880,5120],["M036","営業第二部",0,1,41,"大学院",18,9,17,40,3790,6290],["M037","総務人事部",0,0,46,"大学",16,20,24,40,3420,5600],["M038","情報システム部",1,0,52,"大学",16,22,30,50,3800,6670],["M039","総務人事部",0,1,42,"大学",16,20,20,45,3660,6040],["M040","経営企画部",1,1,30,"大学",16,3,8,70,3220,5740],["M041","総務人事部",0,1,41,"大学",16,19,19,85,3750,6600],["M042","財務経理部",1,1,36,"大学",16,14,14,55,3050,5610],["M043","情報システム部",1,0,37,"大学",16,15,15,65,3780,6850],["M044","営業第二部",0,0,60,"大学",16,38,38,30,3730,5980],["M045","海外事業部",1,1,37,"大学院",18,13,13,75,3470,6510],["M046","海外事業部",1,1,40,"大学院",18,16,16,65,3630,6720],["M047","情報システム部",0,0,43,"大学院",18,15,19,20,3930,6480],["M048","情報システム部",0,0,46,"大学",16,24,24,50,4690,8000],["M049","営業第二部",0,1,36,"大学",16,14,14,45,3170,5330],["M050","情報システム部",0,1,39,"大学",16,17,17,50,3430,5750],["M051","物流管理部",0,0,50,"大学",16,28,28,60,4620,7830],["M052","情報システム部",0,0,41,"大学院",18,17,17,25,4640,7580],["M053","情報システム部",1,0,43,"大学院",18,19,19,55,4510,7450],["M054","経営企画部",1,1,42,"大学院",18,18,18,50,3730,6790],["M055","海外事業部",1,1,30,"大学",16,4,8,60,2410,4490],["M056","営業第一部",0,0,31,"大学",16,9,9,55,3080,4770],["M057","海外事業部",1,0,44,"大学",16,22,22,30,4180,7000],["M058","情報システム部",1,0,48,"大学",16,17,26,55,4080,7080],["M059","海外事業部",1,1,31,"大学",16,9,9,70,2880,5450],["M060","営業第二部",0,0,38,"大学",16,16,16,40,4070,6560],["M061","情報システム部",1,1,35,"大学",16,4,13,55,3010,5400],["M062","物流管理部",0,0,40,"短大・高専・専門",14,20,20,40,3660,5750],["M063","物流管理部",0,0,40,"大学",16,18,18,20,4070,6410],["M064","営業第二部",0,0,44,"大学",16,22,22,60,3950,6230],["M065","営業第一部",0,0,45,"大学",16,23,23,50,3860,6300],["M066","海外事業部",1,0,60,"大学",16,38,38,65,3830,6410],["M067","財務経理部",1,0,46,"大学",16,21,24,65,4160,7470],["M068","総務人事部",0,1,27,"短大・高専・専門",14,7,7,15,2300,4080],["M069","営業第二部",0,0,40,"大学",16,18,18,45,3790,6150],["M070","海外事業部",1,1,34,"大学",16,12,12,60,2570,4770],["M071","財務経理部",1,1,42,"大学",16,20,20,50,3140,5930],["M072","総務人事部",0,1,34,"大学",16,12,12,35,3370,5870],["M073","経営企画部",1,0,43,"大学",16,21,21,55,3470,6200],["M074","物流管理部",0,0,31,"大学",16,9,9,45,3150,5180],["M075","総務人事部",0,1,31,"大学院",18,7,7,40,2910,5030],["M076","総務人事部",0,1,42,"大学",16,20,20,15,3410,5810],["M077","財務経理部",1,1,30,"大学",16,8,8,40,2670,4930],["M078","経営企画部",1,1,38,"大学院",18,10,14,60,2970,5900],["M079","海外事業部",1,1,40,"大学",16,18,18,60,3030,5650],["M080","営業第二部",0,0,39,"大学",16,10,17,55,4040,6460],["M081","営業第一部",0,0,31,"大学",16,7,9,35,2840,4560],["M082","営業第二部",0,0,36,"大学",16,10,14,40,3460,5550],["M083","海外事業部",1,0,44,"大学",16,22,22,45,3580,6650],["M084","営業第一部",0,1,36,"大学",16,14,14,40,3350,5920],["M085","営業第一部",0,0,35,"大学",16,3,13,40,3320,5110],["M086","情報システム部",0,0,37,"大学",16,15,15,45,3050,4950],["M087","物流管理部",0,0,40,"大学",16,18,18,30,4190,6380],["M088","情報システム部",1,0,46,"大学",16,24,24,65,3640,6280],["M089","海外事業部",0,0,42,"大学院",18,18,18,50,4280,6980],["M090","営業第一部",0,1,35,"大学",16,4,13,40,3100,5310],["M091","営業第一部",0,1,32,"大学",16,10,10,40,3010,5430],["M092","物流管理部",0,0,60,"短大・高専・専門",14,40,40,45,3180,5180],["M093","営業第一部",0,0,56,"大学",16,34,34,55,4530,7380],["M094","情報システム部",1,0,37,"大学",16,15,15,50,3310,5720],["M095","財務経理部",1,0,22,"大学",16,0,0,55,2270,3950],["M096","海外事業部",0,0,35,"大学",16,13,13,50,3430,5220],["M097","営業第一部",0,0,51,"大学院",18,27,27,35,4800,7860],["M098","経営企画部",1,0,38,"大学院",18,14,14,50,3330,5810],["M099","財務経理部",0,1,35,"大学",16,8,13,65,3370,5920],["M100","財務経理部",1,0,42,"大学",16,20,20,40,3760,6410],["M101","財務経理部",0,0,46,"大学院",18,15,22,40,3830,6630],["M102","総務人事部",0,0,32,"大学院",18,4,8,35,3720,5850],["M103","物流管理部",0,0,29,"大学",16,7,7,25,2570,4090],["M104","海外事業部",1,0,47,"大学院",18,23,23,45,4210,7110],["M105","財務経理部",1,1,43,"大学",16,21,21,55,3480,6100],["M106","営業第二部",0,1,36,"大学",16,14,14,50,3610,5940],["M107","経営企画部",0,0,37,"大学",16,15,15,70,3610,6150],["M108","営業第二部",0,0,43,"大学院",18,19,19,40,4010,6540],["M109","営業第一部",0,0,27,"大学",16,5,5,15,3020,4950],["M110","総務人事部",0,0,30,"大学",16,8,8,20,3010,4660],["M111","財務経理部",1,1,22,"短大・高専・専門",14,2,2,55,2030,3700],["M112","海外事業部",0,0,48,"大学院",18,24,24,25,4770,7300],["M113","物流管理部",0,0,42,"大学",16,20,20,40,3530,5760],["M114","物流管理部",0,1,35,"大学",16,13,13,45,2840,5020],["M115","情報システム部",1,0,46,"大学",16,18,24,50,3260,5340],["M116","営業第二部",0,0,36,"大学",16,14,14,40,3560,5730],["M117","営業第一部",0,0,42,"大学",16,14,20,60,3590,5660],["M118","情報システム部",1,1,46,"大学院",18,22,22,50,3660,6740],["M119","営業第一部",0,1,40,"短大・高専・専門",14,11,20,20,3490,5850],["M120","財務経理部",0,0,42,"大学",16,20,20,35,3360,5600]];
+const EMP = MISAKI.map(r => ({ id: r[0], dept: r[1], ws: r[2], sex: r[3], age: r[4], educ: r[5], ey: r[6], ten: r[7], pexp: r[8], com: r[9], w: r[10], p: r[11], ratio: r[10] / r[11] }));
+const HYB_DEPTS = ["経営企画部", "財務経理部", "情報システム部", "海外事業部"];
+const WS_NAME = ["完全出社", "ハイブリッド"], SEX_NAME = ["男性", "女性"];
+const WS_COL = ["#0e7490", "#b45309"];
+
+function ols(xs, ys) {
+  const n = xs.length; if (n < 3) return null;
+  const mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
+  let sxy = 0, sxx = 0;
+  for (let i = 0; i < n; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) ** 2; }
+  if (sxx === 0) return null;
+  const b = sxy / sxx; return { a: my - b * mx, b };
+}
+const mean = a => a.length ? a.reduce((s, v) => s + v, 0) / a.length : NaN;
+
+/* =========================================
+   理論モデル（共通の計算）
+   ========================================= */
+const Model = {
+  // 効用関数 U = c × ℓ。使える時間 Tbar、時給 w のときの最適な選択
+  choice(w, Tbar, V) {
+    if (Tbar <= 0) return { l: 0, C: V, h: 0 };
+    const l = (V + w * Tbar) / (2 * w);
+    if (l >= Tbar) return { l: Tbar, C: V, h: 0 };   // 働かない（端点解）
+    return { l, C: (V + w * Tbar) / 2, h: Tbar - l };
+  },
+  util(w, Tbar, V) { const s = this.choice(w, Tbar, V); return s.C * s.l; },
+  // 出社（時間 T-m、時給 w）と同じ効用を与えるテレワーク（時間 T-s*m）の時給
+  reservation(w, T, m, s, V) {
+    const target = this.util(w, T - m, V);
+    const Tt = T - s * m;
+    if (this.util(1e-6, Tt, V) >= target) return 0; // 働かなくても同等以上
+    let lo = 1e-6, hi = w;
+    if (this.util(hi, Tt, V) < target) return w;
+    for (let k = 0; k < 60; k++) { const mid = (lo + hi) / 2; if (this.util(mid, Tt, V) >= target) hi = mid; else lo = mid; }
+    return (lo + hi) / 2;
+  },
+  params: { T: 16 }
+};
+const listeners = [];
+function onModelChange(f) { listeners.push(f); }
+
+/* =========================================
+   散布図エクスプローラー
+   ========================================= */
+const Scatter = (function () {
+  const c = document.getElementById("scCanvas"), tip = document.getElementById("scTip"), wrap = document.getElementById("scWrap");
+  const st = { fig: "f1", color: "ws", sex: "all", age: "all", dept: "all", fit: true, model: false };
+  const FIG = {
+    f1: { title: "図1 生産性と時給（勤務形態別）", x: e => e.p, y: e => e.w, xl: "生産性：1時間当たりの粗利への貢献額（円）", yl: "時給（円）", xr: [3000, 8800], yr: [1800, 5200], xs: 1000, ys: 500, log: true, yf: v => fmt(v), xf: v => fmt(v) },
+    f3: { title: "図3 通勤時間と「時給÷生産性」", x: e => e.com, y: e => e.ratio, xl: "片道の通勤時間（分）", yl: "時給÷生産性", xr: [0, 95], yr: [0.45, 0.70], xs: 15, ys: 0.05, log: false, yf: v => v.toFixed(2), xf: v => v },
+    f4: { title: "年齢と「時給÷生産性」", x: e => e.age, y: e => e.ratio, xl: "年齢（歳）", yl: "時給÷生産性", xr: [20, 62], yr: [0.45, 0.70], xs: 5, ys: 0.05, log: false, yf: v => v.toFixed(2), xf: v => v }
+  };
+  function filtered() {
+    return EMP.filter(e =>
+      (st.sex === "all" || e.sex === +st.sex) &&
+      (st.age === "all" || (st.age === "ge40" ? e.age >= 40 : e.age < 40)) &&
+      (st.dept === "all" || (st.dept === "hyb" ? HYB_DEPTS.includes(e.dept) : !HYB_DEPTS.includes(e.dept))));
+  }
+  function groups(list) {
+    if (st.color === "ws") return [0, 1].map(ws => ({ key: "w" + ws, name: WS_NAME[ws], ws, sex: null, col: WS_COL[ws], hollow: false, dash: [], list: list.filter(e => e.ws === ws) }));
+    const out = [];
+    [0, 1].forEach(ws => [0, 1].forEach(sx => out.push({ key: "w" + ws + "s" + sx, name: WS_NAME[ws] + "・" + SEX_NAME[sx], ws, sex: sx, col: WS_COL[ws], hollow: sx === 1, dash: sx === 1 ? [6, 4] : [], list: list.filter(e => e.ws === ws && e.sex === sx) })));
+    return out;
+  }
+  let pts = [];
+  function shape(ctx, x, y, ws, col, hollow, r) {
+    ctx.beginPath();
+    if (ws === 1) { ctx.moveTo(x, y - r * 1.25); ctx.lineTo(x + r * 1.25, y); ctx.lineTo(x, y + r * 1.25); ctx.lineTo(x - r * 1.25, y); ctx.closePath(); }
+    else ctx.arc(x, y, r, 0, Math.PI * 2);
+    if (hollow) { ctx.fillStyle = "#fff"; ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 1.8; ctx.stroke(); }
+    else { ctx.fillStyle = col; ctx.globalAlpha = .85; ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = "#fff"; ctx.lineWidth = 1; ctx.stroke(); }
+  }
+  function draw() {
+    const F = FIG[st.fig];
+    document.getElementById("scTitle").textContent = F.title + "　―　" + desc();
+    document.getElementById("scModelWrap").style.display = st.fig === "f3" ? "inline-flex" : "none";
+    const { ctx, W, H } = setupCanvas(c);
+    const pad = { l: 60, r: 18, t: 16, b: 46 };
+    const X = v => pad.l + (v - F.xr[0]) / (F.xr[1] - F.xr[0]) * (W - pad.l - pad.r);
+    const Y = v => H - pad.b - (v - F.yr[0]) / (F.yr[1] - F.yr[0]) * (H - pad.t - pad.b);
+    ctx.strokeStyle = "#eceae3"; ctx.lineWidth = 1; ctx.font = "11px JetBrains Mono, monospace"; ctx.fillStyle = "#6b7280";
+    ctx.textAlign = "center";
+    for (let v = Math.ceil(F.xr[0] / F.xs) * F.xs; v <= F.xr[1] + 1e-9; v += F.xs) { ctx.beginPath(); ctx.moveTo(X(v), pad.t); ctx.lineTo(X(v), H - pad.b); ctx.stroke(); ctx.fillText(F.xf(v), X(v), H - pad.b + 16); }
+    ctx.textAlign = "right";
+    for (let v = Math.ceil(F.yr[0] / F.ys - 1e-9) * F.ys; v <= F.yr[1] + 1e-9; v += F.ys) { ctx.beginPath(); ctx.moveTo(pad.l, Y(v)); ctx.lineTo(W - pad.r, Y(v)); ctx.stroke(); ctx.fillText(F.yf(v), pad.l - 6, Y(v) + 4); }
+    ctx.strokeStyle = "#6b7280"; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, H - pad.b); ctx.lineTo(W - pad.r, H - pad.b); ctx.stroke();
+    ctx.fillStyle = "#4b5563"; ctx.font = "12px Noto Sans JP, sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(F.xl, (pad.l + W - pad.r) / 2, H - 8);
+    ctx.save(); ctx.translate(14, (pad.t + H - pad.b) / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(F.yl, 0, 0); ctx.restore();
+
+    const list = filtered(), G = groups(list);
+    ctx.save(); ctx.beginPath(); ctx.rect(pad.l, pad.t, W - pad.l - pad.r, H - pad.t - pad.b); ctx.clip();
+    // 近似線
+    const fits = {};
+    G.forEach(g => {
+      const xs = g.list.map(F.x), ys = g.list.map(F.y);
+      const f = F.log ? ols(xs.map(Math.log), ys.map(Math.log)) : ols(xs, ys);
+      fits[g.key] = f;
+      if (!st.fit || !f) return;
+      const x0 = Math.min(...xs), x1 = Math.max(...xs);
+      ctx.strokeStyle = g.col; ctx.lineWidth = 2.4; ctx.setLineDash(g.dash); ctx.beginPath();
+      for (let i = 0; i <= 40; i++) {
+        const xv = x0 + (x1 - x0) * i / 40;
+        const yv = F.log ? Math.exp(f.a + f.b * Math.log(xv)) : f.a + f.b * xv;
+        i ? ctx.lineTo(X(xv), Y(yv)) : ctx.moveTo(X(xv), Y(yv));
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    });
+    // 理論モデルの予測（図3）
+    if (st.fig === "f3" && st.model) {
+      const off = list.filter(e => e.ws === 0);
+      const base = off.length ? mean(off.map(e => e.ratio)) : mean(EMP.filter(e => e.ws === 0).map(e => e.ratio));
+      ctx.strokeStyle = "#1e3a8a"; ctx.lineWidth = 2.2; ctx.setLineDash([2, 4]); ctx.beginPath();
+      for (let i = 0; i <= 60; i++) {
+        const mn = 5 + 85 * i / 60, m = 2 * mn / 60;
+        const k = Model.reservation(1000, Model.params.T, m, 0.6, 0) / 1000;
+        i ? ctx.lineTo(X(mn), Y(base * k)) : ctx.moveTo(X(mn), Y(base * k));
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = "#1e3a8a"; ctx.font = "bold 11.5px Noto Sans JP, sans-serif"; ctx.textAlign = "right";
+      ctx.fillText(`モデルの予測（U=c×ℓ, T=${Model.params.T}）`, W - pad.r - 4, Y(base * Model.reservation(1000, Model.params.T, 3, 0.6, 0) / 1000) + 16);
+    }
+    // 点
+    pts = [];
+    G.forEach(g => g.list.forEach(e => {
+      const px = X(F.x(e)), py = Y(F.y(e));
+      shape(ctx, px, py, g.ws, g.col, g.hollow, 4.2);
+      pts.push({ px, py, e });
+    }));
+    ctx.restore();
+
+    // 凡例
+    document.getElementById("scLegend").innerHTML = G.map(g => {
+      const sh = g.ws === 1 ? "dia" : "dot";
+      return `<span class="item"><span class="${sh}${g.hollow ? " hollow" : ""}" style="background:${g.col};border-color:${g.col}"></span>${g.name}（${g.list.length}人）</span>`;
+    }).join("") + (st.fit ? `<span class="item"><span class="sw" style="background:#9ca3af"></span>近似線${st.color === "wsx" ? "（女性は破線）" : ""}</span>` : "") +
+      (st.fig === "f3" && st.model ? `<span class="item"><span class="sw" style="background:#1e3a8a"></span>モデルの予測（点線）</span>` : "");
+    stats(list, G, fits);
+    rawTable(list);
+  }
+  function desc() {
+    const a = [];
+    a.push(st.sex === "all" ? "全員" : SEX_NAME[+st.sex] + "だけ");
+    if (st.age !== "all") a.push(st.age === "ge40" ? "40歳以上" : "40歳未満");
+    if (st.dept !== "all") a.push(st.dept === "hyb" ? "ハイブリッドを認める4部署" : "全員出社の4部署");
+    return a.join("・");
+  }
+  function stats(list, G, fits) {
+    const t = document.getElementById("scStats");
+    let h = "<tr><th>グループ</th><th>人数</th><th>平均時給</th><th>平均生産性</th><th>時給÷生産性</th><th>片道通勤</th><th>平均年齢</th></tr>";
+    G.forEach(g => {
+      const L = g.list;
+      if (!L.length) { h += `<tr><td class="lead">${g.name}</td><td colspan="6" style="color:#6b7280">該当者なし</td></tr>`; return; }
+      h += `<tr><td class="lead" style="color:${g.col}">${g.name}</td><td class="num-cell">${L.length}</td><td class="num-cell">${fmt(mean(L.map(e => e.w)))}円</td><td class="num-cell">${fmt(mean(L.map(e => e.p)))}円</td><td class="num-cell">${mean(L.map(e => e.ratio)).toFixed(3)}</td><td class="num-cell">${mean(L.map(e => e.com)).toFixed(1)}分</td><td class="num-cell">${mean(L.map(e => e.age)).toFixed(1)}歳</td></tr>`;
+    });
+    t.innerHTML = h;
+    // 判定
+    const v = document.getElementById("scVerdict");
+    const O = list.filter(e => e.ws === 0), Hh = list.filter(e => e.ws === 1);
+    if (!Hh.length || !O.length) {
+      v.className = "verdict";
+      v.innerHTML = Hh.length ? "この絞り込みでは完全出社の社員がいないため、比較できない。" : "この絞り込みにはハイブリッド勤務の社員がいない（全員出社の4部署では、ハイブリッドは認められていない）。";
+      return;
+    }
+    const rO = mean(O.map(e => e.ratio)), rH = mean(Hh.map(e => e.ratio));
+    const gap = 1 - rH / rO;
+    let extra = "";
+    if (st.fig === "f1") {
+      const fo = ols(O.map(e => Math.log(e.p)), O.map(e => Math.log(e.w))), fh = ols(Hh.map(e => Math.log(e.p)), Hh.map(e => Math.log(e.w)));
+      if (fo && fh) {
+        const xm = mean(list.map(e => Math.log(e.p)));
+        const g2 = 1 - Math.exp(fh.a + fh.b * xm) / Math.exp(fo.a + fo.b * xm);
+        extra = `近似線で、生産性 <span class="readout">${fmt(Math.exp(xm))}円</span> の社員の時給を比べると、ハイブリッドは完全出社より <b>${(g2 * 100).toFixed(1)}％</b> ${g2 >= 0 ? "低い" : "高い"}。`;
+      }
+    } else if (st.fig === "f3") {
+      const fo = ols(O.map(e => e.com), O.map(e => e.ratio)), fh = ols(Hh.map(e => e.com), Hh.map(e => e.ratio));
+      if (fo && fh) extra = `回帰直線の傾き（片道通勤が30分長いと）：完全出社 <span class="readout">${(fo.b * 30 >= 0 ? "+" : "−") + Math.abs(fo.b * 30).toFixed(3)}</span>、ハイブリッド <span class="readout">${(fh.b * 30 >= 0 ? "+" : "−") + Math.abs(fh.b * 30).toFixed(3)}</span>。`;
+    } else {
+      const fo = ols(O.map(e => e.age), O.map(e => e.ratio)), fh = ols(Hh.map(e => e.age), Hh.map(e => e.ratio));
+      if (fo && fh) extra = `回帰直線の傾き（年齢が10歳上だと）：完全出社 <span class="readout">${(fo.b * 10 >= 0 ? "+" : "−") + Math.abs(fo.b * 10).toFixed(3)}</span>、ハイブリッド <span class="readout">${(fh.b * 10 >= 0 ? "+" : "−") + Math.abs(fh.b * 10).toFixed(3)}</span>。`;
+    }
+    v.className = gap > 0 ? "verdict good" : "verdict";
+    v.innerHTML = `<strong>${desc()}</strong>：「時給÷生産性」の平均は 完全出社 <span class="readout">${rO.toFixed(3)}</span>、ハイブリッド <span class="readout">${rH.toFixed(3)}</span>。同じ生産性なら、ハイブリッド勤務者の時給は平均して <b class="good">約${(gap * 100).toFixed(1)}％ ${gap >= 0 ? "低い" : "高い"}</b>。` + extra +
+      `<br><span style="font-size:12.5px;color:#6b7280">ハイブリッド ${Hh.length}人（うち女性 ${Hh.filter(e => e.sex === 1).length}人）、完全出社 ${O.length}人（うち女性 ${O.filter(e => e.sex === 1).length}人）。人数が少ないグループの結果は、偶然に左右されやすいことに注意。</span>`;
+  }
+  function rawTable(list) {
+    const t = document.getElementById("rawTable");
+    document.getElementById("rawCount").textContent = `表示 ${list.length} 人／全 120 人`;
+    let h = "<tr><th>ID</th><th>部署</th><th>勤務形態</th><th>性別</th><th>年齢</th><th>最終学歴</th><th>勤続</th><th>潜在経験</th><th>片道通勤（分）</th><th>時給（円）</th><th>年収（円）</th><th>生産性（円/時）</th><th>時給÷生産性</th></tr>";
+    list.forEach(e => {
+      h += `<tr class="${e.ws ? "hyb" : ""}"><td class="num-cell">${e.id}</td><td>${e.dept}</td><td>${WS_NAME[e.ws]}</td><td>${SEX_NAME[e.sex]}</td><td class="num-cell">${e.age}</td><td>${e.educ}</td><td class="num-cell">${e.ten}</td><td class="num-cell">${e.pexp}</td><td class="num-cell">${e.com}</td><td class="num-cell">${fmt(e.w)}</td><td class="num-cell">${fmt(e.w * 8 * 220 * 1.5)}</td><td class="num-cell">${fmt(e.p)}</td><td class="num-cell">${e.ratio.toFixed(3)}</td></tr>`;
+    });
+    t.innerHTML = h;
+  }
+  function hover(ev) {
+    const r = c.getBoundingClientRect();
+    const mx = ev.clientX - r.left, my = ev.clientY - r.top;
+    let best = null, bd = 100;
+    pts.forEach(p => { const d = (p.px - mx) ** 2 + (p.py - my) ** 2; if (d < bd) { bd = d; best = p; } });
+    if (!best) { tip.style.display = "none"; return; }
+    const e = best.e;
+    tip.innerHTML = `<span class="tid">${e.id}</span>　${e.dept}<br>${WS_NAME[e.ws]}・${SEX_NAME[e.sex]}・${e.age}歳・${e.educ}<br>時給 <span class="mono">${fmt(e.w)}円</span>／生産性 <span class="mono">${fmt(e.p)}円</span><br>時給÷生産性 <span class="mono">${e.ratio.toFixed(3)}</span>／片道通勤 <span class="mono">${e.com}分</span>`;
+    tip.style.display = "block";
+    const wr = wrap.getBoundingClientRect();
+    let left = ev.clientX - wr.left + 14, top = ev.clientY - wr.top + 14;
+    if (left + 200 > wr.width) left -= 220;
+    tip.style.left = left + "px"; tip.style.top = top + "px";
+  }
+  c.addEventListener("mousemove", hover);
+  c.addEventListener("mouseleave", () => tip.style.display = "none");
+  bindSeg("scFig", k => { st.fig = k; draw(); });
+  bindSeg("scColor", k => { st.color = k; draw(); });
+  bindSeg("scSex", k => { st.sex = k; draw(); });
+  bindSeg("scAge", k => { st.age = k; draw(); });
+  bindSeg("scDept", k => { st.dept = k; draw(); });
+  document.getElementById("scFit").addEventListener("change", e => { st.fit = e.target.checked; draw(); });
+  document.getElementById("scModel").addEventListener("change", e => { st.model = e.target.checked; draw(); });
+  window.addEventListener("resize", draw);
+  onModelChange(() => { if (st.fig === "f3" && st.model) draw(); });
+  draw();
+  return { draw };
+})();
+
+/* =========================================
+   テレワークの選択モデル：シミュレーター
+   ========================================= */
+(function () {
+  const c = document.getElementById("mdCanvas");
+  const sW = document.getElementById("mdW"), sWT = document.getElementById("mdWT"), sM = document.getElementById("mdM");
+  const sT = document.getElementById("mdT");
+  const V = 0; // 働かなくても得られる所得はゼロ（単純化）
+  let share = 0; // テレワーク時に残る通勤の割合（0：完全テレワーク、0.6：ハイブリッド）
+  function draw() {
+    const w = +sW.value, T = +sT.value, mn = +sM.value;
+    if (+sWT.value > w) sWT.value = w;
+    const wT = +sWT.value, m = 2 * mn / 60;
+    Model.params.T = T;
+    document.getElementById("mdWOut").textContent = fmt(w) + " 円";
+    document.getElementById("mdWTOut").textContent = fmt(wT) + " 円（" + ((wT / w - 1) * 100).toFixed(1) + "％）";
+    document.getElementById("mdMOut").textContent = mn + " 分（往復 m = " + m.toFixed(2) + " 時間）";
+    document.getElementById("mdTOut").textContent = T + " 時間";
+
+    const To = T - m, Tt = T - share * m;
+    const wStar = Model.reservation(w, T, m, share, V);
+    const so = Model.choice(w, To, V), stT = Model.choice(wT, Tt, V), sS = Model.choice(wStar, Tt, V);
+    const Uo = Model.util(w, To, V), Ut = Model.util(wT, Tt, V);
+
+    const { ctx, W, H } = setupCanvas(c);
+    const pad = { l: 66, r: 18, t: 18, b: 40 };
+    const yMax = Math.ceil((V + w * T) * 1.05 / 10000) * 10000;
+    const yStep = yMax > 60000 ? 20000 : 10000;
+    const X = x => pad.l + x / T * (W - pad.l - pad.r);
+    const Y = y => H - pad.b - y / yMax * (H - pad.t - pad.b);
+    ctx.strokeStyle = "#eceae3"; ctx.lineWidth = 1; ctx.font = "11px JetBrains Mono, monospace"; ctx.fillStyle = "#6b7280"; ctx.textAlign = "center";
+    for (let x = 0; x <= T + 1e-9; x += 2) { ctx.beginPath(); ctx.moveTo(X(x), pad.t); ctx.lineTo(X(x), H - pad.b); ctx.stroke(); ctx.fillText(x, X(x), H - pad.b + 16); }
+    ctx.textAlign = "right";
+    for (let y = 0; y <= yMax; y += yStep) { ctx.beginPath(); ctx.moveTo(pad.l, Y(y)); ctx.lineTo(W - pad.r, Y(y)); ctx.stroke(); ctx.fillText(fmt(y), pad.l - 6, Y(y) + 4); }
+    ctx.strokeStyle = "#6b7280"; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, H - pad.b); ctx.lineTo(W - pad.r, H - pad.b); ctx.stroke();
+    ctx.fillStyle = "#4b5563"; ctx.font = "12px Noto Sans JP, sans-serif";
+    ctx.textAlign = "right"; ctx.fillText("余暇 ℓ（時間／日）", W - pad.r, H - 6);
+    ctx.textAlign = "left"; ctx.fillText("消費 c（円／日）", pad.l + 6, pad.t + 10);
+
+    ctx.save(); ctx.beginPath(); ctx.rect(pad.l, pad.t, W - pad.l - pad.r, H - pad.t - pad.b); ctx.clip();
+    // 通勤で失う時間
+    ctx.fillStyle = "rgba(14, 116, 144, .07)";
+    ctx.fillRect(X(To), pad.t, X(T) - X(To), H - pad.t - pad.b);
+    // 留保時給の予算線
+    ctx.setLineDash([6, 4]); ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(X(Tt), Y(V)); ctx.lineTo(X(0), Y(V + wStar * Tt)); ctx.stroke(); ctx.setLineDash([]);
+    // 出社の予算線
+    ctx.strokeStyle = "#0e7490"; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(X(To), Y(V)); ctx.lineTo(X(0), Y(V + w * To)); ctx.stroke();
+    // テレワークの予算線
+    ctx.strokeStyle = "#b45309"; ctx.lineWidth = 2.8;
+    ctx.beginPath(); ctx.moveTo(X(Tt), Y(V)); ctx.lineTo(X(0), Y(V + wT * Tt)); ctx.stroke();
+    // 無差別曲線（出社の最適点を通る）
+    ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.8; ctx.beginPath();
+    let started = false;
+    for (let i = 1; i <= 300; i++) {
+      const lx = T * i / 300, cy = Uo / lx;   // 無差別曲線 c = U / ℓ
+      if (cy > yMax * 1.5) continue;
+      started ? ctx.lineTo(X(lx), Y(cy)) : ctx.moveTo(X(lx), Y(cy)); started = true;
+    }
+    ctx.stroke();
+    ctx.restore();
+    // 通勤 m の寸法線
+    if (m > 0) {
+      const yb = H - pad.b - 14;
+      ctx.strokeStyle = "#0e7490"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(X(To), yb); ctx.lineTo(X(T), yb); ctx.stroke();
+      ctx.fillStyle = "#0e7490"; ctx.font = "11px Noto Sans JP, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("通勤 m", (X(To) + X(T)) / 2, yb - 5);
+    }
+    const dot = (x, y, col, r) => { ctx.beginPath(); ctx.arc(X(x), Y(y), r, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#fff"; ctx.stroke(); };
+    dot(sS.l, sS.C, "#9ca3af", 4.5);
+    dot(so.l, so.C, "#0e7490", 6);
+    dot(stT.l, stT.C, "#b45309", 6);
+    ctx.font = "bold 11.5px Noto Sans JP, sans-serif";
+    ctx.fillStyle = "#0e7490"; ctx.textAlign = "right"; ctx.fillText("出社の最適点", X(so.l) - 10, Y(so.C) + 18);
+    ctx.fillStyle = "#b45309"; ctx.textAlign = "left"; ctx.fillText((share ? "ハイブリッド" : "テレワーク") + "の最適点", X(stT.l) + 10, Y(stT.C) - 10);
+
+    const cut = 1 - wStar / w;
+    document.getElementById("mdKm").textContent = share ? (m.toFixed(2) + "→" + (share * m).toFixed(2) + "h") : (m.toFixed(2) + " h");
+    document.getElementById("mdKw").textContent = fmt(wStar) + " 円";
+    document.getElementById("mdKcut").textContent = (cut * 100).toFixed(1) + " %";
+    document.getElementById("mdKh").textContent = so.h.toFixed(2) + " → " + stT.h.toFixed(2) + " h";
+    const v = document.getElementById("mdVerdict");
+    const nm = share ? "ハイブリッド" : "テレワーク";
+    if (Ut >= Uo - 1e-9) {
+      v.className = "verdict good";
+      v.innerHTML = `提示された時給 <span class="readout">${fmt(wT)}円</span> は留保時給 <span class="readout">${fmt(wStar)}円</span> 以上なので、<b class="good">${nm}を選ぶ</b>。通勤がなくなる分の時間の価値が、時給の低下（${((1 - wT / w) * 100).toFixed(1)}％）を上回る。テレワークの予算線（アンバー）が、出社の無差別曲線（グレー）より上に出ていることを確認しよう。`;
+    } else {
+      v.className = "verdict bad";
+      v.innerHTML = `提示された時給 <span class="readout">${fmt(wT)}円</span> は留保時給 <span class="readout">${fmt(wStar)}円</span> より低いので、<b class="bad">出社を選ぶ</b>。時給の低下（${((1 - wT / w) * 100).toFixed(1)}％）が、通勤がなくなる分の時間の価値を上回る。`;
+    }
+    table(w, T, V, mn);
+    listeners.forEach(f => f());
+  }
+  function table(w, T, V, mn) {
+    const t = document.getElementById("mdTable");
+    const mins = [0, 15, 30, 45, 60, 75, 90, 120];
+    let h = "<tr><th>片道通勤</th><th>往復 m</th><th>完全テレワークの留保時給</th><th>受け入れる低下</th><th>ハイブリッドの留保時給</th><th>受け入れる低下</th></tr>";
+    mins.forEach(x => {
+      const m = 2 * x / 60, r0 = Model.reservation(w, T, m, 0, V), r6 = Model.reservation(w, T, m, 0.6, V);
+      const hi = x === mn ? ' class="highlight"' : "";
+      h += `<tr><td${hi}>${x} 分</td><td class="num-cell">${m.toFixed(2)} h</td><td class="num-cell">${fmt(r0)} 円</td><td${hi} class="num-cell">${((1 - r0 / w) * 100).toFixed(1)} %</td><td class="num-cell">${fmt(r6)} 円</td><td${hi} class="num-cell">${((1 - r6 / w) * 100).toFixed(1)} %</td></tr>`;
+    });
+    t.innerHTML = h;
+  }
+  bindSeg("mdStyle", k => { share = +k; draw(); });
+  [sW, sWT, sM, sT].forEach(s => s.addEventListener("input", draw));
+  window.addEventListener("resize", draw);
+  draw();
+})();
+
+/* =========================================
+   全員完全出社の影響（ハイブリッド勤務者40人）
+   ========================================= */
+(function () {
+  const c = document.getElementById("poCanvas");
+  const sR = document.getElementById("poR"), sG = document.getElementById("poG"), sV = document.getElementById("poV");
+  const HOURS = 1760;
+  const H40 = EMP.filter(e => e.ws === 1);
+  const officeRatio = mean(EMP.filter(e => e.ws === 0).map(e => e.ratio));
+  function draw() {
+    const r = +sR.value / 100, g = +sG.value / 100, vac = +sV.value;
+    document.getElementById("poROut").textContent = (r * 100).toFixed(1) + " %";
+    document.getElementById("poGOut").textContent = (g >= 0 ? "+" : "−") + Math.abs(g * 100).toFixed(1) + " %";
+    document.getElementById("poVOut").textContent = vac + " か月";
+    const { T } = Model.params;
+    const rows = H40.map(e => {
+      const m = 2 * e.com / 60;
+      const need = 1 / (Model.reservation(1000, T, m, 0.6, 0) / 1000) - 1;
+      return { e, need, stay: need <= r + 1e-9 };
+    });
+    let base = 0, after = 0;
+    rows.forEach(({ e, stay }) => {
+      base += (e.p - e.w) * HOURS;
+      const p2 = e.p * (1 + g);
+      if (stay) after += (p2 - e.w * (1 + r)) * HOURS;
+      else after += (p2 - p2 * officeRatio) * HOURS * (12 - vac) / 12;
+    });
+    const quits = rows.filter(x => !x.stay).length;
+    // 図
+    const { ctx, W, H } = setupCanvas(c);
+    const pad = { l: 50, r: 18, t: 14, b: 34 };
+    const yMax = Math.max(20, Math.ceil(Math.max(...rows.map(x => x.need)) * 100 / 5) * 5);
+    const X = v => pad.l + v / 95 * (W - pad.l - pad.r);
+    const Y = v => H - pad.b - v / yMax * (H - pad.t - pad.b);
+    ctx.strokeStyle = "#eceae3"; ctx.lineWidth = 1; ctx.font = "11px JetBrains Mono, monospace"; ctx.fillStyle = "#6b7280";
+    ctx.textAlign = "center";
+    for (let v = 0; v <= 90; v += 15) { ctx.beginPath(); ctx.moveTo(X(v), pad.t); ctx.lineTo(X(v), H - pad.b); ctx.stroke(); ctx.fillText(v, X(v), H - pad.b + 15); }
+    ctx.textAlign = "right";
+    for (let v = 0; v <= yMax; v += 5) { ctx.beginPath(); ctx.moveTo(pad.l, Y(v)); ctx.lineTo(W - pad.r, Y(v)); ctx.stroke(); ctx.fillText(v + "%", pad.l - 6, Y(v) + 4); }
+    ctx.strokeStyle = "#6b7280"; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, H - pad.b); ctx.lineTo(W - pad.r, H - pad.b); ctx.stroke();
+    ctx.fillStyle = "#4b5563"; ctx.font = "11.5px Noto Sans JP, sans-serif"; ctx.textAlign = "right";
+    ctx.fillText("片道の通勤時間（分）", W - pad.r, H - 4);
+    ctx.textAlign = "left"; ctx.fillText("必要な賃上げ率", pad.l + 6, pad.t + 10);
+    ctx.fillStyle = "rgba(185, 28, 28, .06)"; ctx.fillRect(pad.l, pad.t, W - pad.l - pad.r, Y(r * 100) - pad.t);
+    ctx.strokeStyle = "#1e3a8a"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(pad.l, Y(r * 100)); ctx.lineTo(W - pad.r, Y(r * 100)); ctx.stroke();
+    ctx.fillStyle = "#1e3a8a"; ctx.font = "bold 11px JetBrains Mono, monospace"; ctx.textAlign = "right";
+    ctx.fillText("r = " + (r * 100).toFixed(1) + "%", W - pad.r - 4, Y(r * 100) - 5);
+    rows.forEach(({ e, need, stay }) => {
+      ctx.beginPath(); ctx.arc(X(e.com), Y(need * 100), 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = stay ? "#0e7490" : "#b91c1c"; ctx.globalAlpha = .85; ctx.fill(); ctx.globalAlpha = 1;
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 1; ctx.stroke();
+    });
+    const man = v => (v / 10000).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + " 万円";
+    document.getElementById("poKq").textContent = quits + " 人";
+    document.getElementById("poK0").textContent = man(base);
+    document.getElementById("poK1").textContent = man(after);
+    const d = after - base, kd = document.getElementById("poKd");
+    kd.textContent = (d >= 0 ? "+" : "−") + man(Math.abs(d));
+    kd.className = "big " + (d >= 0 ? "pos" : "neg");
+    const v = document.getElementById("poVerdict");
+    v.className = d >= 0 ? "verdict good" : "verdict bad";
+    v.innerHTML = `賃上げ率 ${(r * 100).toFixed(1)}％では、40人中 <b>${quits}人</b> が辞める（通勤時間の長い人から辞める）。全員に残ってもらうには、<span class="readout">${(Math.max(...rows.map(x => x.need)) * 100).toFixed(1)}％</span> 以上の賃上げが必要。` +
+      ` 1年目の利益は <b class="${d >= 0 ? "good" : "bad"}">${d >= 0 ? "増える" : "減る"}</b>（${(d / base * 100).toFixed(1)}％）。` +
+      (g === 0 ? " 生産性の変化を0にしているので、出社による育成効果などは含んでいない。" : "");
+  }
+  [sR, sG, sV].forEach(s => s.addEventListener("input", draw));
+  window.addEventListener("resize", draw);
+  onModelChange(draw);
+  draw();
+})();
+
+/* =========================================
+   localStorage への保存 / 読み込み
+   ========================================= */
+const STORAGE_KEY = "labor-lecture-f07-answers";
+function loadAnswers() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveKey(key, value) {
+  const a = loadAnswers(); a[key] = value;
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(a)); } catch { /* 保存できない環境では無視 */ }
+}
+const answers = loadAnswers();
+document.querySelectorAll("textarea.answer-input").forEach(t => {
+  const qid = t.dataset.qid;
+  if (answers[qid]) t.value = answers[qid];
+  const indicator = document.querySelector(`.answer-save[data-for="${qid}"]`);
+  let timer;
+  const set = s => {
+    if (!indicator) return;
+    indicator.textContent = s === "saved" ? "保存済み" : s === "saving" ? "保存中…" : "未保存";
+    indicator.classList.toggle("saved", s === "saved");
+  };
+  if (t.value) set("saved");
+  t.addEventListener("input", () => { set("saving"); clearTimeout(timer); timer = setTimeout(() => { saveKey(qid, t.value); set("saved"); }, 350); });
+});
+</script>
+</body>
+</html>

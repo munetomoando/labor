@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>分業と比較優位の原理 丸わかり | 労働経済論 第3回</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+  chtml: { scale: 1.05 }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+<style>
+:root {
+  --ink: #1f2937;
+  --ink-soft: #4b5563;
+  --muted: #6b7280;
+  --accent: #1e3a8a;
+  --accent-2: #0e7490;
+  --accent-3: #b45309;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --line: #e5e7eb;
+  --line-soft: #f1f1ec;
+  --highlight: #fef3c7;
+  --good: #047857;
+  --danger: #b91c1c;
+}
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "palt";
+  color: var(--ink-soft);
+  background: var(--bg);
+  line-height: 1.75;
+}
+.page { max-width: 880px; margin: 0 auto; padding: 32px 24px 80px; }
+@media (max-width: 620px) { .page { padding: 20px 14px 60px; } }
+
+.cover {
+  border-left: 6px solid var(--accent);
+  padding: 20px 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7fc 100%);
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+  margin-bottom: 24px;
+}
+.cover .eyebrow {
+  font-size: 11px; font-weight: 700; color: var(--muted);
+  letter-spacing: .2em; margin-bottom: 6px;
+}
+.cover h1 {
+  font-size: 28px; font-weight: 900;
+  color: var(--accent);
+  margin: 0 0 6px;
+  line-height: 1.3; letter-spacing: .02em;
+}
+.cover .sub { font-size: 14px; color: var(--muted); }
+
+section { margin: 40px 0; }
+.section-title {
+  font-size: 22px; font-weight: 900;
+  color: var(--ink);
+  margin: 0 0 16px; padding-bottom: 10px;
+  border-bottom: 2px solid var(--line);
+  display: flex; align-items: center; gap: 10px;
+  line-height: 1.3; letter-spacing: .02em;
+}
+h3 {
+  font-size: 17px; font-weight: 700;
+  color: var(--accent);
+  margin: 28px 0 10px;
+  line-height: 1.3;
+}
+p { margin: 10px 0; font-size: 15px; }
+strong { color: var(--ink); }
+ul, ol { padding-left: 20px; }
+li { margin: 4px 0; font-size: 15px; }
+
+.step-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 56px; height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: .12em;
+  color: white;
+}
+.step-badge.intro { background: var(--accent); }
+.step-badge.step1 { background: var(--accent-2); }
+.step-badge.step2 { background: var(--accent-3); }
+.step-badge.step3 { background: var(--accent-3); }
+.step-badge.summary { background: var(--accent); }
+.step-badge.practice { background: #475569; }
+.step-badge.limits { background: var(--accent); }
+
+.toc {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  margin: 20px 0 8px;
+}
+@media (max-width: 620px) { .toc { grid-template-columns: 1fr; } }
+.toc a {
+  display: block; padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-decoration: none; color: var(--ink);
+  transition: all .15s;
+}
+.toc a:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(30, 58, 138, .08);
+  border-color: #c7d2fe;
+}
+.toc .num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px; font-weight: 700; color: var(--muted);
+  letter-spacing: .2em;
+}
+.toc .ttl { font-size: 15px; font-weight: 700; color: var(--accent); margin: 4px 0 2px; }
+.toc .desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin: 16px 0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .04);
+}
+.callout {
+  background: #ecfeff;
+  border-left: 4px solid var(--accent-2);
+  border-radius: 4px 10px 10px 4px;
+  padding: 12px 16px;
+  margin: 14px 0;
+}
+.callout.step2 { background: #fff7ed; border-left-color: var(--accent-3); }
+.callout.intro { background: #eef2ff; border-left-color: var(--accent); }
+.callout p { margin: 6px 0; font-size: 14.5px; }
+.callout ul { margin: 6px 0; }
+
+.note {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 14.5px;
+  margin: 14px 0;
+}
+.note .tag {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; letter-spacing: .1em;
+  color: #92400e; margin-right: 8px;
+}
+.note p { margin: 4px 0; }
+
+.math-block {
+  background: #f8f8f3;
+  border: 1px dashed #d6d3c7;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0;
+  font-size: 16px;
+  overflow-x: auto;
+}
+
+.graph-wrap {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 18px 0;
+}
+.graph-title {
+  font-size: 13px; font-weight: 700;
+  color: var(--muted);
+  letter-spacing: .06em;
+  margin-bottom: 10px;
+}
+canvas { display: block; width: 100%; height: 380px; background: #fff; }
+
+.controls {
+  display: flex; flex-wrap: wrap; gap: 14px 24px;
+  margin-top: 14px; padding: 12px 14px;
+  background: #fafaf7; border-radius: 10px;
+}
+.control {
+  display: flex; flex-direction: column; gap: 4px;
+  min-width: 180px; flex: 1;
+}
+.control label {
+  font-size: 12px; font-weight: 700; color: var(--ink-soft);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.control input[type=range] {
+  width: 100%; accent-color: var(--accent);
+}
+.readout {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12.5px; color: var(--ink);
+  background: #f5f5ef; border-radius: 6px; padding: 2px 7px;
+  display: inline-block;
+}
+.preset-row {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-top: 12px; padding: 0;
+}
+.preset-row button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: inherit; font-size: 12.5px; font-weight: 700;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all .15s;
+}
+.preset-row button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #f5f7fc;
+}
+.preset-row button.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.legend {
+  display: flex; flex-wrap: wrap; gap: 10px 18px;
+  font-size: 12.5px; color: var(--muted);
+  margin-top: 10px;
+}
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend .sw { width: 14px; height: 3px; border-radius: 2px; }
+.legend .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+.readout-panel {
+  display: flex; flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 10px 14px;
+  margin-top: 10px;
+  background: #f8fafc;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.readout-panel .item { display: inline-flex; gap: 6px; align-items: center; }
+.readout-panel .k { font-weight: 700; color: var(--ink-soft); }
+
+.verdict {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: #ecfeff;
+  border: 1px solid #a5f3fc;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.verdict strong { color: var(--accent); }
+
+.numline-wrap {
+  margin-top: 14px;
+  padding: 14px 16px 18px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.numline-wrap .nltitle {
+  font-size: 12.5px; font-weight: 700; color: var(--muted);
+  letter-spacing: .06em; margin-bottom: 8px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%; font-size: 14px;
+  margin: 14px 0;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: center;
+}
+th { background: #f5f5ef; font-weight: 700; }
+td.highlight { background: var(--highlight); font-weight: 700; }
+td.lo { background: #ecfdf5; color: var(--good); font-weight: 700; }
+td.hi { background: #fef2f2; color: var(--danger); font-weight: 700; }
+
+.static-graph {
+  background: #fcfcfa;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: 12px;
+  margin: 14px 0;
+}
+.static-graph svg {
+  display: block; width: 100%; max-width: 600px;
+  height: auto; margin: 0 auto;
+}
+.caption {
+  font-size: 12.5px; color: var(--muted);
+  text-align: center; margin-top: 6px;
+}
+
+.type-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+@media (max-width: 700px) { .type-list { grid-template-columns: 1fr; } }
+.type-list li {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.type-list li strong {
+  display: block;
+  color: var(--accent);
+  font-size: 13px;
+  margin-bottom: 4px;
+  letter-spacing: .02em;
+}
+
+.precond-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 14px 0;
+}
+@media (max-width: 700px) { .precond-list { grid-template-columns: 1fr; } }
+.precond-list li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+}
+.precond-list li .num {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px; font-weight: 700;
+  color: #fff; background: var(--accent-3);
+  padding: 2px 8px; border-radius: 999px;
+  margin-right: 6px; letter-spacing: .06em;
+}
+.precond-list li strong {
+  color: var(--ink);
+}
+.precond-list li .reality {
+  display: block;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footer {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="eyebrow">労働経済論 第3回 補助教材</div>
+  <h1>分業と比較優位の原理 丸わかり</h1>
+  <div class="sub">「全ての面で劣る人」にも出番がある — 機会費用で考える分業と交換</div>
+</div>
+
+<!-- TOC -->
+<nav class="toc">
+  <a href="#intro">
+    <div class="num">00 / INTRO</div>
+    <div class="ttl">なぜ分業は「驚くべき結果」なのか</div>
+    <div class="desc">直観に反する原理への問いかけ</div>
+  </a>
+  <a href="#step1">
+    <div class="num">01 / STEP 1</div>
+    <div class="ttl">個人の生産可能性と最適消費</div>
+    <div class="desc">前回のモデルを 2 財生産に拡張する</div>
+  </a>
+  <a href="#step2">
+    <div class="num">02 / STEP 2</div>
+    <div class="ttl">分業と交換でなぜ外側に出られるか</div>
+    <div class="desc">集計 PPF が前進する仕組み</div>
+  </a>
+  <a href="#step3">
+    <div class="num">03 / STEP 3</div>
+    <div class="ttl">機会費用と比較優位の判定</div>
+    <div class="desc">PPF の傾き＝機会費用</div>
+  </a>
+  <a href="#limits">
+    <div class="num">04 / LIMITS</div>
+    <div class="ttl">5 つの前提条件と現実の摩擦</div>
+    <div class="desc">なぜ失業と過労が共存するのか</div>
+  </a>
+  <a href="#summary">
+    <div class="num">05 / SUMMARY</div>
+    <div class="ttl">国際貿易への拡張</div>
+    <div class="desc">個人間と国家間の決定的な違い</div>
+  </a>
+  <a href="#practice">
+    <div class="num">06 / PRACTICE</div>
+    <div class="ttl">練習問題</div>
+    <div class="desc">A さんと B さんの家事分担で確認</div>
+  </a>
+</nav>
+
+<!-- ============================== INTRO ============================== -->
+<section id="intro">
+  <h2 class="section-title"><span class="step-badge intro">INTRO</span>なぜ分業は「驚くべき結果」なのか</h2>
+
+  <h3>こんな矛盾を見たことがありますか</h3>
+  <div class="callout intro">
+    <p><strong>事実 A.</strong> 仕事が見つからずに困っている人がいる（失業）。</p>
+    <p><strong>事実 B.</strong> 仕事が多すぎて健康を損ねている人もいる（過労）。</p>
+    <p>この 2 つは、同じ社会の中で<strong>同時に存在</strong>しています。なぜ、忙しい人の仕事の一部を、暇な人に回せないのでしょうか？</p>
+  </div>
+  <p>この問いは「能力差があるから仕方ない」では片付きません。今日学ぶ<strong>比較優位の原理</strong>は、まさにこの直感を覆します。</p>
+
+  <h3>直観に反する 1 行の主張</h3>
+  <div class="callout">
+    <p><strong>すべての面で劣っている人にも、必ず出番がある。</strong></p>
+    <p style="margin-top:6px">能力が圧倒的に劣る人と、すべて優れている人が<strong>分業して交換</strong>すると、両者ともに前より得をする。これが「驚き」の中核です。</p>
+  </div>
+  <p>本当でしょうか？ 「すべての面で能力が高い田中さん」が、わざわざ「すべての面で劣る大輔くん」と協力する意味があるのか？ — このパラドックスを、PPF（生産可能性フロンティア）と機会費用という 2 つの道具で解いていきます。</p>
+
+  <h3>本日のゴール</h3>
+  <ul class="type-list">
+    <li><strong>① 機会費用で判定</strong>2 人の表（生産性）から、誰がどちらに比較優位を持つかを計算で答えられる。</li>
+    <li><strong>② 集計 PPF を描ける</strong>分業によって 2 人合計の生産フロンティアが外側にシフトする様子を図示できる。</li>
+    <li><strong>③ 前提条件を 5 つ挙げる</strong>原理が成り立つ前提を具体例とともに言える。失業と過労の共存もこの枠組みで説明できる。</li>
+  </ul>
+
+  <div class="note">
+    <p><span class="tag">ポイント</span>「比較優位」は労働経済学だけでなく、<strong>国際貿易・組織内の役割分担・障害者雇用・先進国と途上国の関係</strong>など、あらゆる「協力すべきか単独で動くべきか」という問いに使える汎用的な道具です。</p>
+  </div>
+</section>
+
+<!-- ============================== STEP 1 ============================== -->
+<section id="step1">
+  <h2 class="section-title"><span class="step-badge step1">STEP 1</span>個人の生産可能性と最適消費</h2>
+
+  <h3>無人島の状況設定</h3>
+  <p>大輔くんが無人島に漂着しました。生きるには<strong>木の実 $n$</strong>と<strong>魚 $f$</strong>を採る必要があります。1 日の働ける時間は $T = 8$ 時間。</p>
+  <table>
+    <thead>
+      <tr><th></th><th>大輔くん</th><th>田中さん</th></tr>
+    </thead>
+    <tbody>
+      <tr><th>1 時間あたりの木の実</th><td>3 個</td><td>4 個</td></tr>
+      <tr><th>1 時間あたりの魚</th><td>2 匹</td><td>4 匹</td></tr>
+      <tr><th>木の実だけに専念したら（8h）</th><td>24 個</td><td>32 個</td></tr>
+      <tr><th>魚だけに専念したら（8h）</th><td>16 匹</td><td>32 匹</td></tr>
+    </tbody>
+  </table>
+  <p>田中さんは木の実拾いも魚釣りも大輔より生産性が高い。これを「田中さんが両方の仕事に<strong>絶対優位</strong>がある」と言います。</p>
+
+  <h3>生産可能性フロンティア（PPF）</h3>
+  <p>木の実拾いに使う時間を $h_n$、魚釣りに使う時間を $h_f$ とすると、$h_n + h_f = T$。生産量は</p>
+  <div class="math-block">
+    $$n = a_n \cdot h_n, \quad f = a_f \cdot h_f$$
+  </div>
+  <p>$h_f = T - h_n$ を代入して整理すると、生産量 $(n, f)$ が満たす関係は<strong>線形</strong>になります。</p>
+  <div class="math-block">
+    $$\frac{n}{a_n} + \frac{f}{a_f} = T \quad\Longleftrightarrow\quad f = a_f T - \frac{a_f}{a_n}\, n$$
+  </div>
+  <p>これを <strong>$(n, f)$ 平面に描いた直線</strong>が「生産可能性フロンティア（PPF）」です。傾きの絶対値 $\dfrac{a_f}{a_n}$ は、<strong>木の実 1 個を増やすために魚を何匹あきらめる必要があるか</strong>を表します（後で「機会費用」と呼びます）。</p>
+
+  <h3>効用関数：消費はバランス良く</h3>
+  <p>2 人とも、木の実と魚を<strong>バランスよく</strong>食べたいので、効用関数を前回と同じ掛け算の形で書きます。</p>
+  <div class="math-block">
+    $$u(n, f) = n \cdot f$$
+  </div>
+  <p>無差別曲線は $nf = K$（反比例の双曲線）です。前回の $u(c, \ell) = c\ell$ と<strong>同じ型</strong>。</p>
+
+  <h3>自給自足の最適解</h3>
+  <p>「PPF の中で、効用 $nf$ が最も高くなる点」を探します。前回と同じく、無差別曲線と PPF が<strong>接する点</strong>が最適。代入法で解くと、線形 PPF と Cobb-Douglas 効用の組合せでは、必ず<strong>時間を半分ずつ使う</strong>のが最適になります。</p>
+  <div class="math-block">
+    $$h_n^* = h_f^* = \frac{T}{2} = 4 \,\text{時間} \quad\Longrightarrow\quad n^* = 4 a_n,\ f^* = 4 a_f$$
+  </div>
+  <ul>
+    <li><strong>大輔くん</strong>：$n^* = 12$ 個、$f^* = 8$ 匹、効用 $u = 96$</li>
+    <li><strong>田中さん</strong>：$n^* = 16$ 個、$f^* = 16$ 匹、効用 $u = 256$</li>
+  </ul>
+
+  <div class="callout">
+    <p><strong>導出の確認（任意）</strong>：$f = a_f T - (a_f/a_n) n$ を $u = nf$ に代入すると</p>
+    <div class="math-block" style="background:#ffffff; border-color:#bae6fd; margin: 8px 0;">
+      $$U(n) = n \left( a_f T - \frac{a_f}{a_n}\, n \right) = a_f T n - \frac{a_f}{a_n}\, n^2$$
+    </div>
+    <p>これは前回と同じ「上に凸の放物線」。$U'(n) = a_f T - 2(a_f/a_n) n = 0$ より $n^* = a_n T / 2$。</p>
+  </div>
+
+  <!-- Interactive 1 -->
+  <div class="graph-wrap">
+    <div class="graph-title">図 1 — 個人の PPF と最適消費（生産性スライダーで動かす）</div>
+    <canvas id="cv1"></canvas>
+    <div class="legend">
+      <span><span class="sw" style="background:#1e3a8a"></span>PPF</span>
+      <span><span class="sw" style="background:#0e7490"></span>無差別曲線（$u = nf$）</span>
+      <span><span class="dot" style="background:#dc2626"></span>最適点 $(n^*, f^*)$</span>
+    </div>
+    <div class="controls">
+      <div class="control">
+        <label>木の実速度 $a_n$（個/h） <span class="readout" id="r1an">3.0</span></label>
+        <input type="range" id="s1an" min="1" max="6" step="0.1" value="3.0">
+      </div>
+      <div class="control">
+        <label>魚速度 $a_f$（匹/h） <span class="readout" id="r1af">2.0</span></label>
+        <input type="range" id="s1af" min="1" max="6" step="0.1" value="2.0">
+      </div>
+    </div>
+    <div class="preset-row">
+      <button data-an="3" data-af="2" id="preset-d">大輔くん（$a_n=3, a_f=2$）</button>
+      <button data-an="4" data-af="4" id="preset-t">田中さん（$a_n=4, a_f=4$）</button>
+    </div>
+    <div class="readout-panel">
+      <span class="item"><span class="k">最適 $n^*$</span><span class="readout" id="r1nstar">—</span></span>
+      <span class="item"><span class="k">最適 $f^*$</span><span class="readout" id="r1fstar">—</span></span>
+      <span class="item"><span class="k">効用 $u^* = n^* f^*$</span><span class="readout" id="r1ustar">—</span></span>
+      <span class="item"><span class="k">PPF 傾きの絶対値</span><span class="readout" id="r1slope">—</span></span>
+    </div>
+    <p style="font-size:13px; color:var(--muted); margin-top:10px">
+      $a_n$ と $a_f$ を動かすと、PPF（直線）の切片と傾きが変わります。最適点は常に PPF の<strong>中央</strong>（時間半々）に来ます。これは効用関数 $u = nf$ の対称性のおかげです。<strong>傾きの絶対値 $a_f/a_n$ が、木の実 1 個の機会費用</strong>になります（STEP 3 で詳しく）。
+    </p>
+  </div>
+</section>
+
+<!-- ============================== STEP 2 ============================== -->
+<section id="step2">
+  <h2 class="section-title"><span class="step-badge step2">STEP 2</span>分業と交換でなぜ外側に出られるか</h2>
+
+  <h3>2 人が話し合って役割を変える</h3>
+  <p>自給自足だと、大輔くんは $(12, 8)$、田中さんは $(16, 16)$。合計は <strong>$(28, 24)$</strong>。これを上回ることはできないでしょうか？</p>
+  <p>大輔くんが <strong>8 時間すべてを木の実拾いに専念</strong>すると 24 個。田中さんは <strong>1.5 時間だけ木の実</strong>（6 個）、<strong>6.5 時間を魚釣り</strong>（26 匹）に充てるとします。2 人の合計生産量は</p>
+  <div class="math-block">
+    $$n_\text{合計} = 24 + 6 = \mathbf{30}\text{ 個}, \quad f_\text{合計} = 0 + 26 = \mathbf{26}\text{ 匹}$$
+  </div>
+  <p>自給自足のときの $(28, 24)$ よりも、木の実が 2 個、魚が 2 匹増えています。<strong>合計生産量が増えた</strong>のです。</p>
+
+  <h3>交換のステップ</h3>
+  <p>このままでは大輔くんは木の実 24 個と魚 0 匹、田中さんは木の実 6 個と魚 26 匹。バランスが悪いので、田中さんが大輔くんに<strong>魚 9 匹を渡し</strong>、大輔くんから<strong>木の実 11 個をもらいます</strong>。すると：</p>
+  <table>
+    <thead>
+      <tr><th></th><th>自給自足</th><th>分業 + 交換</th><th>変化</th></tr>
+    </thead>
+    <tbody>
+      <tr><th>大輔くんの $(n, f)$</th><td>(12, 8)</td><td class="highlight">(13, 9)</td><td>+1, +1</td></tr>
+      <tr><th>田中さんの $(n, f)$</th><td>(16, 16)</td><td class="highlight">(17, 17)</td><td>+1, +1</td></tr>
+      <tr><th>合計</th><td>(28, 24)</td><td>(30, 26)</td><td>+2, +2</td></tr>
+    </tbody>
+  </table>
+  <p>2 人ともに、木の実と魚を 1 個（匹）ずつ多く食べられるようになりました。<strong>誰一人として損していない</strong>のに全員が得をする — これが分業の果実です。</p>
+
+  <h3>なぜ可能なのか：集計 PPF を見る</h3>
+  <p>個別の PPF を「2 人の生産量の合計」として描き直すと、<strong>折れ線</strong>の集計 PPF が現れます。</p>
+  <div class="static-graph">
+    <svg viewBox="0 0 580 380" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace">
+      <defs>
+        <marker id="arrA" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+          <path d="M0,0 L8,5 L0,10 z" fill="#4b5563"/>
+        </marker>
+        <marker id="arrG" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+          <path d="M0,0 L8,5 L0,10 z" fill="#047857"/>
+        </marker>
+      </defs>
+      <!-- coordinate system: x in [0, 60], y in [0, 50]. plot area pad l=60, r=20, t=20, b=50 -->
+      <!-- xToPx: 60 + (x/60)*500 → x*8.333+60. yToPx: 330 - (y/50)*300 → 330-y*6. -->
+      <!-- grid -->
+      <g stroke="#eceae3" stroke-width="1">
+        <line x1="60" y1="30" x2="60" y2="330"/>
+        <line x1="60" y1="330" x2="560" y2="330"/>
+        <line x1="60" y1="30" x2="560" y2="30"/>
+        <line x1="560" y1="30" x2="560" y2="330"/>
+        <!-- vertical grid lines at x=10,20,30,40,50,60 -->
+        <line x1="143.3" y1="30" x2="143.3" y2="330"/>
+        <line x1="226.7" y1="30" x2="226.7" y2="330"/>
+        <line x1="310" y1="30" x2="310" y2="330"/>
+        <line x1="393.3" y1="30" x2="393.3" y2="330"/>
+        <line x1="476.7" y1="30" x2="476.7" y2="330"/>
+        <!-- horizontal grid at y=10,20,30,40,50 -->
+        <line x1="60" y1="270" x2="560" y2="270"/>
+        <line x1="60" y1="210" x2="560" y2="210"/>
+        <line x1="60" y1="150" x2="560" y2="150"/>
+        <line x1="60" y1="90" x2="560" y2="90"/>
+      </g>
+      <!-- axes -->
+      <line x1="60" y1="330" x2="565" y2="330" stroke="#4b5563" stroke-width="1.4" marker-end="url(#arrA)"/>
+      <line x1="60" y1="335" x2="60" y2="20" stroke="#4b5563" stroke-width="1.4" marker-end="url(#arrA)"/>
+      <text x="570" y="346" font-size="13" fill="#4b5563" font-style="italic">n（木の実）</text>
+      <text x="48" y="20" font-size="13" fill="#4b5563" font-style="italic">f（魚）</text>
+      <text x="50" y="346" font-size="11" fill="#6b7280" text-anchor="end">O</text>
+      <!-- x ticks -->
+      <g font-size="11" fill="#6b7280" text-anchor="middle">
+        <text x="143.3" y="346">10</text>
+        <text x="226.7" y="346">20</text>
+        <text x="310" y="346">30</text>
+        <text x="393.3" y="346">40</text>
+        <text x="476.7" y="346">50</text>
+        <text x="560" y="346">60</text>
+      </g>
+      <g font-size="11" fill="#6b7280" text-anchor="end">
+        <text x="55" y="335">0</text>
+        <text x="55" y="275">10</text>
+        <text x="55" y="215">20</text>
+        <text x="55" y="155">30</text>
+        <text x="55" y="95">40</text>
+        <text x="55" y="35">50</text>
+      </g>
+      <!-- Aggregate PPF (kinked): (0,48) → (24,32) → (56,0) -->
+      <!-- pixel coords: (0,48)=(60, 42), (24,32)=(260, 138), (56,0)=(526.67, 330) -->
+      <g fill="none" stroke="#1e3a8a" stroke-width="2.8">
+        <polyline points="60,42 260,138 526.67,330"/>
+      </g>
+      <!-- kink point -->
+      <circle cx="260" cy="138" r="5" fill="#1e3a8a" stroke="#fff" stroke-width="2"/>
+      <text x="266" y="132" font-size="11" fill="#1e3a8a" font-weight="700">屈曲点 (24, 32)</text>
+      <!-- intercepts labels -->
+      <text x="64" y="38" font-size="11" fill="#1e3a8a" font-weight="700">(0, 48)</text>
+      <text x="500" y="324" font-size="11" fill="#1e3a8a" font-weight="700" text-anchor="end">(56, 0)</text>
+      <!-- self-sufficient aggregate point (28, 24) → (293.33, 186) -->
+      <circle cx="293.33" cy="186" r="6" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+      <text x="300" y="200" font-size="12" fill="#dc2626" font-weight="700">自給自足の合計 (28, 24)</text>
+      <!-- specialization aggregate point (30, 26) → (310, 174) -->
+      <circle cx="310" cy="174" r="6" fill="#047857" stroke="#fff" stroke-width="2"/>
+      <text x="320" y="170" font-size="12" fill="#047857" font-weight="700">分業 + 交換後 (30, 26)</text>
+      <!-- arrow from self-sufficient to specialization -->
+      <line x1="295" y1="183" x2="307" y2="176" stroke="#047857" stroke-width="2" marker-end="url(#arrG)"/>
+      <!-- slope labels -->
+      <text x="155" y="80" font-size="11" fill="#0e7490" font-weight="700">傾き −2/3（大輔の機会費用）</text>
+      <text x="370" y="240" font-size="11" fill="#0e7490" font-weight="700">傾き −1（田中さんの機会費用）</text>
+    </svg>
+    <div class="caption">図 — 集計 PPF（青の折れ線）。自給自足の合計点（赤）はフロンティアより<strong>内側</strong>。分業 + 交換後の合計点（緑）はフロンティア上。前進した分が「分業の果実」。</div>
+  </div>
+
+  <h3>折れ線になる理由</h3>
+  <p>魚を全くつくらず木の実だけに集中するなら、まず<strong>機会費用が低い人（大輔くん）</strong>を木の実拾いに回す方が効率的です。大輔くんが完全特化すると 24 個。さらに木の実を増やすには、機会費用が高い田中さんも木の実拾いを始める必要があります。<strong>「機会費用の低い人から順に特化させる」</strong>ことで、フロンティアは折れ線になります。</p>
+
+  <div class="callout">
+    <p><strong>キーアイデア：</strong> 自給自足の合計点 $(28, 24)$ は折れ線の<strong>内側</strong>にある。だから、適切な分業をすればフロンティア上まで前進できる。前進した分（木の実 +2、魚 +2）を 2 人で分け合うので、両者ともに得をする。</p>
+  </div>
+
+  <div class="note">
+    <p><span class="tag">数式で確認</span>分業後の合計点 $(30, 26)$ は屈曲点 $(24, 32)$ から右下の枝（傾き $-1$）の上：$f = 56 - n$ に $n=30$ を入れると $f = 26$。<strong>確かに PPF 上</strong>にあります。一方、自給自足の合計点 $(28, 24)$ では、フロンティア上なら $f = 56 - 28 = 28$ のはずなのに 24 しか達成していない。差の <strong>4 匹</strong>が分業をしていないことによる損失です。</p>
+  </div>
+</section>
+
+<!-- ============================== STEP 3 ============================== -->
+<section id="step3">
+  <h2 class="section-title"><span class="step-badge step3">STEP 3</span>機会費用と比較優位の判定</h2>
+
+  <h3>機会費用の定義</h3>
+  <p>「ある選択肢を取ったときに<strong>あきらめる別の選択肢</strong>の価値」を機会費用と呼びます。1 時間を木の実拾いに使うと、その時間に釣れたはずの魚が手に入りません。だから、<strong>木の実 1 個の機会費用は、その時間に釣れたはずの魚の量</strong>です。</p>
+
+  <div class="math-block">
+    $$\text{木の実 1 個の機会費用} = \frac{\text{1 時間で釣れる魚の量}}{\text{1 時間で拾える木の実の量}} = \frac{a_f}{a_n}$$
+  </div>
+
+  <table>
+    <thead>
+      <tr><th></th><th>大輔くん</th><th>田中さん</th></tr>
+    </thead>
+    <tbody>
+      <tr><th>1 時間あたり 木の実</th><td>3 個</td><td>4 個</td></tr>
+      <tr><th>1 時間あたり 魚</th><td>2 匹</td><td>4 匹</td></tr>
+      <tr><th>木の実 1 個の機会費用（魚）</th><td class="lo">$2/3$ 匹</td><td>$1$ 匹</td></tr>
+      <tr><th>魚 1 匹の機会費用（木の実）</th><td>$3/2$ 個</td><td class="lo">$1$ 個</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>木の実については大輔くんの機会費用が<strong>低い</strong>（$2/3 &lt; 1$）。だから<strong>大輔くんが木の実に比較優位</strong>を持つ。</li>
+    <li>魚については田中さんの機会費用が<strong>低い</strong>（$1 &lt; 3/2$）。だから<strong>田中さんが魚に比較優位</strong>を持つ。</li>
+  </ul>
+
+  <h3>絶対優位と比較優位は別の話</h3>
+  <div class="callout step2">
+    <p><strong>絶対優位</strong>は「同じ時間で誰がより多く作れるか」。$\to$ 田中さんが両方の生産で絶対優位。</p>
+    <p><strong>比較優位</strong>は「機会費用がより低いのは誰か」。$\to$ 木の実は大輔くん、魚は田中さん。</p>
+    <p style="margin-top:6px">どんな人にも、必ず <strong>どこかに比較優位がある</strong>。これは数学的に保証されます — 全ての面で機会費用が低くなることは（生産性が完全一致しない限り）あり得ないからです。</p>
+  </div>
+
+  <h3>機会費用は PPF の傾き</h3>
+  <p>STEP 1 で導いた PPF $f = a_f T - (a_f/a_n) n$ の傾きは $-a_f/a_n$。絶対値が機会費用そのものです。<strong>傾きが急な PPF を持つ人ほど、木の実 1 個の機会費用が高い</strong>＝魚をたくさんあきらめる必要がある。</p>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 580 360" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace">
+      <defs>
+        <marker id="arrB" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+          <path d="M0,0 L8,5 L0,10 z" fill="#4b5563"/>
+        </marker>
+      </defs>
+      <!-- x: 0..40, y: 0..40. pad l=60, r=20, t=20, b=50. innerW=500, innerH=290 -->
+      <!-- xToPx = 60 + x*12.5, yToPx = 310 - y*7.25 -->
+      <g stroke="#eceae3" stroke-width="1">
+        <line x1="60" y1="20" x2="60" y2="310"/>
+        <line x1="60" y1="310" x2="560" y2="310"/>
+        <line x1="60" y1="20" x2="560" y2="20"/>
+        <line x1="560" y1="20" x2="560" y2="310"/>
+        <line x1="185" y1="20" x2="185" y2="310"/>
+        <line x1="310" y1="20" x2="310" y2="310"/>
+        <line x1="435" y1="20" x2="435" y2="310"/>
+        <line x1="560" y1="20" x2="560" y2="310"/>
+        <line x1="60" y1="237.5" x2="560" y2="237.5"/>
+        <line x1="60" y1="165" x2="560" y2="165"/>
+        <line x1="60" y1="92.5" x2="560" y2="92.5"/>
+      </g>
+      <line x1="60" y1="310" x2="565" y2="310" stroke="#4b5563" stroke-width="1.4" marker-end="url(#arrB)"/>
+      <line x1="60" y1="315" x2="60" y2="15" stroke="#4b5563" stroke-width="1.4" marker-end="url(#arrB)"/>
+      <text x="570" y="324" font-size="13" fill="#4b5563" font-style="italic">n（木の実）</text>
+      <text x="48" y="15" font-size="13" fill="#4b5563" font-style="italic">f（魚）</text>
+      <g font-size="11" fill="#6b7280" text-anchor="middle">
+        <text x="185" y="324">10</text>
+        <text x="310" y="324">20</text>
+        <text x="435" y="324">30</text>
+        <text x="560" y="324">40</text>
+      </g>
+      <g font-size="11" fill="#6b7280" text-anchor="end">
+        <text x="55" y="313">0</text>
+        <text x="55" y="240">10</text>
+        <text x="55" y="167">20</text>
+        <text x="55" y="95">30</text>
+        <text x="55" y="22">40</text>
+      </g>
+      <!-- 大輔 PPF: (0,16) -> (24,0). pixel: (60, 194), (360, 310) -->
+      <line x1="60" y1="194" x2="360" y2="310" stroke="#0e7490" stroke-width="2.8"/>
+      <text x="200" y="245" font-size="12" fill="#0e7490" font-weight="700">大輔の PPF（傾き −2/3）</text>
+      <!-- self-sufficient point 大輔 (12, 8): (210, 252) -->
+      <circle cx="210" cy="252" r="5" fill="#0e7490" stroke="#fff" stroke-width="2"/>
+      <text x="216" y="266" font-size="11" fill="#0e7490">(12, 8)</text>
+      <!-- 田中 PPF: (0,32) -> (32,0). pixel: (60, 78), (460, 310) -->
+      <line x1="60" y1="78" x2="460" y2="310" stroke="#b45309" stroke-width="2.8"/>
+      <text x="380" y="180" font-size="12" fill="#b45309" font-weight="700">田中さんの PPF（傾き −1）</text>
+      <!-- self-sufficient point 田中 (16, 16): (260, 194) -->
+      <circle cx="260" cy="194" r="5" fill="#b45309" stroke="#fff" stroke-width="2"/>
+      <text x="266" y="190" font-size="11" fill="#b45309">(16, 16)</text>
+      <!-- key insight box -->
+      <rect x="380" y="35" width="170" height="46" fill="#ecfeff" stroke="#a5f3fc" rx="6"/>
+      <text x="390" y="52" font-size="11" fill="#0e7490" font-weight="700">機会費用が低い側に</text>
+      <text x="390" y="68" font-size="11" fill="#0e7490" font-weight="700">比較優位がある</text>
+    </svg>
+    <div class="caption">2 人の PPF を重ねて描く。傾きの違いがそのまま機会費用の違い。<strong>大輔の PPF の傾き（緩やか）＜ 田中さんの PPF の傾き（急）</strong>なので、大輔は木の実、田中さんは魚に比較優位。</div>
+  </div>
+
+  <h3>お得な交換比率の範囲</h3>
+  <p>分業した後、2 人が交換するとき、「木の実 1 個に対して魚をいくつ受け渡すか」の比率を $p$ とします。両者が分業に応じる条件は：</p>
+  <div class="math-block">
+    \begin{aligned}
+    \text{大輔くん：}& \quad p \ge \frac{2}{3} \quad\text{（自分で魚を取るより得）} \\
+    \text{田中さん：}& \quad p \le 1 \quad\text{（自分で木の実を拾うより得）}
+    \end{aligned}
+  </div>
+  <p>つまり、<strong>$2/3 \le p \le 1$</strong> の範囲なら両者が得をします。中点は $p = 5/6 \approx 0.83$。実際の数値例は木の実 11 個と魚 9 匹の交換だったので $p = 9/11 \approx 0.82$ — まさに中点近くです。</p>
+
+  <!-- Interactive 2: comparative advantage simulator -->
+  <div class="graph-wrap">
+    <div class="graph-title">図 2 — 比較優位シミュレーター（4 つの生産性を動かして判定する）</div>
+    <canvas id="cv2"></canvas>
+    <div class="legend">
+      <span><span class="sw" style="background:#0e7490"></span>大輔の PPF</span>
+      <span><span class="sw" style="background:#b45309"></span>田中さんの PPF</span>
+      <span><span class="dot" style="background:#0e7490"></span>大輔の自給自足点</span>
+      <span><span class="dot" style="background:#b45309"></span>田中さんの自給自足点</span>
+    </div>
+    <div class="controls">
+      <div class="control">
+        <label>大輔の木の実 $a_n^A$ <span class="readout" id="r2anA">3.0</span></label>
+        <input type="range" id="s2anA" min="1" max="6" step="0.1" value="3.0">
+      </div>
+      <div class="control">
+        <label>大輔の魚 $a_f^A$ <span class="readout" id="r2afA">2.0</span></label>
+        <input type="range" id="s2afA" min="1" max="6" step="0.1" value="2.0">
+      </div>
+      <div class="control">
+        <label>田中の木の実 $a_n^B$ <span class="readout" id="r2anB">4.0</span></label>
+        <input type="range" id="s2anB" min="1" max="6" step="0.1" value="4.0">
+      </div>
+      <div class="control">
+        <label>田中の魚 $a_f^B$ <span class="readout" id="r2afB">4.0</span></label>
+        <input type="range" id="s2afB" min="1" max="6" step="0.1" value="4.0">
+      </div>
+    </div>
+    <div class="preset-row">
+      <button id="preset-default">標準（大輔 3,2 / 田中 4,4）</button>
+      <button id="preset-equal">同一生産性（4,4 / 4,4）</button>
+      <button id="preset-flip">絶対優位が逆（4,4 / 3,2）</button>
+      <button id="preset-no-comp">比較優位なし（2,4 / 1,2）</button>
+    </div>
+    <div class="readout-panel">
+      <span class="item"><span class="k">大輔の機会費用（木の実 1 個 → 魚）</span><span class="readout" id="r2ocA">—</span></span>
+      <span class="item"><span class="k">田中の機会費用（木の実 1 個 → 魚）</span><span class="readout" id="r2ocB">—</span></span>
+    </div>
+    <div class="verdict" id="r2verdict"></div>
+    <div class="numline-wrap">
+      <div class="nltitle">お得な交換比率の範囲（木の実 1 個あたり魚 何匹）</div>
+      <svg id="numline" viewBox="0 0 540 80" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace" style="display:block; width:100%; max-width:540px; margin:0 auto;">
+      </svg>
+    </div>
+    <p style="font-size:13px; color:var(--muted); margin-top:10px">
+      <strong>試してみよう</strong>：プリセットの「同一生産性」では PPF が完全に重なって、機会費用が一致 → 分業の利得がゼロ（範囲が 1 点に縮む）。「比較優位なし」では実は機会費用が両者で同じになり、こちらも分業の利得がゼロ。<strong>機会費用に差があるときだけ、分業が両者を得させる</strong>ことを確認してください。
+    </p>
+  </div>
+</section>
+
+<!-- ============================== LIMITS ============================== -->
+<section id="limits">
+  <h2 class="section-title"><span class="step-badge limits">LIMITS</span>5 つの前提条件と現実の摩擦</h2>
+
+  <p>比較優位の原理は数学的には正しいのですが、現実に分業が成立するには<strong>強い前提</strong>が必要です。失業と過労が共存する現実は、これらの前提のどれかが破れているサインだと考えられます。</p>
+
+  <ul class="precond-list">
+    <li>
+      <span class="num">前提 1</span><strong>生産性が相互に既知</strong>
+      <span class="reality">破れる例：能力を偽るインセンティブ（採用面接、評価面談）。情報の非対称性があると、誰がどこに比較優位を持つかが分からず、役割分担の交渉が成立しない。</span>
+    </li>
+    <li>
+      <span class="num">前提 2</span><strong>仕事量に上限がない</strong>
+      <span class="reality">破れる例：市場規模・需要の上限。木の実が採れる山の広さに限度があれば、特化しても捌ききれず、効率の良い人だけで仕事が完結する。</span>
+    </li>
+    <li>
+      <span class="num">前提 3</span><strong>生産性が時間を通じて不変</strong>
+      <span class="reality">破れる例：習熟による技能向上、または使わない技能の劣化。当初の比較優位が逆転することもあり、何かに完全特化するのは将来リスクが伴う。</span>
+    </li>
+    <li>
+      <span class="num">前提 4</span><strong>最終消費量のみが関心事</strong>
+      <span class="reality">破れる例：仕事自体の楽しさ・誇り・自己実現。「結果」ではなく「過程」に価値を置くと、機会費用最小の選択をしないことがある。</span>
+    </li>
+    <li>
+      <span class="num">前提 5</span><strong>仕事の切り分け・統合が容易</strong>
+      <span class="reality">破れる例：引き継ぎコスト、チーム作業の不可分性、契約の信頼性。約束した交換比率が事後に守られない（ホールドアップ問題）と、分業が成立しない。</span>
+    </li>
+  </ul>
+
+  <h3>失業と過労の共存の説明</h3>
+  <div class="callout">
+    <p>INTRO で投げかけた問い「忙しい人の仕事を暇な人に回せないのはなぜか」への、本講義での暫定的な答え：</p>
+    <p style="margin-top:6px"><strong>前提 1</strong>（情報の非対称性）と<strong>前提 5</strong>（仕事の切り分け困難・引き継ぎコスト）が破れているため、分業の調整が市場で完結しない。</p>
+    <p style="margin-top:6px">この問題を緩和する制度的工夫として、職務の<strong>マニュアル化</strong>、<strong>役割定義の明確化</strong>、人に合わせた仕事の<strong>切り出し</strong>が重要になります。スライドで紹介された<a href="https://rikagaku.co.jp/pages/inclusive-employment" target="_blank" rel="noopener" style="color:var(--accent-2)">日本理化学工業の障害者雇用</a>はこの後者を実践した好例です。</p>
+  </div>
+
+  <div class="note">
+    <p><span class="tag">理論の使い方</span>「比較優位の原理が成り立たない」と感じたら、原理が間違っているのではなく、<strong>5 つの前提のどれが破れているか</strong>を特定するのが正しい使い方。問題の所在が見えれば、対処法も見えてきます。</p>
+  </div>
+</section>
+
+<!-- ============================== SUMMARY ============================== -->
+<section id="summary">
+  <h2 class="section-title"><span class="step-badge summary">SUMMARY</span>国際貿易への拡張</h2>
+
+  <h3>個人間と国家間の決定的な違い</h3>
+  <p>比較優位の原理は、個人間だけでなく<strong>国家間の貿易</strong>にも応用できます。日本が自動車に、アメリカが米に比較優位を持つなら、両国が特化して交換することで両国の<strong>総生産</strong>が増えます。</p>
+  <p>ただし、個人間と国家間には決定的な違いがあります：</p>
+  <ul>
+    <li><strong>個人間</strong>：参加は自発的なので、得しない人は分業に応じない $\Rightarrow$ <strong>全員が得</strong>。</li>
+    <li><strong>国家間</strong>：国全体としては総余剰が増えるが、その中の<strong>特定の産業の労働者は損</strong>する可能性がある。</li>
+  </ul>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, sans-serif">
+      <defs>
+        <marker id="arrT1" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+          <path d="M0,0 L10,6 L0,12 z" fill="#1e3a8a"/>
+        </marker>
+        <marker id="arrT2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+          <path d="M0,0 L10,6 L0,12 z" fill="#b45309"/>
+        </marker>
+      </defs>
+      <!-- Japan box -->
+      <rect x="40" y="60" width="200" height="160" fill="#eef2ff" stroke="#1e3a8a" stroke-width="2" rx="10"/>
+      <text x="140" y="92" font-size="18" font-weight="900" fill="#1e3a8a" text-anchor="middle">日本</text>
+      <text x="140" y="118" font-size="13" fill="#4b5563" text-anchor="middle">自動車に比較優位</text>
+      <rect x="80" y="140" width="60" height="40" fill="#fff" stroke="#1e3a8a" rx="4"/>
+      <text x="110" y="166" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">自動車</text>
+      <rect x="148" y="140" width="60" height="40" fill="#fff" stroke="#9ca3af" stroke-dasharray="3 3" rx="4"/>
+      <text x="178" y="166" font-size="13" fill="#9ca3af" text-anchor="middle">米</text>
+      <!-- USA box -->
+      <rect x="360" y="60" width="200" height="160" fill="#fef3c7" stroke="#b45309" stroke-width="2" rx="10"/>
+      <text x="460" y="92" font-size="18" font-weight="900" fill="#b45309" text-anchor="middle">アメリカ</text>
+      <text x="460" y="118" font-size="13" fill="#4b5563" text-anchor="middle">米に比較優位</text>
+      <rect x="400" y="140" width="60" height="40" fill="#fff" stroke="#9ca3af" stroke-dasharray="3 3" rx="4"/>
+      <text x="430" y="166" font-size="13" fill="#9ca3af" text-anchor="middle">自動車</text>
+      <rect x="468" y="140" width="60" height="40" fill="#fff" stroke="#b45309" rx="4"/>
+      <text x="498" y="166" font-size="13" font-weight="700" fill="#b45309" text-anchor="middle">米</text>
+      <!-- Arrows -->
+      <path d="M 244 130 Q 300 100 356 130" fill="none" stroke="#1e3a8a" stroke-width="2.4" marker-end="url(#arrT1)"/>
+      <text x="300" y="100" font-size="13" fill="#1e3a8a" font-weight="700" text-anchor="middle">自動車</text>
+      <path d="M 356 200 Q 300 230 244 200" fill="none" stroke="#b45309" stroke-width="2.4" marker-end="url(#arrT2)"/>
+      <text x="300" y="252" font-size="13" fill="#b45309" font-weight="700" text-anchor="middle">米</text>
+      <!-- caveat -->
+      <text x="300" y="40" font-size="13" fill="#374151" font-weight="700" text-anchor="middle">両国の総生産は増えるが、日本の米農家・米国の自動車労働者は損する可能性</text>
+    </svg>
+    <div class="caption">国家間の比較優位と貿易：総余剰は増えるが、特定産業の労働者には負担がかかる。</div>
+  </div>
+
+  <h3>政策上の含意</h3>
+  <div class="callout">
+    <p><strong>(a) 産業間労働移動が容易なら</strong>、貿易自由化のデメリットは小さい。米農家が他産業に移れるなら、損失は一時的で済む。</p>
+    <p><strong>(b) 労働移動が難しいなら</strong>、時間をかけて段階的に自由化することが望ましい。スキル転換、地域間移動の支援、再分配（補償）が必要。</p>
+    <p><strong>(c) 食料安全保障</strong>の観点から、一定の国内生産を維持する判断もあり得る。原油や食料を完全に外国依存すると、有事に脆弱になる。</p>
+  </div>
+
+  <h3>本日の要点</h3>
+  <div class="card">
+    <ol>
+      <li><strong>機会費用</strong>＝あきらめる別の選択肢の価値。比較優位は機会費用が低い側にある。</li>
+      <li><strong>絶対優位と比較優位は別物</strong>。両方の生産で劣っている人にも、必ず比較優位はある。</li>
+      <li><strong>分業 + 交換</strong>すると、集計 PPF の内側から外側へ前進し、両者ともに得をする（個人間の場合）。</li>
+      <li>原理が成り立つには <strong>5 つの前提条件</strong>が必要。失業と過労の共存は前提が破れているサイン。</li>
+      <li>国家間の貿易では総余剰は増えるが、<strong>分配の問題</strong>が残る。補償と移動支援が政策の焦点。</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================== PRACTICE ============================== -->
+<section id="practice">
+  <h2 class="section-title"><span class="step-badge practice">PRACTICE</span>練習問題</h2>
+
+  <p>本編で学んだ「機会費用 → 比較優位の判定 → お得な交換比率の範囲」の手順を、自分の手で動かしてみましょう。スライド最後の <strong>A さん（掃除 40 分・料理 50 分）と B さん（掃除 30 分・料理 20 分）</strong>の家事分担問題から始まります。</p>
+
+  <div class="card" style="text-align:center; padding:28px 22px; background:linear-gradient(180deg, #ffffff 0%, #f5f7fc 100%); border-color:#c7d2fe;">
+    <div style="font-size:11px; font-weight:700; color:var(--muted); letter-spacing:.2em; margin-bottom:6px">PRACTICE SET</div>
+    <div style="font-size:20px; font-weight:900; color:var(--accent); margin-bottom:6px">分業と比較優位 練習問題（全 6 題）</div>
+    <p style="font-size:14px; margin:8px 0 16px">
+      機会費用の計算 → 分業の利得 → お得な交換比率 → 前提条件の論述 → 取引コスト → 3 人目への拡張、まで段階的に深める 6 題。<br>
+      目安 30 〜 45 分。各問題にヒントと解答例を折りたたみ形式で収録。
+    </p>
+    <a href="20260505分業と比較優位練習問題.html" style="display:inline-block; padding:10px 22px; background:var(--accent); color:#ffffff; text-decoration:none; font-weight:700; font-size:14px; border-radius:999px; letter-spacing:.05em;">
+      練習問題を解きに行く &rarr;
+    </a>
+  </div>
+
+  <div class="note">
+    <p><span class="tag">次回予告</span>第 4 回は「雇用契約の原型」。事前学習として、自分がどのような労働条件であれば真面目に働くか、どんな場合に手抜きをしようと考えるかを言語化してください。</p>
+  </div>
+</section>
+
+<div class="footer">
+  労働経済論 第 3 回 / 分業と交換（比較優位の原理）/ 2026 年度
+</div>
+
+</div><!-- /.page -->
+
+<script>
+// ==================== Plot utilities ====================
+function makePlot(canvas) {
+  const dpr = window.devicePixelRatio || 1;
+  const ctx = canvas.getContext('2d');
+  function setup() {
+    const rect = canvas.getBoundingClientRect();
+    const cssW = rect.width;
+    const cssH = 380;
+    canvas.width = Math.floor(cssW * dpr);
+    canvas.height = Math.floor(cssH * dpr);
+    canvas.style.height = cssH + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { W: cssW, H: cssH };
+  }
+  return { ctx, setup };
+}
+
+function axes(ctx, dims, pad, bounds, ticks, labels) {
+  const { W, H } = dims;
+  const { xMin, xMax, yMin, yMax } = bounds;
+  const innerW = W - pad.l - pad.r;
+  const innerH = H - pad.t - pad.b;
+  const xToPx = x => pad.l + (x - xMin) / (xMax - xMin) * innerW;
+  const yToPx = y => pad.t + (1 - (y - yMin) / (yMax - yMin)) * innerH;
+
+  ctx.strokeStyle = '#eceae3';
+  ctx.lineWidth = 1;
+  for (const x of ticks.x) {
+    ctx.beginPath();
+    ctx.moveTo(xToPx(x), yToPx(yMin));
+    ctx.lineTo(xToPx(x), yToPx(yMax));
+    ctx.stroke();
+  }
+  for (const y of ticks.y) {
+    ctx.beginPath();
+    ctx.moveTo(xToPx(xMin), yToPx(y));
+    ctx.lineTo(xToPx(xMax), yToPx(y));
+    ctx.stroke();
+  }
+  ctx.strokeStyle = '#4b5563';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(xToPx(xMin), yToPx(yMin));
+  ctx.lineTo(xToPx(xMax), yToPx(yMin));
+  ctx.moveTo(xToPx(xMin), yToPx(yMin));
+  ctx.lineTo(xToPx(xMin), yToPx(yMax));
+  ctx.stroke();
+  ctx.fillStyle = '#6b7280';
+  ctx.font = '11px "JetBrains Mono", monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  for (const x of ticks.x) {
+    ctx.fillText(String(x), xToPx(x), yToPx(yMin) + 6);
+  }
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  for (const y of ticks.y) {
+    ctx.fillText(labels.yFormat ? labels.yFormat(y) : String(y), xToPx(xMin) - 6, yToPx(y));
+  }
+  ctx.fillStyle = '#4b5563';
+  ctx.font = 'italic 600 13px "JetBrains Mono", monospace';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(labels.x || '', xToPx(xMax) + 4, yToPx(yMin));
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'bottom';
+  ctx.fillText(labels.y || '', xToPx(xMin), yToPx(yMax) - 4);
+  return { xToPx, yToPx, innerW, innerH };
+}
+
+function clipToBounds(xToPx, yToPx, xMin, xMax, yMin, yMax, ctx, fn) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(xToPx(xMin), yToPx(yMax), xToPx(xMax) - xToPx(xMin), yToPx(yMin) - yToPx(yMax));
+  ctx.clip();
+  fn();
+  ctx.restore();
+}
+
+// ==================== Interactive 1: Individual PPF + indifference ====================
+(function() {
+  const canvas = document.getElementById('cv1');
+  if (!canvas) return;
+  const { ctx, setup } = makePlot(canvas);
+  const T = 8;
+  const s_an = document.getElementById('s1an');
+  const s_af = document.getElementById('s1af');
+  const r_an = document.getElementById('r1an');
+  const r_af = document.getElementById('r1af');
+  const r_nstar = document.getElementById('r1nstar');
+  const r_fstar = document.getElementById('r1fstar');
+  const r_ustar = document.getElementById('r1ustar');
+  const r_slope = document.getElementById('r1slope');
+  const presetD = document.getElementById('preset-d');
+  const presetT = document.getElementById('preset-t');
+
+  function highlightPreset(an, af) {
+    [presetD, presetT].forEach(b => {
+      const da = parseFloat(b.dataset.an), df = parseFloat(b.dataset.af);
+      b.classList.toggle('active', Math.abs(da - an) < 0.05 && Math.abs(df - af) < 0.05);
+    });
+  }
+
+  function draw() {
+    const dims = setup();
+    const { W, H } = dims;
+    ctx.clearRect(0, 0, W, H);
+    const a_n = parseFloat(s_an.value);
+    const a_f = parseFloat(s_af.value);
+    r_an.textContent = a_n.toFixed(1);
+    r_af.textContent = a_f.toFixed(1);
+    highlightPreset(a_n, a_f);
+
+    const pad = { l: 56, r: 22, t: 22, b: 44 };
+    const xMin = 0, xMax = 50, yMin = 0, yMax = 50;
+    const bounds = { xMin, xMax, yMin, yMax };
+    const ticks = {
+      x: [0, 10, 20, 30, 40, 50],
+      y: [0, 10, 20, 30, 40, 50]
+    };
+    const { xToPx, yToPx } = axes(ctx, dims, pad, bounds, ticks, { x: 'n', y: 'f' });
+
+    const nMax = a_n * T, fMax = a_f * T;
+    const nStar = a_n * T / 2, fStar = a_f * T / 2;
+    const uStar = nStar * fStar;
+
+    // Indifference curves (fixed levels, from low to high). Cap at the optimal level + a bit higher.
+    clipToBounds(xToPx, yToPx, xMin, xMax, yMin, yMax, ctx, () => {
+      ctx.strokeStyle = '#0e7490';
+      ctx.lineWidth = 1.6;
+      const levels = [uStar * 0.4, uStar * 0.7, uStar, uStar * 1.3];
+      levels.forEach((K, idx) => {
+        ctx.globalAlpha = idx === 2 ? 0.95 : 0.42;
+        ctx.lineWidth = idx === 2 ? 2.2 : 1.6;
+        ctx.beginPath();
+        let first = true;
+        for (let nx = 0.1; nx <= xMax; nx += 0.1) {
+          const fy = K / nx;
+          if (fy > yMax * 1.5) continue;
+          const px = xToPx(nx);
+          const py = yToPx(fy);
+          if (first) { ctx.moveTo(px, py); first = false; }
+          else { ctx.lineTo(px, py); }
+        }
+        ctx.stroke();
+      });
+      ctx.globalAlpha = 1;
+    });
+
+    // PPF: from (0, fMax) to (nMax, 0)
+    ctx.strokeStyle = '#1e3a8a';
+    ctx.lineWidth = 2.8;
+    ctx.beginPath();
+    ctx.moveTo(xToPx(0), yToPx(Math.min(fMax, yMax)));
+    ctx.lineTo(xToPx(Math.min(nMax, xMax)), yToPx(0));
+    ctx.stroke();
+
+    // Optimal point
+    if (nStar <= xMax && fStar <= yMax) {
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(xToPx(nStar), yToPx(0));
+      ctx.lineTo(xToPx(nStar), yToPx(fStar));
+      ctx.lineTo(xToPx(0), yToPx(fStar));
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#dc2626';
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(xToPx(nStar), yToPx(fStar), 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#dc2626';
+      ctx.font = '600 11px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(`(${nStar.toFixed(1)}, ${fStar.toFixed(1)})`, xToPx(nStar) + 8, yToPx(fStar) - 6);
+    }
+
+    // PPF label
+    ctx.fillStyle = '#1e3a8a';
+    ctx.font = '600 11px "JetBrains Mono", monospace';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    if (fMax <= yMax) ctx.fillText('PPF', xToPx(0) + 4, yToPx(fMax) + 4);
+
+    // Readouts
+    r_nstar.textContent = nStar.toFixed(2) + ' 個';
+    r_fstar.textContent = fStar.toFixed(2) + ' 匹';
+    r_ustar.textContent = uStar.toFixed(2);
+    r_slope.textContent = (a_f / a_n).toFixed(3);
+  }
+
+  s_an.addEventListener('input', draw);
+  s_af.addEventListener('input', draw);
+  [presetD, presetT].forEach(btn => {
+    btn.addEventListener('click', () => {
+      s_an.value = btn.dataset.an;
+      s_af.value = btn.dataset.af;
+      draw();
+    });
+  });
+  window.addEventListener('resize', draw);
+  draw();
+})();
+
+// ==================== Interactive 2: Comparative advantage simulator ====================
+(function() {
+  const canvas = document.getElementById('cv2');
+  if (!canvas) return;
+  const { ctx, setup } = makePlot(canvas);
+  const T = 8;
+
+  const ids = ['s2anA', 's2afA', 's2anB', 's2afB'];
+  const sliders = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+  const r_anA = document.getElementById('r2anA');
+  const r_afA = document.getElementById('r2afA');
+  const r_anB = document.getElementById('r2anB');
+  const r_afB = document.getElementById('r2afB');
+  const r_ocA = document.getElementById('r2ocA');
+  const r_ocB = document.getElementById('r2ocB');
+  const r_verdict = document.getElementById('r2verdict');
+  const numline = document.getElementById('numline');
+
+  function setPreset(anA, afA, anB, afB) {
+    sliders.s2anA.value = anA;
+    sliders.s2afA.value = afA;
+    sliders.s2anB.value = anB;
+    sliders.s2afB.value = afB;
+    draw();
+  }
+  document.getElementById('preset-default').addEventListener('click', () => setPreset(3, 2, 4, 4));
+  document.getElementById('preset-equal').addEventListener('click', () => setPreset(4, 4, 4, 4));
+  document.getElementById('preset-flip').addEventListener('click', () => setPreset(4, 4, 3, 2));
+  document.getElementById('preset-no-comp').addEventListener('click', () => setPreset(2, 4, 1, 2));
+
+  function draw() {
+    const dims = setup();
+    const { W, H } = dims;
+    ctx.clearRect(0, 0, W, H);
+
+    const anA = parseFloat(sliders.s2anA.value);
+    const afA = parseFloat(sliders.s2afA.value);
+    const anB = parseFloat(sliders.s2anB.value);
+    const afB = parseFloat(sliders.s2afB.value);
+    r_anA.textContent = anA.toFixed(1);
+    r_afA.textContent = afA.toFixed(1);
+    r_anB.textContent = anB.toFixed(1);
+    r_afB.textContent = afB.toFixed(1);
+
+    const pad = { l: 56, r: 22, t: 22, b: 44 };
+    const xMin = 0, xMax = 50, yMin = 0, yMax = 50;
+    const bounds = { xMin, xMax, yMin, yMax };
+    const ticks = {
+      x: [0, 10, 20, 30, 40, 50],
+      y: [0, 10, 20, 30, 40, 50]
+    };
+    const { xToPx, yToPx } = axes(ctx, dims, pad, bounds, ticks, { x: 'n', y: 'f' });
+
+    function drawPPF(an, af, color, label) {
+      const nMax = an * T, fMax = af * T;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(xToPx(0), yToPx(Math.min(fMax, yMax)));
+      ctx.lineTo(xToPx(Math.min(nMax, xMax)), yToPx(0));
+      ctx.stroke();
+      // self-sufficient point
+      const nS = an * T / 2, fS = af * T / 2;
+      ctx.fillStyle = color;
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(xToPx(nS), yToPx(fS), 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = color;
+      ctx.font = '600 11px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      if (fMax <= yMax) ctx.fillText(label, xToPx(0) + 4, yToPx(fMax) + 4);
+    }
+    drawPPF(anA, afA, '#0e7490', '大輔の PPF');
+    drawPPF(anB, afB, '#b45309', '田中の PPF');
+
+    // Compute opportunity costs (木の実 1 個 → 魚)
+    const ocA = afA / anA;
+    const ocB = afB / anB;
+    r_ocA.textContent = ocA.toFixed(3) + ' 匹';
+    r_ocB.textContent = ocB.toFixed(3) + ' 匹';
+
+    // Verdict
+    const eps = 1e-3;
+    let v = '';
+    if (Math.abs(ocA - ocB) < eps) {
+      v = `<strong>機会費用が一致</strong>しています（両者ともに $${ocA.toFixed(2)}$ 匹）。比較優位の差がないので、<strong>分業しても利得は生まれません</strong>。`;
+    } else {
+      const aSpec = ocA < ocB ? '大輔' : '田中';
+      const bSpec = ocA < ocB ? '田中' : '大輔';
+      const lo = Math.min(ocA, ocB);
+      const hi = Math.max(ocA, ocB);
+      v = `<strong>${aSpec}が木の実</strong>に、<strong>${bSpec}が魚</strong>に比較優位を持ちます。<br>木の実 1 個に対する魚の交換比率 $p$ が <strong>$${lo.toFixed(3)} < p < ${hi.toFixed(3)}$</strong> の範囲なら、両者ともに自給自足より得をします。`;
+    }
+    r_verdict.innerHTML = v;
+
+    // Number line for trade range
+    drawNumberLine(ocA, ocB);
+  }
+
+  function drawNumberLine(ocA, ocB) {
+    const lo = Math.min(ocA, ocB);
+    const hi = Math.max(ocA, ocB);
+    // Use a fixed range (0 to 4) so changes are visible
+    const xMin = 0, xMax = 4;
+    const W = 540, H = 80;
+    const pl = 30, pr = 30;
+    const innerW = W - pl - pr;
+    const xPx = v => pl + (v - xMin) / (xMax - xMin) * innerW;
+    const cy = 36;
+
+    let svg = '';
+    // Track
+    svg += `<line x1="${pl}" y1="${cy}" x2="${W - pr}" y2="${cy}" stroke="#cbd5e1" stroke-width="2"/>`;
+    // Tick marks
+    for (let v = 0; v <= xMax; v += 0.5) {
+      const major = (Math.abs(v - Math.round(v)) < 1e-6);
+      svg += `<line x1="${xPx(v)}" y1="${cy - (major ? 6 : 3)}" x2="${xPx(v)}" y2="${cy + (major ? 6 : 3)}" stroke="#94a3b8" stroke-width="${major ? 1.4 : 1}"/>`;
+      if (major) {
+        svg += `<text x="${xPx(v)}" y="${cy + 22}" font-size="11" fill="#6b7280" text-anchor="middle">${v}</text>`;
+      }
+    }
+    // Range highlight
+    if (Math.abs(hi - lo) > 1e-3) {
+      const x1 = xPx(Math.max(lo, xMin));
+      const x2 = xPx(Math.min(hi, xMax));
+      svg += `<rect x="${x1}" y="${cy - 8}" width="${Math.max(2, x2 - x1)}" height="16" fill="#a5f3fc" opacity="0.7" rx="2"/>`;
+      svg += `<text x="${(x1 + x2) / 2}" y="${cy - 14}" font-size="11" fill="#0e7490" font-weight="700" text-anchor="middle">お得な交換比率の範囲</text>`;
+    } else {
+      const x1 = xPx(Math.max(lo, xMin));
+      svg += `<text x="${Math.min(W - pr, x1)}" y="${cy - 14}" font-size="11" fill="#dc2626" font-weight="700" text-anchor="middle">範囲が一点に縮小（利得なし）</text>`;
+    }
+    // Markers for opp costs
+    function marker(v, color, label, side) {
+      if (v < xMin || v > xMax) return '';
+      const x = xPx(v);
+      const labelY = side === 'top' ? cy - 26 : cy + 50;
+      return `<circle cx="${x}" cy="${cy}" r="6" fill="${color}" stroke="#fff" stroke-width="2"/>` +
+             `<text x="${x}" y="${labelY}" font-size="11" fill="${color}" font-weight="700" text-anchor="middle">${label} = ${v.toFixed(3)}</text>`;
+    }
+    svg += marker(ocA, '#0e7490', '大輔の機会費用', 'bottom');
+    svg += marker(ocB, '#b45309', '田中の機会費用', 'bottom');
+    // Axis label
+    svg += `<text x="${W - pr + 4}" y="${cy + 4}" font-size="11" fill="#6b7280">魚/木の実</text>`;
+
+    numline.innerHTML = svg;
+  }
+
+  ids.forEach(id => sliders[id].addEventListener('input', draw));
+  window.addEventListener('resize', draw);
+  draw();
+})();
+</script>
+
+</body>
+</html>

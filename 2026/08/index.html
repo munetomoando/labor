@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>情報の非対称性 ― スクリーニングとシグナリング 丸わかり | 労働経済論 第8回</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+  chtml: { scale: 1.05 }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+<style>
+:root {
+  --ink: #1f2937;
+  --ink-soft: #4b5563;
+  --muted: #6b7280;
+  --accent: #1e3a8a;
+  --accent-2: #0e7490;
+  --accent-3: #b45309;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --line: #e5e7eb;
+  --line-soft: #f1f1ec;
+  --highlight: #fef3c7;
+  --good: #047857;
+  --danger: #b91c1c;
+}
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "palt";
+  color: var(--ink-soft);
+  background: var(--bg);
+  line-height: 1.75;
+}
+.page { max-width: 880px; margin: 0 auto; padding: 32px 24px 80px; }
+@media (max-width: 620px) { .page { padding: 20px 14px 60px; } }
+
+.cover {
+  border-left: 6px solid var(--accent);
+  padding: 20px 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7fc 100%);
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+  margin-bottom: 24px;
+}
+.cover .eyebrow { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .2em; margin-bottom: 6px; }
+.cover h1 { font-size: 28px; font-weight: 900; color: var(--accent); margin: 0 0 6px; line-height: 1.3; letter-spacing: .02em; }
+.cover .sub { font-size: 14px; color: var(--muted); }
+
+section { margin: 40px 0; }
+.section-title {
+  font-size: 22px; font-weight: 900; color: var(--ink);
+  margin: 0 0 16px; padding-bottom: 10px;
+  border-bottom: 2px solid var(--line);
+  display: flex; align-items: center; gap: 10px;
+  line-height: 1.3; letter-spacing: .02em;
+}
+h3 { font-size: 17px; font-weight: 700; color: var(--accent); margin: 28px 0 10px; line-height: 1.3; }
+h4 { font-size: 15px; font-weight: 700; color: var(--ink); margin: 18px 0 8px; }
+p { margin: 10px 0; font-size: 15px; }
+strong { color: var(--ink); }
+ul, ol { padding-left: 20px; }
+li { margin: 4px 0; font-size: 15px; }
+
+.step-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 56px; height: 26px; padding: 0 10px;
+  border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: white;
+}
+.step-badge.intro   { background: var(--accent); }
+.step-badge.theory  { background: var(--accent); }
+.step-badge.screen  { background: var(--accent-2); }
+.step-badge.signal  { background: var(--accent-3); }
+.step-badge.apply   { background: var(--accent-3); }
+.step-badge.caution { background: var(--danger); }
+.step-badge.summary { background: var(--accent); }
+
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0 8px; }
+@media (max-width: 620px) { .toc { grid-template-columns: 1fr; } }
+.toc a {
+  display: block; padding: 14px 16px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 14px;
+  text-decoration: none; color: var(--ink); transition: all .15s;
+}
+.toc a:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(30, 58, 138, .08); border-color: #c7d2fe; }
+.toc .num { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .2em; }
+.toc .ttl { font-size: 15px; font-weight: 700; color: var(--accent); margin: 4px 0 2px; }
+.toc .desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 18px 22px; margin: 16px 0; box-shadow: 0 1px 3px rgba(15, 23, 42, .04);
+}
+.callout { background: #ecfeff; border-left: 4px solid var(--accent-2); border-radius: 4px 10px 10px 4px; padding: 12px 16px; margin: 14px 0; }
+.callout.step2 { background: #fff7ed; border-left-color: var(--accent-3); }
+.callout.intro { background: #eef2ff; border-left-color: var(--accent); }
+.callout p { margin: 6px 0; font-size: 14.5px; }
+.callout ul { margin: 6px 0; }
+
+.note { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 14px 16px; font-size: 14.5px; margin: 14px 0; }
+.note .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; color: #92400e; margin-right: 8px; }
+.note p { margin: 4px 0; }
+
+.math-block { background: #f8f8f3; border: 1px dashed #d6d3c7; border-radius: 10px; padding: 14px 18px; margin: 14px 0; font-size: 16px; overflow-x: auto; }
+
+.discuss { background: #ecfeff; border-left: 4px solid var(--accent-2); border-radius: 4px 12px 12px 4px; padding: 14px 18px; margin: 18px 0; }
+.discuss-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.discuss-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #fff; background: var(--accent-2); padding: 3px 10px; border-radius: 999px; }
+.discuss-time { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+.discuss-q { font-size: 15px; font-weight: 700; color: var(--ink); margin: 4px 0; line-height: 1.7; }
+.discuss-hint { font-size: 13.5px; color: var(--ink-soft); margin-top: 6px; }
+.discuss-hint details { margin-top: 6px; }
+.discuss-hint summary { cursor: pointer; font-weight: 700; color: var(--accent-2); font-size: 13px; }
+.discuss-hint summary:hover { color: var(--accent); }
+.discuss-hint .body { padding: 8px 0 0; font-size: 13.5px; }
+
+.answer-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
+.answer-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.answer-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #92400e; background: #fef3c7; padding: 3px 10px; border-radius: 999px; }
+.answer-id { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; color: var(--accent-3); letter-spacing: .06em; }
+.answer-q { font-size: 14px; color: var(--ink); margin: 4px 0 8px; line-height: 1.7; font-weight: 500; }
+textarea.answer-input {
+  width: 100%; min-height: 90px; padding: 10px 12px;
+  border: 1px solid #e5d99c; border-radius: 8px; background: #fffef9;
+  font-family: inherit; font-size: 14px; color: var(--ink); resize: vertical; line-height: 1.6;
+}
+textarea.answer-input:focus { outline: none; border-color: var(--accent-3); background: #ffffff; }
+.answer-save { display: inline-block; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+.answer-save.saved { color: var(--good); font-weight: 700; }
+
+.graph-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 18px 0; }
+.graph-title { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .06em; margin-bottom: 10px; }
+canvas { display: block; width: 100%; height: 150px; background: #fff; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 14px 24px; margin-top: 14px; padding: 12px 14px; background: #fafaf7; border-radius: 10px; }
+.controls.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+.controls.grid2 .control { min-width: 0; }
+@media (max-width: 620px) { .controls.grid2 { grid-template-columns: 1fr; } }
+.control { display: flex; flex-direction: column; gap: 4px; min-width: 180px; flex: 1; }
+.control label { font-size: 12px; font-weight: 700; color: var(--ink-soft); display: flex; justify-content: space-between; align-items: center; }
+.control input[type=range] { width: 100%; accent-color: var(--accent); }
+.readout { font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: var(--ink); background: #f5f5ef; border-radius: 6px; padding: 2px 7px; display: inline-block; }
+.readout-panel { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 10px 14px; margin-top: 10px; background: #f8fafc; border-radius: 10px; font-size: 13px; }
+.readout-panel .item { display: inline-flex; gap: 6px; align-items: center; }
+.readout-panel .k { font-weight: 700; color: var(--ink-soft); }
+
+.verdict { margin-top: 12px; padding: 12px 14px; background: #ecfeff; border: 1px solid #a5f3fc; border-radius: 10px; font-size: 14px; line-height: 1.7; }
+.verdict strong { color: var(--accent); }
+.verdict .ok { color: var(--good); font-weight: 700; }
+.verdict .ng { color: var(--danger); font-weight: 700; }
+.verdict.bad { background: #fef2f2; border-color: #fecaca; }
+
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 14px 0; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: center; }
+th { background: #f5f5ef; font-weight: 700; }
+td.lead { text-align: left; font-weight: 700; color: var(--ink); }
+td.left { text-align: left; }
+td.highlight { background: var(--highlight); font-weight: 700; }
+td.choice-take { color: var(--accent-3); font-weight: 700; }
+td.choice-not { color: var(--accent-2); font-weight: 700; }
+
+.static-graph { background: #fcfcfa; border: 1px solid var(--line-soft); border-radius: 10px; padding: 12px; margin: 14px 0; }
+.static-graph svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.caption { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 6px; }
+
+.goal-list { list-style: none; padding: 0; margin: 12px 0; }
+.goal-list li { background: #ffffff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; font-size: 14px; }
+.goal-list li .gnum {
+  display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+  color: #fff; background: var(--accent); padding: 2px 8px; border-radius: 999px; margin-right: 8px; letter-spacing: .04em;
+}
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+@media (max-width: 620px) { .split { grid-template-columns: 1fr; } }
+.split .card { margin: 0; }
+.split .card h4 { margin-top: 0; }
+
+.footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); text-align: center; }
+a.inline-link { color: var(--accent-2); }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="eyebrow">労働経済論 第8回 補助教材</div>
+  <h1>情報の非対称性 ― スクリーニングとシグナリング 丸わかり</h1>
+  <div class="sub">就活の不安はどこから来るのか ― 企業に「能力」と「本気度」をどう伝えれば信じてもらえるのか</div>
+</div>
+
+<!-- TOC -->
+<nav class="toc">
+  <a href="#intro">
+    <div class="num">00 / INTRO</div>
+    <div class="ttl">学生も企業も不安</div>
+    <div class="desc">就活・採用の困難はなぜ生まれるのか</div>
+  </a>
+  <a href="#theory">
+    <div class="num">01 / 理論</div>
+    <div class="ttl">情報の非対称性と逆淘汰</div>
+    <div class="desc">2種類の非対称情報／誰が損をするのか</div>
+  </a>
+  <a href="#screen">
+    <div class="num">02 / 企業側</div>
+    <div class="ttl">スクリーニング</div>
+    <div class="desc">情報を持たない企業が「ふるい分け」する</div>
+  </a>
+  <a href="#signal">
+    <div class="num">03 / 学生側</div>
+    <div class="ttl">シグナリングの数値例</div>
+    <div class="desc">資格が能力を伝える仕組みを計算で体験</div>
+  </a>
+  <a href="#commit">
+    <div class="num">04 / 応用</div>
+    <div class="ttl">能力シグナルと志望度シグナル</div>
+    <div class="desc">明日から何をすれば伝わるのか</div>
+  </a>
+  <a href="#summary">
+    <div class="num">05 / SUMMARY</div>
+    <div class="ttl">まとめと次回への課題</div>
+    <div class="desc">シグナルの社会的コストと教育への橋渡し</div>
+  </a>
+</nav>
+
+<!-- INTRO -->
+<section id="intro">
+  <h2 class="section-title"><span class="step-badge intro">INTRO</span>学生も企業も不安</h2>
+
+  <p>前回（第7回）の最後に、就職活動・採用活動には<strong>求職者・企業の双方にどのような不安があるか</strong>を考えてもらった。実際、就活に伴う困難の大部分は、<strong>相手の本当のところが分からない</strong>ことから生まれる。これが今回のテーマ<strong>情報の非対称性</strong>である。</p>
+
+  <div class="split">
+    <div class="card">
+      <h4>学生（求職者）の不安</h4>
+      <p>自分に何が向いているか、希望の企業で採用されるか、働き方は納得できるか。<strong>会社の中身は入ってみないと分からない</strong>。</p>
+    </div>
+    <div class="card">
+      <h4>企業（採用担当者）の不安</h4>
+      <p>採用目標を確保できるか、内定を出しても辞退されないか、入社後に活躍・定着するか。<strong>応募者の中身は採ってみないと分からない</strong>。</p>
+    </div>
+  </div>
+
+  <p>大卒者を正社員として定年まで雇うと、<strong>平均で約3億円</strong>（社会保険料やオフィス費用も含めると概算で約4.5億円）を支払う。企業にとって採用は<strong>とても高い買い物</strong>で、慎重になるのは当然だ。だからこそ、学生の側からの<strong>「安心して採用してよい」と思わせる情報提供</strong>が求められている。</p>
+
+  <div class="discuss">
+    <div class="discuss-head">
+      <span class="discuss-tag">話し合い 0</span>
+      <span class="discuss-time">目安：3 分</span>
+    </div>
+    <div class="discuss-q">就職活動・採用活動で、(1) 学生が抱える不安、(2) 企業が抱える不安 をそれぞれ挙げ、それらが「相手の情報が分からないこと」から来ているといえるか、周りの3〜4人で話し合ってみよう。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>考えるヒント</summary>
+        <div class="body">
+          ・学生：ブラック企業ではないか／提示された条件は本当か<br>
+          ・企業：本当に能力があるか（＝能力面）／本当に来てくれるか・辞めないか（＝志望度面）<br>
+          ・どちらも「契約の前に相手の質が確認できない」点が共通している
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <h3>本日のゴール</h3>
+  <ol class="goal-list">
+    <li><span class="gnum">G1</span><strong>情報の非対称性</strong>を説明し、契約前の<strong>逆淘汰</strong>と契約後の<strong>モラルハザード</strong>を区別できる</li>
+    <li><span class="gnum">G2</span>逆淘汰で「誰が損をするか」を理解し、企業側の<strong>スクリーニング</strong>と学生側の<strong>シグナリング</strong>という2つの対策を説明できる</li>
+    <li><span class="gnum">G3</span><strong>シグナリングの数値例</strong>を使い、資格が能力のシグナルになる条件 $c(H) < \text{賃金差} < c(L)$ を自分で確かめられる</li>
+    <li><span class="gnum">G4</span><strong>能力シグナルと志望度シグナル</strong>を区別し、自分が明日から取れる効果的な行動を選べる</li>
+  </ol>
+</section>
+
+<!-- THEORY -->
+<section id="theory">
+  <h2 class="section-title"><span class="step-badge theory">理論</span>情報の非対称性と逆淘汰</h2>
+
+  <h3>情報の非対称性とは</h3>
+  <p><strong>取引当事者の一方だけしか知らない情報がある状況</strong>を、情報の非対称性（または非対称情報）という。情報を持たない側は「騙されるのではないか、損させられるのではないか」と考えて取引をためらう。その結果、<strong>本来は双方の利益になったはずの取引が成立しなくなる</strong>。これはもったいない状況だ。</p>
+
+  <h3>2種類の非対称情報</h3>
+  <p>情報の非対称性は、いつ問題になるかで大きく2種類に分けられる。</p>
+  <div class="split">
+    <div class="card">
+      <h4>逆淘汰（Adverse selection）</h4>
+      <p><strong>契約前</strong>の時点で、相手の<strong>品質・タイプ</strong>が分からない。自然淘汰（適者生存）の「逆」が起きることからこう呼ぶ。逆選択ともいう。</p>
+    </div>
+    <div class="card">
+      <h4>モラルハザード（Moral hazard）</h4>
+      <p><strong>契約後</strong>に、相手の<strong>行動</strong>が観察できない。例：雇われた後にサボっても分からない、など。<span style="color:var(--muted)">（後の回で詳しく扱う）</span></p>
+    </div>
+  </div>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 560 130" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="70" x2="520" y2="70" stroke="#4b5563" stroke-width="1.4"/>
+      <polygon points="520,70 512,66 512,74" fill="#4b5563"/>
+      <text x="500" y="92" font-size="12" fill="#6b7280">時間</text>
+      <!-- 契約点 -->
+      <line x1="280" y1="50" x2="280" y2="90" stroke="#1e3a8a" stroke-width="1.6"/>
+      <circle cx="280" cy="70" r="5" fill="#1e3a8a" stroke="#fff" stroke-width="2"/>
+      <text x="280" y="42" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">契約</text>
+      <!-- 左：逆淘汰 -->
+      <text x="160" y="30" font-size="13" font-weight="700" fill="#0e7490" text-anchor="middle">逆淘汰</text>
+      <text x="160" y="108" font-size="11.5" fill="#6b7280" text-anchor="middle">品質についての情報が非対称</text>
+      <!-- 右：モラルハザード -->
+      <text x="400" y="30" font-size="13" font-weight="700" fill="#b45309" text-anchor="middle">モラルハザード</text>
+      <text x="400" y="108" font-size="11.5" fill="#6b7280" text-anchor="middle">行動についての情報が非対称</text>
+    </svg>
+    <div class="caption">契約の<strong>前</strong>＝逆淘汰（品質）、契約の<strong>後</strong>＝モラルハザード（行動）。今回は主に逆淘汰を扱う。</div>
+  </div>
+
+  <h3>労働市場での逆淘汰</h3>
+  <p>学生の能力に<strong>高い H（High）と低い L（Low）</strong>があり、<strong>本人は自分のタイプを知っているが、企業には区別がつかない</strong>とする。企業は能力の高い学生は高賃金でも雇いたいが、低い学生は低賃金でしか雇いたくない。しかし見分けがつかないので、<strong>平均的な賃金しか提示できない</strong>。すると——</p>
+  <div class="callout">
+    <p>能力が高い H の学生は「その平均賃金では割に合わない」と考えて<strong>別の業界に行ってしまい</strong>、雇用契約が成立しない。<strong>損をするのは H の学生と企業</strong>だ。だから、この2者が対策をとる動機を持つ。</p>
+  </div>
+
+  <div class="split">
+    <div class="card">
+      <h4>企業側の取り組み → スクリーニング</h4>
+      <p>情報を持たない企業が、応募者を<strong>ふるい分け</strong>する仕組みを用意する。</p>
+    </div>
+    <div class="card">
+      <h4>能力が高い学生側の取り組み → シグナリング</h4>
+      <p>情報を持つ学生が、自分が H であることを<strong>信じてもらう</strong>ための行動をとる。</p>
+    </div>
+  </div>
+  <p>以下では、まず企業側の<strong>スクリーニング</strong>を見たあと、今回の中心である学生側の<strong>シグナリング</strong>を数値例で詳しく考える。</p>
+</section>
+
+<!-- SCREENING -->
+<section id="screen">
+  <h2 class="section-title"><span class="step-badge screen">企業側</span>スクリーニング</h2>
+
+  <h3>スクリーニングとは「ふるい分け」</h3>
+  <p>情報を持たない側が<strong>複数の契約や要求を提示して、相手に選ばせる</strong>。その選択を通じて相手のタイプを知ろうとすることをスクリーニングという。ポイントは、相手の性質や本気度を確かめるために、<strong>あえて手間がかかること・一見すると無駄なことをさせる</strong>点にある。</p>
+
+  <div class="callout step2">
+    <p><strong>例：固定給と業績給の組み合わせ</strong>。固定給だけのコースと、固定給は低いが業績給（歩合・ボーナス）の比率が高いコースを用意すると、<strong>能力に自信のある H ほど業績給コースを選ぶ</strong>。「どちらを選んだか」で企業はタイプを推測できる。</p>
+  </div>
+
+  <h3>身近なスクリーニングの例</h3>
+  <ul>
+    <li><strong>総合職と一般職</strong>などのコース制を設ける</li>
+    <li><strong>手書きの履歴書や、細かい志望動機</strong>をあえて要求する（本気の人しか手間をかけない）</li>
+    <li><strong>入学に学力試験があり学費も高い塾</strong>（本気で学力を上げたい人が集まる）</li>
+    <li><strong>入会金が高い結婚相談所</strong>（真剣に結婚したい人が集まる）</li>
+  </ul>
+
+  <div class="discuss">
+    <div class="discuss-head">
+      <span class="discuss-tag">話し合い 1</span>
+      <span class="discuss-time">目安：3 分</span>
+    </div>
+    <div class="discuss-q">企業側が提示する手続きで、能力が高い学生や真剣な求職者を「ふるい分け」する手段として、他にどのようなものがあるだろうか。また、私たちの生活に密着した「ふるい分け」の例を挙げてみよう。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>考えるヒント</summary>
+        <div class="body">
+          ・「本気の人にとっては安いが、そうでない人には高い」コストになっているか<br>
+          ・無料サンプル、お試し期間、長い選考プロセスなども「ふるい分け」になりうる
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNALING -->
+<section id="signal">
+  <h2 class="section-title"><span class="step-badge signal">学生側</span>シグナリングの数値例</h2>
+
+  <p><strong>シグナリングとは、情報を持っている側のうち良い性質を持つ人が、それを相手に信じてもらうために、質の悪い人には割に合わずできないことを「あえて」やってみせること</strong>である。学生側の具体例は、難関大学への進学、取得が難しい資格、良い成績など。なぜこれらが「能力の証明」になるのか、数値で確かめよう。</p>
+
+  <h3>設定</h3>
+  <ul>
+    <li>学生の能力は <strong>高能力 H</strong> または <strong>低能力 L</strong> で、本人だけが知る私的情報。労働市場には H と L が<strong>半数ずつ</strong>いる。</li>
+    <li>企業が払ってよい賃金（＝生産性）は <strong>H なら 600 万円、L なら 300 万円</strong>。</li>
+    <li>シグナルになる行為は<strong>「難関資格を取る／取らない」</strong>の二択。<strong>能力が高い人ほど少ない勉強で取れる</strong>ので、取得コストは $c(H) < c(L)$。</li>
+  </ul>
+
+  <table>
+    <tr><th></th><th>高能力 H</th><th>低能力 L</th></tr>
+    <tr><td class="lead">企業にとっての生産性<br><span style="font-weight:400;color:var(--muted)">（＝支払える年収）</span></td><td>600 万円</td><td>300 万円</td></tr>
+    <tr><td class="lead">資格取得コスト $c(\cdot)$</td><td class="highlight">100 万円</td><td class="highlight">400 万円</td></tr>
+  </table>
+  <p class="caption">前提となる数値。生産性は H が高く、資格取得コストは「能力が高いほど低い」ので $c(H)=100 &lt; c(L)=400$ となっている。</p>
+
+  <h3>Step 1：シグナルがない場合（プーリング）</h3>
+  <p>企業は H と L を見分けられないので、一人の労働者に払えるのは<strong>平均の賃金</strong>まで。</p>
+  <div class="math-block">
+    $$ \text{平均賃金} = \tfrac{1}{2}\times 600 + \tfrac{1}{2}\times 300 = 450 \text{ 万円} $$
+  </div>
+  <p>このとき <strong>L は得（300の価値で450もらえる）、H は損（600の価値で450しかもらえない）</strong>。だから H は「自分は H だ」と伝えたい。L は混ざっていたい。</p>
+
+  <h3>Step 2：資格を導入する（企業の信念）</h3>
+  <p>企業が次のように信じるとしよう：<strong>「資格あり → H とみなして 600 万円」「資格なし → L とみなして 300 万円」</strong>。このとき各タイプは「取るか／取らないか」を損得で決める。手取り＝<strong>賃金 − 取得コスト</strong>。</p>
+
+  <h3>Step 3：分離均衡を計算で確かめる</h3>
+  <p>下のスライダーで生産性と取得コストを動かし、各タイプの手取りと「賢い選択」がどうなるかを見てみよう（既定値は $H=600,\ L=300,\ c(H)=100,\ c(L)=400$）。</p>
+
+  <div class="graph-wrap">
+    <div class="graph-title">シグナリングの数値例 ― 各タイプの手取りと選択</div>
+    <div class="controls grid2">
+      <div class="control">
+        <label>H の生産性 <span class="readout" id="r-H">600 万円</span></label>
+        <input type="range" id="s-H" min="400" max="900" step="50" value="600">
+      </div>
+      <div class="control">
+        <label>L の生産性 <span class="readout" id="r-L">300 万円</span></label>
+        <input type="range" id="s-L" min="100" max="500" step="50" value="300">
+      </div>
+      <div class="control">
+        <label>H の取得コスト $c(H)$ <span class="readout" id="r-cH">100 万円</span></label>
+        <input type="range" id="s-cH" min="0" max="600" step="25" value="100">
+      </div>
+      <div class="control">
+        <label>L の取得コスト $c(L)$ <span class="readout" id="r-cL">400 万円</span></label>
+        <input type="range" id="s-cL" min="0" max="800" step="25" value="400">
+      </div>
+    </div>
+
+    <table>
+      <tr><th></th><th>資格を取る<br><span style="font-weight:400;color:var(--muted)">賃金600 − コスト</span></th><th>取らない<br><span style="font-weight:400;color:var(--muted)">賃金300</span></th><th>賢い選択</th></tr>
+      <tr><td class="lead">高能力 H</td><td id="hh-take">500</td><td id="hh-not">300</td><td id="hh-choice">取る</td></tr>
+      <tr><td class="lead">低能力 L</td><td id="ll-take">200</td><td id="ll-not">300</td><td id="ll-choice">取らない</td></tr>
+    </table>
+
+    <div class="graph-title" style="margin-top:6px;">成立条件の数直線：$c(H) &lt;$ 賃金差 $&lt; c(L)$</div>
+    <canvas id="canvas-line"></canvas>
+
+    <div class="verdict" id="v-sig">—</div>
+  </div>
+
+  <h3>成立条件の一般化</h3>
+  <p>資格が能力のシグナルとして機能するのは、次の不等式が成り立つときだけだ。</p>
+  <div class="math-block">
+    $$ \underbrace{c(H)}_{\text{Hの取得コスト}} \;<\; \underbrace{600-300}_{\text{資格で上がる賃金差}=300} \;<\; \underbrace{c(L)}_{\text{Lの取得コスト}} $$
+  </div>
+  <div class="callout step2">
+    <p><strong>左の不等式</strong>（$c(H) <$ 賃金差）＝ H にとって取る価値がある。<strong>右の不等式</strong>（賃金差 $< c(L)$）＝ L にはマネする価値がない。この右側こそが<strong>「信じてもらえる」理由</strong>＝信頼の源泉だ。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">ポイント</span>
+    <p>もし資格が<strong>誰にとっても簡単すぎる</strong>と（$c(L)$ も賃金差より小さい）、L もマネして全員が資格を取り、シグナルは無意味化する。逆に<strong>難しすぎる</strong>と（$c(H)$ すら賃金差より大きい）、H すら取らず誰も取らない。「面接で『御社が第一志望です！』と熱く語る」のは<strong>誰でもタダでできる（コストが安い）＝口先（cheap talk）</strong>なので、シグナルにはならない。</p>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q1</span>
+    </div>
+    <div class="answer-q">既定値（$H=600,\ L=300,\ c(H)=100,\ c(L)=400$）のとき、L が資格を取らない理由を、L の「取る場合」と「取らない場合」の手取りの数値を挙げて説明しよう。さらに $c(L)$ を $250$ に下げると何が起こるか、計算機で確かめて書こう。</div>
+    <textarea class="answer-input" data-qid="q1" placeholder="L：取ると 600−400=… / 取らないと … なので…&#10;c(L)=250 にすると：…"></textarea>
+    <span class="answer-save" data-for="q1">未保存</span>
+  </div>
+</section>
+
+<!-- COMMITMENT -->
+<section id="commit">
+  <h2 class="section-title"><span class="step-badge apply">応用</span>能力シグナルと志望度シグナル</h2>
+
+  <p>企業の不安は、大きく分けて<strong>能力面</strong>（採用したら能力が低くて困る）と<strong>志望度面</strong>（内定を出しても来てくれない・すぐ辞める）の二つだった。シグナルもこの2つに対応して考えると整理しやすい。</p>
+
+  <div class="split">
+    <div class="card">
+      <h4>能力シグナル</h4>
+      <p>学歴・資格・実績は<strong>汎用的</strong>（どこでも使える）。だから<strong>能力は証明できるが、志望度は証明できない</strong>。例：難関資格、難関大学、高い成績。</p>
+    </div>
+    <div class="card">
+      <h4>志望度シグナル</h4>
+      <p>その会社でしか役に立たない<strong>企業特殊的</strong>な投資は、<strong>よそに行ったら無駄になるからこそ「本気だ」と伝わる</strong>。内定辞退・早期離職の不安を下げる。</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p><strong>なぜ企業特殊だと志望度が伝わるのか</strong>：その会社向けの努力は、別の会社に行くと<strong>サンク（無駄なコスト）</strong>になる。本気で入りたい人にとっては割に合うが、滑り止めのつもりの人には割に合わない。これは資格の数値例とまったく同じ「差別的コスト」の論理だ。</p>
+  </div>
+
+  <h3>志望度シグナルの具体例 ― 明日からできること</h3>
+  <ul>
+    <li><strong>その会社の商品・サービスを徹底的に分析し、改善提案までして持参する</strong>（他社では使えない＝企業特殊）</li>
+    <li><strong>実務に直結する実績・作品をポートフォリオ形式で示す</strong>（能力の証明にもなり、その会社向けに作り込めば志望度も伝わる）</li>
+    <li>その業界・企業に関する具体的な行動実績（インターン、関連資格、現場訪問など）</li>
+  </ul>
+  <p>逆に、口で「第一志望です」と言うだけ、テンプレートの志望動機を使い回す、といった<strong>コストのかからない行為は志望度シグナルにならない</strong>点に注意しよう。</p>
+
+  <div class="discuss">
+    <div class="discuss-head">
+      <span class="discuss-tag">話し合い 2</span>
+      <span class="discuss-time">目安：5 分</span>
+    </div>
+    <div class="discuss-q">銀行・商社・メーカー・IT・インフラ・宿泊・飲食などの業界を一つ選び、<strong>能力面のシグナルと志望度面のシグナルの両方</strong>を考えよう。逆効果になりうる行動（例：国内だけでビジネスをする会社に過剰な英語力をアピール、中堅企業に飛び抜けた能力をアピール）も考えてみよう。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>考えるヒント</summary>
+        <div class="body">
+          ・能力シグナルの候補：語学力、経済学検定、ITパスポート、証券アナリスト、運動部の活動 など<br>
+          ・志望度シグナルの候補：その企業の商品分析、その業界向けの作品・実績<br>
+          ・「その会社に対して、コストに見合う差別化になっているか」で判断する
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q2</span>
+    </div>
+    <div class="answer-q">あなたが志望する（しそうな）企業・業界を一つ挙げ、そこに対して<strong>明日から取り組める</strong>「能力シグナル」と「志望度シグナル」を1つずつ具体的に書こう。なぜそれが「L（本気でない人）にはマネしにくい」といえるかも一言添えよう。</div>
+    <textarea class="answer-input" data-qid="q2" placeholder="志望先：…&#10;能力シグナル：…（マネしにくい理由：…）&#10;志望度シグナル：…（マネしにくい理由：…）"></textarea>
+    <span class="answer-save" data-for="q2">未保存</span>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <h2 class="section-title"><span class="step-badge summary">SUMMARY</span>まとめと次回への課題</h2>
+
+  <h3>シグナリングの注意点 ― 社会的なコスト</h3>
+  <p>シグナルで学生を区別できることは、<strong>社会的な適材適所につながる</strong>という意味で意義がある。しかし注意も必要だ。</p>
+  <div class="note">
+    <span class="tag">注意</span>
+    <p>全員が学歴・資格競争に投資しても、<strong>社会全体の生産性が上がるとは限らない</strong>。単なる<strong>椅子取りゲーム</strong>に時間と資源を浪費する可能性もある。「<strong>私的には合理的でも社会的には無駄</strong>」になりうることを踏まえ、できるだけ<strong>生産性に実際につながるシグナル</strong>（本当に役立つ能力・実績）を選ぶのが望ましい。</p>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q3</span>
+    </div>
+    <div class="answer-q">「全員が学歴・資格の取得に投資しても、社会全体の生産性が上がるとは限らない」とはどういうことか、自分の言葉で説明しよう。その上で、椅子取りゲームになりにくい「良いシグナル」とはどのようなものか考えを書こう。</div>
+    <textarea class="answer-input" data-qid="q3" placeholder="椅子取りゲームとは：…&#10;良いシグナルとは：…"></textarea>
+    <span class="answer-save" data-for="q3">未保存</span>
+  </div>
+
+  <h3>本日の流れ</h3>
+  <ul>
+    <li><strong>情報の非対称性</strong>：契約前の<strong>逆淘汰</strong>と契約後の<strong>モラルハザード</strong>。就活の困難の多くは逆淘汰</li>
+    <li><strong>スクリーニング</strong>（企業側）：複数の選択肢を出してタイプを自己選択させる「ふるい分け」</li>
+    <li><strong>シグナリング</strong>（学生側）：$c(H) <$ 賃金差 $< c(L)$ のとき、資格が能力を伝える。マネされない行動だけが信じてもらえる</li>
+    <li><strong>能力 vs 志望度</strong>：汎用的シグナルは能力を、企業特殊的シグナルは志望度を伝える</li>
+  </ul>
+
+  <div class="callout">
+    <p>シグナリングもスクリーニングも、根っこは同じ「<strong>良いタイプには割に合い、悪いタイプには割に合わない</strong>」という差別的コストの論理だ。この発想は、次回の<strong>学歴と教育のリターン</strong>へとそのままつながる。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">次回の予告</span>
+    <p>次回は、企業が採用で重視する<strong>学歴</strong>を理解するため、<strong>教育年数の選択</strong>を考える。義務教育はどのくらいの期間が適切か、そして<strong>教育のリターン</strong>について検討する。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">事前学習</span>
+    <p>・日本の<strong>義務教育のルール</strong>について調べておこう。<br>
+    ・<strong>国によって義務教育にどのような違い</strong>があるのかを調べてみよう。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">メモ</span>
+    <p>各セクションに記入した内容はブラウザ内（localStorage）に自動で保存されます。同じ端末・同じブラウザでこのページを再度開けば、続きから読み直せます。</p>
+  </div>
+</section>
+
+<div class="footer">
+  労働経済論 第8回「情報の非対称性 ― スクリーニングとシグナリング」補助教材<br>
+  日本大学 経済学部 / 安藤至大
+</div>
+
+</div>
+
+<script>
+/* =========================================
+   localStorage への保存 / 読み込み
+   ========================================= */
+const STORAGE_KEY = "labor-lecture-s08-answers";
+function loadAnswers() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveAnswers(obj) { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
+
+const answers = loadAnswers();
+document.querySelectorAll("textarea.answer-input").forEach(t => {
+  const qid = t.dataset.qid;
+  if (answers[qid]) t.value = answers[qid];
+  const indicator = document.querySelector(`.answer-save[data-for="${qid}"]`);
+  let saveTimer;
+  const setIndicator = (state) => {
+    if (!indicator) return;
+    if (state === "saved") { indicator.textContent = "保存済み"; indicator.classList.add("saved"); }
+    else if (state === "saving") { indicator.textContent = "保存中…"; indicator.classList.remove("saved"); }
+    else { indicator.textContent = "未保存"; indicator.classList.remove("saved"); }
+  };
+  if (t.value) setIndicator("saved");
+  t.addEventListener("input", () => {
+    setIndicator("saving");
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      const a = loadAnswers();
+      a[qid] = t.value;
+      saveAnswers(a);
+      setIndicator("saved");
+    }, 350);
+  });
+});
+
+/* =========================================
+   シグナリング数値例：手取りの計算 + 数直線
+   分離均衡 ⇔ c(H) < (H−L) < c(L)
+   ========================================= */
+(function() {
+  const sH = document.getElementById("s-H");
+  const sL = document.getElementById("s-L");
+  const sCH = document.getElementById("s-cH");
+  const sCL = document.getElementById("s-cL");
+  if (!sH) return;
+  const rH = document.getElementById("r-H");
+  const rL = document.getElementById("r-L");
+  const rCH = document.getElementById("r-cH");
+  const rCL = document.getElementById("r-cL");
+  const hhTake = document.getElementById("hh-take");
+  const hhNot  = document.getElementById("hh-not");
+  const hhCh   = document.getElementById("hh-choice");
+  const llTake = document.getElementById("ll-take");
+  const llNot  = document.getElementById("ll-not");
+  const llCh   = document.getElementById("ll-choice");
+  const vSig   = document.getElementById("v-sig");
+  const canvas = document.getElementById("canvas-line");
+  const dpr = window.devicePixelRatio || 1;
+
+  function setChoice(cell, take) {
+    cell.textContent = take ? "取る" : "取らない";
+    cell.className = take ? "choice-take" : "choice-not";
+  }
+
+  function resize() { canvas.width = canvas.clientWidth * dpr; canvas.height = canvas.clientHeight * dpr; }
+
+  function draw() {
+    const H = +sH.value, L = +sL.value, cH = +sCH.value, cL = +sCL.value;
+    rH.textContent = H + " 万円";
+    rL.textContent = L + " 万円";
+    rCH.textContent = cH + " 万円";
+    rCL.textContent = cL + " 万円";
+
+    const gap = H - L;               // 資格で上がる賃金差
+    // 手取り（資格あり→H賃金、なし→L賃金）
+    const hTake = H - cH, hNot = L;
+    const lTake = H - cL, lNot = L;
+    hhTake.textContent = hTake;  hhNot.textContent = hNot;
+    llTake.textContent = lTake;  llNot.textContent = lNot;
+
+    const hSignals = hTake > hNot;   // c(H) < gap
+    const lMimics  = lTake > lNot;   // c(L) < gap
+    setChoice(hhCh, hSignals);
+    setChoice(llCh, lMimics);
+
+    // セル強調
+    [hhTake,hhNot,llTake,llNot].forEach(c => c.classList.remove("highlight"));
+    (hSignals ? hhTake : hhNot).classList.add("highlight");
+    (lMimics ? llTake : llNot).classList.add("highlight");
+
+    // 判定
+    const separating = (gap > 0) && hSignals && !lMimics;
+    if (gap <= 0) {
+      vSig.className = "verdict bad";
+      vSig.innerHTML = "H と L の生産性が同じ（または逆転）では、そもそも差を伝える意味がない。<strong>H の生産性を L より大きく</strong>してみよう。";
+    } else if (separating) {
+      vSig.className = "verdict";
+      vSig.innerHTML = `<span class="ok">分離均衡が成立</span>：H は資格を取り（手取り <strong>${hTake}</strong> ＞ ${hNot}）、L は取らない（取ると <strong>${lTake}</strong> ＜ ${lNot}）。` +
+        `条件 <strong>${cH} &lt; ${gap} &lt; ${cL}</strong> が満たされ、資格が能力のシグナルとして機能する。`;
+    } else if (lMimics) {
+      vSig.className = "verdict bad";
+      vSig.innerHTML = `<span class="ng">プーリング（シグナル無効）</span>：資格が簡単すぎて L もマネする（取ると <strong>${lTake}</strong> ＞ ${lNot}）。` +
+        `賃金差 ${gap} ＞ c(L)=${cL} となり、全員が取るのでシグナルにならない。<strong>c(L) を賃金差より大きく</strong>しよう。`;
+    } else { // !hSignals
+      vSig.className = "verdict bad";
+      vSig.innerHTML = `<span class="ng">誰も取らない</span>：資格が難しすぎて H すら取らない（取ると <strong>${hTake}</strong> ＜ ${hNot}）。` +
+        `c(H)=${cH} ＞ 賃金差 ${gap} のため。<strong>c(H) を賃金差より小さく</strong>しよう。`;
+    }
+
+    // ---- 数直線描画 ----
+    resize();
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const W = canvas.clientWidth, Hc = canvas.clientHeight;
+    ctx.clearRect(0, 0, W, Hc);
+    const x0 = 24, x1 = W - 24, axisY = Hc - 42;
+    const maxV = Math.max(cH, cL, gap, 100) * 1.15;
+    const xOf = v => x0 + (x1 - x0) * v / maxV;
+
+    // 軸
+    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(x0, axisY); ctx.lineTo(x1, axisY); ctx.stroke();
+    ctx.fillStyle = "#6b7280"; ctx.font = "11px 'JetBrains Mono', monospace"; ctx.textAlign = "center";
+    ctx.fillText("0", x0, axisY + 16);
+    ctx.fillText("コスト・賃金差（万円）", (x0+x1)/2, axisY + 32);
+
+    // 賃金差の帯
+    ctx.fillStyle = "rgba(30,58,138,.08)";
+    ctx.fillRect(x0, axisY - 14, xOf(gap) - x0, 28);
+
+    function marker(v, color, label, up) {
+      const x = xOf(v);
+      ctx.strokeStyle = color; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(x, axisY - 14); ctx.lineTo(x, axisY + 14); ctx.stroke();
+      ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, axisY, 4.5, 0, 7); ctx.fill();
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, axisY, 4.5, 0, 7); ctx.stroke();
+      ctx.fillStyle = color; ctx.font = "12px 'Noto Sans JP', sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(label, x, up ? axisY - 22 : axisY + 30);
+    }
+    // 賃金差（中央, ネイビー）、c(H) ティール、c(L) アンバー
+    marker(gap, "#1e3a8a", "賃金差 " + gap, true);
+    marker(cH, "#0e7490", "c(H) " + cH, false);
+    marker(cL, "#b45309", "c(L) " + cL, false);
+  }
+  [sH, sL, sCH, sCL].forEach(s => s.addEventListener("input", draw));
+  window.addEventListener("resize", draw);
+  setTimeout(draw, 50);
+})();
+</script>
+</body>
+</html>

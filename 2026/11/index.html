@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>昇進競争 ― トーナメント・最適反応・妨害行為 丸わかり | 労働経済論 第11回</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+  chtml: { scale: 1.05 }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+<style>
+:root {
+  --ink: #1f2937;
+  --ink-soft: #4b5563;
+  --muted: #6b7280;
+  --accent: #1e3a8a;
+  --accent-2: #0e7490;
+  --accent-3: #b45309;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --line: #e5e7eb;
+  --line-soft: #f1f1ec;
+  --highlight: #fef3c7;
+  --good: #047857;
+  --danger: #b91c1c;
+}
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "palt";
+  color: var(--ink-soft);
+  background: var(--bg);
+  line-height: 1.75;
+}
+.page { max-width: 880px; margin: 0 auto; padding: 32px 24px 80px; }
+@media (max-width: 620px) { .page { padding: 20px 14px 60px; } }
+
+.cover {
+  border-left: 6px solid var(--accent);
+  padding: 20px 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7fc 100%);
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+  margin-bottom: 24px;
+}
+.cover .eyebrow { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .2em; margin-bottom: 6px; }
+.cover h1 { font-size: 28px; font-weight: 900; color: var(--accent); margin: 0 0 6px; line-height: 1.3; letter-spacing: .02em; }
+.cover .sub { font-size: 14px; color: var(--muted); }
+
+section { margin: 40px 0; }
+.section-title {
+  font-size: 22px; font-weight: 900; color: var(--ink);
+  margin: 0 0 16px; padding-bottom: 10px;
+  border-bottom: 2px solid var(--line);
+  display: flex; align-items: center; gap: 10px;
+  line-height: 1.3; letter-spacing: .02em;
+}
+h3 { font-size: 17px; font-weight: 700; color: var(--accent); margin: 28px 0 10px; line-height: 1.3; }
+h4 { font-size: 15px; font-weight: 700; color: var(--ink); margin: 18px 0 8px; }
+p { margin: 10px 0; font-size: 15px; }
+strong { color: var(--ink); }
+ul, ol { padding-left: 20px; }
+li { margin: 4px 0; font-size: 15px; }
+
+.step-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 56px; height: 26px; padding: 0 10px;
+  border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: white;
+}
+.step-badge.intro   { background: var(--accent); }
+.step-badge.summary { background: var(--accent); }
+.step-badge.s-what { background: var(--accent-2); }
+.step-badge.s-simple { background: var(--accent-3); }
+.step-badge.s-model { background: var(--accent-2); }
+.step-badge.s-nash  { background: var(--accent-3); }
+.step-badge.s-static { background: var(--accent-2); }
+.step-badge.s-sabo  { background: var(--accent-3); }
+
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0 8px; }
+@media (max-width: 620px) { .toc { grid-template-columns: 1fr; } }
+.toc a {
+  display: block; padding: 14px 16px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 14px;
+  text-decoration: none; color: var(--ink); transition: all .15s;
+}
+.toc a:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(30, 58, 138, .08); border-color: #c7d2fe; }
+.toc .num { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .2em; }
+.toc .ttl { font-size: 15px; font-weight: 700; color: var(--accent); margin: 4px 0 2px; }
+.toc .desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 18px 22px; margin: 16px 0; box-shadow: 0 1px 3px rgba(15, 23, 42, .04);
+}
+.callout { background: #ecfeff; border-left: 4px solid var(--accent-2); border-radius: 4px 10px 10px 4px; padding: 12px 16px; margin: 14px 0; }
+.callout.step2 { background: #fff7ed; border-left-color: var(--accent-3); }
+.callout.intro { background: #eef2ff; border-left-color: var(--accent); }
+.callout p { margin: 6px 0; font-size: 14.5px; }
+.callout ul { margin: 6px 0; }
+
+.note { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 14px 16px; font-size: 14.5px; margin: 14px 0; }
+.note .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; color: #92400e; margin-right: 8px; }
+.note p { margin: 4px 0; }
+
+.math-block { background: #f8f8f3; border: 1px dashed #d6d3c7; border-radius: 10px; padding: 14px 18px; margin: 14px 0; font-size: 16px; overflow-x: auto; }
+
+.discuss { background: #ecfeff; border-left: 4px solid var(--accent-2); border-radius: 4px 12px 12px 4px; padding: 14px 18px; margin: 18px 0; }
+.discuss-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.discuss-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #fff; background: var(--accent-2); padding: 3px 10px; border-radius: 999px; }
+.discuss-time { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+.discuss-q { font-size: 15px; font-weight: 700; color: var(--ink); margin: 4px 0; line-height: 1.7; }
+.discuss-hint { font-size: 13.5px; color: var(--ink-soft); margin-top: 6px; }
+.discuss-hint details { margin-top: 6px; }
+.discuss-hint summary { cursor: pointer; font-weight: 700; color: var(--accent-2); font-size: 13px; }
+.discuss-hint summary:hover { color: var(--accent); }
+.discuss-hint .body { padding: 8px 0 0; font-size: 13.5px; }
+
+.answer-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
+.answer-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.answer-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #92400e; background: #fef3c7; padding: 3px 10px; border-radius: 999px; }
+.answer-id { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; color: var(--accent-3); letter-spacing: .06em; }
+.answer-q { font-size: 14px; color: var(--ink); margin: 4px 0 8px; line-height: 1.7; font-weight: 500; }
+textarea.answer-input {
+  width: 100%; min-height: 90px; padding: 10px 12px;
+  border: 1px solid #e5d99c; border-radius: 8px; background: #fffef9;
+  font-family: inherit; font-size: 14px; color: var(--ink); resize: vertical; line-height: 1.6;
+}
+textarea.answer-input:focus { outline: none; border-color: var(--accent-3); background: #ffffff; }
+.answer-save { display: inline-block; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+.answer-save.saved { color: var(--good); font-weight: 700; }
+
+.graph-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 18px 0; }
+.graph-title { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .06em; margin-bottom: 10px; }
+canvas { display: block; width: 100%; height: 280px; background: #fff; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 14px 24px; margin-top: 14px; padding: 12px 14px; background: #fafaf7; border-radius: 10px; }
+.control { display: flex; flex-direction: column; gap: 4px; min-width: 200px; flex: 1; }
+.control label { font-size: 12px; font-weight: 700; color: var(--ink-soft); display: flex; justify-content: space-between; align-items: center; }
+.control input[type=range] { width: 100%; accent-color: var(--accent); }
+.readout { font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: var(--ink); background: #f5f5ef; border-radius: 6px; padding: 2px 7px; display: inline-block; }
+.readout-panel { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 10px 14px; margin-top: 10px; background: #f8fafc; border-radius: 10px; font-size: 13px; }
+.readout-panel .item { display: inline-flex; gap: 6px; align-items: center; }
+.readout-panel .k { font-weight: 700; color: var(--ink-soft); }
+.readout-panel .v { font-family: "JetBrains Mono", monospace; color: var(--accent); }
+
+.verdict { margin-top: 12px; padding: 12px 14px; background: #ecfeff; border: 1px solid #a5f3fc; border-radius: 10px; font-size: 14px; line-height: 1.7; }
+.verdict strong { color: var(--accent); }
+.verdict .ok { color: var(--good); font-weight: 700; }
+.verdict .ng { color: var(--danger); font-weight: 700; }
+.verdict.bad { background: #fef2f2; border-color: #fecaca; }
+.verdict.good { background: #ecfdf5; border-color: #a7f3d0; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.legend .item { display: inline-flex; align-items: center; gap: 6px; }
+.legend .sw { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
+.legend .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 14px 0; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: center; }
+th { background: #f5f5ef; font-weight: 700; }
+td.lead { text-align: left; font-weight: 700; color: var(--ink); }
+td.left { text-align: left; }
+td.highlight { background: var(--highlight); font-weight: 700; }
+.table-wrap { overflow-x: auto; }
+table.matrix td { font-size: 15px; padding: 12px 10px; }
+.answer-q strong { font-weight: 700; }
+
+.static-graph { background: #fcfcfa; border: 1px solid var(--line-soft); border-radius: 10px; padding: 12px; margin: 14px 0; }
+.static-graph svg { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+.caption { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 6px; }
+
+.goal-list { list-style: none; padding: 0; margin: 12px 0; }
+.goal-list li { background: #ffffff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; font-size: 14px; }
+.goal-list li .gnum {
+  display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+  color: #fff; background: var(--accent); padding: 2px 8px; border-radius: 999px; margin-right: 8px; letter-spacing: .04em;
+}
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+@media (max-width: 620px) { .split { grid-template-columns: 1fr; } }
+.split .card { margin: 0; }
+.split .card h4 { margin-top: 0; }
+.split3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 14px 0; }
+@media (max-width: 620px) { .split3 { grid-template-columns: 1fr; } }
+.split3 .card { margin: 0; }
+
+.kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+@media (max-width: 620px) { .kv-grid { grid-template-columns: 1fr; } }
+.kv { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.kv .big { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; color: var(--accent-2); }
+.kv .lbl { font-size: 12.5px; color: var(--muted); }
+
+.fill { display: inline-block; min-width: 90px; border-bottom: 1.5px solid var(--accent-3); text-align: center; color: var(--accent-3); font-weight: 700; }
+
+.footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); text-align: center; }
+a.inline-link { color: var(--accent-2); }
+.step-badge { white-space: nowrap; flex-shrink: 0; }
+.hb h4 { margin: 8px 0 6px; font-size: 13.5px; }
+.hb-row { display: grid; grid-template-columns: 11.5em 1fr; gap: 10px; align-items: center; margin: 7px 0; font-size: 12.5px; line-height: 1.45; color: var(--ink); }
+.hb-t { display: flex; align-items: center; gap: 6px; }
+.hb-b { height: 16px; border-radius: 3px; flex-shrink: 0; }
+.hb-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; margin-top: 10px; }
+@media (max-width: 620px) { .hb-2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="eyebrow">労働経済論 第11回 補助教材</div>
+  <h1>昇進競争 ― トーナメント・最適反応・妨害行為 丸わかり</h1>
+  <div class="sub">ライバルが強いとき、人は頑張るのか、それとも諦めるのか ― 昇進をめぐる競争をゲーム理論で読み解き、企業による競争の設計まで考える</div>
+</div>
+
+<!-- TOC -->
+<nav class="toc">
+  <a href="#intro"><div class="num">00 / INTRO</div><div class="ttl">前回の復習と本日のゴール</div><div class="desc">教育訓練・ホールドアップから昇進競争へ</div></a>
+  <a href="#what"><div class="num">01 / 昇進</div><div class="ttl">労働者間の昇進競争とは</div><div class="desc">トーナメント形式／昇進したい人・したくない人</div></a>
+  <a href="#simple"><div class="num">02 / 単純なゲーム</div><div class="ttl">努力する・しないの2択で考える</div><div class="desc">利得表／双方が努力する条件</div></a>
+  <a href="#model"><div class="num">03 / モデル</div><div class="ttl">能力・努力・運で決まる昇進競争</div><div class="desc">努力の費用／勝つ確率／コンテスト成功関数</div></a>
+  <a href="#nash"><div class="num">04 / 均衡</div><div class="ttl">最適反応とナッシュ均衡</div><div class="desc">微分で最適反応を求め、曲線の交点を探す</div></a>
+  <a href="#static"><div class="num">05 / 比較静学</div><div class="ttl">能力差・賞金・ハンディキャップ</div><div class="desc">条件が変わると努力はどう変わるか／競争の設計</div></a>
+  <a href="#sabo"><div class="num">06 / 妨害</div><div class="ttl">昇進競争における妨害行為</div><div class="desc">優秀な人ほど狙われる／早い選抜と遅い選抜</div></a>
+  <a href="#summary"><div class="num">07 / SUMMARY</div><div class="ttl">まとめと次回への課題</div><div class="desc">競争は「設計」しだいで働きが変わる</div></a>
+</nav>
+
+<!-- INTRO -->
+<section id="intro">
+  <h2 class="section-title"><span class="step-badge intro">INTRO</span>前回の復習と本日のゴール</h2>
+
+  <p>第10回では、<strong>企業の中での教育訓練</strong>を扱い、企業特殊的技能への投資がホールドアップ問題によって抑えられてしまうことを学んだ。その解決策の一つが、高い結果を出した人に高い賃金を払う<strong>相対業績比較給</strong>だった。今回（第11回）は、その代表例である<strong>昇進競争</strong>を取り上げる。</p>
+
+  <h3>前回の穴埋め ― 言葉を思い出そう</h3>
+  <div class="card">
+    <ul>
+      <li>実際に仕事をこなすことを通じて仕事を学ぶことを <span class="fill">OJT</span> と言い、座学や研修等で学ぶことを <span class="fill">OFF-JT</span> と言う。</li>
+      <li>労働生産性は、一般的には年齢の増加に応じて <span class="fill">逆U字型</span> をしていて、その頂点は <span class="fill">40歳代</span> である。</li>
+      <li>技能には、<span class="fill">一般的</span>、<span class="fill">産業特殊的</span>、<span class="fill">企業特殊的</span> なものがある。</li>
+      <li>企業と労働者の双方が人的資本に投資するとき、<span class="fill">投資の効果</span>（生産性の係数 $a$）が高い場合により多くの投資が行われる。</li>
+      <li>企業が先に投資水準を決める場合の方が、労働者が先に決めるよりも、労働者の投資水準は <span class="fill">高くなる</span>。</li>
+      <li>その企業でしか使えない技能に労働者が投資する必要があるとき、事後的に裏切られることを恐れて投資を抑制する状況を <span class="fill">ホールドアップ問題</span> と言う。</li>
+      <li>その解消方法として、<span class="fill">相対業績比較給</span> を用いる方法や <span class="fill">長期的関係</span> を築く方法がある。</li>
+      <li>後者は、<span class="fill">繰り返し</span> ゲームの考え方を用いて、双方が <span class="fill">十分に我慢強ければ</span> 協調行動が実現できることがわかる。</li>
+    </ul>
+  </div>
+
+  <h3>本日のゴール</h3>
+  <ol class="goal-list">
+    <li><span class="gnum">G1</span>昇進競争が<strong>トーナメント形式</strong>の競争であることと、努力を引き出す仕組みを説明できる</li>
+    <li><span class="gnum">G2</span>努力する・しないの2択のゲームを<strong>利得表</strong>で表し、双方が努力するのが唯一のナッシュ均衡になる条件を導ける</li>
+    <li><span class="gnum">G3</span>能力・努力・運で勝敗が決まるモデルで、<strong>最適反応</strong>と<strong>ナッシュ均衡</strong>を計算できる</li>
+    <li><span class="gnum">G4</span><strong>比較静学</strong>の考え方を使い、能力差やハンディキャップが努力に与える影響を説明できる</li>
+    <li><span class="gnum">G5</span>昇進競争で<strong>妨害行為</strong>が起きる理由と、<strong>早い選抜・遅い選抜</strong>がその問題をどう軽くするかを説明できる</li>
+  </ol>
+</section>
+
+<!-- WHAT -->
+<section id="what">
+  <h2 class="section-title"><span class="step-badge s-what">昇進</span>労働者間の昇進競争とは</h2>
+
+  <p>企業組織は、社長・管理職・一般社員という<strong>階層的な構造</strong>をしていることが多い。<strong>企業内での昇進競争</strong>とは、より上位のポジションを争って努力をすることである。</p>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="社長、管理職2人、一般社員5人の階層図">
+      <g stroke="#94a3b8" stroke-width="1.5" fill="none">
+        <path d="M270 48V70M160 92V70H380V92M160 128V150M380 128V150M70 172V150H470V172M170 150V172M270 150V172M370 150V172"/>
+      </g>
+      <g font-size="13" font-weight="700" text-anchor="middle" fill="#fff">
+        <rect x="220" y="14" width="100" height="34" rx="9" fill="#1e3a8a"/><text x="270" y="36">社長</text>
+        <rect x="110" y="92" width="100" height="36" rx="9" fill="#0e7490"/><text x="160" y="115">管理職</text>
+        <rect x="330" y="92" width="100" height="36" rx="9" fill="#0e7490"/><text x="380" y="115">管理職</text>
+      </g>
+      <g font-size="12" text-anchor="middle" fill="#1f2937">
+        <g fill="#f5f5ef" stroke="#cbd5e1"><rect x="30" y="172" width="80" height="32" rx="8"/><rect x="130" y="172" width="80" height="32" rx="8"/><rect x="230" y="172" width="80" height="32" rx="8"/><rect x="330" y="172" width="80" height="32" rx="8"/><rect x="430" y="172" width="80" height="32" rx="8"/></g>
+        <text x="70" y="192">社員</text><text x="170" y="192">社員</text><text x="270" y="192">社員</text><text x="370" y="192">社員</text><text x="470" y="192">社員</text>
+      </g>
+      <path d="M560 200V32" stroke="#b45309" stroke-width="2.5"/><path d="M553 36L560 20L567 36Z" fill="#b45309"/>
+      <g font-size="11.5" fill="#b45309" font-weight="700"><text x="572" y="104">勝つと</text><text x="572" y="121">次の挑戦へ</text></g>
+    </svg>
+    <div class="caption">上に行くほど席が少なくなる。勝った人だけが、次の階層をめぐる競争に参加できる。</div>
+  </div>
+
+  <div class="card">
+    <ul>
+      <li>上位の職に就くと、処遇が上がり責任も重くなる。それだけでなく、<strong>次の階層への挑戦権</strong>が与えられる。これが<strong>トーナメント形式</strong>と呼ばれる理由だ。</li>
+      <li>昇進は、本人の<strong>能力</strong>や<strong>努力</strong>だけでなく、<strong>運</strong>の要素にも左右される。</li>
+      <li>企業から見ると、努力そのものを立証できなくても、<strong>誰を昇進させたか</strong>は誰の目にも明らかである。だから昇進は、努力を引き出す約束として使いやすい。</li>
+    </ul>
+  </div>
+
+  <h3>そもそも、管理職に昇進したいか</h3>
+  <p>昇進競争で努力を引き出せるのは、昇進に魅力があるときだけだ。ところが、役職に就いていない職員や係長・主任相当の職員に聞いた調査では、<strong>約6割が管理職への昇進を望んでいない</strong>。</p>
+
+  <div class="static-graph">
+    <div class="hb"><h4>管理職への昇進の希望</h4><div class="hb-row"><span class="hb-l">昇進したいと思わない</span><span class="hb-t"><span class="hb-b" style="width:48.9%;background:#1e3a8a"></span><b style="color:#1e3a8a">61.1%</b></span></div><div class="hb-row"><span class="hb-l">管理職以上に昇進したい</span><span class="hb-t"><span class="hb-b" style="width:31.1%;background:#1e3a8a"></span><b style="color:#1e3a8a">38.9%</b></span></div></div><div class="hb-2"><div class="hb"><h4>望まない理由</h4><div class="hb-row"><span class="hb-l">責任が重くなる</span><span class="hb-t"><span class="hb-b" style="width:57.0%;background:#0e7490"></span><b style="color:#0e7490">71.3%</b></span></div><div class="hb-row"><span class="hb-l">業務量が増え、長時間労働になる</span><span class="hb-t"><span class="hb-b" style="width:52.6%;background:#0e7490"></span><b style="color:#0e7490">65.8%</b></span></div><div class="hb-row"><span class="hb-l">現在の職務内容で働き続けたい</span><span class="hb-t"><span class="hb-b" style="width:46.2%;background:#0e7490"></span><b style="color:#0e7490">57.7%</b></span></div><div class="hb-row"><span class="hb-l">部下を管理・指導できる自信がない</span><span class="hb-t"><span class="hb-b" style="width:46.2%;background:#0e7490"></span><b style="color:#0e7490">57.7%</b></span></div></div><div class="hb"><h4>希望する理由</h4><div class="hb-row"><span class="hb-l">賃金が上がる</span><span class="hb-t"><span class="hb-b" style="width:69.8%;background:#b45309"></span><b style="color:#b45309">87.2%</b></span></div><div class="hb-row"><span class="hb-l">やりがいのある仕事ができる</span><span class="hb-t"><span class="hb-b" style="width:58.9%;background:#b45309"></span><b style="color:#b45309">73.6%</b></span></div><div class="hb-row"><span class="hb-l">仕事の裁量度が高まる</span><span class="hb-t"><span class="hb-b" style="width:54.4%;background:#b45309"></span><b style="color:#b45309">68.0%</b></span></div><div class="hb-row"><span class="hb-l">部下を指導する能力を向上させたい</span><span class="hb-t"><span class="hb-b" style="width:47.5%;background:#b45309"></span><b style="color:#b45309">59.4%</b></span></div></div></div>
+    <div class="caption">管理職への昇進の希望と、その理由（上位4つ）。出所：厚生労働省「平成30年版 労働経済の分析」第2-(3)-27図をもとに作成。</div>
+  </div>
+
+  <p>では、大学生はどうだろうか。1つの組織で働くと仮定して、給料を上げていく方法として希望する働き方を尋ねた調査では、答えがほぼ二つに割れた。</p>
+  <div class="static-graph">
+    <div class="hb"><div class="hb-row"><span class="hb-l">仕事のレベルを上げつつ、管理職にもなりたい</span><span class="hb-t"><span class="hb-b" style="width:33.7%;background:#1e3a8a"></span><b style="color:#1e3a8a">42.1%</b></span></div><div class="hb-row"><span class="hb-l">仕事のレベルは上げたいが、管理職にはなりたくない</span><span class="hb-t"><span class="hb-b" style="width:31.0%;background:#1e3a8a"></span><b style="color:#1e3a8a">38.8%</b></span></div><div class="hb-row"><span class="hb-l">仕事のレベルは上げたくないが、管理職にはなりたい</span><span class="hb-t"><span class="hb-b" style="width:3.2%;background:#1e3a8a"></span><b style="color:#1e3a8a">4.0%</b></span></div><div class="hb-row"><span class="hb-l">仕事のレベルも上げたくないし、管理職にもなりたくない</span><span class="hb-t"><span class="hb-b" style="width:3.3%;background:#1e3a8a"></span><b style="color:#1e3a8a">4.1%</b></span></div><div class="hb-row"><span class="hb-l">まだよくわからない</span><span class="hb-t"><span class="hb-b" style="width:8.8%;background:#1e3a8a"></span><b style="color:#1e3a8a">11.0%</b></span></div></div>
+    <div class="caption">給料を上げていく方法として希望する働き方。出所：マイナビ「2025年卒大学生のライフスタイル調査」をもとに作成。</div>
+  </div>
+
+  <div class="discuss">
+    <div class="discuss-head"><span class="discuss-tag">話し合い 1</span><span class="discuss-time">目安：4 分</span></div>
+    <div class="discuss-q">あなたは管理職に昇進したいか。その理由は何か。事前学習で調べた企業経営者は、なぜ昇進できたのだと思うか。能力・努力・運に分けて話し合ってみよう。</div>
+    <div class="discuss-hint"><details><summary>考えるヒント</summary><div class="body">
+      ・昇進の「賞金」には、賃金だけでなく、やりがいや裁量も含まれる<br>
+      ・責任の重さや長時間労働は、賞金の価値を下げる<br>
+      ・昇進を望まない人が多い職場では、昇進競争は努力を引き出す仕組みとして働きにくい
+    </div></details></div>
+  </div>
+
+  <h3>相手が強いと、頑張るのか、諦めるのか</h3>
+  <p>どんな人が頑張って昇進しようとするのだろうか。自分の努力は、<strong>相手が誰か</strong>によって変わるはずだ。相手が強いと、自分も負けずに頑張るのか。それとも、諦めて努力しなくなるのか。どちらももっともらしく聞こえるので、<strong>言葉だけでは決着がつかない</strong>。そこで、モデルを作って考える。</p>
+</section>
+
+<!-- SIMPLE -->
+<section id="simple">
+  <h2 class="section-title"><span class="step-badge s-simple">単純なゲーム</span>努力する・しないの2択で考える</h2>
+
+  <p>まずは単純な設定から検討する。</p>
+  <div class="card">
+    <ul>
+      <li>昇進競争の参加者は A と B の2人。勝つと<strong>賞金 $v\,(>0)$</strong> をもらえる。</li>
+      <li>選択肢は、努力する（$e=1$）か、努力しない（$e=0$）か。</li>
+      <li>努力したときだけ、<strong>費用 $c\,(>0)$</strong> がかかる。</li>
+      <li>2人の努力水準が同じときは、賞金を半々に分け合う。違うときは、努力水準が高い人が賞金を受け取る。</li>
+    </ul>
+  </div>
+  <p>問い：このゲームで、<strong>双方が努力するのが唯一のナッシュ均衡</strong>になるためには、$v$ と $c$ がどのような条件を満たしている必要があるか。</p>
+
+  <h3>ゲームを標準型（戦略型）で描く</h3>
+  <div class="table-wrap">
+  <table class="matrix" style="max-width:520px;">
+    <thead><tr><th>A ＼ B</th><th>努力する</th><th>努力しない</th></tr></thead>
+    <tbody>
+      <tr><td class="lead">努力する</td><td>$\frac{v}{2}-c,\ \ \frac{v}{2}-c$</td><td>$v-c,\ \ 0$</td></tr>
+      <tr><td class="lead">努力しない</td><td>$0,\ \ v-c$</td><td>$\frac{v}{2},\ \ \frac{v}{2}$</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="caption" style="text-align:left;">各マスの左が A の利得、右が B の利得。</p>
+
+  <p>A と B は対称的なので、A の視点から考えればよい。</p>
+  <div class="split">
+    <div class="card">
+      <h4>ライバルが努力しているとき</h4>
+      <p>自分も努力する方が選ばれる条件は、</p>
+      <div class="math-block" style="margin:6px 0;">$$\frac{v}{2}-c>0 \iff v>2c$$</div>
+    </div>
+    <div class="card">
+      <h4>ライバルが努力していないとき</h4>
+      <p>それでも努力する方が選ばれる条件は、</p>
+      <div class="math-block" style="margin:6px 0;">$$v-c>\frac{v}{2} \iff v>2c$$</div>
+    </div>
+  </div>
+  <div class="callout">
+    <p>どちらの場合も条件は同じになる。つまり <strong>$v>2c$</strong> なら、相手が何を選んでも努力する方が得になり、<strong>双方が努力するのが唯一のナッシュ均衡</strong>になる。努力を引き出すには、努力の費用の2倍より大きな賞金が必要だ。</p>
+  </div>
+
+  <div class="graph-wrap">
+    <div class="graph-title">賞金 v と費用 c を動かして、均衡を確かめる</div>
+    <div class="table-wrap">
+    <table class="matrix" style="max-width:520px;margin:0 auto;">
+      <thead><tr><th>A ＼ B</th><th>努力する</th><th>努力しない</th></tr></thead>
+      <tbody>
+        <tr><td class="lead">努力する</td><td id="g11">—</td><td id="g10">—</td></tr>
+        <tr><td class="lead">努力しない</td><td id="g01">—</td><td id="g00">—</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="controls">
+      <div class="control"><label for="sg-v"><span>賞金 $v$</span> <span class="readout" id="rg-v">10</span></label><input type="range" id="sg-v" min="1" max="20" step="1" value="10"></div>
+      <div class="control"><label for="sg-c"><span>努力の費用 $c$</span> <span class="readout" id="rg-c">3</span></label><input type="range" id="sg-c" min="1" max="10" step="1" value="3"></div>
+    </div>
+    <div class="verdict" id="vg">—</div>
+  </div>
+
+  <div class="note">
+    <span class="tag">見逃せない点</span>
+    <p>$v>2c$ のとき、双方が努力した利得は $\frac{v}{2}-c$ で、双方が努力しなかった場合の $\frac{v}{2}$ より<strong>低い</strong>。労働者2人にとっては、前回も登場した<strong>囚人のジレンマ</strong>になっている。労働者にとっては望ましくない競争でも、努力が生産につながるなら、<strong>企業にとっては望ましい</strong>。</p>
+  </div>
+</section>
+
+<!-- MODEL -->
+<section id="model">
+  <h2 class="section-title"><span class="step-badge s-model">モデル</span>能力・努力・運で決まる昇進競争</h2>
+
+  <p>2択のゲームでは、2人は同じ能力を持ち、努力の差がそのまま勝敗になった。もっと現実に近づけよう。能力に差があり、<strong>頑張っても必ず勝てるとは限らない</strong>状況を考える。</p>
+
+  <h3>設定</h3>
+  <div class="card">
+    <ul>
+      <li>A と B が、同時に努力水準 $e_A,\ e_B$ を決める。</li>
+      <li>努力の費用は $\theta_i\times e_i$。$\theta_i$ は<strong>努力の限界費用</strong>で、これを能力とみなす。<strong>数値が小さい方が、能力が高い</strong>。</li>
+      <li>A の方が能力が高いとする（$\theta_A<\theta_B$）。</li>
+      <li>競争に勝ったときの利益を 1、負けたときの利益を 0 と基準化する。</li>
+    </ul>
+  </div>
+  <div class="note">
+    <span class="tag">注意</span>
+    <p>$\theta$ は「大きいほど能力が高い」のではなく、<strong>「大きいほど努力がつらい」</strong>という数字である。読み間違えやすいので、式を見るたびに確認しよう。</p>
+  </div>
+
+  <h3>勝つ確率 ― 努力すると上がるが、確実ではない</h3>
+  <p>オークションでは、入札額が最も高い人が必ず勝つ。昇進競争は違う。努力水準が高ければ必ず勝つわけではないが、頑張ると勝つ確率が上がる。これを表す最も簡単な形が次の式だ。</p>
+  <div class="math-block">
+  $$p_A=\frac{e_A}{e_A+e_B},\qquad p_B=1-p_A=\frac{e_B}{e_A+e_B}$$
+  </div>
+  <p>たとえば、相手の3倍努力すれば勝つ確率は $\frac34$ になる。それでも $\frac14$ の確率で負ける。</p>
+
+  <h3>（参考）コンテスト成功関数 ― 運の強さを調整する</h3>
+  <p>このような式を<strong>コンテスト成功関数（Contest success function）</strong>という。より一般的な形は次のとおり。</p>
+  <div class="math-block">
+  $$p_A=\frac{e_A^{\,r}}{e_A^{\,r}+e_B^{\,r}}\qquad (r\ge 0)$$
+  </div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>$r$ の値</th><th>どんな競争か</th></tr></thead>
+    <tbody>
+      <tr><td class="lead">$r=0$</td><td class="left">常に $p_A=p_B=\frac12$。努力とは関係なく、<strong>運だけ</strong>で決まる。</td></tr>
+      <tr><td class="lead">$r>0$</td><td class="left">努力すると勝つ確率が上がるが、<strong>運の要素も残る</strong>。</td></tr>
+      <tr><td class="lead">$r\to\infty$</td><td class="left">ほぼ確実に、<strong>努力が上の人が勝つ</strong>。</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="graph-wrap">
+    <div class="graph-title">努力と勝つ確率（相手の努力は 0.5 で固定）</div>
+    <canvas id="cv-csf"></canvas>
+    <div class="controls">
+      <div class="control"><label for="sf-r"><span>$r$（努力が結果に反映される度合い）</span> <span class="readout" id="rf-r">1.0</span></label><input type="range" id="sf-r" min="0" max="10" step="0.1" value="1"></div>
+      <div class="control"><label for="sf-e"><span>自分の努力 $e_A$</span> <span class="readout" id="rf-e">0.75</span></label><input type="range" id="sf-e" min="0.01" max="1" step="0.01" value="0.75"></div>
+    </div>
+    <div class="legend">
+      <span class="item"><span class="sw" style="background:#0e7490"></span>選んだ $r$ のときの勝つ確率</span>
+      <span class="item"><span class="sw" style="background:#cbd5e1"></span>$r=1$（この講義で使う形）</span>
+    </div>
+    <div class="verdict" id="vf">—</div>
+  </div>
+  <p>どの $r$ が適切かは、競争の内容や環境によって変わる。この講義では、最もシンプルな <strong>$r=1$</strong> のケースを考える。</p>
+</section>
+
+<!-- NASH -->
+<section id="nash">
+  <h2 class="section-title"><span class="step-badge s-nash">均衡</span>最適反応とナッシュ均衡</h2>
+
+  <p>2人は、自分と相手の能力を知った上で、努力水準を同時に決める。A さんの問題は、$e_A$ をうまく選んで<strong>期待利得</strong>を最大にすることだ。</p>
+  <div class="math-block">
+  $$\max_{e_A}\ \underbrace{\frac{e_A}{e_A+e_B}}_{\text{勝つ確率}\times 1}-\underbrace{\theta_A e_A}_{\text{努力の費用}}$$
+  </div>
+  <p>ナッシュ均衡は、次の手順で求める。</p>
+  <ol>
+    <li>相手の努力 $e_B$ を所与として、A さんの<strong>最適反応</strong>を求める。</li>
+    <li>B さんについても、同様に最適反応を求める。</li>
+    <li>2本の<strong>最適反応曲線の交点</strong>を探す。</li>
+  </ol>
+
+  <h3>Step 1 ― まず図で見る</h3>
+  <p>勝つ確率の曲線と、費用の直線との<strong>縦の差</strong>が期待利得になる。差が最も大きくなる $e_A$ が最適な努力だ。相手の努力 $e_B$ を動かして、最適な努力がどう動くかを観察しよう。</p>
+
+  <div class="graph-wrap">
+    <div class="graph-title">A さんの勝つ確率・費用・最適な努力</div>
+    <canvas id="cv-br"></canvas>
+    <div class="controls">
+      <div class="control"><label for="sb-e"><span>相手の努力 $e_B$</span> <span class="readout" id="rb-e">0.25</span></label><input type="range" id="sb-e" min="0.01" max="1.2" step="0.01" value="0.25"></div>
+      <div class="control"><label for="sb-t"><span>自分の限界費用 $\theta_A$</span> <span class="readout" id="rb-t">1.0</span></label><input type="range" id="sb-t" min="0.5" max="3" step="0.1" value="1"></div>
+    </div>
+    <div class="legend">
+      <span class="item"><span class="sw" style="background:#0e7490"></span>勝つ確率</span>
+      <span class="item"><span class="sw" style="background:#b45309"></span>努力の費用</span>
+      <span class="item"><span class="sw" style="background:#047857"></span>期待利得（最大のところ）</span>
+    </div>
+    <div class="readout-panel">
+      <span class="item"><span class="k">最適な努力：</span><span class="v" id="ob-e">—</span></span>
+      <span class="item"><span class="k">勝つ確率：</span><span class="v" id="ob-p">—</span></span>
+      <span class="item"><span class="k">期待利得：</span><span class="v" id="ob-u">—</span></span>
+    </div>
+    <div class="verdict" id="vb">—</div>
+  </div>
+
+  <h3>Step 2 ― 微分して最適反応を求める</h3>
+  <p>商の微分の公式を使う。</p>
+  <div class="math-block">
+  $$\left[\frac{f(x)}{g(x)}\right]'=\frac{f'(x)g(x)-f(x)g'(x)}{(g(x))^2}$$
+  </div>
+  <p>勝つ確率に当てはめると $\dfrac{(e_A+e_B)-e_A}{(e_A+e_B)^2}=\dfrac{e_B}{(e_A+e_B)^2}$ となる。期待利得は $e_A$ について上に凸の関数なので、<strong>傾きがゼロになる点</strong>が最大である。</p>
+  <div class="math-block">
+  $$\begin{aligned}\frac{e_B}{(e_A+e_B)^2}-\theta_A&=0\\[4pt] (e_A+e_B)^2&=\frac{e_B}{\theta_A}\\[4pt] e_A&=\boxed{\sqrt{\frac{e_B}{\theta_A}}-e_B}\end{aligned}$$
+  </div>
+  <p>B さんについても同様に $e_B=\sqrt{\dfrac{e_A}{\theta_B}}-e_A$ となる。</p>
+
+  <div class="note">
+    <span class="tag">数学の補足</span>
+    <p>最適反応の式は、$e_B=\dfrac{1}{4\theta_A}$ で最大になる<strong>山型</strong>である。$\theta_A=1$ なら頂点は $e_B=0.25$ で、そのとき $e_A=0.25$。相手の努力が $0.5$ に上がると、$e_A=\sqrt{0.5}-0.5\approx0.21$ に<strong>下がる</strong>。なお $e_B\ge\dfrac{1}{\theta_A}$ まで大きくなると、最適な努力は $0$ になる（完全に諦める）。</p>
+  </div>
+
+  <div class="callout step2">
+    <p><strong>「相手が強いと頑張るのか、諦めるのか」への答えは、「どちらも起こる」。</strong>相手の努力が小さいうちは、相手が頑張るほど自分も頑張る。しかし、ある水準を超えると、相手が頑張るほど自分は努力を減らす。</p>
+  </div>
+
+  <h3>Step 3 ― 交点を求める</h3>
+  <p>1階の条件を2人分並べると $\theta_A(e_A+e_B)^2=e_B$、$\theta_B(e_A+e_B)^2=e_A$。両辺を足すと、努力の合計 $e_A+e_B=\dfrac{1}{\theta_A+\theta_B}$ が出る。これを元の式に戻せばよい。</p>
+  <div class="math-block">
+  $$(e_A^*,\ e_B^*)=\left(\frac{\theta_B}{(\theta_A+\theta_B)^2},\ \frac{\theta_A}{(\theta_A+\theta_B)^2}\right),\qquad p_A=\frac{\theta_B}{\theta_A+\theta_B},\quad p_B=\frac{\theta_A}{\theta_A+\theta_B}$$
+  </div>
+  <p><strong>数値例：</strong>$\theta_A=1,\ \theta_B=2$ なら、均衡は $\left(\frac29,\ \frac19\right)$、努力の合計は $\frac13$、勝つ確率は $p_A=\frac23,\ p_B=\frac13$。<strong>能力が高い A さんの方が、努力水準も勝つ確率も高い</strong>。</p>
+
+  <div class="graph-wrap">
+    <div class="graph-title">最適反応曲線とナッシュ均衡</div>
+    <canvas id="cv-ne" style="height:360px;"></canvas>
+    <div class="controls">
+      <div class="control"><label for="sn-a"><span>A の限界費用 $\theta_A$</span> <span class="readout" id="rn-a">1.0</span></label><input type="range" id="sn-a" min="0.5" max="3" step="0.1" value="1"></div>
+      <div class="control"><label for="sn-b"><span>B の限界費用 $\theta_B$</span> <span class="readout" id="rn-b">2.0</span></label><input type="range" id="sn-b" min="0.5" max="3" step="0.1" value="2"></div>
+    </div>
+    <div class="legend">
+      <span class="item"><span class="sw" style="background:#b45309"></span>A の最適反応曲線</span>
+      <span class="item"><span class="sw" style="background:#0e7490"></span>B の最適反応曲線</span>
+      <span class="item"><span class="dot" style="background:#b91c1c"></span>ナッシュ均衡</span>
+      <span class="item"><span class="sw" style="background:#cbd5e1"></span>45度線（努力が等しい）</span>
+    </div>
+    <div class="readout-panel">
+      <span class="item"><span class="k">均衡の努力 A：</span><span class="v" id="on-a">—</span></span>
+      <span class="item"><span class="k">B：</span><span class="v" id="on-b">—</span></span>
+      <span class="item"><span class="k">努力の合計：</span><span class="v" id="on-s">—</span></span>
+      <span class="item"><span class="k">勝つ確率 A：</span><span class="v" id="on-pa">—</span></span>
+      <span class="item"><span class="k">B：</span><span class="v" id="on-pb">—</span></span>
+    </div>
+    <div class="verdict" id="vn">—</div>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head"><span class="answer-tag">あなたの回答</span><span class="answer-id">Q1</span></div>
+    <div class="answer-q">$\theta_A=1,\ \theta_B=3$ のとき、均衡の努力水準、努力の合計、2人の勝つ確率を計算しよう（計算機で答え合わせができる）。数値例の $\theta_B=2$ と比べて、<strong>A さんの努力も減る</strong>のはなぜか、自分の言葉で説明しよう。</div>
+    <textarea class="answer-input" data-qid="q1" placeholder="均衡の努力：A = …、B = …、合計 = …&#10;勝つ確率：A = …、B = …&#10;Aさんの努力も減るのは、ライバルが弱くなると …"></textarea>
+    <span class="answer-save" data-for="q1">未保存</span>
+  </div>
+</section>
+
+<!-- STATIC -->
+<section id="static">
+  <h2 class="section-title"><span class="step-badge s-static">比較静学</span>能力差・賞金・ハンディキャップ</h2>
+
+  <div class="split">
+    <div class="card"><h4>外生変数</h4><p>プレイヤーにとって、<strong>外から与えられた条件</strong>。このゲームでは $\theta_A,\ \theta_B$ と、賞金の大きさ 1。</p></div>
+    <div class="card"><h4>内生変数</h4><p>プレイヤー<strong>自身が選択する</strong>もの。このゲームでは $e_A,\ e_B$。</p></div>
+  </div>
+  <p><strong>比較静学</strong>とは、外生変数が変化したとき、内生変数がどのように変化するのかを考察することである。</p>
+
+  <h3>A さんの能力が低下したら</h3>
+  <p>A さんの能力が低下する（$\theta_A$ が増加する）と、2人の努力はどうなるか。$\theta_B=2$ に固定して、$\theta_A$ を動かしてみよう。</p>
+
+  <div class="graph-wrap">
+    <div class="graph-title">A の限界費用 θA と、均衡での努力（θB = 2 で固定）</div>
+    <canvas id="cv-cs"></canvas>
+    <div class="controls">
+      <div class="control"><label for="sc-a"><span>A の限界費用 $\theta_A$</span> <span class="readout" id="rc-a">1.0</span></label><input type="range" id="sc-a" min="0.5" max="5" step="0.1" value="1"></div>
+    </div>
+    <div class="legend">
+      <span class="item"><span class="sw" style="background:#b45309"></span>A の努力 $e_A$</span>
+      <span class="item"><span class="sw" style="background:#0e7490"></span>B の努力 $e_B$</span>
+      <span class="item"><span class="sw" style="background:#1e3a8a"></span>努力の合計</span>
+    </div>
+    <div class="readout-panel">
+      <span class="item"><span class="k">A の努力：</span><span class="v" id="oc-a">—</span></span>
+      <span class="item"><span class="k">B の努力：</span><span class="v" id="oc-b">—</span></span>
+      <span class="item"><span class="k">合計：</span><span class="v" id="oc-s">—</span></span>
+      <span class="item"><span class="k">少ない方：</span><span class="v" id="oc-m">—</span></span>
+    </div>
+    <div class="verdict" id="vc">—</div>
+  </div>
+
+  <div class="callout">
+    <ul>
+      <li><strong>自分（A）の能力が低下</strong>すると、自分の努力を減らす。反対に、能力が上昇したときには努力を増やす。</li>
+      <li><strong>ライバル（B）の反応</strong>は一方向ではない。強い相手が自分に<strong>近づいてくる段階</strong>では努力を増やす。相手が自分より<strong>弱くなっていく段階</strong>では努力を減らす。</li>
+      <li>B さんが最も頑張るのは、<strong>2人の能力が等しいとき</strong>（$\theta_A=\theta_B$）である。</li>
+    </ul>
+  </div>
+
+  <h3>企業の視点 ― ハンディキャップを課すべきか</h3>
+  <p>次に、企業が昇進競争を設計する立場で考える。能力が高い A さんに重い負荷をかけて、$\theta_A$ を増加させる<strong>ハンディキャップ</strong>を課したらどうなるか。答えは、<strong>企業が何を目的とするか</strong>で変わる。</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>企業の目的</th><th>ハンディキャップの評価</th><th>理由</th></tr></thead>
+    <tbody>
+      <tr><td class="lead">努力の合計を最大にしたい</td><td>有害</td><td class="left">合計は $\dfrac{1}{\theta_A+\theta_B}$ なので、$\theta_A$ を増やすと<strong>常に減少</strong>する。</td></tr>
+      <tr><td class="lead">底上げしたい<br>（$\min\{e_A,e_B\}$ を最大にしたい）</td><td class="highlight">$\theta_A=\theta_B$ まで有効</td><td class="left">少ない方の努力（B さん）は、2人の条件が<strong>そろったとき</strong>に最大になる。それ以上の負荷は逆効果。</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note">
+    <span class="tag">別の方法</span>
+    <p>条件をそろえる方法は、強い人に負荷をかけることだけではない。B さんを支援して<strong>$\theta_B$ を下げれば</strong>、努力の合計も B さんの努力も増える。前回学んだ<strong>教育訓練</strong>は、この意味でも役に立つ（ただし訓練の費用はかかる）。</p>
+  </div>
+
+  <h3>賞金の差と、運の要素</h3>
+  <p>ここまでは、賞金を 1、$r$ を 1 に固定してきた。この2つを動かすとどうなるか。</p>
+  <div class="split">
+    <div class="card">
+      <h4>賞金の差を広げる</h4>
+      <p>勝者の賃金を $W_1$、敗者の賃金を $W_2$ とすると、努力を左右するのは<strong>差 $W_1-W_2$</strong> である。均衡の努力はこの差に比例する。</p>
+      <div class="math-block" style="margin:6px 0;">$$e_A^*=\frac{\theta_B\,(W_1-W_2)}{(\theta_A+\theta_B)^2}$$</div>
+      <p>両者の賃金を同じ額だけ上げても、努力は変わらない。</p>
+    </div>
+    <div class="card">
+      <h4>運の要素が大きくなる</h4>
+      <p>能力が等しい場合（$\theta_A=\theta_B=\theta$、賞金 1）、一般の $r$（$0\lt r\le 2$）での均衡は次のとおり。</p>
+      <div class="math-block" style="margin:6px 0;">$$e_A^*=e_B^*=\frac{r}{4\theta}$$</div>
+      <p>$r$ が小さい、つまり<strong>運の要素が大きいほど、努力は下がる</strong>。頑張っても結果に反映されにくいからだ。</p>
+    </div>
+  </div>
+
+  <div class="discuss">
+    <div class="discuss-head"><span class="discuss-tag">話し合い 2</span><span class="discuss-time">目安：4 分</span></div>
+    <div class="discuss-q">実力差が大きい職場で、全員にやる気を出してもらうには、昇進競争をどう設計すればよいか。スポーツの階級制やゴルフのハンディキャップも参考にして考えてみよう。</div>
+    <div class="discuss-hint"><details><summary>考えるヒント</summary><div class="body">
+      ・実力が近い人どうしで競わせると、双方の努力が引き出されやすい<br>
+      ・入社年次や職種ごとに競争を分けるのは、階級制に似ている<br>
+      ・強い人に負荷をかけると、努力の合計は減る。また、本人が不公平だと感じて転職してしまうかもしれない
+    </div></details></div>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head"><span class="answer-tag">あなたの回答</span><span class="answer-id">Q2</span></div>
+    <div class="answer-q">能力の高い人にハンディキャップを課すことが<strong>望ましい場合</strong>と<strong>望ましくない場合</strong>を、企業の目的の違いに触れて説明しよう。それぞれに当てはまりそうな仕事の例も挙げよう。</div>
+    <textarea class="answer-input" data-qid="q2" placeholder="努力の合計が大切な仕事：…（例：…）→ ハンディキャップは …&#10;最も努力の少ない人の底上げが大切な仕事：…（例：…）→ ハンディキャップは …"></textarea>
+    <span class="answer-save" data-for="q2">未保存</span>
+  </div>
+</section>
+
+<!-- SABO -->
+<section id="sabo">
+  <h2 class="section-title"><span class="step-badge s-sabo">妨害</span>昇進競争における妨害行為</h2>
+
+  <p>昇進は<strong>相対的な順位</strong>で決まる。ということは、勝つ方法は2つある。<strong>自分が努力する</strong>ことと、<strong>ライバルの足を引っ張る</strong>ことだ。情報を教えない、悪い噂を流す、協力を断る、といった行動がこれに当たる。</p>
+  <p>そこで、各プレイヤーが<strong>自分の持ち時間 1 を、自分の努力とライバルの妨害に割り振る</strong>ゲームを考える。</p>
+
+  <h3>誰が妨害を受けるのか</h3>
+  <p>3人以上が一つの席を争う昇進競争を考えよう。妨害する相手を選べるなら、最も手ごわいライバルを狙うのが合理的だ。その結果、次のことが起きる。</p>
+  <div class="split">
+    <div class="card"><h4>優秀な人ほど妨害される</h4><p>勝つ可能性が高い人を引き下げる方が、自分の勝つ確率を高める効果が大きい。</p></div>
+    <div class="card"><h4>勝つ確率が均等に近づく</h4><p>優秀な人に妨害が集中するので、能力の差が結果に表れにくくなる。<strong>最も優秀な人を選ぶ</strong>という昇進の役割が弱まる。</p></div>
+  </div>
+  <p class="caption" style="text-align:left;">参考：Chen (2003) “Sabotage in Promotion Tournaments,” <i>Journal of Law, Economics, and Organization</i>、Münster (2007) “Selection Tournaments, Sabotage, and Participation,” <i>Economic Journal</i>。</p>
+
+  <h3>2期間の昇進競争 ― 有能さを隠す</h3>
+  <p>競争が2期間続き、当初は<strong>お互いの能力が分からない</strong>場合を考える（Ishida 2012）。最後の段階で成績が最も良い人が勝者になる。</p>
+  <div class="callout step2">
+    <ul>
+      <li>途中段階で「優秀だ」と認識されると、2期目に妨害される。</li>
+      <li>だから、途中の成績がライバルに見える場合には、当初は<strong>有能であることを隠す</strong>のが合理的になる。</li>
+      <li>その結果、<strong>1期目には努力をまったくしない</strong>ことが均衡になる。</li>
+    </ul>
+    <p>企業の視点からは、<strong>途中段階での成績評価は、参加者に見せない方が良い</strong>。</p>
+  </div>
+
+  <h3>途中経過が見えてしまうとき ― 早い選抜と遅い選抜</h3>
+  <p>現実には、同僚の成績はある程度見えてしまう。その場合に、妨害を防ぎつつ、できるだけ努力をさせる方法が2つある。評価の<strong>ウエイトを、どちらかの期に偏らせる</strong>のだ。</p>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 640 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="早い選抜は1期目、遅い選抜は2期目の評価ウエイトが高い">
+      <g font-size="13" font-weight="700" fill="#1f2937"><text x="16" y="48">早い選抜</text><text x="16" y="108">遅い選抜</text></g>
+      <g font-size="11" fill="#6b7280"><text x="16" y="65">（アメリカ型）</text><text x="16" y="125">（日本型）</text></g>
+      <rect x="120" y="26" width="360" height="42" rx="6" fill="#1e3a8a"/><rect x="484" y="26" width="136" height="42" rx="6" fill="#a5b4fc"/>
+      <rect x="120" y="86" width="136" height="42" rx="6" fill="#a5b4fc"/><rect x="260" y="86" width="360" height="42" rx="6" fill="#1e3a8a"/>
+      <g font-size="12.5" font-weight="700" text-anchor="middle"><text x="300" y="52" fill="#fff">1期目のウエイト 大</text><text x="552" y="52" fill="#1f2937">2期目 小</text><text x="188" y="112" fill="#1f2937">1期目 小</text><text x="440" y="112" fill="#fff">2期目のウエイト 大</text></g>
+    </svg>
+    <div class="caption">評価のウエイトのイメージ（長さは説明用で、データではない）。</div>
+  </div>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th></th><th>早い選抜（アメリカ型）</th><th>遅い選抜（日本型）</th></tr></thead>
+    <tbody>
+      <tr><td class="lead" style="white-space:nowrap">1期目</td><td class="left">ここで努力しないと、2期目に頑張っても追いつけない。だから<strong>努力する</strong>。</td><td class="left">能力が低い人は努力する。能力が<strong>高い人は控え目</strong>にして、目立たないように行動する。</td></tr>
+      <tr><td class="lead" style="white-space:nowrap">2期目</td><td class="left">能力が低い人は、頑張っても妨害しても勝てないので<strong>余計なことはしない</strong>。能力が高い人の努力は、ウエイトが低いために<strong>低下する</strong>。</td><td class="left"><strong>皆が努力する</strong>。</td></tr>
+      <tr><td class="lead" style="white-space:nowrap">弱点</td><td class="left">勝負がついた後の努力が弱い</td><td class="left">能力の高い人の、初期の努力が弱い</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="caption" style="text-align:left;">参考：Ishida (2012) “Dynamically Sabotage-Proof Tournaments,” <i>Journal of Labor Economics</i>, 30(3), 627–655。</p>
+
+  <div class="note">
+    <span class="tag">ここが核心</span>
+    <p>日本企業の「昇進の差がなかなかつかない」仕組みは、やる気を下げる慣行に見えるかもしれない。しかし、<strong>妨害を防ぐ</strong>という観点からは、合理的な設計の一つとして説明できる。どちらの選抜にも弱点があり、一方が常に優れているわけではない。</p>
+  </div>
+
+  <div class="discuss">
+    <div class="discuss-head"><span class="discuss-tag">話し合い 3</span><span class="discuss-time">目安：4 分</span></div>
+    <div class="discuss-q">妨害が起きやすいのは、どんな職場だろうか。早い選抜・遅い選抜のほかに、妨害を防ぐ方法はないか考えてみよう。</div>
+    <div class="discuss-hint"><details><summary>考えるヒント</summary><div class="body">
+      ・賞金の差が大きいほど努力は増えるが、妨害する誘因も強くなる<br>
+      ・同じ部署の同僚どうしを競わせると、妨害の機会が多い<br>
+      ・社外からの採用、チーム全体の成果での評価、協力した行動の評価などが考えられる
+    </div></details></div>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head"><span class="answer-tag">あなたの回答</span><span class="answer-id">Q3</span></div>
+    <div class="answer-q">あなたが人事担当者なら、<strong>早い選抜と遅い選抜のどちらを採用するか</strong>。会社の特徴（仕事の内容、転職のしやすさ、チームワークの重要性など）を自分で設定し、努力と妨害の両面から理由を説明しよう。</div>
+    <textarea class="answer-input" data-qid="q3" placeholder="会社の特徴：…&#10;採用する選抜方法：…&#10;努力の面から：…&#10;妨害の面から：…"></textarea>
+    <span class="answer-save" data-for="q3">未保存</span>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <h2 class="section-title"><span class="step-badge summary">SUMMARY</span>まとめと次回への課題</h2>
+
+  <h3>本日の流れ</h3>
+  <ul>
+    <li><strong>昇進競争</strong>：上位の席を争うトーナメント。努力を立証できなくても、相対的な順位で報酬に差をつければ努力を引き出せる。ただし、昇進を望まない人も多い。</li>
+    <li><strong>単純なゲーム</strong>：$v>2c$ なら、双方が努力するのが唯一のナッシュ均衡。労働者にとっては囚人のジレンマになっている。</li>
+    <li><strong>最適反応</strong>：$e_A=\sqrt{e_B/\theta_A}-e_B$。相手が頑張ると、はじめは自分も頑張るが、やがて諦める。</li>
+    <li><strong>ナッシュ均衡</strong>：$\left(\frac{\theta_B}{(\theta_A+\theta_B)^2},\ \frac{\theta_A}{(\theta_A+\theta_B)^2}\right)$。能力が高い人の方が、努力も勝つ確率も高い。</li>
+    <li><strong>比較静学</strong>：ハンディキャップは努力の合計を減らすが、底上げには役立つ。賞金の差が大きいほど努力は増え、運の要素が大きいほど努力は減る。</li>
+    <li><strong>妨害行為</strong>：優秀な人ほど狙われる。途中経過を見せない、早い選抜、遅い選抜といった設計で、問題を軽くできる。</li>
+  </ul>
+
+  <div class="callout">
+    <p>今回の通奏低音は、<strong>「競争は、させればよいというものではない」</strong>ということ。実力差、賞金の差、運の大きさ、途中経過の見せ方によって、同じ昇進競争が努力を引き出すことも、諦めや足の引っ張り合いを生むこともある。<strong>競争をどう設計するか</strong>が、企業の腕の見せどころになる。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">次回の予告</span>
+    <p>次回は、法律と規制の具体例として、<strong>最低賃金制度</strong>について考える。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">事前学習</span>
+    <p>日本における<strong>地域別の最低賃金制度</strong>と、<strong>アメリカ領サモアの最低賃金制度</strong>について、インターネットで調べてみよう。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">メモ</span>
+    <p>各セクションに記入した内容はブラウザ内（localStorage）に自動で保存されます。同じ端末・同じブラウザでこのページを再度開けば、続きから読み直せます。</p>
+  </div>
+</section>
+
+<div class="footer">
+  労働経済論 第11回「昇進競争 ― トーナメント・最適反応・妨害行為」補助教材<br>
+  日本大学 経済学部 / 安藤至大
+</div>
+
+</div>
+
+<script>
+/* =========================================
+   localStorage への保存 / 読み込み
+   ========================================= */
+const STORAGE_KEY = "labor-lecture-s11-answers";
+function loadAnswers() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveAnswers(obj) { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
+
+const answers = loadAnswers();
+document.querySelectorAll("textarea.answer-input").forEach(t => {
+  const qid = t.dataset.qid;
+  if (answers[qid]) t.value = answers[qid];
+  const indicator = document.querySelector(`.answer-save[data-for="${qid}"]`);
+  let saveTimer;
+  const setIndicator = (state) => {
+    if (!indicator) return;
+    if (state === "saved") { indicator.textContent = "保存済み"; indicator.classList.add("saved"); }
+    else if (state === "saving") { indicator.textContent = "保存中…"; indicator.classList.remove("saved"); }
+    else { indicator.textContent = "未保存"; indicator.classList.remove("saved"); }
+  };
+  if (t.value) setIndicator("saved");
+  t.addEventListener("input", () => {
+    setIndicator("saving");
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      const a = loadAnswers();
+      a[qid] = t.value;
+      saveAnswers(a);
+      setIndicator("saved");
+    }, 350);
+  });
+});
+
+const $ = id => document.getElementById(id);
+const tA = "θ<sub>A</sub>", tB = "θ<sub>B</sub>", eA_ = "e<sub>A</sub>", eB_ = "e<sub>B</sub>";
+const f3 = x => x.toFixed(3);
+const fmt = x => (Number.isInteger(x) ? String(x) : x.toFixed(1)).replace("-", "−");
+
+/* モデル：期待利得 e/(e+eO) - th*e */
+const best = (eO, th) => Math.max(0, Math.sqrt(eO / th) - eO);         // 最適反応
+const nash = (a, b) => [b / ((a + b) ** 2), a / ((a + b) ** 2)];       // ナッシュ均衡
+
+/* 高DPI 描画と座標軸の共通ヘルパ */
+function plot(canvas, o) {
+  const dpr = window.devicePixelRatio || 1, W = canvas.clientWidth, H = canvas.clientHeight;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  const c = canvas.getContext("2d");
+  c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  let x0 = 50, x1 = W - 16; const y0 = H - 36, y1 = 16;
+  if (o.square) { const s = Math.min(x1 - x0, y0 - y1); x0 = 50 + (x1 - x0 - s) / 2; x1 = x0 + s; }
+  const X = v => x0 + (x1 - x0) * (v - o.xmin) / (o.xmax - o.xmin);
+  const Y = v => y0 - (y0 - y1) * v / o.ymax;
+  c.strokeStyle = "#94a3b8"; c.lineWidth = 1.3;
+  c.beginPath(); c.moveTo(x0, y1); c.lineTo(x0, y0); c.lineTo(x1, y0); c.stroke();
+  c.fillStyle = "#6b7280"; c.font = "10.5px 'JetBrains Mono', monospace"; c.textAlign = "center";
+  o.xt.forEach(v => c.fillText(v, X(v), y0 + 15));
+  c.textAlign = "right"; o.yt.forEach(v => c.fillText(v, x0 - 6, Y(v) + 4));
+  c.textAlign = "center"; c.font = "11px 'Noto Sans JP', sans-serif";
+  c.fillText(o.xl, (x0 + x1) / 2, y0 + 31);
+  c.save(); c.translate(x0 - 38, (y0 + y1) / 2); c.rotate(-Math.PI / 2); c.fillText(o.yl, 0, 0); c.restore();
+  const clip = fn => { c.save(); c.beginPath(); c.rect(x0, y1 - 4, x1 - x0 + 4, y0 - y1 + 4); c.clip(); fn(); c.restore(); };
+  const line = (pts, col, w = 2.6, dash = []) => clip(() => {
+    c.strokeStyle = col; c.lineWidth = w; c.setLineDash(dash); c.beginPath();
+    pts.forEach((p, i) => i ? c.lineTo(X(p[0]), Y(p[1])) : c.moveTo(X(p[0]), Y(p[1]))); c.stroke();
+  });
+  const dot = (x, y, col, r = 5) => {
+    c.fillStyle = col; c.beginPath(); c.arc(X(x), Y(y), r, 0, 7); c.fill();
+    c.strokeStyle = "#fff"; c.lineWidth = 1.5; c.stroke();
+  };
+  const text = (s, x, y, col, al = "left", dx = 0, dy = 0) => {
+    c.fillStyle = col; c.textAlign = al; c.font = "700 11px 'Noto Sans JP', sans-serif"; c.fillText(s, X(x) + dx, Y(y) + dy);
+  };
+  const curve = (fn, a, b, n = 300) => Array.from({ length: n + 1 }, (_, i) => { const x = a + (b - a) * i / n; return [x, fn(x)]; });
+  return { line, dot, text, curve };
+}
+function wire(ids, draw, hasCanvas = true) {
+  ids.forEach(i => $(i).addEventListener("input", draw));
+  if (hasCanvas) window.addEventListener("resize", draw);
+  draw();
+}
+
+/* 1. 努力する・しないの2択ゲーム */
+wire(["sg-v", "sg-c"], () => {
+  const v = +$("sg-v").value, c = +$("sg-c").value;
+  $("rg-v").textContent = v; $("rg-c").textContent = c;
+  const P = { g11: [v / 2 - c, v / 2 - c], g10: [v - c, 0], g01: [0, v - c], g00: [v / 2, v / 2] };
+  const ne = v > 2 * c ? ["g11"] : v < 2 * c ? ["g00"] : Object.keys(P);
+  for (const k in P) { $(k).textContent = P[k].map(fmt).join(" , "); $(k).className = ne.includes(k) ? "highlight" : ""; }
+  const o = $("vg");
+  if (v > 2 * c) { o.className = "verdict good"; o.innerHTML = `v = ${v} は 2c = ${2 * c} より<strong>大きい</strong>。<span class="ok">双方が努力する</span>のが唯一のナッシュ均衡（黄色のマス）。ただし2人の利得は ${fmt(v / 2 - c)} で、双方が努力しない場合の ${fmt(v / 2)} より低い。`; }
+  else if (v < 2 * c) { o.className = "verdict bad"; o.innerHTML = `v = ${v} は 2c = ${2 * c} より<strong>小さい</strong>。賞金が費用に見合わず、<span class="ng">双方が努力しない</span>のが唯一のナッシュ均衡（黄色のマス）。`; }
+  else { o.className = "verdict"; o.innerHTML = `v = 2c = ${v}。努力してもしなくても利得が同じになり、<strong>4つのマスすべて</strong>がナッシュ均衡。双方が努力するのは「唯一の」均衡ではない。`; }
+}, false);
+
+/* 2. コンテスト成功関数 */
+wire(["sf-r", "sf-e"], () => {
+  const r = +$("sf-r").value, e = +$("sf-e").value, eO = 0.5;
+  $("rf-r").textContent = r.toFixed(1); $("rf-e").textContent = e.toFixed(2);
+  const pr = (x, q) => 1 / (1 + (eO / x) ** q), p = pr(e, r);
+  const g = plot($("cv-csf"), { xmin: 0, xmax: 1, ymax: 1, xt: [0, .25, .5, .75, 1], yt: [0, .25, .5, .75, 1], xl: "自分の努力 eA →", yl: "勝つ確率 pA" });
+  g.line([[.5, 0], [.5, 1]], "#e5e7eb", 1, [3, 3]); g.line([[0, .5], [1, .5]], "#e5e7eb", 1, [3, 3]);
+  g.line(g.curve(x => pr(x, 1), 1e-4, 1), "#cbd5e1", 2);
+  g.line(g.curve(x => pr(x, r), 1e-4, 1), "#0e7490");
+  g.dot(e, p, "#b91c1c");
+  const kind = r === 0 ? "努力に関係なく、<strong>運だけ</strong>で決まる競争。" : r < 1 ? "努力の効き目が小さく、<strong>運の要素が大きい</strong>競争。" : r <= 2 ? "努力も運も、どちらも結果を左右する競争。" : "努力の差が結果に<strong>はっきり表れる</strong>競争。";
+  $("vf").innerHTML = `r = ${r.toFixed(1)}：${kind} 自分の努力が ${e.toFixed(2)}、相手が 0.50 のとき、勝つ確率は <strong>${(p * 100).toFixed(1)}%</strong>。`;
+});
+
+/* 3. 最適反応（勝つ確率と費用） */
+wire(["sb-e", "sb-t"], () => {
+  const eO = +$("sb-e").value, th = +$("sb-t").value;
+  $("rb-e").textContent = eO.toFixed(2); $("rb-t").textContent = th.toFixed(1);
+  const e = best(eO, th), p = e / (e + eO), u = p - th * e, peak = 1 / (4 * th);
+  $("ob-e").textContent = f3(e); $("ob-p").textContent = f3(p); $("ob-u").textContent = f3(u);
+  const g = plot($("cv-br"), { xmin: 0, xmax: .8, ymax: 1, xt: [0, .2, .4, .6, .8], yt: [0, .25, .5, .75, 1], xl: "自分の努力 eA →", yl: "確率・費用" });
+  g.line(g.curve(x => x / (x + eO), 0, .8), "#0e7490");
+  g.line([[0, 0], [.8, th * .8]], "#b45309");
+  if (e > 0) {
+    g.line([[e, 0], [e, th * e]], "#94a3b8", 1.2, [3, 3]);
+    g.line([[e, th * e], [e, p]], "#047857", 3.2);
+  }
+  g.dot(e, p, "#047857", 4.5);
+  const o = $("vb");
+  if (e === 0) { o.className = "verdict bad"; o.innerHTML = `相手の努力が大きすぎて、どれだけ努力しても費用に見合わない。最適な努力は <span class="ng">0（完全に諦める）</span>。`; }
+  else if (Math.abs(eO - peak) < .005) { o.className = "verdict good"; o.innerHTML = `ちょうど<strong>山の頂点</strong>の近く。自分の努力 ${f3(e)} は、相手の努力をどう動かしてもこれ以上大きくならない。`; }
+  else if (eO < peak) { o.className = "verdict good"; o.innerHTML = `相手の努力が頂点（${f3(peak)}）より小さい。この範囲では、<span class="ok">相手が頑張るほど、自分も頑張る</span>。`; }
+  else { o.className = "verdict bad"; o.innerHTML = `相手の努力が頂点（${f3(peak)}）より大きい。この範囲では、<span class="ng">相手が頑張るほど、自分は努力を減らす</span>。`; }
+});
+
+/* 4. 最適反応曲線とナッシュ均衡 */
+wire(["sn-a", "sn-b"], () => {
+  const a = +$("sn-a").value, b = +$("sn-b").value, [ea, eb] = nash(a, b);
+  $("rn-a").textContent = a.toFixed(1); $("rn-b").textContent = b.toFixed(1);
+  $("on-a").textContent = f3(ea); $("on-b").textContent = f3(eb); $("on-s").textContent = f3(ea + eb);
+  $("on-pa").textContent = f3(b / (a + b)); $("on-pb").textContent = f3(a / (a + b));
+  const M = .6, g = plot($("cv-ne"), { square: true, xmin: 0, xmax: M, ymax: M, xt: [0, .1, .2, .3, .4, .5, .6], yt: [0, .1, .2, .3, .4, .5, .6], xl: "A の努力 eA →", yl: "B の努力 eB" });
+  g.line([[0, 0], [M, M]], "#cbd5e1", 1.4, [4, 4]);
+  // 原点付近は傾きが急なので t^2 で刻む
+  const sq = th => Array.from({ length: 401 }, (_, i) => { const x = M * (i / 400) ** 2; return [x, best(x, th)]; });
+  g.line(sq(a).map(([y, x]) => [x, y]), "#b45309");
+  g.line(sq(b), "#0e7490");
+  g.line([[ea, 0], [ea, eb], [0, eb]], "#b91c1c", 1, [3, 3]);
+  g.dot(ea, eb, "#b91c1c", 5.5);
+  $("vn").innerHTML = a === b
+    ? `2人の能力が<strong>等しい</strong>。努力も等しく、勝つ確率は 50% ずつ。均衡は45度線の上にある。`
+    : `能力が高い（限界費用が低い）のは <strong>${a < b ? "A" : "B"}</strong> さん。<span class="ok">努力も勝つ確率も高い</span>。勝つ確率は A が ${(100 * b / (a + b)).toFixed(0)}%、B が ${(100 * a / (a + b)).toFixed(0)}%。`;
+});
+
+/* 5. 比較静学（θB = 2） */
+wire(["sc-a"], () => {
+  const a = +$("sc-a").value, b = 2, [ea, eb] = nash(a, b);
+  $("rc-a").textContent = a.toFixed(1);
+  $("oc-a").textContent = f3(ea); $("oc-b").textContent = f3(eb); $("oc-s").textContent = f3(ea + eb); $("oc-m").textContent = f3(Math.min(ea, eb));
+  const g = plot($("cv-cs"), { xmin: .5, xmax: 5, ymax: .42, xt: [.5, 1, 2, 3, 4, 5], yt: [0, .1, .2, .3, .4], xl: "A の限界費用 θA →（右ほど A の能力が低い）", yl: "努力" });
+  g.line([[2, 0], [2, .42]], "#cbd5e1", 1.2, [3, 3]); g.text("能力が等しい", 2, .42, "#64748b", "left", 5, 8);
+  g.line(g.curve(x => 1 / (x + b), .5, 5), "#1e3a8a");
+  g.line(g.curve(x => nash(x, b)[0], .5, 5), "#b45309");
+  g.line(g.curve(x => nash(x, b)[1], .5, 5), "#0e7490");
+  g.dot(a, ea + eb, "#1e3a8a", 4.5); g.dot(a, ea, "#b45309", 4.5); g.dot(a, eb, "#0e7490", 4.5);
+  const o = $("vc");
+  if (a === b) { o.className = "verdict good"; o.innerHTML = `2人の能力が<strong>等しい</strong>。B さんの努力も「少ない方の努力」も、ここで<span class="ok">最大の 0.125</span> になる。`; }
+  else if (a < b) { o.className = "verdict"; o.innerHTML = `A さんの方が能力が高い。${tA} が増えて差が縮まると、A さんは努力を減らし、<strong>B さんは努力を増やす</strong>。ただし努力の合計は減っていく。`; }
+  else { o.className = "verdict bad"; o.innerHTML = `A さんの方が能力が低くなった。${tA} がさらに増えると、<span class="ng">2人とも努力を減らす</span>。`; }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学校教育のリターン ― 人的資本・シグナル・外部性 丸わかり | 労働経済論 第9回</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+  chtml: { scale: 1.05 }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+<style>
+:root {
+  --ink: #1f2937;
+  --ink-soft: #4b5563;
+  --muted: #6b7280;
+  --accent: #1e3a8a;
+  --accent-2: #0e7490;
+  --accent-3: #b45309;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --line: #e5e7eb;
+  --line-soft: #f1f1ec;
+  --highlight: #fef3c7;
+  --good: #047857;
+  --danger: #b91c1c;
+}
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "palt";
+  color: var(--ink-soft);
+  background: var(--bg);
+  line-height: 1.75;
+}
+.page { max-width: 880px; margin: 0 auto; padding: 32px 24px 80px; }
+@media (max-width: 620px) { .page { padding: 20px 14px 60px; } }
+
+.cover {
+  border-left: 6px solid var(--accent);
+  padding: 20px 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7fc 100%);
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+  margin-bottom: 24px;
+}
+.cover .eyebrow { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .2em; margin-bottom: 6px; }
+.cover h1 { font-size: 28px; font-weight: 900; color: var(--accent); margin: 0 0 6px; line-height: 1.3; letter-spacing: .02em; }
+.cover .sub { font-size: 14px; color: var(--muted); }
+
+section { margin: 40px 0; }
+.section-title {
+  font-size: 22px; font-weight: 900; color: var(--ink);
+  margin: 0 0 16px; padding-bottom: 10px;
+  border-bottom: 2px solid var(--line);
+  display: flex; align-items: center; gap: 10px;
+  line-height: 1.3; letter-spacing: .02em;
+}
+h3 { font-size: 17px; font-weight: 700; color: var(--accent); margin: 28px 0 10px; line-height: 1.3; }
+h4 { font-size: 15px; font-weight: 700; color: var(--ink); margin: 18px 0 8px; }
+p { margin: 10px 0; font-size: 15px; }
+strong { color: var(--ink); }
+ul, ol { padding-left: 20px; }
+li { margin: 4px 0; font-size: 15px; }
+
+.step-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 56px; height: 26px; padding: 0 10px;
+  border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: white;
+}
+.step-badge.intro   { background: var(--accent); }
+.step-badge.theory  { background: var(--accent); }
+.step-badge.capital { background: var(--accent-2); }
+.step-badge.choice  { background: var(--accent-3); }
+.step-badge.duty    { background: var(--accent-2); }
+.step-badge.return  { background: var(--accent-3); }
+.step-badge.env     { background: var(--accent-2); }
+.step-badge.summary { background: var(--accent); }
+
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0 8px; }
+@media (max-width: 620px) { .toc { grid-template-columns: 1fr; } }
+.toc a {
+  display: block; padding: 14px 16px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 14px;
+  text-decoration: none; color: var(--ink); transition: all .15s;
+}
+.toc a:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(30, 58, 138, .08); border-color: #c7d2fe; }
+.toc .num { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .2em; }
+.toc .ttl { font-size: 15px; font-weight: 700; color: var(--accent); margin: 4px 0 2px; }
+.toc .desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 18px 22px; margin: 16px 0; box-shadow: 0 1px 3px rgba(15, 23, 42, .04);
+}
+.callout { background: #ecfeff; border-left: 4px solid var(--accent-2); border-radius: 4px 10px 10px 4px; padding: 12px 16px; margin: 14px 0; }
+.callout.step2 { background: #fff7ed; border-left-color: var(--accent-3); }
+.callout.intro { background: #eef2ff; border-left-color: var(--accent); }
+.callout p { margin: 6px 0; font-size: 14.5px; }
+.callout ul { margin: 6px 0; }
+
+.note { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 14px 16px; font-size: 14.5px; margin: 14px 0; }
+.note .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; color: #92400e; margin-right: 8px; }
+.note p { margin: 4px 0; }
+
+.math-block { background: #f8f8f3; border: 1px dashed #d6d3c7; border-radius: 10px; padding: 14px 18px; margin: 14px 0; font-size: 16px; overflow-x: auto; }
+
+.discuss { background: #ecfeff; border-left: 4px solid var(--accent-2); border-radius: 4px 12px 12px 4px; padding: 14px 18px; margin: 18px 0; }
+.discuss-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.discuss-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #fff; background: var(--accent-2); padding: 3px 10px; border-radius: 999px; }
+.discuss-time { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+.discuss-q { font-size: 15px; font-weight: 700; color: var(--ink); margin: 4px 0; line-height: 1.7; }
+.discuss-hint { font-size: 13.5px; color: var(--ink-soft); margin-top: 6px; }
+.discuss-hint details { margin-top: 6px; }
+.discuss-hint summary { cursor: pointer; font-weight: 700; color: var(--accent-2); font-size: 13px; }
+.discuss-hint summary:hover { color: var(--accent); }
+.discuss-hint .body { padding: 8px 0 0; font-size: 13.5px; }
+
+.answer-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
+.answer-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.answer-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #92400e; background: #fef3c7; padding: 3px 10px; border-radius: 999px; }
+.answer-id { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; color: var(--accent-3); letter-spacing: .06em; }
+.answer-q { font-size: 14px; color: var(--ink); margin: 4px 0 8px; line-height: 1.7; font-weight: 500; }
+textarea.answer-input {
+  width: 100%; min-height: 90px; padding: 10px 12px;
+  border: 1px solid #e5d99c; border-radius: 8px; background: #fffef9;
+  font-family: inherit; font-size: 14px; color: var(--ink); resize: vertical; line-height: 1.6;
+}
+textarea.answer-input:focus { outline: none; border-color: var(--accent-3); background: #ffffff; }
+.answer-save { display: inline-block; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+.answer-save.saved { color: var(--good); font-weight: 700; }
+
+.graph-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 18px 0; }
+.graph-title { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .06em; margin-bottom: 10px; }
+canvas { display: block; width: 100%; height: 220px; background: #fff; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 14px 24px; margin-top: 14px; padding: 12px 14px; background: #fafaf7; border-radius: 10px; }
+.controls.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+.controls.grid2 .control { min-width: 0; }
+@media (max-width: 620px) { .controls.grid2 { grid-template-columns: 1fr; } }
+.control { display: flex; flex-direction: column; gap: 4px; min-width: 180px; flex: 1; }
+.control label { font-size: 12px; font-weight: 700; color: var(--ink-soft); display: flex; justify-content: space-between; align-items: center; }
+.control input[type=range] { width: 100%; accent-color: var(--accent); }
+.readout { font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: var(--ink); background: #f5f5ef; border-radius: 6px; padding: 2px 7px; display: inline-block; }
+.readout-panel { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 10px 14px; margin-top: 10px; background: #f8fafc; border-radius: 10px; font-size: 13px; }
+.readout-panel .item { display: inline-flex; gap: 6px; align-items: center; }
+.readout-panel .k { font-weight: 700; color: var(--ink-soft); }
+.readout-panel .v { font-family: "JetBrains Mono", monospace; color: var(--accent); }
+
+.verdict { margin-top: 12px; padding: 12px 14px; background: #ecfeff; border: 1px solid #a5f3fc; border-radius: 10px; font-size: 14px; line-height: 1.7; }
+.verdict strong { color: var(--accent); }
+.verdict .ok { color: var(--good); font-weight: 700; }
+.verdict .ng { color: var(--danger); font-weight: 700; }
+.verdict.bad { background: #fef2f2; border-color: #fecaca; }
+
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 14px 0; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: center; }
+th { background: #f5f5ef; font-weight: 700; }
+td.lead { text-align: left; font-weight: 700; color: var(--ink); }
+td.left { text-align: left; }
+td.highlight { background: var(--highlight); font-weight: 700; }
+
+.static-graph { background: #fcfcfa; border: 1px solid var(--line-soft); border-radius: 10px; padding: 12px; margin: 14px 0; }
+.static-graph svg { display: block; width: 100%; max-width: 620px; height: auto; margin: 0 auto; }
+.caption { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 6px; }
+
+figure.figure { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin: 18px 0; }
+figure.figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
+figure.figure figcaption { font-size: 13px; color: var(--ink-soft); margin-top: 10px; line-height: 1.6; }
+figure.figure .src { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+
+.goal-list { list-style: none; padding: 0; margin: 12px 0; }
+.goal-list li { background: #ffffff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; font-size: 14px; }
+.goal-list li .gnum {
+  display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+  color: #fff; background: var(--accent); padding: 2px 8px; border-radius: 999px; margin-right: 8px; letter-spacing: .04em;
+}
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+@media (max-width: 620px) { .split { grid-template-columns: 1fr; } }
+.split .card { margin: 0; }
+.split .card h4 { margin-top: 0; }
+
+.fill { display: inline-block; min-width: 90px; border-bottom: 1.5px solid var(--accent-3); text-align: center; color: var(--accent-3); font-weight: 700; }
+
+.footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); text-align: center; }
+a.inline-link { color: var(--accent-2); }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="eyebrow">労働経済論 第9回 補助教材</div>
+  <h1>学校教育のリターン ― 人的資本・シグナル・外部性 丸わかり</h1>
+  <div class="sub">なぜ私たちは学ぶのか ― 教育を「投資」として捉え、その損得と社会的な意味を考える</div>
+</div>
+
+<!-- TOC -->
+<nav class="toc">
+  <a href="#intro">
+    <div class="num">00 / INTRO</div>
+    <div class="ttl">前回の復習と本日のゴール</div>
+    <div class="desc">情報の非対称性から「教育そのもの」へ</div>
+  </a>
+  <a href="#capital">
+    <div class="num">01 / 人的資本</div>
+    <div class="ttl">なぜ学ぶのか／人的資本とは</div>
+    <div class="desc">消費と投資の二面、自分という資産</div>
+  </a>
+  <a href="#choice">
+    <div class="num">02 / 意思決定</div>
+    <div class="ttl">大学進学と教育年数の選択</div>
+    <div class="desc">便益と費用・機会費用・最適な教育年数</div>
+  </a>
+  <a href="#sunk">
+    <div class="num">03 / 落とし穴</div>
+    <div class="ttl">サンクコストと遺伝・過剰教育</div>
+    <div class="desc">やめる判断／後天的努力が効く分野</div>
+  </a>
+  <a href="#duty">
+    <div class="num">04 / 義務教育</div>
+    <div class="ttl">外部性と義務教育・補助金</div>
+    <div class="desc">なぜ小中は義務で、高校・大学は違うのか</div>
+  </a>
+  <a href="#return">
+    <div class="num">05 / 収益率</div>
+    <div class="ttl">高等教育の収益率と教育環境</div>
+    <div class="desc">日本の特徴・少人数教育・クラスサイズ効果</div>
+  </a>
+  <a href="#summary">
+    <div class="num">06 / SUMMARY</div>
+    <div class="ttl">まとめと次回への課題</div>
+    <div class="desc">データで教育を考える姿勢</div>
+  </a>
+</nav>
+
+<!-- INTRO -->
+<section id="intro">
+  <h2 class="section-title"><span class="step-badge intro">INTRO</span>前回の復習と本日のゴール</h2>
+
+  <p>第8回では、採用・就職の困難の多くが<strong>情報の非対称性</strong>から生まれることを学んだ。今回（第9回）は、そこから<strong>時間をさかのぼって</strong>、企業に「能力」を伝える手段の一つでもあった<strong>学校教育そのもの</strong>を主役にして考える。教育を経済学の目で見ると、何が見えてくるだろうか。</p>
+
+  <h3>前回の穴埋め ― 言葉を思い出そう</h3>
+  <div class="card">
+    <ul>
+      <li>契約より<strong>前</strong>の時点で存在する、品質についての情報が非対称な状況を <span class="fill">逆淘汰</span> という。</li>
+      <li>契約の<strong>後</strong>の行動選択に関する情報が非対称な状況を <span class="fill">モラルハザード</span> という。</li>
+      <li>求職者の能力という情報を<strong>持たない企業側</strong>が行う取り組みが <span class="fill">スクリーニング</span>。</li>
+      <li>能力が高い<strong>求職者側</strong>が行う取り組みが <span class="fill">シグナリング</span>。</li>
+    </ul>
+  </div>
+  <p>教育を受けることが、（労働者の能力に関する）情報の非対称性を<strong>解消・軽減するシグナル</strong>として機能する面は前回扱った。今回は教育について、さらに踏み込んで考えたい。</p>
+
+  <div class="callout intro">
+    <p>教育の経済分析は（教育経済学の専門家もいるが）<strong>労働経済学の研究者</strong>が行うことが多い。そして教育は、労働と同じく<strong>誰もが経験している</strong>ため、多くの人が独自の見解を持ちがちだ。だからこそ、印象論ではなく<strong>理論とデータ</strong>を用いて考えることに価値がある。</p>
+  </div>
+
+  <h3>本日のゴール</h3>
+  <ol class="goal-list">
+    <li><span class="gnum">G1</span>教育の<strong>消費としての面と投資としての面</strong>を区別し、<strong>人的資本</strong>を「お金を生み出す能力」として説明できる</li>
+    <li><span class="gnum">G2</span>大学進学を<strong>便益と費用（機会費用を含む）の比較</strong>として捉え、<strong>最適な教育年数</strong>を計算で確かめられる</li>
+    <li><span class="gnum">G3</span><strong>サンクコスト・現在バイアス・遺伝と環境・過剰教育</strong>といった論点を、教育投資の判断に結びつけられる</li>
+    <li><span class="gnum">G4</span>教育の<strong>正の外部性</strong>から、なぜ義務教育や補助金が正当化されるのかを説明できる</li>
+    <li><span class="gnum">G5</span>高等教育の<strong>私的・社会的収益率</strong>の国際比較を読み、少人数教育の効果を<strong>因果として測る難しさ</strong>を理解する</li>
+  </ol>
+</section>
+
+<!-- CAPITAL -->
+<section id="capital">
+  <h2 class="section-title"><span class="step-badge capital">人的資本</span>なぜ学ぶのか／人的資本とは</h2>
+
+  <h3>教育には二つの面がある</h3>
+  <div class="split">
+    <div class="card">
+      <h4>消費としての教育</h4>
+      <p><strong>いま楽しいから学ぶ</strong>。趣味の習い事のように、学ぶこと自体から満足が得られる。</p>
+    </div>
+    <div class="card">
+      <h4>投資としての教育</h4>
+      <p><strong>将来のために学ぶ</strong>。<span style="color:var(--accent-3);font-weight:700">今回はこちらに注目する。</span>「読み書きそろばん」ができないと社会生活に困るし、統計・会計の知識や語学、データ分析の力は将来の活躍につながる。</p>
+    </div>
+  </div>
+
+  <h3>大学に進学する理由</h3>
+  <p>まずは現状を確認しよう。進学率は歴史的に大きく上昇してきた。</p>
+  <ul>
+    <li>高校への進学率は、令和7年度で <strong>98.6%</strong>（通信制含む）</li>
+    <li>大学・短大・専門学校への進学は <strong>85.4%</strong></li>
+    <li>大学（短大含む）への進学率は <strong>61.4%</strong></li>
+  </ul>
+
+  <figure class="figure">
+    <img src="images/進学率の推移.png" alt="就園率・進学率の推移">
+    <figcaption>戦後、各段階への進学率は大きく上昇した。高校進学はほぼ普遍的になり、大学進学率も上昇を続けている。</figcaption>
+    <div class="src">出所：文部科学省「学校基本調査」</div>
+  </figure>
+
+  <p>人々が大学に進学する理由は、大きく2つに整理できる。</p>
+  <div class="split">
+    <div class="card">
+      <h4>人的資本の形成</h4>
+      <p><strong>できることを増やす</strong>。学ぶことで実際に生産性が高まる。</p>
+    </div>
+    <div class="card">
+      <h4>シグナリング</h4>
+      <p><strong>能力が高いことを示す</strong>。前回扱った「能力のシグナル」としての側面。</p>
+    </div>
+  </div>
+
+  <h3>人的資本とは ― 自分という「元本」</h3>
+  <p>お金（金融資本）を持っていると、それを活用して新たなお金を生み出せる。銀行預金は安全だが利子は少なく、株式投資は危険だが平均的には儲かる。同じように、<strong>人的資本とは「その人がお金を生み出す能力」</strong>のことだ。一回使ったらなくなるものではなく、長期にわたって発揮されるが、技能の陳腐化などで<strong>減耗</strong>もする。</p>
+
+  <div class="note">
+    <span class="tag">ウォームアップ</span>
+    <p>Q1. 元本が100万円で利子率が1%なら、利子収入は1年でいくら？ → $100 \times 0.01 = 1$ 万円。<br>
+    Q2. では逆に、<strong>毎年500万円を稼ぎ出せる人</strong>の「元本」（人的資本の価値）はいくらだろう？ 下の計算機で確かめよう。</p>
+  </div>
+
+  <div class="graph-wrap">
+    <div class="graph-title">人的資本を「元本」に換算する ― 毎年の稼ぎ ÷ 利子率</div>
+    <p style="font-size:14px;margin:4px 0 0;">毎年一定額 $a$ を生み出し続ける資産の価値は、利子率を $r$ とすると $\;\text{元本}=a/r\;$ で評価できる（永続する収入の現在価値）。</p>
+    <div class="controls grid2">
+      <div class="control">
+        <label>毎年稼ぐ額 $a$ <span class="readout" id="r-a">500 万円</span></label>
+        <input type="range" id="s-a" min="100" max="1000" step="50" value="500">
+      </div>
+      <div class="control">
+        <label>利子率 $r$ <span class="readout" id="r-r">1.0 %</span></label>
+        <input type="range" id="s-r" min="0.5" max="5" step="0.1" value="1.0">
+      </div>
+    </div>
+    <div class="verdict" id="v-cap">—</div>
+  </div>
+  <p>多くの人にとって<strong>最大の資産は自分の人的資本</strong>だ。若いうちは小銭を貯めて金融資産を作るよりも、<strong>自分に投資した方がリターンが大きい可能性</strong>が高い。健康への配慮も、人的資本を維持・向上させるために欠かせない。企業もまた、雇った労働者に対して人的資本投資（教育訓練）を行う。</p>
+
+  <figure class="figure">
+    <img src="images/人的資本投資額.png" alt="一人当たり平均人的資本投資額（産業別）">
+    <figcaption>企業による一人当たりの人的資本投資額（産業別）。直接費用に加え、OJT・OFF-JTの<strong>機会費用</strong>（その間に得られたはずの生産）も投資に含まれる点に注意。</figcaption>
+    <div class="src">出所：内閣府（2018）「平成30年度年次経済財政報告」</div>
+  </figure>
+</section>
+
+<!-- CHOICE -->
+<section id="choice">
+  <h2 class="section-title"><span class="step-badge choice">意思決定</span>大学進学と教育年数の選択</h2>
+
+  <h3>なぜ大学で学ぶと賃金が上がるのか</h3>
+  <p>大学で学ぶことによって賃金が上昇する。なぜか。<strong>生産性が向上するから</strong>だ。そして生産性が向上すると賃金が上昇する。ただし、賃金上昇の<strong>すべて</strong>が生産性向上（人的資本）によるわけではない。</p>
+  <div class="callout step2">
+    <p>アメリカの National Longitudinal Survey of Youth を使った <strong>Kaymak (2025)</strong> では、追加1年の教育で生産性が <strong>6.4%</strong> 上昇し、そのうち <strong>2.4%</strong> は<strong>シグナリング</strong>によるもの（シグナリングが占める割合は約23%）。残り約77%が人的資本の寄与と推定されている。</p>
+  </div>
+  <div class="note">
+    <span class="tag">用語</span>
+    <p>教育のリターン（教育1年あたり賃金が何%上がるか）は、<strong>ミンサー型賃金関数</strong> $\;\log(\text{賃金}) = \alpha + \rho \cdot (\text{教育年数}) + \cdots\;$ で推定するのが標準的。この $\rho$ が<strong>収益率</strong>にあたる。推定方法とRでの計算は後期に詳しく扱う。</p>
+  </div>
+
+  <figure class="figure">
+    <img src="images/生涯賃金_企業規模別学歴別.png" alt="企業規模別・学歴別の生涯賃金（男性・女性）">
+    <figcaption>企業規模別・学歴別の生涯賃金。どの規模でも、平均的には<strong>大学卒の方が高校卒より生涯賃金が高い</strong>傾向が見える。</figcaption>
+    <div class="src">出典：JILPT「ユースフル労働統計」2025（企業規模別学歴別生涯賃金）</div>
+  </figure>
+
+  <h3>なぜ全員が大学に進学しないのか</h3>
+  <p>平均的には生涯賃金が上昇するのに、なぜ全員が大学に進学しないのか。理由は2つある。</p>
+  <div class="split">
+    <div class="card">
+      <h4>便益（メリット）に差がある</h4>
+      <p>人によって、教育を受けることで得られるメリットの大きさが違う。</p>
+    </div>
+    <div class="card">
+      <h4>費用にも差がある</h4>
+      <p>金銭的な費用（学費・教科書代）だけでなく、<strong>機会費用</strong>も人によって異なる。</p>
+    </div>
+  </div>
+  <p>つまり各自が<strong>投資の便益と費用を比較して</strong>、進学するかどうかを決める。<strong>機会費用</strong>とは、進学せずに4年間働いていれば得られたはずの<strong>収入や経験</strong>のこと。下の図はそのイメージだ。</p>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 620 300" xmlns="http://www.w3.org/2000/svg">
+      <!-- axes -->
+      <line x1="70" y1="40" x2="70" y2="235" stroke="#4b5563" stroke-width="1.4"/>
+      <line x1="70" y1="200" x2="590" y2="200" stroke="#4b5563" stroke-width="1.4"/>
+      <polygon points="70,34 66,44 74,44" fill="#4b5563"/>
+      <polygon points="596,200 586,196 586,204" fill="#4b5563"/>
+      <text x="60" y="34" font-size="12" fill="#6b7280" text-anchor="end">金額</text>
+      <text x="588" y="220" font-size="12" fill="#6b7280" text-anchor="end">年齢</text>
+      <!-- age ticks -->
+      <line x1="190" y1="40" x2="190" y2="245" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="540" y1="40" x2="540" y2="200" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="150" y="220" font-size="11.5" fill="#6b7280" text-anchor="middle">18歳</text>
+      <text x="190" y="220" font-size="11.5" fill="#6b7280" text-anchor="middle">22歳</text>
+      <text x="540" y="220" font-size="11.5" fill="#6b7280" text-anchor="middle">定年</text>
+      <!-- 高卒 line (blue): starts at 18 -->
+      <line x1="110" y1="150" x2="540" y2="110" stroke="#1e3a8a" stroke-width="2.4"/>
+      <text x="546" y="112" font-size="11.5" fill="#1e3a8a">高卒</text>
+      <!-- 大卒 line (amber): starts at 22 higher -->
+      <line x1="190" y1="120" x2="540" y2="72" stroke="#b45309" stroke-width="2.4"/>
+      <text x="546" y="74" font-size="11.5" fill="#b45309">大卒</text>
+      <!-- initial wage labels -->
+      <text x="64" y="153" font-size="10.5" fill="#1e3a8a" text-anchor="end">高卒初任給</text>
+      <text x="64" y="123" font-size="10.5" fill="#b45309" text-anchor="end">大卒初任給</text>
+      <!-- 大学での支出 (negative) -->
+      <line x1="110" y1="262" x2="190" y2="262" stroke="#b45309" stroke-width="3"/>
+      <text x="64" y="266" font-size="10.5" fill="#b45309" text-anchor="end">大学での支出</text>
+    </svg>
+    <div class="caption">大卒は18〜22歳の間、<strong>賃金を得られず（＝機会費用）</strong>、さらに<strong>学費を支出</strong>する。その後の高い賃金でこれを取り返せれば、金銭面では進学した方が得になる。</div>
+  </div>
+
+  <div class="discuss">
+    <div class="discuss-head">
+      <span class="discuss-tag">話し合い 1</span>
+      <span class="discuss-time">目安：4 分</span>
+    </div>
+    <div class="discuss-q">あなたに将来子どもができたとして、大学に行かせたいだろうか。<strong>どんな子どもなら</strong>行かせたいと考えるだろう。便益と費用（機会費用を含む）の言葉を使って、周りの3〜4人で話し合ってみよう。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>考えるヒント</summary>
+        <div class="body">
+          ・大学で学ぶことの便益が大きい子（学ぶ意欲・適性がある）ほど進学の価値が高い<br>
+          ・機会費用が小さい（進学しなくても高収入になるわけではない）ほど進学しやすい<br>
+          ・「平均的には得」でも、その子にとって得かどうかは別の問題
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <h3>最適な教育年数を計算してみる</h3>
+  <p>中卒・高卒・大卒・大学院卒など、多様な学歴選択が可能だ。最適な教育年数は、<strong>教育による生産性向上</strong>と、<strong>その後に活躍できる期間</strong>のバランスで決まる。簡単なモデルで考えよう。</p>
+  <div class="callout">
+    <ul>
+      <li>学び始めてから仕事をリタイアするまでを全体で <strong>1</strong> と基準化する。</li>
+      <li>教育年数を $s$（$0 \le s \le 1$）とすると、賃金は $s$ の増加関数だが<strong>逓減する</strong>形として $\sqrt{s}$ と仮定する。</li>
+      <li>働く期間は残りの $1-s$。労働者は（割引を考えない荒い計算として）働き出してからの<strong>総収入 $\sqrt{s}\,(1-s)$ を最大化</strong>すると考える。</li>
+    </ul>
+  </div>
+  <p>下のスライダーで教育年数 $s$ を動かし、賃金 $\sqrt{s}$ と総収入 $\sqrt{s}\,(1-s)$ がどう変わるかを見てみよう。総収入は、グラフ中の<strong>長方形の面積</strong>（高さ＝賃金 $\sqrt{s}$、幅＝働く期間 $1-s$）にあたる。</p>
+
+  <div class="graph-wrap">
+    <div class="graph-title">教育年数 s と総収入 ― 賃金 √s ×（働く期間 1−s）</div>
+    <canvas id="canvas-edu"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>教育年数 $s$（人生に占める割合） <span class="readout" id="r-s">0.33</span></label>
+        <input type="range" id="s-s" min="0.02" max="0.9" step="0.01" value="0.33">
+      </div>
+    </div>
+    <div class="readout-panel">
+      <span class="item"><span class="k">賃金 √s：</span><span class="v" id="o-wage">0.575</span></span>
+      <span class="item"><span class="k">働く期間 1−s：</span><span class="v" id="o-work">0.67</span></span>
+      <span class="item"><span class="k">総収入 √s(1−s)：</span><span class="v" id="o-total">0.385</span></span>
+    </div>
+    <div class="verdict" id="v-edu">—</div>
+  </div>
+
+  <div class="note">
+    <span class="tag">数学のたねあかし</span>
+    <p>総収入 $f(s)=\sqrt{s}\,(1-s)=s^{1/2}-s^{3/2}$ を微分して $0$ とおくと、$f'(s)=\tfrac{1}{2}s^{-1/2}-\tfrac{3}{2}s^{1/2}=0$。両辺に $2\sqrt{s}$ を掛けて $1-3s=0$、すなわち <strong>最適な教育年数は $s^{*}=\dfrac{1}{3}$</strong>。教育が賃金を上げる力（便益）と、働ける期間が削られること（費用）がちょうど釣り合う点だ。</p>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q1</span>
+    </div>
+    <div class="answer-q">スライダーを動かし、総収入が最大になる $s$ を見つけよう。その値はいくつか。また、賃金関数を $\sqrt{s}$ ではなく「もっと急に上がる関数」に変えたら、最適な教育年数は増えそうか減りそうか、直感を書こう。</div>
+    <textarea class="answer-input" data-qid="q1" placeholder="総収入が最大になる s ＝ …（読み取った値）&#10;賃金がもっと急に上がるなら、最適な教育年数は …（増える／減る）。なぜなら…"></textarea>
+    <span class="answer-save" data-for="q1">未保存</span>
+  </div>
+</section>
+
+<!-- SUNK -->
+<section id="sunk">
+  <h2 class="section-title"><span class="step-badge choice">落とし穴</span>サンクコストと遺伝・過剰教育</h2>
+
+  <h3>教育投資とサンクコスト</h3>
+  <p>若い頃には、様々な分野にチャレンジしてみることに意味がある。平均的にメリットがある分野に挑戦するのは有益だ。しかし、<strong>自分に向いておらず、後天的な努力でも挽回できない</strong>と分かった場合には、諦めて別のことに時間を使う方がよい。</p>
+  <div class="note">
+    <span class="tag">注意：サンクコスト</span>
+    <p>これまでかけてきた時間やお金を「<strong>もったいない</strong>」と考えて続けると、かえって<strong>貴重な時間をこれからも浪費</strong>することになる。すでに支払って取り戻せない費用（サンクコスト＝埋没費用）に囚われて判断を間違えないようにしたい（例：ピアノのレッスンはいつまで受け続けるか）。</p>
+  </div>
+  <p>ただし多くの人には、行動経済学でいう<strong>「現在バイアス」</strong>があり、長期的には損になる「いま楽な道」を選びがちでもある。だから「大学をやめる」といった選択がもたらす帰結は、感情ではなく<strong>冷静に</strong>考えるべきだ。サンクコストにも現在バイアスにも引っ張られない、というバランスが大事になる。</p>
+
+  <h3>遺伝か環境か ― どの分野で努力が効くのか</h3>
+  <p>「向いていない／挽回できない」を考えるには、能力が<strong>遺伝で決まるのか環境で決まるのか</strong>を知る必要がある。双生児研究による<strong>行動遺伝学</strong>は、各特性のばらつきを<strong>遺伝・共有環境（家庭）・非共有環境（家庭以外）</strong>に分解する。</p>
+
+  <figure class="figure">
+    <img src="images/遺伝率_行動遺伝学.png" alt="さまざまな特性の遺伝・共有環境・非共有環境への分解">
+    <figcaption>体重や身長、IQは遺伝の寄与が大きい一方、学力（国語・算数・理科）などは<strong>非共有環境</strong>（個々の経験）の寄与も大きい。最近は、認知機能に直接関わる遺伝子を同定する<strong>教育達成のゲノムワイド関連解析（GWAS）</strong>も進む。</figcaption>
+    <div class="src">出典：安藤寿康（2017）http://gendai.ismedia.jp/articles/-/53876</div>
+  </figure>
+
+  <h3>過剰教育の問題</h3>
+  <p>ある人が結果的に就いた仕事において、その人が得た学歴が<strong>不要</strong>な状況を<strong>過剰教育（over education）</strong>という。</p>
+  <div class="callout step2">
+    <p><strong>例：</strong>同世代に10人いて大卒が5人。大卒が条件の仕事が3件、学歴不問が7件なら、大卒5人のうち2人は<strong>過剰教育</strong>になる。OECDの調査では、日本は過剰教育の程度が高い国の代表例とされる。</p>
+  </div>
+
+  <figure class="figure">
+    <img src="images/過剰教育_OECD.png" alt="各国の過剰教育・過少教育の割合">
+    <figcaption>各国の労働者が自己申告した過剰教育（濃い色）・過少教育（薄い色）の割合。日本も過剰教育の割合が高い側にある。</figcaption>
+    <div class="src">出典：Olga Kupets, IZA World of Labor</div>
+  </figure>
+
+  <div class="discuss">
+    <div class="discuss-head">
+      <span class="discuss-tag">話し合い 2</span>
+      <span class="discuss-time">目安：4 分</span>
+    </div>
+    <div class="discuss-q">「本当に日本は大学に行きすぎ（過剰教育）なのか」を、どうすれば<strong>データで確認</strong>できるだろうか。ヒント：過剰教育であれば、大卒と高卒の賃金はそれほど違わないはず。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>考えるヒント</summary>
+        <div class="body">
+          ・大学で身につけた能力が仕事で使われていないなら、その分の賃金プレミアムは小さいはず<br>
+          ・賃金関数（ミンサー型）を推定し、教育の収益率 $\rho$ が小さいかどうかを見る<br>
+          ・「学歴と賃金の相関」だけでなく、職務内容とのミスマッチも併せて見る必要がある
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- DUTY -->
+<section id="duty">
+  <h2 class="section-title"><span class="step-badge duty">義務教育</span>外部性と義務教育・補助金</h2>
+
+  <h3>なぜ小学校と中学校が義務教育なのか</h3>
+  <p>日本では小・中学校が義務教育だ。理由は、教育には<strong>正の外部性</strong>があり、社会的なメリットが大きいから。希望にかかわらず全員に学んでほしいなら、義務にする。</p>
+  <div class="note">
+    <span class="tag">復習</span>
+    <p>憲法に定められた国民の三大義務とは、<strong>教育（26条2項）・勤労（27条1項）・納税（30条）</strong>。「教育の義務」とは、子どもに教育を受けさせる保護者の義務である点に注意。</p>
+  </div>
+
+  <h3>外部性とは</h3>
+  <p>注目している財・サービスの取引自体は円滑に行えるが、その<strong>生産や消費に伴って、別の経済主体（市場の外にいる第三者）に、市場取引を通じない形で影響を与える</strong>場合を外部性という。</p>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg">
+      <rect x="40" y="30" width="480" height="90" rx="14" fill="none" stroke="#1f2937" stroke-width="2"/>
+      <rect x="80" y="50" width="120" height="50" rx="4" fill="#eef2ff" stroke="#1e3a8a" stroke-width="1.6"/>
+      <text x="140" y="80" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="700">生産者</text>
+      <ellipse cx="400" cy="75" rx="70" ry="28" fill="#ecfeff" stroke="#0e7490" stroke-width="1.6"/>
+      <text x="400" y="80" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="700">消費者</text>
+      <!-- market arrows -->
+      <line x1="210" y1="68" x2="320" y2="68" stroke="#4b5563" stroke-width="2"/><polygon points="324,68 314,64 314,72" fill="#4b5563"/>
+      <line x1="320" y1="84" x2="210" y2="84" stroke="#4b5563" stroke-width="2"/><polygon points="206,84 216,80 216,88" fill="#4b5563"/>
+      <!-- third party -->
+      <line x1="135" y1="100" x2="250" y2="160" stroke="#b45309" stroke-width="1.8"/><polygon points="254,162 243,160 248,152" fill="#b45309"/>
+      <line x1="405" y1="103" x2="305" y2="160" stroke="#b45309" stroke-width="1.8"/><polygon points="301,162 312,160 307,152" fill="#b45309"/>
+      <rect x="240" y="160" width="80" height="30" rx="4" fill="#fff7ed" stroke="#b45309" stroke-width="1.6"/>
+      <text x="280" y="180" font-size="13" fill="#b45309" text-anchor="middle" font-weight="700">第三者</text>
+    </svg>
+    <div class="caption">市場の外の<strong>第三者</strong>に良い影響／悪い影響を与えると、社会的に望ましい取引が実現しない。良い影響（正の外部性）があるなら<strong>補助金で誘導、または義務化</strong>する。</div>
+  </div>
+
+  <h3>教育の正の外部性</h3>
+  <p>教育を受けると、本人の稼得能力が向上するなど<strong>直接的なメリット（私的収益）</strong>が生じる。これに加えて、より多くの財・サービスを生み出せるなど、<strong>他人に対する間接的な良い影響（＝正の外部性）</strong>がある。ところが本人が進学を決めるとき、考慮するのは私的収益だけ。社会全体で見ると<strong>過少投資</strong>が起きてしまう。</p>
+  <div class="callout step2">
+    <p><strong>数値例：</strong>進学による私的収益が <strong>10</strong>、社会的収益が <strong>20</strong>、進学の機会費用が <strong>12</strong> のとき。本人は「私的収益10 &lt; 費用12」だから<strong>進学しない</strong>。しかし社会的には「社会的収益20 &gt; 費用12」で<strong>進学すべき</strong>だった。ここに政府が介入する余地が生まれる。</p>
+  </div>
+
+  <h3>どんなときに義務化するのか</h3>
+  <p>横軸を「教育を受ける人の割合（0→1）」と考える。教育を多くの人に広げるほど、追加的な1人あたりの<strong>私的収益・社会的収益はだんだん下がる</strong>（右下がり）。費用との位置関係で、最適な政策が変わる。</p>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg">
+      <!-- panel 1: 全員自発的 -->
+      <g>
+        <line x1="35" y1="30" x2="35" y2="180" stroke="#4b5563" stroke-width="1.3"/>
+        <line x1="35" y1="180" x2="190" y2="180" stroke="#4b5563" stroke-width="1.3"/>
+        <text x="35" y="198" font-size="11" fill="#6b7280" text-anchor="middle">0</text>
+        <text x="180" y="198" font-size="11" fill="#6b7280" text-anchor="middle">1</text>
+        <line x1="180" y1="30" x2="180" y2="180" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="45" y1="50" x2="180" y2="95" stroke="#b45309" stroke-width="2"/>
+        <line x1="45" y1="80" x2="180" y2="125" stroke="#1e3a8a" stroke-width="2"/>
+        <line x1="45" y1="150" x2="180" y2="150" stroke="#1f2937" stroke-width="1.6"/>
+        <text x="184" y="98" font-size="9.5" fill="#b45309">社会的収益</text>
+        <text x="184" y="128" font-size="9.5" fill="#1e3a8a">私的収益</text>
+        <text x="184" y="153" font-size="9.5" fill="#1f2937">費用</text>
+        <text x="112" y="225" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="700">全員が自発的に</text>
+        <text x="112" y="240" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="700">教育を受ける</text>
+      </g>
+      <!-- panel 2: 義務教育 -->
+      <g transform="translate(215,0)">
+        <line x1="35" y1="30" x2="35" y2="180" stroke="#4b5563" stroke-width="1.3"/>
+        <line x1="35" y1="180" x2="190" y2="180" stroke="#4b5563" stroke-width="1.3"/>
+        <text x="35" y="198" font-size="11" fill="#6b7280" text-anchor="middle">0</text>
+        <text x="180" y="198" font-size="11" fill="#6b7280" text-anchor="middle">1</text>
+        <line x1="180" y1="30" x2="180" y2="180" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="45" y1="50" x2="180" y2="110" stroke="#b45309" stroke-width="2"/>
+        <line x1="45" y1="80" x2="180" y2="140" stroke="#1e3a8a" stroke-width="2"/>
+        <line x1="45" y1="120" x2="180" y2="120" stroke="#1f2937" stroke-width="1.6"/>
+        <text x="184" y="113" font-size="9.5" fill="#b45309">社会的収益</text>
+        <text x="184" y="123" font-size="9.5" fill="#1f2937">費用</text>
+        <text x="184" y="143" font-size="9.5" fill="#1e3a8a">私的収益</text>
+        <text x="112" y="225" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="700">義務教育</text>
+      </g>
+      <!-- panel 3: 補助金 -->
+      <g transform="translate(430,0)">
+        <line x1="35" y1="30" x2="35" y2="180" stroke="#4b5563" stroke-width="1.3"/>
+        <line x1="35" y1="180" x2="185" y2="180" stroke="#4b5563" stroke-width="1.3"/>
+        <text x="35" y="198" font-size="11" fill="#6b7280" text-anchor="middle">0</text>
+        <text x="175" y="198" font-size="11" fill="#6b7280" text-anchor="middle">1</text>
+        <line x1="175" y1="30" x2="175" y2="180" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="45" y1="50" x2="175" y2="105" stroke="#b45309" stroke-width="2"/>
+        <line x1="45" y1="80" x2="175" y2="135" stroke="#1e3a8a" stroke-width="2"/>
+        <line x1="45" y1="75" x2="175" y2="75" stroke="#1f2937" stroke-width="1.6"/>
+        <text x="179" y="78" font-size="9.5" fill="#1f2937">費用</text>
+        <text x="179" y="108" font-size="9.5" fill="#b45309">社会的収益</text>
+        <text x="179" y="138" font-size="9.5" fill="#1e3a8a">私的収益</text>
+        <text x="108" y="225" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="700">教育に補助金を出す</text>
+      </g>
+    </svg>
+    <div class="caption">
+      <strong>左：</strong>費用が十分低く、私的収益だけで全員が自発的に学ぶ（介入不要）。
+      <strong>中：</strong>私的収益だけでは一部しか学ばないが、社会的には全員が学ぶべき → <strong>義務化</strong>。
+      <strong>右：</strong>全員に強制するのは過剰だが、私的判断より多く学んでほしい → <strong>補助金で誘導</strong>。
+    </div>
+  </div>
+  <p>つまり、なぜ小中は義務教育で高校・大学はそうでないのか、という問いは、<strong>「正の外部性がどれだけ大きく、費用との位置関係がどうか」</strong>で説明できる。正の外部性があっても全員が進学するのが過剰なら、義務化ではなく<strong>補助金による誘導</strong>が選ばれる。</p>
+
+  <div class="discuss">
+    <div class="discuss-head">
+      <span class="discuss-tag">話し合い 3</span>
+      <span class="discuss-time">目安：5 分</span>
+    </div>
+    <div class="discuss-q"><strong>大学無償化は正当化できるか。</strong>上の3つの図のどれに近い状況だと考えるか、立場を決めて議論してみよう。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>考えるヒント</summary>
+        <div class="body">
+          ・無償化＝費用を下げて進学を増やす政策（中・右の図に対応）<br>
+          ・正の外部性が大きいなら正当化しやすいが、過剰教育が起きているなら逆効果になりうる<br>
+          ・「誰の負担で誰が便益を得るか」（公平性）の観点も忘れずに
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q2</span>
+    </div>
+    <div class="answer-q">「私的収益10・社会的収益20・機会費用12」の例で、なぜ本人は進学せず、社会的には進学すべきといえるのかを数値を挙げて説明しよう。その上で、政府が取りうる対策を1つ挙げよう。</div>
+    <textarea class="answer-input" data-qid="q2" placeholder="本人の判断：私的収益10 < 費用12 なので…&#10;社会の判断：社会的収益20 > 費用12 なので…&#10;対策：…"></textarea>
+    <span class="answer-save" data-for="q2">未保存</span>
+  </div>
+</section>
+
+<!-- RETURN -->
+<section id="return">
+  <h2 class="section-title"><span class="step-badge return">収益率</span>高等教育の収益率と教育環境</h2>
+
+  <h3>高等教育の収益率 ― 日本の特徴</h3>
+  <p>高等教育の費用と便益を国際比較すると、日本のいくつかの特徴が見えてくる。まず<strong>私的</strong>な費用・便益から。</p>
+
+  <figure class="figure">
+    <img src="images/高等教育の私的収益率_OECD.png" alt="高等教育の私的費用と便益（2015）">
+    <figcaption>個人が負担する費用（コスト）と受け取る便益（ベネフィット）の国際比較。<strong>日本は私的収益率が低い</strong>側にある。理由は<strong>教育費の自己負担が大きい</strong>ため。また<strong>女性の方が私的収益率が低い</strong>傾向も読み取れる。</figcaption>
+    <div class="src">出典：OECD, Education at a Glance 2018</div>
+  </figure>
+
+  <p>一方、社会全体（公的）で見ると様子が変わる。</p>
+
+  <figure class="figure">
+    <img src="images/高等教育の公的収益率_OECD.png" alt="高等教育の公的費用と便益（2015）">
+    <figcaption>政府にとっての費用と便益。<strong>日本は社会的収益率はむしろ高い</strong>。これは教育への<strong>公的負担が小さい</strong>こと（多くを個人が負担していること）の裏返しでもある。</figcaption>
+    <div class="src">出典：OECD, Education at a Glance 2018</div>
+  </figure>
+
+  <div class="discuss">
+    <div class="discuss-head">
+      <span class="discuss-tag">話し合い 4</span>
+      <span class="discuss-time">目安：3 分</span>
+    </div>
+    <div class="discuss-q">日本では「私的収益率は低いのに、社会的（公的）収益率は高い」。この組み合わせは何を意味し、政策的にどんな含意があるだろうか。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>考えるヒント</summary>
+        <div class="body">
+          ・私的負担が重い＝学費の個人負担が大きい／公的負担が軽い＝国の支出が少ない<br>
+          ・正の外部性があるのに公的負担が小さいなら、過少投資が起きている可能性<br>
+          ・「もっと公費を入れて私的負担を下げる」余地があるか、という議論につながる
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <h3>教育環境の整備 ― データで考える</h3>
+  <p>限られた予算で教育環境を改善したい。どうすればより高い教育効果が見込めるか。論点はたくさんある。</p>
+  <div class="card">
+    <ul>
+      <li>就学前教育を義務化するか</li>
+      <li>共学か、それとも男子校・女子校か</li>
+      <li><strong>少人数教育</strong>か</li>
+      <li>絶対評価か相対評価か</li>
+      <li>高校・大学の無償化は意味があるのか</li>
+    </ul>
+    <p style="margin:8px 0 0;">いずれも、<strong>経験や勘ではなく、データを元に議論したい</strong>。</p>
+  </div>
+
+  <h3>少人数教育の効果 ― クラスサイズ・パズル</h3>
+  <p>少人数教育は、一見すると児童生徒にとって良いことのように思える。混雑緩和で先生の目が届く（＝<strong>クラスサイズ効果</strong>）。しかし様々なデータからは、<strong>クラスサイズ効果は小さい、または逆に成績が下がる</strong>という報告もある（＝<strong>クラスサイズ・パズル</strong>）。なぜか。</p>
+
+  <div class="callout">
+    <p><strong>まず素朴な比較ができない理由：</strong>異なるクラスサイズで学ぶ子どもたちの達成度を単純に比べると、<strong>セレクションバイアス</strong>が入る。少人数の地域には教育熱心な親が集まるかもしれないし、特別な指導が必要な子だけを少人数にしているかもしれない。これでは「少人数だから成績が良い／悪い」とは言えない。</p>
+  </div>
+
+  <p>そこで、原因と結果をきれいに切り分けるために<strong>ランダム化比較実験（randomized controlled trial: RCT）</strong>を使う。米国テネシー州で1985年から行われた<strong>STARプロジェクト</strong>は、児童をランダムに「通常クラス」「少人数クラス」「通常＋補助教員」に割り当てた有名な実験だ。</p>
+
+  <figure class="figure">
+    <img src="images/STARプロジェクト.png" alt="STARプロジェクトの成績分布（学年・クラス種別）">
+    <figcaption>STARプロジェクトの成績（読解＋算数）の分布。学年・クラス種別ごとに見ても、少人数クラス（small）の効果は<strong>大きくは見えない</strong>。なぜ少人数にしても成績が大きく上がらない（効果が小さい）のか――混雑緩和効果だけでなく<strong>競争抑制効果</strong>が働く、<strong>経験の浅い教員</strong>が短期的に増える、などの説明がある。研究は今も続いている。</figcaption>
+    <div class="src">参考：https://search.r-project.org/CRAN/refmans/AER/html/STAR.html</div>
+  </figure>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q3</span>
+    </div>
+    <div class="answer-q">「少人数のクラスの方が成績が良い」というデータをそのまま信じてはいけないのはなぜか、セレクションバイアスの言葉を使って説明しよう。その上で、RCT（ランダム化比較実験）がなぜこの問題を解決できるのかを書こう。</div>
+    <textarea class="answer-input" data-qid="q3" placeholder="単純比較がダメな理由（セレクションバイアス）：…&#10;RCTが解決できる理由：…"></textarea>
+    <span class="answer-save" data-for="q3">未保存</span>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <h2 class="section-title"><span class="step-badge summary">SUMMARY</span>まとめと次回への課題</h2>
+
+  <h3>本日の流れ</h3>
+  <ul>
+    <li><strong>人的資本</strong>：教育は消費でもあり投資でもある。人的資本＝お金を生み出す能力で、多くの人にとって最大の資産は自分自身。</li>
+    <li><strong>進学の意思決定</strong>：便益と費用（機会費用を含む）の比較。賃金を $\sqrt{s}$ とすると、総収入 $\sqrt{s}(1-s)$ を最大化する最適教育年数は $s^{*}=1/3$。</li>
+    <li><strong>落とし穴</strong>：サンクコストと現在バイアス、遺伝と環境、過剰教育。どこで努力が効くかを見極める。</li>
+    <li><strong>外部性</strong>：教育の正の外部性ゆえに過少投資が起きる。費用との位置関係で、義務化・補助金が使い分けられる。</li>
+    <li><strong>収益率と環境</strong>：日本は私的収益率が低く社会的収益率は高い。少人数教育の効果はRCTで検証する。</li>
+  </ul>
+
+  <div class="callout">
+    <p>今回の通奏低音は、<strong>「教育を投資として捉え、便益と費用を比べる」</strong>という発想と、<strong>「印象ではなくデータで因果を確かめる」</strong>という姿勢だ。前回のシグナリングと合わせると、教育の「私的な損得」と「社会的な意味」の両面が見えてくる。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">次回の予告</span>
+    <p>次回は、<strong>新入社員の教育訓練</strong>をテーマに、<strong>職業訓練と適材適所の実現</strong>について考える。学校教育に続き、企業の中での人的資本投資を扱う。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">事前学習</span>
+    <p>どのような企業において、どのような社内教育（OJT・OFF-JT・研修など）が、<strong>なぜ</strong>行われているのかを、<strong>公開情報に基づいて</strong>調べてみよう。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">メモ</span>
+    <p>各セクションに記入した内容はブラウザ内（localStorage）に自動で保存されます。同じ端末・同じブラウザでこのページを再度開けば、続きから読み直せます。</p>
+  </div>
+</section>
+
+<div class="footer">
+  労働経済論 第9回「学校教育のリターン ― 人的資本・シグナル・外部性」補助教材<br>
+  日本大学 経済学部 / 安藤至大
+</div>
+
+</div>
+
+<script>
+/* =========================================
+   localStorage への保存 / 読み込み
+   ========================================= */
+const STORAGE_KEY = "labor-lecture-s09-answers";
+function loadAnswers() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveAnswers(obj) { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
+
+const answers = loadAnswers();
+document.querySelectorAll("textarea.answer-input").forEach(t => {
+  const qid = t.dataset.qid;
+  if (answers[qid]) t.value = answers[qid];
+  const indicator = document.querySelector(`.answer-save[data-for="${qid}"]`);
+  let saveTimer;
+  const setIndicator = (state) => {
+    if (!indicator) return;
+    if (state === "saved") { indicator.textContent = "保存済み"; indicator.classList.add("saved"); }
+    else if (state === "saving") { indicator.textContent = "保存中…"; indicator.classList.remove("saved"); }
+    else { indicator.textContent = "未保存"; indicator.classList.remove("saved"); }
+  };
+  if (t.value) setIndicator("saved");
+  t.addEventListener("input", () => {
+    setIndicator("saving");
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      const a = loadAnswers();
+      a[qid] = t.value;
+      saveAnswers(a);
+      setIndicator("saved");
+    }, 350);
+  });
+});
+
+/* =========================================
+   人的資本の「元本」換算：元本 = a / r
+   ========================================= */
+(function() {
+  const sA = document.getElementById("s-a");
+  const sR = document.getElementById("s-r");
+  if (!sA) return;
+  const rA = document.getElementById("r-a");
+  const rR = document.getElementById("r-r");
+  const v  = document.getElementById("v-cap");
+  function fmt(man) {
+    // man = 万円
+    if (man >= 10000) return (man/10000).toLocaleString("ja-JP", {maximumFractionDigits:1}) + " 億円";
+    return Math.round(man).toLocaleString("ja-JP") + " 万円";
+  }
+  function draw() {
+    const a = +sA.value;          // 万円/年
+    const r = +sR.value / 100;    // 利子率
+    rA.textContent = a + " 万円";
+    rR.textContent = (+sR.value).toFixed(1) + " %";
+    const principal = a / r;      // 万円
+    v.className = "verdict";
+    v.innerHTML = `毎年 <strong>${a} 万円</strong> を生み出す力は、利子率 <strong>${(+sR.value).toFixed(1)}%</strong> のもとでは ` +
+      `<span class="ok">元本 約 ${fmt(principal)}</span> の金融資産に相当する（元本 = 稼ぎ ÷ 利子率 = ${a} ÷ ${r.toFixed(3)}）。` +
+      `<br>利子率が<strong>低いほど</strong>同じ稼ぎでも元本の評価は大きくなる。あなたの人的資本は、想像以上に大きな「資産」だ。`;
+  }
+  [sA, sR].forEach(s => s.addEventListener("input", draw));
+  draw();
+})();
+
+/* =========================================
+   最適な教育年数：総収入 √s (1-s) を最大化
+   最適は s* = 1/3
+   ========================================= */
+(function() {
+  const sS = document.getElementById("s-s");
+  if (!sS) return;
+  const rS = document.getElementById("r-s");
+  const oWage = document.getElementById("o-wage");
+  const oWork = document.getElementById("o-work");
+  const oTotal = document.getElementById("o-total");
+  const v = document.getElementById("v-edu");
+  const canvas = document.getElementById("canvas-edu");
+  const dpr = window.devicePixelRatio || 1;
+
+  function resize() { canvas.width = canvas.clientWidth * dpr; canvas.height = canvas.clientHeight * dpr; }
+
+  function draw() {
+    const s = +sS.value;
+    const wage = Math.sqrt(s);
+    const work = 1 - s;
+    const total = wage * work;
+    rS.textContent = s.toFixed(2);
+    oWage.textContent = wage.toFixed(3);
+    oWork.textContent = work.toFixed(2);
+    oTotal.textContent = total.toFixed(3);
+
+    const sStar = 1/3, totalStar = Math.sqrt(sStar) * (1 - sStar);
+    if (Math.abs(s - sStar) < 0.02) {
+      v.className = "verdict";
+      v.innerHTML = `<span class="ok">ほぼ最適</span>：総収入は最大（約 <strong>${totalStar.toFixed(3)}</strong>）に近い。最適な教育年数は <strong>s* = 1/3 ≒ 0.33</strong>。`;
+    } else if (s < sStar) {
+      v.className = "verdict";
+      v.innerHTML = `教育が<strong>少なすぎる</strong>：賃金 $\\sqrt{s}$ がまだ低い。$s$ を増やすと総収入が増える余地がある（最適は <strong>s* = 1/3</strong>）。`;
+    } else {
+      v.className = "verdict bad";
+      v.innerHTML = `教育が<strong>多すぎる</strong>：働ける期間 $1-s$ を削りすぎている。$s$ を減らすと総収入が増える（最適は <strong>s* = 1/3</strong>）。`;
+    }
+    if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([v]);
+
+    // ---- 描画 ----
+    resize();
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const W = canvas.clientWidth, H = canvas.clientHeight;
+    ctx.clearRect(0, 0, W, H);
+    const padL = 44, padR = 16, padT = 16, padB = 34;
+    const x0 = padL, x1 = W - padR, y0 = H - padB, y1 = padT;
+    const xOf = t => x0 + (x1 - x0) * t;            // t in [0,1]
+    const yOf = val => y0 - (y0 - y1) * (val / 1.05); // val in [0,~1]
+
+    // 軸
+    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
+    ctx.fillStyle = "#6b7280"; ctx.font = "11px 'JetBrains Mono', monospace";
+    ctx.textAlign = "center"; ctx.fillText("0", x0, y0 + 16); ctx.fillText("1", x1, y0 + 16);
+    ctx.fillText("教育年数 s →", (x0+x1)/2, y0 + 28);
+    ctx.save(); ctx.translate(14, (y0+y1)/2); ctx.rotate(-Math.PI/2);
+    ctx.fillText("賃金 √s", 0, 0); ctx.restore();
+
+    // 総収入の長方形（高さ √s、幅 1-s）
+    ctx.fillStyle = "rgba(14,116,144,.18)";
+    ctx.fillRect(xOf(s), yOf(wage), xOf(1) - xOf(s), y0 - yOf(wage));
+    ctx.strokeStyle = "rgba(14,116,144,.55)"; ctx.lineWidth = 1.2;
+    ctx.strokeRect(xOf(s), yOf(wage), xOf(1) - xOf(s), y0 - yOf(wage));
+
+    // 賃金曲線 √t
+    ctx.strokeStyle = "#1e3a8a"; ctx.lineWidth = 2.2; ctx.beginPath();
+    for (let i = 0; i <= 100; i++) { const t = i/100; const X = xOf(t), Y = yOf(Math.sqrt(t)); if (i===0) ctx.moveTo(X,Y); else ctx.lineTo(X,Y); }
+    ctx.stroke();
+
+    // 現在の s の縦線と点
+    ctx.strokeStyle = "#b45309"; ctx.lineWidth = 1.6; ctx.setLineDash([4,3]);
+    ctx.beginPath(); ctx.moveTo(xOf(s), y0); ctx.lineTo(xOf(s), yOf(wage)); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#b45309"; ctx.beginPath(); ctx.arc(xOf(s), yOf(wage), 4.5, 0, 7); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(xOf(s), yOf(wage), 4.5, 0, 7); ctx.stroke();
+
+    // 最適点 s*=1/3 の目印
+    const ss = 1/3;
+    ctx.strokeStyle = "#047857"; ctx.lineWidth = 1.2; ctx.setLineDash([2,3]);
+    ctx.beginPath(); ctx.moveTo(xOf(ss), y0); ctx.lineTo(xOf(ss), yOf(Math.sqrt(ss))); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#047857"; ctx.font = "10.5px 'Noto Sans JP', sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("s*=1/3", xOf(ss), yOf(Math.sqrt(ss)) - 8);
+
+    // ラベル：総収入＝面積
+    ctx.fillStyle = "#0e7490"; ctx.font = "11px 'Noto Sans JP', sans-serif"; ctx.textAlign = "center";
+    const cx = (xOf(s) + xOf(1)) / 2;
+    if (xOf(1) - xOf(s) > 60) ctx.fillText("総収入＝面積", cx, (yOf(wage) + y0) / 2);
+  }
+  sS.addEventListener("input", draw);
+  window.addEventListener("resize", draw);
+  setTimeout(draw, 60);
+})();
+</script>
+</body>
+</html>

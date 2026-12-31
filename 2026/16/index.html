@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>同一労働同一賃金 丸わかり | 労働経済論 後期第1回</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+  chtml: { scale: 1.05 }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+<style>
+:root {
+  --ink: #1f2937;
+  --ink-soft: #4b5563;
+  --muted: #6b7280;
+  --accent: #1e3a8a;
+  --accent-2: #0e7490;
+  --accent-3: #b45309;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --line: #e5e7eb;
+  --line-soft: #f1f1ec;
+  --highlight: #fef3c7;
+  --good: #047857;
+  --danger: #b91c1c;
+}
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "palt";
+  color: var(--ink-soft);
+  background: var(--bg);
+  line-height: 1.75;
+}
+.page { max-width: 880px; margin: 0 auto; padding: 32px 24px 80px; }
+@media (max-width: 620px) { .page { padding: 20px 14px 60px; } }
+
+.cover {
+  border-left: 6px solid var(--accent);
+  padding: 20px 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7fc 100%);
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+  margin-bottom: 24px;
+}
+.cover .eyebrow { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .2em; margin-bottom: 6px; }
+.cover h1 { font-size: 28px; font-weight: 900; color: var(--accent); margin: 0 0 6px; line-height: 1.3; letter-spacing: .02em; }
+.cover .sub { font-size: 14px; color: var(--muted); }
+
+section { margin: 40px 0; }
+.section-title {
+  font-size: 22px; font-weight: 900; color: var(--ink);
+  margin: 0 0 16px; padding-bottom: 10px;
+  border-bottom: 2px solid var(--line);
+  display: flex; align-items: center; gap: 10px;
+  line-height: 1.3; letter-spacing: .02em;
+}
+h3 { font-size: 17px; font-weight: 700; color: var(--accent); margin: 28px 0 10px; line-height: 1.3; }
+h4 { font-size: 15px; font-weight: 700; color: var(--ink); margin: 18px 0 8px; }
+p { margin: 10px 0; font-size: 15px; }
+strong { color: var(--ink); }
+ul, ol { padding-left: 20px; }
+li { margin: 4px 0; font-size: 15px; }
+
+.step-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 56px; height: 26px; padding: 0 10px;
+  border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: white;
+}
+.step-badge.intro   { background: var(--accent); }
+.step-badge.summary { background: var(--accent); }
+.step-badge.s-end    { background: var(--accent-2); }
+.step-badge.s-dismiss{ background: var(--accent-3); }
+.step-badge.s-just   { background: var(--accent-2); }
+.step-badge.s-reg    { background: var(--accent-3); }
+.step-badge.s-hard   { background: var(--accent-2); }
+.step-badge.s-future { background: var(--accent-3); }
+.step-badge.s-theory { background: var(--accent-2); }
+
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0 8px; }
+@media (max-width: 620px) { .toc { grid-template-columns: 1fr; } }
+.toc a {
+  display: block; padding: 14px 16px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 14px;
+  text-decoration: none; color: var(--ink); transition: all .15s;
+}
+.toc a:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(30, 58, 138, .08); border-color: #c7d2fe; }
+.toc .num { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .2em; }
+.toc .ttl { font-size: 15px; font-weight: 700; color: var(--accent); margin: 4px 0 2px; }
+.toc .desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 18px 22px; margin: 16px 0; box-shadow: 0 1px 3px rgba(15, 23, 42, .04);
+}
+.callout { background: #ecfeff; border-left: 4px solid var(--accent-2); border-radius: 4px 10px 10px 4px; padding: 12px 16px; margin: 14px 0; }
+.callout.step2 { background: #fff7ed; border-left-color: var(--accent-3); }
+.callout.intro { background: #eef2ff; border-left-color: var(--accent); }
+.callout p { margin: 6px 0; font-size: 14.5px; }
+.callout ul { margin: 6px 0; }
+
+.note { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 14px 16px; font-size: 14.5px; margin: 14px 0; }
+.note .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; color: #92400e; margin-right: 8px; }
+.note p { margin: 4px 0; }
+
+.math-block { background: #f8f8f3; border: 1px dashed #d6d3c7; border-radius: 10px; padding: 14px 18px; margin: 14px 0; font-size: 16px; overflow-x: auto; }
+
+.discuss { background: #ecfeff; border-left: 4px solid var(--accent-2); border-radius: 4px 12px 12px 4px; padding: 14px 18px; margin: 18px 0; }
+.discuss-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.discuss-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #fff; background: var(--accent-2); padding: 3px 10px; border-radius: 999px; }
+.discuss-time { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+.discuss-q { font-size: 15px; font-weight: 700; color: var(--ink); margin: 4px 0; line-height: 1.7; }
+.discuss-hint { font-size: 13.5px; color: var(--ink-soft); margin-top: 6px; }
+.discuss-hint details { margin-top: 6px; }
+.discuss-hint summary { cursor: pointer; font-weight: 700; color: var(--accent-2); font-size: 13px; }
+.discuss-hint summary:hover { color: var(--accent); }
+.discuss-hint .body { padding: 8px 0 0; font-size: 13.5px; }
+
+.answer-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
+.answer-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.answer-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #92400e; background: #fef3c7; padding: 3px 10px; border-radius: 999px; }
+.answer-id { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; color: var(--accent-3); letter-spacing: .06em; }
+.answer-q { font-size: 14px; color: var(--ink); margin: 4px 0 8px; line-height: 1.7; font-weight: 500; }
+textarea.answer-input {
+  width: 100%; min-height: 90px; padding: 10px 12px;
+  border: 1px solid #e5d99c; border-radius: 8px; background: #fffef9;
+  font-family: inherit; font-size: 14px; color: var(--ink); resize: vertical; line-height: 1.6;
+}
+textarea.answer-input:focus { outline: none; border-color: var(--accent-3); background: #ffffff; }
+.answer-save { display: inline-block; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+.answer-save.saved { color: var(--good); font-weight: 700; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.legend .item { display: inline-flex; align-items: center; gap: 6px; }
+.legend .sw { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
+.legend .box { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,.08); }
+.legend .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 14px 0; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: center; }
+th { background: #f5f5ef; font-weight: 700; }
+td.lead { text-align: left; font-weight: 700; color: var(--ink); }
+td.left { text-align: left; }
+td.highlight { background: var(--highlight); font-weight: 700; }
+.table-wrap { overflow-x: auto; }
+
+.static-graph { background: #fcfcfa; border: 1px solid var(--line-soft); border-radius: 10px; padding: 12px; margin: 14px 0; }
+.static-graph svg { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+.caption { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 6px; }
+
+.goal-list { list-style: none; padding: 0; margin: 12px 0; }
+.goal-list li { background: #ffffff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; font-size: 14px; }
+.goal-list li .gnum {
+  display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+  color: #fff; background: var(--accent); padding: 2px 8px; border-radius: 999px; margin-right: 8px; letter-spacing: .04em;
+}
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+@media (max-width: 620px) { .split { grid-template-columns: 1fr; } }
+.split .card { margin: 0; }
+.split .card h4 { margin-top: 0; }
+.split3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 14px 0; }
+@media (max-width: 620px) { .split3 { grid-template-columns: 1fr; } }
+.split3 .card { margin: 0; }
+.split3 .card h4 { margin-top: 0; }
+
+.kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+@media (max-width: 620px) { .kv-grid { grid-template-columns: 1fr; } }
+.kv { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.kv .big { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; color: var(--accent-2); }
+.kv .lbl { font-size: 12.5px; color: var(--muted); }
+
+.fill { display: inline-block; min-width: 60px; border-bottom: 1.5px solid var(--accent-3); text-align: center; color: var(--accent-3); font-weight: 700; padding: 0 4px; }
+
+.quote { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 4px 10px 10px 4px; padding: 12px 16px; margin: 14px 0; font-size: 14.5px; color: var(--ink); }
+.quote .src { display: block; font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+.model-link {
+  display: block; text-decoration: none; margin: 18px 0;
+  border: 1px solid #c7d2fe; border-left: 6px solid var(--accent);
+  border-radius: 4px 14px 14px 4px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7fc 100%);
+  padding: 18px 22px; transition: all .15s;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+}
+.model-link:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(30, 58, 138, .12); }
+.model-link .ml-tag { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: var(--accent-2); letter-spacing: .16em; }
+.model-link .ml-ttl { font-size: 17px; font-weight: 900; color: var(--accent); margin: 4px 0 4px; }
+.model-link .ml-desc { font-size: 13.5px; color: var(--ink-soft); }
+.model-link .ml-go { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--accent-2); }
+
+.footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); text-align: center; }
+a.inline-link { color: var(--accent-2); }
+
+/* ---- 後期第1回 固有のコンポーネント ---- */
+.step-badge.s-case  { background: var(--accent-3); }
+.step-badge.s-def   { background: var(--accent-2); }
+.step-badge.s-price { background: var(--accent-3); }
+.step-badge.s-int   { background: var(--accent-2); }
+.step-badge.s-hard  { background: var(--accent-3); }
+.step-badge.s-court { background: var(--accent-2); }
+.step-badge.s-law   { background: var(--accent-3); }
+.step-badge.s-firm  { background: var(--accent-2); }
+
+.same-work {
+  text-align: center; font-size: 13px; font-weight: 700; color: var(--accent);
+  background: #eef2ff; border: 1px dashed #c7d2fe; border-radius: 999px;
+  padding: 6px 16px; margin: 0 auto 14px; max-width: 460px;
+}
+.persons { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+@media (max-width: 620px) { .persons { grid-template-columns: 1fr; } }
+.person {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px 18px; box-shadow: 0 1px 3px rgba(15, 23, 42, .04);
+}
+.person.reg { border-top: 4px solid var(--accent-2); }
+.person.non { border-top: 4px solid var(--accent-3); }
+.person .pname { font-size: 15px; font-weight: 900; color: var(--ink); margin-bottom: 2px; }
+.person .prole { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; color: var(--muted); margin-bottom: 8px; }
+.person ul { margin: 6px 0 0; padding-left: 18px; }
+.person li { font-size: 14px; margin: 3px 0; }
+
+.case-head { display: flex; align-items: center; gap: 10px; margin: 30px 0 8px; flex-wrap: wrap; }
+.case-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #fff; background: var(--accent-3); padding: 3px 12px; border-radius: 999px; }
+.case-ttl { font-size: 16.5px; font-weight: 900; color: var(--ink); }
+.case-where { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .06em; }
+
+.qline { margin: 14px 0 4px; font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.7; }
+.qlabel {
+  display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+  color: #fff; background: var(--accent); border-radius: 999px; padding: 2px 9px;
+  margin-right: 8px; letter-spacing: .04em; vertical-align: 2px;
+}
+.opts { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+.opt {
+  font-size: 13px; font-weight: 700; color: var(--ink-soft); background: var(--surface);
+  border: 1.5px solid var(--line); border-radius: 999px; padding: 5px 15px;
+}
+
+.steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+@media (max-width: 620px) { .steps3 { grid-template-columns: 1fr; } }
+.stepbox { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 15px; }
+.stepbox .sn { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; color: var(--accent-2); line-height: 1; }
+.stepbox .st { font-size: 14px; font-weight: 700; color: var(--ink); margin: 5px 0 2px; }
+.stepbox .sd { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+.plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+@media (max-width: 620px) { .plan-grid { grid-template-columns: 1fr; } }
+.plan { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+.plan .ph { font-size: 14.5px; font-weight: 900; color: var(--accent); margin-bottom: 6px; }
+.plan ul { margin: 0; padding-left: 18px; }
+.plan li { font-size: 13.5px; margin: 3px 0; }
+.plan .now { font-size: 11px; font-weight: 700; color: #fff; background: var(--accent-3); border-radius: 999px; padding: 1px 8px; margin-left: 6px; letter-spacing: .08em; }
+
+.caselaw { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--accent-2); border-radius: 4px 14px 14px 4px; padding: 14px 18px; margin: 14px 0; }
+.caselaw.un { border-left-color: var(--danger); }
+.caselaw .cl-name { font-size: 15.5px; font-weight: 900; color: var(--ink); }
+.caselaw .cl-date { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .04em; margin-left: 8px; }
+.caselaw .cl-body { font-size: 14px; margin-top: 6px; }
+.verdict-ok { color: var(--good); font-weight: 700; }
+.verdict-ng { color: var(--danger); font-weight: 700; }
+
+.recall { background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 12px; padding: 14px 18px; margin: 14px 0; font-size: 14px; }
+.recall .rtag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--accent); margin-right: 8px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="eyebrow">労働経済論 後期第1回 補助教材</div>
+  <h1>同一労働同一賃金 ― 「同じ仕事」とは何かを疑う</h1>
+  <div class="sub">雇用形態が違えば待遇が違ってよいのか。一物一価の法則から出発し、同一労働同一賃金には3つの解釈があること、日本の法律が採用したのは最も緩やかな(3)であること、そしてそれでもなお「誰と比べるのか」という難問が残ることを、判例と法制度の両面から解き明かす</div>
+</div>
+
+<!-- TOC -->
+<nav class="toc">
+  <a href="#intro">
+    <div class="num">00 / INTRO</div>
+    <div class="ttl">前期の到達点と後期の見取り図</div>
+    <div class="desc">後期で扱う4つの柱／本日のゴール</div>
+  </a>
+  <a href="#case">
+    <div class="num">01 / 検討課題</div>
+    <div class="ttl">まず直感で考える ― 3つのケース</div>
+    <div class="desc">賞与・通勤手当・昇給／講義前の判断を記録する</div>
+  </a>
+  <a href="#def">
+    <div class="num">02 / 定義</div>
+    <div class="ttl">同一労働同一賃金とは</div>
+    <div class="desc">いつから・誰に・なぜ／2026年10月の見直し</div>
+  </a>
+  <a href="#price">
+    <div class="num">03 / 一物一価</div>
+    <div class="ttl">一物一価の法則から考える</div>
+    <div class="desc">裁定行動／価格が違うなら別の財ではないか</div>
+  </a>
+  <a href="#interp">
+    <div class="num">04 / 3つの解釈</div>
+    <div class="ttl">同一労働同一賃金の3つの解釈</div>
+    <div class="desc">(1)(2)(3)の区別／欧州で(1)が成り立つ理由</div>
+  </a>
+  <a href="#hard">
+    <div class="num">05 / 難しさ</div>
+    <div class="ttl">なぜ日本では難しいのか</div>
+    <div class="desc">職務給と職能給／無限定正社員／誰と比べるのか</div>
+  </a>
+  <a href="#court">
+    <div class="num">06 / 判例</div>
+    <div class="ttl">法的な争い ― 5つの最高裁判例</div>
+    <div class="desc">共通の判断枠組みと、結論が分かれた理由</div>
+  </a>
+  <a href="#law">
+    <div class="num">07 / 法改正</div>
+    <div class="ttl">法改正の中身</div>
+    <div class="desc">短時間・有期／派遣（2つの方式）</div>
+  </a>
+  <a href="#firm">
+    <div class="num">08 / 実務</div>
+    <div class="ttl">企業側に求められる取り組み</div>
+    <div class="desc">均等・均衡待遇と説明義務／3ケースの法的整理</div>
+  </a>
+  <a href="#summary">
+    <div class="num">09 / SUMMARY</div>
+    <div class="ttl">まとめと再投票</div>
+    <div class="desc">判断は変わったか／次回までの課題</div>
+  </a>
+</nav>
+
+<!-- INTRO -->
+<section id="intro">
+  <h2 class="section-title"><span class="step-badge intro">INTRO</span>前期の到達点と後期の見取り図</h2>
+
+  <h3>前期に何を学んだか</h3>
+  <p>前期は、労働市場を<strong>需要と供給</strong>という道具で眺めることから始め、雇用関係の<strong>開始から終了まで</strong>をひととおり見わたした。大きくは次の4つの流れだった。</p>
+  <div class="card">
+    <ul>
+      <li><strong>市場としての労働</strong>：分業と比較優位、労働需要・労働供給、均衡賃金の決まり方。労働は市場で取引されるが、ふつうの財とは違う性質をいくつも持っていた。</li>
+      <li><strong>賃金の決まり方</strong>：年功賃金（後払い）、補償賃金格差、効率賃金仮説。「限界生産性＝賃金」だけでは説明できない現実の賃金制度を学んだ。</li>
+      <li><strong>人への投資</strong>：人的資本投資とシグナリング、企業特殊的技能と一般的技能、昇進競争（トーナメント）。</li>
+      <li><strong>制度としての労働</strong>：労働時間規制、労働組合と団体交渉、そして雇用関係の終了（解雇規制）。</li>
+    </ul>
+  </div>
+
+  <div class="recall">
+    <span class="rtag">前期の通奏低音</span>
+    労働契約は<strong>長期にわたる不完備な契約</strong>であり、その時点の仕事の内容だけでは賃金を説明できない ― 前期に何度も出てきたこの見方が、今回の「同じ仕事なら同じ賃金でよいのか」という問いに直結する。
+  </div>
+
+  <h3>後期の見取り図</h3>
+  <p>後期は、前期に作った道具を使って、<strong>具体的な政策課題</strong>と<strong>データによる検証</strong>に踏み込んでいく。全体は次の4本の柱からなる。</p>
+
+  <div class="plan-grid">
+    <div class="plan">
+      <div class="ph">多様な働き方<span class="now">本日はここ</span></div>
+      <ul>
+        <li>同一労働同一賃金とは</li>
+        <li>若年者の労働と高齢者の労働</li>
+        <li>女性の労働と男性の労働</li>
+        <li>外国人労働者</li>
+      </ul>
+    </div>
+    <div class="plan">
+      <div class="ph">働き方の未来</div>
+      <ul>
+        <li>兼業と副業</li>
+        <li>テレワーク</li>
+      </ul>
+    </div>
+    <div class="plan">
+      <div class="ph">実証分析の手法</div>
+      <ul>
+        <li>データの活用と記述統計</li>
+        <li>データの可視化</li>
+        <li>ミンサー型賃金関数</li>
+        <li>男女間賃金格差</li>
+      </ul>
+    </div>
+    <div class="plan">
+      <div class="ph">政策効果の検証</div>
+      <ul>
+        <li>最低賃金の引き上げ</li>
+        <li>失業保険</li>
+        <li>講義の復習＋後期の試験</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout intro">
+    <p>今回のカギは<strong>「同一労働同一賃金という言葉は、少なくとも3つの異なる意味で使われている」</strong>ということ。そして日本の法律が採用したのは、そのうち最も緩やかな解釈(3)である。だから「日本の同一労働同一賃金は中途半端だ」という批判は、<strong>どの解釈を念頭に置いているのか</strong>を確かめないと評価できない ― これが本日の中心テーマである。</p>
+  </div>
+
+  <h3>本日のゴール</h3>
+  <ol class="goal-list">
+    <li><span class="gnum">G1</span>同一労働同一賃金というルールが<strong>いつから・誰に・何を求めるもの</strong>かを説明できる</li>
+    <li><span class="gnum">G2</span><strong>一物一価の法則</strong>をふまえ、「価格が違うなら同じ財ではないのでは」という経済学の見方を、労働に当てはめて説明できる</li>
+    <li><span class="gnum">G3</span>同一労働同一賃金の<strong>3つの解釈(1)(2)(3)</strong>を厳格な順に区別し、日本が採用したのが(3)であることを説明できる</li>
+    <li><span class="gnum">G4</span><strong>職務給と職能給</strong>の違い、および<strong>無限定正社員</strong>という日本固有の類型から、なぜ欧州型の実現が難しいのかを説明できる</li>
+    <li><span class="gnum">G5</span>5つの最高裁判例に共通する<strong>判断枠組み</strong>（3要素・待遇ごとの個別判断）を説明し、結論が分かれた理由を整理できる</li>
+    <li><span class="gnum">G6</span>企業に求められる<strong>均等・均衡待遇</strong>と<strong>説明義務</strong>の2点を挙げ、待遇差が不合理かどうかを自分で判定できる</li>
+  </ol>
+</section>
+
+<!-- CASES -->
+<section id="case">
+  <h2 class="section-title"><span class="step-badge s-case">検討課題</span>まず直感で考える ― 3つのケース</h2>
+
+  <p>今回は、法律や判例の説明を聞く<strong>前に</strong>、3つのケースについて自分の判断を書き留めてもらう。その後で制度と判例を学び、最後に<strong>もう一度同じ問いに答える</strong>。自分の判断がどこで、なぜ変わったのか（あるいは変わらなかったのか）を確かめることが、今回のいちばんの目的である。</p>
+
+  <div class="steps3">
+    <div class="stepbox">
+      <div class="sn">1</div>
+      <div class="st">まず直感で投票</div>
+      <div class="sd">設定を読んで、正しいと思う選択肢を選ぶ。理由は一言でよい。</div>
+    </div>
+    <div class="stepbox">
+      <div class="sn">2</div>
+      <div class="st">隣の人と比べる</div>
+      <div class="sd">意見が違ったら、どこで判断が分かれたのかを話す。</div>
+    </div>
+    <div class="stepbox">
+      <div class="sn">3</div>
+      <div class="st">講義の後に再投票</div>
+      <div class="sd">判例と法律を学んだ後で、同じ問いにもう一度答える。</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p><strong>考えるポイント：その待遇は「何のために」支払われているのか？</strong></p>
+    <p>賞与・通勤手当・昇給は、どれも「賃金」だが、支払われる理由はそれぞれ違う。後で見るように、最高裁の判断も<strong>その待遇の目的・性質</strong>から出発している。3つのケースを読むときは、金額の大小ではなく「何のための支払いか」に注目してほしい。</p>
+  </div>
+
+  <!-- CASE 1 -->
+  <div class="case-head">
+    <span class="case-tag">検討課題 1</span>
+    <span class="case-ttl">正社員と契約社員のボーナス</span>
+    <span class="case-where">製造業A社</span>
+  </div>
+  <div class="same-work">同じラインで同じ作業をしている</div>
+  <div class="persons">
+    <div class="person reg">
+      <div class="pname">田中さん</div>
+      <div class="prole">正社員</div>
+      <ul>
+        <li>35歳・勤続12年</li>
+        <li>全国の工場への異動あり</li>
+        <li>ときどき班長の代行もする</li>
+        <li><strong>賞与：年3か月分</strong></li>
+      </ul>
+    </div>
+    <div class="person non">
+      <div class="pname">佐藤さん</div>
+      <div class="prole">契約社員</div>
+      <ul>
+        <li>1年更新・通算4年</li>
+        <li>異動なし</li>
+        <li>班長代行はしない</li>
+        <li><strong>賞与：なし</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qline"><span class="qlabel">問1</span>佐藤さんの賞与がゼロであることは「不合理」だと思いますか？</div>
+  <div class="opts"><span class="opt">不合理である</span><span class="opt">不合理とはいえない</span></div>
+
+  <div class="qline"><span class="qlabel">問2</span>支給すべきだとすれば、正社員の何割が妥当ですか？</div>
+  <div class="opts"><span class="opt">0％</span><span class="opt">25％</span><span class="opt">50％</span><span class="opt">100％</span></div>
+
+  <div class="note">
+    <span class="tag">ひねり</span>
+    <p>賞与規程の書き方が次のどちらかだったら、判断は変わりますか？</p>
+    <ul style="margin:6px 0;">
+      <li>(a)「<strong>会社業績への貢献に応じて</strong>支給する」</li>
+      <li>(b)「<strong>将来の幹部候補となる人材の確保・定着のために</strong>支給する」</li>
+    </ul>
+    <details>
+      <summary style="cursor:pointer;font-weight:700;color:var(--accent-3);font-size:13px;">なぜ書き方で結論が変わりうるのか</summary>
+      <div style="padding-top:8px;font-size:13.5px;">
+        <p>(a) なら、賞与は「いま挙げた成果への対価」である。同じラインで同じ作業をして同じだけ貢献しているのなら、佐藤さんにも支払うべきだという議論になりやすい。</p>
+        <p>(b) なら、賞与は「長期に囲い込みたい人材への投資」である。異動を伴わず1年更新の佐藤さんは、そもそも目的の対象外だという議論が成り立つ。</p>
+        <p>後で見る<strong>大阪医科薬科大学事件</strong>は、まさにこの「賞与の性質・目的」から出発して結論を出している。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head"><span class="answer-tag">講義前のあなたの判断</span><span class="answer-id">CASE 1</span></div>
+    <div class="answer-q">問1・問2の答えと、そう考えた理由を一言で書いてみよう。あわせて、ひねりの (a)(b) で判断が変わるかどうかも書いておくと、講義後の比較がしやすい。</div>
+    <textarea class="answer-input" data-qid="c1pre" placeholder="問1：&#10;問2：&#10;理由：&#10;(a)(b)で変わるか："></textarea>
+    <span class="answer-save" data-for="c1pre">未保存</span>
+  </div>
+
+  <!-- CASE 2 -->
+  <div class="case-head">
+    <span class="case-tag">検討課題 2</span>
+    <span class="case-ttl">派遣社員の通勤手当</span>
+    <span class="case-where">IT企業B社</span>
+  </div>
+  <div class="same-work">同じチームで同じ仕事をしている</div>
+  <div class="persons">
+    <div class="person reg">
+      <div class="pname">B社の正社員</div>
+      <div class="prole">直接雇用・無期</div>
+      <ul>
+        <li>B社に直接雇用されている</li>
+        <li><strong>通勤手当：実費支給</strong></li>
+        <li>チームでプログラミングを担当</li>
+      </ul>
+    </div>
+    <div class="person non">
+      <div class="pname">鈴木さん</div>
+      <div class="prole">派遣社員</div>
+      <ul>
+        <li>派遣元Z社に雇用され、B社に派遣</li>
+        <li>Z社は<strong>労使協定方式</strong>を採用</li>
+        <li>時給2000円</li>
+        <li><strong>「通勤手当は時給に含まれています」</strong>と説明されている</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qline"><span class="qlabel">問1</span>「通勤手当は時給に含まれている」という扱いに問題はありますか？</div>
+  <div class="opts"><span class="opt">問題がある</span><span class="opt">問題はない</span><span class="opt">条件次第</span></div>
+
+  <div class="qline"><span class="qlabel">問2</span>派遣先を、正社員時給1500円のY社に変えたら、鈴木さんの時給は下がるべきですか？</div>
+  <div class="opts"><span class="opt">下がるべき</span><span class="opt">下がるべきでない</span></div>
+
+  <div class="qline"><span class="qlabel">問3</span>通勤手当を別に支給した場合、B社・Z社のコストと鈴木さんのやる気に、どんな影響があるでしょうか？</div>
+
+  <div class="note">
+    <span class="tag">ここが面白い</span>
+    <p>問2は、じつは<strong>「誰と比べるのか」という今回の中心問題そのもの</strong>である。派遣先の正社員と比べるなら、派遣先が変わるたびに鈴木さんの時給は上下すべきことになる。しかしそれでは、鈴木さん自身の技能や経験が伸びても賃金が上がるとは限らない。日本の派遣法が<strong>2つの方式</strong>を用意しているのは、この緊張関係があるからである。</p>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head"><span class="answer-tag">講義前のあなたの判断</span><span class="answer-id">CASE 2</span></div>
+    <div class="answer-q">問1〜問3について、現時点での答えを書いてみよう。とくに問2は、なぜそう考えるのかの理由が大事。</div>
+    <textarea class="answer-input" data-qid="c2pre" placeholder="問1：&#10;問2：&#10;理由：&#10;問3（コストとやる気への影響）："></textarea>
+    <span class="answer-save" data-for="c2pre">未保存</span>
+  </div>
+
+  <!-- CASE 3 -->
+  <div class="case-head">
+    <span class="case-tag">検討課題 3</span>
+    <span class="case-ttl">パートタイマーの昇給</span>
+    <span class="case-where">スーパーC</span>
+  </div>
+  <div class="persons">
+    <div class="person non">
+      <div class="pname">山田さん</div>
+      <div class="prole">パート</div>
+      <ul>
+        <li>週20時間・勤続8年</li>
+        <li>レジ責任者の代行、新人教育も担当</li>
+        <li><strong>昇給制度なし</strong></li>
+      </ul>
+    </div>
+    <div class="person reg">
+      <div class="pname">中村さん</div>
+      <div class="prole">正社員</div>
+      <ul>
+        <li>入社3年目</li>
+        <li>店舗間の異動あり、将来の店長候補</li>
+        <li><strong>勤続年数に応じて昇給</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="tag">ひねり</span>
+    <p>最低賃金が引き上げられ、<strong>入ったばかりの新人パートと山田さんの時給が、どちらも最低賃金と同じ額</strong>になった。</p>
+  </div>
+
+  <div class="qline"><span class="qlabel">問1</span>山田さんに昇給がないことは「不合理」だと思いますか？</div>
+  <div class="opts"><span class="opt">不合理である</span><span class="opt">不合理とはいえない</span></div>
+
+  <div class="qline"><span class="qlabel">問2</span>昇給させるとしたら、どんな基準がよいと思いますか？</div>
+  <div class="opts"><span class="opt">昇給は不要</span><span class="opt">勤続年数に応じて</span><span class="opt">能力や担当業務に応じて</span><span class="opt">正社員と同じカーブで</span></div>
+
+  <div class="qline"><span class="qlabel">問3</span>正社員の昇給は、<strong>効率賃金仮説</strong>と<strong>後払い賃金（年功賃金）</strong>のどちらで説明しやすいでしょうか？</div>
+
+  <div class="callout step2">
+    <p>問3は前期の復習である。効率賃金仮説は「市場賃金より高い賃金を払うことで、さぼると失うものを大きくし、まじめに働かせる」という説明。後払い賃金（Lazear型）は「若いうちは生産性より低く、年をとってから生産性より高く払うことで、長期的にまじめに働かせる」という説明。<strong>勤続年数に応じて上がっていく</strong>という形状そのものを説明するのは、どちらだろうか。</p>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head"><span class="answer-tag">講義前のあなたの判断</span><span class="answer-id">CASE 3</span></div>
+    <div class="answer-q">問1〜問3について、現時点での答えを書いてみよう。ひねり（最低賃金の引き上げで新人と同額になった）が、あなたの判断を変えたかどうかも書いておこう。</div>
+    <textarea class="answer-input" data-qid="c3pre" placeholder="問1：&#10;問2：&#10;理由：&#10;問3（効率賃金か後払い賃金か）："></textarea>
+    <span class="answer-save" data-for="c3pre">未保存</span>
+  </div>
+
+  <div class="note">
+    <span class="tag">メモ</span>
+    <p>回答欄に書いた内容は、このブラウザ内（localStorage）に自動保存される。講義の最後にある「再投票」の欄と読み比べられるので、ここでは<strong>遠慮せずに直感で</strong>書いてほしい。</p>
+  </div>
+</section>
+
+<!-- DEFINITION -->
+<section id="def">
+  <h2 class="section-title"><span class="step-badge s-def">定義</span>同一労働同一賃金とは</h2>
+
+  <h3>いつから、誰に</h3>
+  <p><strong>同一労働同一賃金</strong>とは、<strong>2020年4月より大企業が、2021年4月より全企業が対象</strong>となった働き方のルールである。働き方改革関連法の柱のひとつであり、中小企業には1年の猶予が置かれた。</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>時期</th><th>対象</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td>2018年6月</td><td class="left">―</td><td class="left">働き方改革関連法が成立（同年7月公布）</td></tr>
+      <tr><td class="highlight">2020年4月</td><td class="left">大企業</td><td class="left">パート・有期雇用労働法、改正労働者派遣法が施行</td></tr>
+      <tr><td class="highlight">2021年4月</td><td class="left">中小企業を含む全企業</td><td class="left">パート・有期雇用労働法が全面適用</td></tr>
+      <tr><td>2026年10月</td><td class="left">全企業</td><td class="left">ガイドライン・施行規則の見直し（法改正ではない）</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>言葉の本来の意味</h3>
+  <p>本来この言葉は、<strong>正規・非正規といった雇用形態にかかわらず、同じ仕事であれば同じ賃金</strong>という意味である。欧州では一般的な考え方とされている。</p>
+
+  <h3>なぜ議論されるようになったのか</h3>
+  <div class="card">
+    <ul>
+      <li><strong>非正規労働者の待遇改善に向けた取り組みの一環</strong>である。非正規雇用比率が高まるなかで、その処遇をどう扱うかが政策課題になった。</li>
+      <li><strong>格差の大きさ</strong>：欧州では非正規は正規の<strong>8割</strong>程度の時給であるのに対し、<strong>日本では6割</strong>で差が大きい、という比較がしばしば引かれる。</li>
+      <li><strong>主たる家計負担者である非正規の増加</strong>。かつて非正規は「家計補助的」と位置づけられていたが、非正規の収入で生計を立てる世帯が増えた。「補助的だから低くてよい」という説明が通用しなくなった。</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <span class="tag">先取り</span>
+    <p>「欧州は10:8、日本は10:6」という数字は、この後の第5節で<strong>もう一度疑う</strong>ことになる。そもそも<strong>比較している対象が違う</strong>のではないか、という論点である。数字そのものより、何と何を比べた数字なのかに注意してほしい。</p>
+  </div>
+
+  <h3>2026年10月からの見直し</h3>
+  <p>施行から5年が経ち、見直しの議論が行われた。ただしこれは<strong>法改正ではなく、ガイドライン（指針）と施行規則の改正</strong>である。中身は、後で見る<strong>最高裁判例を反映したもの</strong>が中心となっている。</p>
+
+  <div class="card">
+    <h4>見直しの背景となった最高裁判例</h4>
+    <ul>
+      <li><strong>2018年</strong>：ハマキョウレックス事件、長澤運輸事件</li>
+      <li><strong>2020年</strong>：大阪医科薬科大学事件、メトロコマース事件、日本郵便事件</li>
+    </ul>
+    <h4>ガイドラインの記載が追加・充実された待遇</h4>
+    <p>退職手当、無事故手当、家族手当、住宅手当、夏季・冬季休暇、褒賞など。いずれも判例で争われた項目である。</p>
+    <h4>あわせて見直される事項</h4>
+    <p>雇入れ時の労働条件明示、福利厚生施設、正社員転換、待遇差の説明方法、無期雇用フルタイム労働者の取扱い、派遣労働者に関する取扱い。</p>
+  </div>
+
+  <div class="callout">
+    <p>注目してほしいのは、追加された項目が<strong>すべて「裁判で争われたもの」</strong>だという点である。つまり制度は、あらかじめ完成された基準を示しているのではなく、<strong>紛争が起きた部分から順に、事後的に基準を書き足していく</strong>という形で動いている。なぜそうならざるをえないのかが、第5節のテーマになる。</p>
+  </div>
+</section>
+
+<!-- LAW OF ONE PRICE -->
+<section id="price">
+  <h2 class="section-title"><span class="step-badge s-price">一物一価</span>一物一価の法則から考える</h2>
+
+  <p>ここで、経済学の基本的な考え方から出発してみよう。同一労働同一賃金は、労働市場における<strong>一物一価の法則</strong>の主張だと読むことができる。</p>
+
+  <h3>一物一価の法則とは</h3>
+  <div class="callout">
+    <p><strong>おなじ財・サービスには、市場においておなじ価格がつく。</strong></p>
+  </div>
+  <p>競争的な市場では、これは当然に成立するとされる。たとえば<strong>日本円と米ドルの為替取引</strong>を考えればよい。同じ通貨ペアが、同じ時点で、ある場所では1ドル150円、別の場所では1ドル145円で取引されていたら、安いところで買って高いところで売るという<strong>裁定行動（arbitrage）</strong>によって、価格差はただちに消えてしまう。</p>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="裁定行動によって二つの市場の価格差が縮小する図">
+      <defs>
+        <marker id="arwA" markerWidth="10" markerHeight="10" refX="7" refY="3.5" orient="auto">
+          <path d="M0,0 L8,3.5 L0,7 z" fill="#0e7490"/>
+        </marker>
+        <marker id="arwB" markerWidth="10" markerHeight="10" refX="7" refY="3.5" orient="auto">
+          <path d="M0,0 L8,3.5 L0,7 z" fill="#b45309"/>
+        </marker>
+      </defs>
+      <rect x="40" y="40" width="200" height="90" rx="12" fill="#ecfeff" stroke="#0e7490" stroke-width="1.4"/>
+      <text x="140" y="66" font-size="13.5" fill="#0e7490" font-weight="700" text-anchor="middle">市場 1（安い）</text>
+      <text x="140" y="96" font-size="18" font-family="JetBrains Mono, monospace" fill="#1f2937" font-weight="700" text-anchor="middle">p = 145</text>
+      <text x="140" y="118" font-size="11.5" fill="#6b7280" text-anchor="middle">ここで買う</text>
+
+      <rect x="400" y="40" width="200" height="90" rx="12" fill="#fff7ed" stroke="#b45309" stroke-width="1.4"/>
+      <text x="500" y="66" font-size="13.5" fill="#b45309" font-weight="700" text-anchor="middle">市場 2（高い）</text>
+      <text x="500" y="96" font-size="18" font-family="JetBrains Mono, monospace" fill="#1f2937" font-weight="700" text-anchor="middle">p = 150</text>
+      <text x="500" y="118" font-size="11.5" fill="#6b7280" text-anchor="middle">ここで売る</text>
+
+      <path d="M245,70 Q320,40 395,70" fill="none" stroke="#0e7490" stroke-width="2" marker-end="url(#arwA)"/>
+      <text x="320" y="36" font-size="12" fill="#0e7490" font-weight="700" text-anchor="middle">財が流れる</text>
+      <path d="M395,105 Q320,135 245,105" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arwB)"/>
+      <text x="320" y="152" font-size="12" fill="#b45309" font-weight="700" text-anchor="middle">お金が流れる</text>
+
+      <text x="320" y="178" font-size="12.5" fill="#6b7280" text-anchor="middle">→ 市場1では需要が増えて値上がり、市場2では供給が増えて値下がり。価格差は消える</text>
+    </svg>
+    <div class="caption">裁定行動による価格差の解消</div>
+  </div>
+
+  <h3>逆を読む ― 価格が違うなら、同じ財ではない</h3>
+  <p>ここから、次のような<strong>逆向きの推論</strong>ができる。</p>
+  <div class="callout step2">
+    <p><strong>おなじ価格がついていないとしたら、それは「おなじ財・サービスではない」と考えられる。</strong></p>
+  </div>
+  <p>たとえば、次のような違いがあれば、それは別の財・サービスだと考えてよい。</p>
+  <div class="card">
+    <ul>
+      <li><strong>品質</strong>が違う</li>
+      <li><strong>バラ売りか、まとめ買いか</strong></li>
+      <li><strong>長期契約か、スポット取引か</strong></li>
+      <li><strong>どこで売られているか</strong>（例：東京と青森でリンゴの価格は違う。輸送費も保管の手間も違うのだから、それは別の財である）</li>
+    </ul>
+  </div>
+
+  <p>この見方を労働に当てはめると、こうなる。<strong>正社員の時給と非正規の時給が違っているのなら、それは「同じ労働ではない」のではないか。</strong>異動があるかないか、責任を負うか負わないか、長期の契約か1年更新か ― これらは、リンゴにおける「品質」や「どこで売られているか」に対応する違いではないか、というわけである。</p>
+
+  <div class="note">
+    <span class="tag">ただし ― ここが重要</span>
+    <p>この推論が成り立つのは、<strong>市場が競争的で、裁定行動が働く場合</strong>に限られる。労働市場はそうなっているだろうか。</p>
+    <ul style="margin:6px 0;">
+      <li>労働者は情報を十分に持っているとは限らない（自分の待遇が他社と比べて低いことを知らない）</li>
+      <li>転職には大きな費用がかかる（企業特殊的技能の喪失、生活基盤の移動）</li>
+      <li>地域によっては企業側が<strong>買手独占</strong>に近い立場にある</li>
+    </ul>
+    <p>裁定が十分に働かないなら、「価格が違うのだから別の財のはずだ」という推論は保証されない。<strong>同じ労働なのに価格差が残っている</strong>という可能性が生じる。だからこそ、市場に任せきりにせず規制を置く理由が出てくる ― これが同一労働同一賃金の経済学的な根拠である。</p>
+  </div>
+
+  <div class="callout">
+    <p>逆に言えば、規制を設計する側は<strong>「その価格差は、財の違いによるものか、それとも裁定が働かないことによるものか」を見分けなければならない</strong>。この見分けの難しさが、今回の話の全体を貫く困難である。</p>
+  </div>
+</section>
+
+<!-- THREE INTERPRETATIONS -->
+<section id="interp">
+  <h2 class="section-title"><span class="step-badge s-int">3つの解釈</span>同一労働同一賃金の3つの解釈</h2>
+
+  <p>法律を検討する際、<strong>同一労働同一賃金の解釈は、論者によって異なっていた</strong>。同じ言葉を使いながら、まったく違うことを主張していたのである。より厳格な方から順に整理すると、次の3つになる。</p>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="同一労働同一賃金の3つの解釈を、賃金が揃う範囲の広さで比較した図">
+      <!-- (1) -->
+      <text x="20" y="34" font-size="13" font-weight="700" fill="#b45309">解釈 (1) 最も厳格 ― 企業をまたいで同じ賃金</text>
+      <rect x="30" y="46" width="250" height="52" rx="10" fill="#fff7ed" stroke="#b45309" stroke-width="1.4"/>
+      <text x="55" y="66" font-size="12" font-weight="700" fill="#b45309">A社</text>
+      <rect x="330" y="46" width="250" height="52" rx="10" fill="#fff7ed" stroke="#b45309" stroke-width="1.4"/>
+      <text x="355" y="66" font-size="12" font-weight="700" fill="#b45309">B社</text>
+      <circle cx="120" cy="80" r="8" fill="#b45309"/><text x="120" y="84" font-size="9" fill="#fff" text-anchor="middle">正</text>
+      <circle cx="180" cy="80" r="8" fill="#b45309"/><text x="180" y="84" font-size="9" fill="#fff" text-anchor="middle">非</text>
+      <circle cx="240" cy="80" r="8" fill="#b45309"/><text x="240" y="84" font-size="9" fill="#fff" text-anchor="middle">派</text>
+      <circle cx="420" cy="80" r="8" fill="#b45309"/><text x="420" y="84" font-size="9" fill="#fff" text-anchor="middle">正</text>
+      <circle cx="480" cy="80" r="8" fill="#b45309"/><text x="480" y="84" font-size="9" fill="#fff" text-anchor="middle">非</text>
+      <circle cx="540" cy="80" r="8" fill="#b45309"/><text x="540" y="84" font-size="9" fill="#fff" text-anchor="middle">派</text>
+      <path d="M30,108 L580,108" stroke="#b45309" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <text x="305" y="124" font-size="11.5" fill="#b45309" text-anchor="middle" font-weight="700">この6人すべてが同じ時給</text>
+
+      <!-- (2) -->
+      <text x="20" y="164" font-size="13" font-weight="700" fill="#0e7490">解釈 (2) 中間 ― 企業内では雇用形態を問わず同じ賃金</text>
+      <rect x="30" y="176" width="250" height="52" rx="10" fill="#ecfeff" stroke="#0e7490" stroke-width="1.4"/>
+      <text x="55" y="196" font-size="12" font-weight="700" fill="#0e7490">A社</text>
+      <rect x="330" y="176" width="250" height="52" rx="10" fill="#ecfeff" stroke="#0e7490" stroke-width="1.4"/>
+      <text x="355" y="196" font-size="12" font-weight="700" fill="#0e7490">B社</text>
+      <circle cx="120" cy="210" r="8" fill="#0e7490"/><text x="120" y="214" font-size="9" fill="#fff" text-anchor="middle">正</text>
+      <circle cx="180" cy="210" r="8" fill="#0e7490"/><text x="180" y="214" font-size="9" fill="#fff" text-anchor="middle">非</text>
+      <circle cx="240" cy="210" r="8" fill="#0e7490"/><text x="240" y="214" font-size="9" fill="#fff" text-anchor="middle">派</text>
+      <circle cx="420" cy="210" r="8" fill="#0e7490"/><text x="420" y="214" font-size="9" fill="#fff" text-anchor="middle">正</text>
+      <circle cx="480" cy="210" r="8" fill="#0e7490"/><text x="480" y="214" font-size="9" fill="#fff" text-anchor="middle">非</text>
+      <circle cx="540" cy="210" r="8" fill="#0e7490"/><text x="540" y="214" font-size="9" fill="#fff" text-anchor="middle">派</text>
+      <path d="M105,238 L255,238" stroke="#0e7490" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <path d="M405,238 L555,238" stroke="#0e7490" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <text x="180" y="254" font-size="11.5" fill="#0e7490" text-anchor="middle" font-weight="700">社内で同じ</text>
+      <text x="480" y="254" font-size="11.5" fill="#0e7490" text-anchor="middle" font-weight="700">社内で同じ（A社とは違ってよい）</text>
+
+      <!-- (3) -->
+      <text x="20" y="286" font-size="13" font-weight="700" fill="#1e3a8a">解釈 (3) 最も緩やか ― 職務内容と人材活用の仕組みが同じなら</text>
+      <text x="20" y="305" font-size="13" font-weight="700" fill="#1e3a8a">同じ待遇（均等）、違うならその違いに見合った待遇（均衡）</text>
+      <text x="20" y="327" font-size="12" fill="#6b7280">＝ 日本の法律が採用したのはこれ。比べる相手も、揃えるべき水準も、ケースごとに判断される</text>
+    </svg>
+    <div class="caption">賃金が揃う範囲は、(1) → (2) → (3) と狭くなっていく（正＝正社員、非＝非正規、派＝派遣）</div>
+  </div>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>解釈</th><th>企業をまたいで</th><th>企業内で</th><th>求められる内容</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="lead">(1)</td>
+        <td class="left"><span class="verdict-ok">揃える</span></td>
+        <td class="left"><span class="verdict-ok">揃える</span></td>
+        <td class="left">現時点で同じ仕事をしていれば、<strong>どの企業で何時間働いていても同じ賃金（時給）</strong>が支払われる</td>
+      </tr>
+      <tr>
+        <td class="lead">(2)</td>
+        <td class="left">違ってよい</td>
+        <td class="left"><span class="verdict-ok">揃える</span></td>
+        <td class="left">企業間では違っていても良いが、<strong>企業内では、現時点で同じ仕事をしていれば同じ賃金</strong></td>
+      </tr>
+      <tr class="">
+        <td class="lead highlight">(3)</td>
+        <td class="left">違ってよい</td>
+        <td class="left">条件つき</td>
+        <td class="left">企業間では違っていても良い。企業内では、<strong>職務内容と人材活用の仕組み（配置転換の範囲）が同じなら同じ待遇（均等）</strong>、<strong>違うならその違いに見合った待遇（均衡）</strong></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout intro">
+    <p><strong>日本の法律が採用したのは (3) である。</strong>「均等待遇」と「均衡待遇」という2つの言葉が出てくるのは、この解釈を法律の形にしたからである。この区別は後で何度も出てくるので、ここで押さえておこう。</p>
+    <ul>
+      <li><strong>均等待遇</strong>＝条件が同じなら、<strong>同じ扱いにしなければならない</strong>（差別的取扱いの禁止）</li>
+      <li><strong>均衡待遇</strong>＝条件が違うなら、<strong>その違いに見合ったバランスの取れた扱い</strong>にしなければならない（不合理な待遇差の禁止）</li>
+    </ul>
+  </div>
+
+  <h3>なぜ欧州では解釈(1)に近い結果が成立するのか</h3>
+  <p>解釈(1)は日本から見るときわめて厳格に見えるが、欧州ではこれに近い結果が実際に成立している。なぜか。理由は3つある。</p>
+
+  <div class="split3">
+    <div class="card">
+      <h4>職務給が基本</h4>
+      <p style="font-size:14px;">仕事に賃金が設定され、<strong>そこに人が張り付けられる</strong>。賃金は人ではなく仕事に付いている。</p>
+    </div>
+    <div class="card">
+      <h4>時間比例の賃金計算</h4>
+      <p style="font-size:14px;">フルタイムかパートタイムかで<strong>時給を変えないことがルール化</strong>されている。</p>
+    </div>
+    <div class="card">
+      <h4>産業別の労働条件交渉</h4>
+      <p style="font-size:14px;">企業別ではなく<strong>産業別</strong>に労働条件を交渉するので、企業をまたいで水準が揃う。</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p>この3つが揃うことで、<strong>同じ仕事をしていれば、会社が違っても雇用形態が違っても、基本となる時給は同じ</strong>という結果が生まれる。逆に言えば、この3つが揃っていない国で解釈(1)を実現しようとしても、うまくいかない。</p>
+  </div>
+
+  <h3>欧州でも問題は残っている</h3>
+  <p>ただし欧州においても、<strong>同一労働の範囲が狭い</strong>という問題が指摘されている。「同じ仕事」を厳密に定義すると、比較できる相手がほとんどいなくなってしまうのである。とくに、男性が多い職種と女性が多い職種は「別の仕事」とされてしまい、男女間賃金格差の是正に役立たない。</p>
+
+  <p>そこで<strong>「同一価値労働同一賃金」</strong>（equal pay for work of equal value）という議論がある。同一労働ではなくても、<strong>同一の価値がある労働なら、おなじ賃金</strong>を支払うべきだ、という考え方である。</p>
+
+  <div class="note">
+    <span class="tag">しかし</span>
+    <p><strong>それを誰が決めるのか</strong>という問題がある。小学校の教員と高校の教員は、おなじ仕事なのか。看護師と技術職はどうか。職務評価（job evaluation）という手法で、知識・技能・責任・負担・労働環境といった要素ごとに点数を付けて比較する試みがあるが、<strong>要素の選び方と重みの付け方そのものに価値判断が入り込む</strong>。</p>
+    <p class="caption" style="text-align:left;margin-top:8px;">参考：ILO（2016）『同一価値労働同一報酬のためのガイドブック』</p>
+  </div>
+
+  <div class="callout step2">
+    <p>そして<strong>欧州でも完全に同一賃金ではない</strong>。時給で見て、非正規は正規の<strong>8割程度</strong>にとどまっている。つまり「欧州＝同一労働同一賃金が実現している国」という理解は、やや単純すぎる。</p>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head"><span class="answer-tag">確認</span><span class="answer-id">Q-A</span></div>
+    <div class="answer-q">解釈(1)(2)(3)の違いを、自分の言葉で整理してみよう。そのうえで、あなたが検討課題1〜3で下した判断は、どの解釈を前提にしていただろうか。</div>
+    <textarea class="answer-input" data-qid="qa" placeholder="(1)は…&#10;(2)は…&#10;(3)は…&#10;自分の判断が前提にしていた解釈："></textarea>
+    <span class="answer-save" data-for="qa">未保存</span>
+  </div>
+</section>
+
+<!-- WHY HARD -->
+<section id="hard">
+  <h2 class="section-title"><span class="step-badge s-hard">難しさ</span>なぜ日本では難しいのか</h2>
+
+  <p>日本ではなぜ、欧州型の同一労働同一賃金（解釈(1)）の実現が難しいのだろうか。解釈を(1)から(2)、(3)へと緩めていく過程を、順に追ってみよう。</p>
+
+  <h3>解釈(1)が難しい理由 ― 企業別の労働条件決定</h3>
+  <p>日本では、労働条件は<strong>企業ごとに決定される</strong>。その背景には、労働者の位置づけの違いがある。</p>
+  <div class="card">
+    <ul>
+      <li>日本では、労働者は<strong>市場価格でその都度調達する単なる生産要素</strong>ではなく、<strong>企業業績に貢献する存在</strong>と位置づけられている。</li>
+      <li>だから、<strong>企業業績により増減する賃金やボーナス</strong>が存在する。</li>
+      <li>結果として、<strong>おなじ仕事をしていても、業績が良い企業で働いている労働者の方が賃金が高い</strong>のが一般的である。</li>
+    </ul>
+  </div>
+  <div class="callout step2">
+    <p>つまり、<strong>企業の業績に関係なく、産業横断的に仕事内容に対して賃金を決定するのは難しい</strong>。加えて、<strong>仮に強行すると弊害が大きい</strong>。業績連動の賃金を禁じることになり、労働者が企業業績に貢献する誘因も、企業が労働者に投資する誘因も損なわれかねない。</p>
+  </div>
+
+  <h3>解釈(2)も難しい理由 ― 職務給と職能給</h3>
+  <p>それでは、企業をまたぐことをあきらめて、<strong>企業内同一</strong>の(2)なら可能なのか。ここで立ちはだかるのが、<strong>職能給と職務給の違い</strong>である。</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th></th><th>欧州：職務給型</th><th>日本：職能給型</th></tr></thead>
+    <tbody>
+      <tr><td class="lead">順序</td><td class="left">仕事を定義＋賃金を決定 → <strong>そこに人を雇う</strong></td><td class="left">人を雇って賃金を決定 → <strong>その人に仕事を割り当てる</strong></td></tr>
+      <tr><td class="lead">賃金が付いている先</td><td class="left"><strong>仕事</strong>に付く</td><td class="left"><strong>人</strong>（の能力）に付く</td></tr>
+      <tr><td class="lead">帰結</td><td class="left">20歳でも50歳でも、<strong>同じ仕事をしていれば、誰がやっても同じ賃金</strong></td><td class="left">現時点でやっている仕事が同じでも、<strong>人によって能力や経験が違うなら賃金が異なる</strong></td></tr>
+      <tr><td class="lead">比較のしやすさ</td><td class="left"><span class="verdict-ok">容易</span>（仕事が定義されている）</td><td class="left"><span class="verdict-ng">困難</span>（比べるべきは「いまの仕事」ではない）</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>日本企業では、<strong>雇用形態により、異なる働き方と責任が求められる</strong>。さらに賃金の決め方そのものが違う。</p>
+  <div class="card">
+    <ul>
+      <li><strong>正社員</strong>は長期雇用が前提であり、<strong>その時点での貢献と賃金が対応していない年功賃金</strong>であることが多い。若いうちは生産性より低く、年をとってから高く支払われる（前期に学んだ後払い賃金）。</li>
+      <li><strong>非正規雇用のうち有期契約</strong>の場合には、<strong>その時点での貢献度に見合った賃金が、そのときに支払われる</strong>。後払いの約束がないので、そうならざるをえない。</li>
+    </ul>
+  </div>
+
+  <div class="callout">
+    <p>だから、ある一時点を切り取って「同じ仕事をしているのに賃金が違う」と言っても、それは<strong>賃金プロファイルの形が違うだけ</strong>かもしれない。生涯を通じた受取額では逆転しているかもしれないのである。<strong>企業内同一の(2)も難しい</strong>のは、このためである。</p>
+    <p>できるとしたら (3) の、おなじ企業内かつ<strong>同じ雇用形態</strong>の場合の「おなじ賃金」のみ、ということになる。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">では、日本で実現可能なのは</span>
+    <ul style="margin:6px 0;">
+      <li><strong>最も現実的なのは</strong>：仕事内容が契約で明確で、かつその時点での貢献度に見合った賃金が支払われる<strong>職務給の労働者同士の比較</strong>。</li>
+      <li><strong>職能給の労働者同士の比較</strong>はできないのか：不可能ではないが、一時点ではなく<strong>キャリア全体</strong>を見て、さらに<strong>最適リスク分担</strong>（景気変動のリスクを企業と労働者のどちらが負うか）まで考えた比較が必要になる。</li>
+    </ul>
+  </div>
+
+  <h3>正規雇用とは何か ― 3つの条件</h3>
+  <p>ここで用語を整理しておこう。<strong>正規雇用</strong>とは、次の3条件をすべて満たす雇用である。</p>
+  <div class="split3">
+    <div class="card"><h4>無期雇用</h4><p style="font-size:14px;">↔ 有期雇用</p></div>
+    <div class="card"><h4>直接雇用</h4><p style="font-size:14px;">↔ 派遣先から見た間接雇用＝派遣</p></div>
+    <div class="card"><h4>フルタイム雇用</h4><p style="font-size:14px;">↔ パート・アルバイト</p></div>
+  </div>
+
+  <p>3つの条件がそれぞれ満たされるか否かで $2^3 = 8$ 通りあり、すべて満たす正規雇用を除くと、<strong>非正規には7パターンある</strong>ことになる。</p>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="無期・直接・フルタイムの3条件をベン図で表し、すべてを満たす中心が正規雇用であることを示した図">
+      <circle cx="263" cy="182" r="115" fill="#0e7490" fill-opacity="0.10" stroke="#0e7490" stroke-width="1.5"/>
+      <circle cx="377" cy="182" r="115" fill="#b45309" fill-opacity="0.10" stroke="#b45309" stroke-width="1.5"/>
+      <circle cx="320" cy="281" r="115" fill="#1e3a8a" fill-opacity="0.10" stroke="#1e3a8a" stroke-width="1.5"/>
+
+      <text x="150" y="85" font-size="14" font-weight="700" fill="#0e7490" text-anchor="middle">無期雇用</text>
+      <text x="490" y="85" font-size="14" font-weight="700" fill="#b45309" text-anchor="middle">直接雇用</text>
+      <text x="320" y="425" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="middle">フルタイム雇用</text>
+
+      <text x="320" y="150" font-size="12.5" font-weight="700" fill="#4b5563" text-anchor="middle">A</text>
+      <text x="320" y="166" font-size="10.5" fill="#6b7280" text-anchor="middle">無期パート</text>
+
+      <text x="320" y="208" font-size="15" font-weight="900" fill="#1f2937" text-anchor="middle">正規雇用</text>
+      <text x="320" y="226" font-size="10.5" fill="#6b7280" text-anchor="middle">3条件すべてを満たす</text>
+
+      <text x="385" y="252" font-size="12.5" font-weight="700" fill="#4b5563" text-anchor="middle">B</text>
+      <text x="385" y="268" font-size="10.5" fill="#6b7280" text-anchor="middle">フルタイム</text>
+      <text x="385" y="282" font-size="10.5" fill="#6b7280" text-anchor="middle">契約社員</text>
+
+      <text x="200" y="200" font-size="10.5" fill="#6b7280" text-anchor="middle">無期の</text>
+      <text x="200" y="214" font-size="10.5" fill="#6b7280" text-anchor="middle">短時間派遣</text>
+      <text x="448" y="200" font-size="10.5" fill="#6b7280" text-anchor="middle">有期の</text>
+      <text x="448" y="214" font-size="10.5" fill="#6b7280" text-anchor="middle">短時間直接雇用</text>
+      <text x="248" y="262" font-size="10.5" fill="#6b7280" text-anchor="middle">無期雇用派遣</text>
+      <text x="248" y="276" font-size="10.5" fill="#6b7280" text-anchor="middle">（常用型）</text>
+      <text x="320" y="345" font-size="10.5" fill="#6b7280" text-anchor="middle">登録型派遣（フルタイム）</text>
+    </svg>
+    <div class="caption">正規雇用の3条件と、非正規の類型（A・Bは以降の説明で使う代表例）</div>
+  </div>
+
+  <div class="note">
+    <span class="tag">注意</span>
+    <p>無期・直接・フルタイムの3条件をすべて満たしていても、<strong>企業の中での呼称が「正社員」ではないケース</strong>もある。逆に「正社員」と呼ばれていても実態が違うこともある。法律が見るのは呼称ではなく実態である。</p>
+  </div>
+
+  <h3>無限定正社員とは ― 日本に固有の第4の特徴</h3>
+  <p>ここからが、日本の議論の核心である。<strong>日本の大企業の正社員は、正規雇用の3条件（無期・直接・フルタイム）に加えて、もうひとつの特徴を持っている。</strong></p>
+
+  <div class="callout intro">
+    <p><strong>労働条件の詳細を契約で明確に定めない（＝無限定）</strong>という特徴である。これを<strong>X（無限定正社員）</strong>と呼ぼう。具体的には、<strong>配転あり・転勤あり・残業あり</strong>を包括的に受け入れている。</p>
+    <p>これに対し欧州では、<strong>仕事内容・勤務地・労働時間を契約で特定する</strong>。これを<strong>Y</strong>と呼ぼう。Yは正規雇用の3条件を満たすが、無限定ではない。</p>
+  </div>
+
+  <h3>比較対象が適切ではない ― 10:8 と 10:6 の正体</h3>
+  <p>ここで、第2節で見た「欧州は10:8だが日本は10:6」という数字に戻ろう。この比較には、重大な問題がある。</p>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="欧州は限定正社員Yと非正規を比較し、日本は無限定正社員Xと非正規を比較しているため、比較対象が異なることを示した図">
+      <defs>
+        <marker id="cmpT" markerWidth="10" markerHeight="10" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 z" fill="#0e7490"/></marker>
+        <marker id="cmpA" markerWidth="10" markerHeight="10" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 z" fill="#b45309"/></marker>
+      </defs>
+
+      <text x="130" y="28" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">正規雇用</text>
+      <rect x="30" y="40" width="200" height="86" rx="12" fill="#ecfeff" stroke="#0e7490" stroke-width="1.6"/>
+      <text x="130" y="64" font-size="14" font-weight="900" fill="#0e7490" text-anchor="middle">Y ― 限定正社員</text>
+      <text x="130" y="86" font-size="11.5" fill="#4b5563" text-anchor="middle">仕事内容・勤務地・労働時間を</text>
+      <text x="130" y="102" font-size="11.5" fill="#4b5563" text-anchor="middle">契約で特定（欧州の標準）</text>
+      <text x="130" y="118" font-size="11" fill="#6b7280" text-anchor="middle">無期・直接・フルタイム</text>
+
+      <rect x="30" y="150" width="200" height="86" rx="12" fill="#fff7ed" stroke="#b45309" stroke-width="1.6"/>
+      <text x="130" y="174" font-size="14" font-weight="900" fill="#b45309" text-anchor="middle">X ― 無限定正社員</text>
+      <text x="130" y="196" font-size="11.5" fill="#4b5563" text-anchor="middle">配転あり・転勤あり・残業あり</text>
+      <text x="130" y="212" font-size="11.5" fill="#4b5563" text-anchor="middle">（日本の大企業の標準）</text>
+      <text x="130" y="228" font-size="11" fill="#6b7280" text-anchor="middle">無期・直接・フルタイム＋無限定</text>
+
+      <text x="510" y="28" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">非正規雇用</text>
+      <rect x="410" y="95" width="200" height="86" rx="12" fill="#f5f5ef" stroke="#6b7280" stroke-width="1.6"/>
+      <text x="510" y="122" font-size="14" font-weight="900" fill="#1f2937" text-anchor="middle">A・B</text>
+      <text x="510" y="144" font-size="11.5" fill="#4b5563" text-anchor="middle">無期パート、フルタイム契約社員</text>
+      <text x="510" y="162" font-size="11.5" fill="#4b5563" text-anchor="middle">など、3条件の一部を欠く働き方</text>
+
+      <path d="M235,80 Q330,80 405,115" fill="none" stroke="#0e7490" stroke-width="2.2" marker-end="url(#cmpT)"/>
+      <text x="320" y="72" font-size="12.5" font-weight="700" fill="#0e7490" text-anchor="middle">欧州の比較 ＝ 10 : 8</text>
+
+      <path d="M235,196 Q330,196 405,163" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#cmpA)"/>
+      <text x="320" y="216" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle">日本の比較 ＝ 10 : 6</text>
+
+      <rect x="30" y="262" width="580" height="52" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1.4"/>
+      <text x="320" y="285" font-size="12.5" font-weight="700" fill="#92400e" text-anchor="middle">分母が違う ― 欧州は Y と、日本は X と比べている</text>
+      <text x="320" y="304" font-size="12" fill="#92400e" text-anchor="middle">格差の大きさを比較する前に、比較対象が同じかどうかを確かめる必要がある</text>
+    </svg>
+    <div class="caption">「欧州10:8、日本10:6」という比較の落とし穴</div>
+  </div>
+
+  <div class="callout step2">
+    <p>つまり<strong>欧州と日本の格差の大きさを指摘しても、そもそも比較対象が適切ではない</strong>。日本の X は、配転も転勤も残業も受け入れる代わりに長期雇用と年功賃金を得ている ― 欧州の Y とは<strong>別の財</strong>だと考えたほうがよい。第3節の一物一価の議論に戻れば、「価格が違うのは、そもそも別の財だから」という可能性がここにある。</p>
+  </div>
+
+  <h3>それでも残る問題 ― 誰と比べるのか</h3>
+  <p>正規雇用の3条件（無期・直接・フルタイム）のすべての要素について、<strong>均衡待遇を求める法律はすでに存在していた</strong>（ただし派遣法関係は配慮義務にとどまっていた）。それではなぜ、「職務給の労働者同士」でさえ同一労働同一賃金が成立しないのか。理由は2つある。</p>
+  <div class="card">
+    <ul>
+      <li><strong>企業間での処遇の違いは容認される</strong>（解釈(3)を採ったのだから当然である）</li>
+      <li><strong>そもそも職務範囲が不明確なので、「同じ仕事」が定義しにくい</strong></li>
+    </ul>
+  </div>
+
+  <h4>具体例：同じ仕事をする5人</h4>
+  <p>X社の同じ現場で、まったく同じ仕事をしている5人の労働者 A・B・C・D・E を考えよう。</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th></th><th>雇用形態</th><th>賃金の決め方</th><th>契約の明確さ</th></tr></thead>
+    <tbody>
+      <tr><td class="lead">A</td><td class="left">X社の直接雇用（正社員）</td><td class="left">職務給</td><td class="left">仕事内容が契約で明確</td></tr>
+      <tr><td class="lead">B</td><td class="left">X社の直接雇用（無限定正社員）</td><td class="left">職能給・年功賃金</td><td class="left">無限定（配転・転勤あり）</td></tr>
+      <tr><td class="lead">C</td><td class="left">X社の契約社員（有期・直接）</td><td class="left">その時点の貢献に対応</td><td class="left">仕事内容が明確</td></tr>
+      <tr><td class="lead highlight">D</td><td class="left">Z社に雇われX社に派遣</td><td class="left">Z社が決定</td><td class="left">派遣契約で特定</td></tr>
+      <tr><td class="lead">E</td><td class="left">W社に雇われX社に派遣</td><td class="left">W社が決定（労使協定方式）</td><td class="left">派遣契約で特定</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout">
+    <p><strong>問い：X社で働く派遣労働者 D の賃金は、直接雇用で職務給の労働者 A とおなじにすべきか？</strong></p>
+    <p>A と揃えるべきだろうか。それとも同じ非正規である C だろうか。あるいは、同じ派遣労働者である E だろうか。しかし E は別の派遣元 W 社に雇われており、W 社は労使協定方式を採っているので、そもそも比較の基準が違う。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">結論</span>
+    <p>同一労働同一賃金を解釈(3)まで絞ったとしても、まだ<strong>「誰との比較で同一を議論するか」という難しい課題が存在する</strong>。</p>
+    <p>そして、この問いに一般的な答えを与えることはできない。できるのは、<strong>誰がみても不合理なものから検討し、徐々にガイドライン化を進めていくことくらい</strong>である。第2節で見た「ガイドラインに判例が反映される」という動き方は、この限界の裏返しなのである。</p>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head"><span class="answer-tag">確認</span><span class="answer-id">Q-B</span></div>
+    <div class="answer-q">上の5人の例で、あなたなら D の賃金を誰と揃えるべきだと考えるか。その理由も書いてみよう。また、そのルールを全企業に適用したら、どんな不都合が起きそうだろうか。</div>
+    <textarea class="answer-input" data-qid="qb" placeholder="Dは（　）と揃えるべき&#10;理由：&#10;全企業に適用したときの不都合："></textarea>
+    <span class="answer-save" data-for="qb">未保存</span>
+  </div>
+</section>
+
+<!-- COURT CASES -->
+<section id="court">
+  <h2 class="section-title"><span class="step-badge s-court">判例</span>法的な争い ― 5つの最高裁判例</h2>
+
+  <h3>法改正の前から規定はあった</h3>
+  <p>働き方改革関連法が成立する以前から、<strong>労働契約法</strong>（有期）、<strong>派遣法</strong>（派遣）、<strong>パート法</strong>（短時間労働者）について、均等・均衡規定は存在していた。たとえば、有期について定めていたのが労働契約法第20条である。</p>
+
+  <div class="quote">
+    <strong>労働契約法 第20条（当時）</strong><br>
+    有期労働契約を締結している労働者の労働契約の内容である労働条件が、期間の定めがあることにより同一の使用者と期間の定めのない労働契約を締結している労働者の労働契約の内容である労働条件と相違する場合においては、当該労働条件の相違は、<strong>労働者の業務の内容及び当該業務に伴う責任の程度</strong>（以下この条において「職務の内容」という。）、<strong>当該職務の内容及び配置の変更の範囲</strong>、<strong>その他の事情</strong>を考慮して、<strong>不合理と認められるものであってはならない</strong>。
+    <span class="src">※ この条文は現在、パート・有期雇用労働法に移されている</span>
+  </div>
+
+  <p>しかし近年、<strong>労働条件の均等・均衡に関する争いが多い</strong>。以下に見る5つの最高裁判例は、いずれもこの条文の解釈をめぐるものである。</p>
+
+  <h3>判断枠組み ― 3つの要素と「待遇ごとの個別判断」</h3>
+  <p>条文から読み取れるとおり、裁判所は次の<strong>3要素</strong>を考慮して、待遇の相違が不合理かどうかを判断する。</p>
+  <div class="split3">
+    <div class="card"><h4>① 職務の内容</h4><p style="font-size:14px;">業務の内容と、それに伴う<strong>責任の程度</strong></p></div>
+    <div class="card"><h4>② 変更の範囲</h4><p style="font-size:14px;">職務の内容および<strong>配置の変更の範囲</strong>（人材活用の仕組み）</p></div>
+    <div class="card"><h4>③ その他の事情</h4><p style="font-size:14px;">定年後再雇用であること、労使交渉の経緯、正社員登用制度の有無など</p></div>
+  </div>
+
+  <div class="callout intro">
+    <p><strong>最も重要な原則：労働条件の比較は各項目ごとに行う。</strong></p>
+    <p>「正社員のほうが全体として待遇がよいが、仕事も責任も重いのだからバランスは取れている」という<strong>どんぶり勘定は許されない</strong>。賞与は賞与、通勤手当は通勤手当、住宅手当は住宅手当と、<strong>ひとつずつ、その待遇の目的・性質にさかのぼって</strong>不合理かどうかを判断する。第1節の「その待遇は何のために支払われているのか」という問いが、ここで効いてくる。</p>
+  </div>
+
+  <h3>2018年6月1日 ― 2つの判決</h3>
+
+  <div class="caselaw">
+    <div><span class="cl-name">長澤運輸事件</span><span class="cl-date">最高裁 平成30年6月1日判決</span></div>
+    <div class="cl-body">
+      <p><strong>事案：</strong>定年後に再雇用された嘱託社員が、定年前と同じ業務に従事しているのに賃金が下がったことを争ったもの。</p>
+      <p><strong>判断：</strong>定年制度があることや<strong>厚生年金の受給が可能であること</strong>などを<strong>「その他の事情」</strong>として考慮した。そのうえで、</p>
+      <ul>
+        <li>正社員と比較して<strong>本給等が減額される</strong>ことは <span class="verdict-ok">不合理ではない</span></li>
+        <li><strong>賞与が支給されない</strong>ことも <span class="verdict-ok">不合理ではない</span></li>
+        <li><strong>精勤手当（月額5000円）が支給されない</strong>ことは <span class="verdict-ng">不合理である</span></li>
+        <li>さらに、<strong>超勤手当の計算において精勤手当相当額を考慮せずに算定</strong>していることも <span class="verdict-ng">不合理である</span></li>
+      </ul>
+      <p><strong>ポイント：</strong>同じ判決の中で、項目によって結論が分かれている。精勤手当は「皆勤を奨励する」という目的の手当であり、その目的は嘱託社員にも等しく当てはまる。だから不支給は不合理とされた。<strong>手当の目的から結論が導かれている</strong>。</p>
+    </div>
+  </div>
+
+  <div class="caselaw">
+    <div><span class="cl-name">ハマキョウレックス事件</span><span class="cl-date">最高裁 平成30年6月1日判決</span></div>
+    <div class="cl-body">
+      <p><strong>事案：</strong>正社員トラックドライバーと契約社員トラックドライバーの賃金の相違を争ったもの。</p>
+      <p><strong>判断：</strong><strong>業務内容は同一でも人材活用の範囲が異なる</strong>ことから、労働契約法20条の適用について、労働条件の違いを<strong>個別に慎重に判断する</strong>とした。そのうえで、</p>
+      <ul>
+        <li><strong>無事故手当・作業手当・給食手当・通勤手当</strong>、および<strong>皆勤手当（月額1万円）</strong>を契約社員に不支給とするのは、有期労働契約を理由とする<span class="verdict-ng">「不合理な労働条件」に当たる</span></li>
+        <li>使用者が不支給を改善しないことは<strong>不法行為を構成する</strong>（＝損害賠償の対象になる）</li>
+        <li>ただし<strong>住宅手当</strong>の差は <span class="verdict-ok">不合理ではない</span></li>
+      </ul>
+      <p><strong>ポイント：</strong>住宅手当だけ結論が違うのはなぜか。正社員には転居を伴う配転があるため住宅費用が多くかかりうるのに対し、契約社員にはその可能性がない。<strong>手当の目的と、②変更の範囲の違いが対応している</strong>から不合理ではない、と説明できる。<strong>検討課題2の通勤手当</strong>は、この判決で不合理とされた項目である。</p>
+    </div>
+  </div>
+
+  <h3>2020年10月 ― 3つの判決</h3>
+  <p>2020年10月に、最高裁は相次いで3つの判断を示した。争われたのは、いずれも<strong>金額の大きい待遇</strong>である。</p>
+
+  <div class="caselaw un">
+    <div><span class="cl-name">大阪医科薬科大学事件</span><span class="cl-date">最高裁 令和2年10月13日判決</span></div>
+    <div class="cl-body">
+      <p><strong>争点：</strong>フルタイムの元アルバイト職員への<strong>賞与（ボーナス）</strong>の支払い。</p>
+      <p><strong>判断：</strong>賞与不支給は <span class="verdict-ok">不合理とまではいえない</span>。</p>
+      <p><strong>理由：</strong>この大学の賞与は<strong>正職員としての職務を遂行しうる人材の確保とその定着を図る</strong>という目的のものであり、職務の内容にも一定の相違があり、正職員への登用制度も存在していた。</p>
+      <p><strong>検討課題1との関係：</strong>これはまさに、ひねりの<strong>(b)「将来の幹部候補となる人材の確保・定着のために支給する」</strong>という場合である。賞与の目的が人材の確保・定着にあるなら、対象を限定することに理由がある、という論理になっている。</p>
+    </div>
+  </div>
+
+  <div class="caselaw un">
+    <div><span class="cl-name">メトロコマース事件</span><span class="cl-date">最高裁 令和2年10月13日判決</span></div>
+    <div class="cl-body">
+      <p><strong>争点：</strong>東京メトロ子会社メトロコマースの契約社員への<strong>退職金</strong>。</p>
+      <p><strong>判断：</strong>退職金不支給は <span class="verdict-ok">不合理とまではいえない</span>。</p>
+      <p><strong>理由：</strong>退職金は<strong>正社員としての職務を遂行しうる人材の確保・定着</strong>を図る目的を含む、複合的な性質を持つものとされた。職務内容や配置の変更の範囲に相違があり、正社員登用制度もあった。</p>
+      <p><strong>ポイント：</strong>退職金は、前期に学んだ<strong>後払い賃金</strong>の典型である。長く勤めることを前提に、後から支払う約束。その約束が最初から存在しない有期契約の労働者と扱いが違うことには、経済学的にも理由がある。</p>
+    </div>
+  </div>
+
+  <div class="caselaw">
+    <div><span class="cl-name">日本郵便事件</span><span class="cl-date">最高裁 令和2年10月15日判決（3件）</span></div>
+    <div class="cl-body">
+      <p><strong>争点：</strong>日本郵便の契約社員が、正社員との待遇格差を不合理として訴えたもの。<strong>夏期冬期休暇、病気休暇、扶養手当、年末年始勤務手当、年始期間の祝日給</strong>など。</p>
+      <p><strong>判断：</strong>争われた待遇の相違は、いずれも <span class="verdict-ng">不合理である</span>。</p>
+      <p><strong>理由：</strong>たとえば夏期冬期休暇は<strong>心身の回復を図る</strong>目的のものであり、その趣旨は契約社員にも等しく当てはまる。扶養手当は<strong>生活保障と継続的な雇用の確保</strong>を目的とするが、契約社員も<strong>相応に継続的な勤務が見込まれる</strong>のであれば、その趣旨は同様に当てはまる。</p>
+      <p><strong>ポイント：</strong>同じ2020年10月でも、賞与・退職金は不合理でなく、休暇・手当は不合理とされた。<strong>結論を分けたのは、待遇の目的が「長期の人材確保」にあるか、それとも「誰にでも等しく当てはまる事情」にあるか</strong>である。</p>
+    </div>
+  </div>
+
+  <h3>5判例の一覧</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>判例</th><th>年</th><th>争われた待遇</th><th>結論</th></tr></thead>
+    <tbody>
+      <tr><td class="lead left">長澤運輸</td><td>2018</td><td class="left">本給・賞与</td><td><span class="verdict-ok">不合理でない</span></td></tr>
+      <tr><td class="lead left">長澤運輸</td><td>2018</td><td class="left">精勤手当・超勤手当の算定</td><td><span class="verdict-ng">不合理</span></td></tr>
+      <tr><td class="lead left">ハマキョウレックス</td><td>2018</td><td class="left">無事故・作業・給食・通勤・皆勤の各手当</td><td><span class="verdict-ng">不合理</span></td></tr>
+      <tr><td class="lead left">ハマキョウレックス</td><td>2018</td><td class="left">住宅手当</td><td><span class="verdict-ok">不合理でない</span></td></tr>
+      <tr><td class="lead left">大阪医科薬科大学</td><td>2020</td><td class="left">賞与</td><td><span class="verdict-ok">不合理でない</span></td></tr>
+      <tr><td class="lead left">メトロコマース</td><td>2020</td><td class="left">退職金</td><td><span class="verdict-ok">不合理でない</span></td></tr>
+      <tr><td class="lead left">日本郵便</td><td>2020</td><td class="left">夏期冬期休暇・病気休暇・扶養手当など</td><td><span class="verdict-ng">不合理</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout">
+    <p><strong>一覧を眺めると、ひとつの傾向が見える。</strong></p>
+    <ul>
+      <li><strong>不合理とされやすい</strong>：目的が<strong>その日その場の労働そのもの</strong>に結びついている待遇（通勤・給食・皆勤・無事故の各手当、休暇）。同じ仕事をしていれば同じだけ必要になるのだから、差を付ける理由がない。</li>
+      <li><strong>不合理とされにくい</strong>：目的が<strong>長期の人材確保・定着</strong>に結びついている待遇（賞与、退職金、住宅手当）。長期雇用を前提とする制度なのだから、前提を満たさない人を対象外とすることに理由がある。</li>
+    </ul>
+    <p>これは前期に学んだ<strong>後払い賃金</strong>の議論とぴたり重なる。後払いの約束は長期の関係でしか成立しない。だから、その約束の有無が待遇差の理由になりうるのである。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">ただし</span>
+    <p>「人材の確保・定着のため」と<strong>企業が説明しさえすれば</strong>何でも許されるわけではない。日本郵便事件では、扶養手当について「継続的な雇用の確保」という目的を認めたうえで、<strong>契約社員も相応に継続的に勤務している</strong>という実態に照らして不合理と判断した。<strong>目的の建前ではなく、実態との対応が見られている</strong>。</p>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head"><span class="answer-tag">確認</span><span class="answer-id">Q-C</span></div>
+    <div class="answer-q">賞与・退職金は不合理でないとされ、通勤手当・皆勤手当・夏期冬期休暇は不合理とされた。この違いを、「その待遇は何のために支払われているのか」という観点から説明してみよう。</div>
+    <textarea class="answer-input" data-qid="qc" placeholder="不合理とされにくい待遇の共通点：&#10;不合理とされやすい待遇の共通点：&#10;なぜその違いが結論を分けるのか："></textarea>
+    <span class="answer-save" data-for="qc">未保存</span>
+  </div>
+</section>
+
+<!-- LAW -->
+<section id="law">
+  <h2 class="section-title"><span class="step-badge s-law">法改正</span>法改正の中身</h2>
+
+  <p>働き方改革関連法による同一労働同一賃金の法改正は、大きく<strong>短時間・有期</strong>と<strong>派遣</strong>の2本立てである。それぞれ見ていこう。</p>
+
+  <h3>短時間・有期雇用労働者について</h3>
+  <div class="card">
+    <ul>
+      <li><strong>パート労働法が「パート及び有期雇用労働法」に</strong>改められた（短時間労働者と有期雇用労働者を同じ法律で扱う）。</li>
+      <li><strong>労働契約法第20条</strong>（期間の定めがあることによる不合理な労働条件の禁止）が、<strong>パート及び有期雇用労働法に移動</strong>した。</li>
+    </ul>
+  </div>
+
+  <h4>① 不合理な待遇の禁止（＝違うなら均衡）</h4>
+  <p><strong>業務の内容、責任の程度、配置の変更の範囲等を考慮して、基本給、賞与、その他の待遇について不合理な相違を設けてはならない。</strong>前節で見た判例の枠組みが、そのまま条文になっている。</p>
+
+  <h4>② 差別的取扱いの禁止（＝同じなら均等）</h4>
+  <p><strong>通常の労働者と同視すべきパート・有期労働者</strong>については、差別的な取扱いが禁止される。「同視すべき」とは、職務の内容も、職務の内容および配置の変更の範囲も、通常の労働者と同じ場合をいう。</p>
+
+  <div class="callout intro">
+    <p>①と②の関係を整理しておこう。第4節で見た<strong>均衡と均等</strong>の区別がここに対応している。</p>
+    <ul>
+      <li><strong>①＝均衡待遇</strong>：条件が<strong>違う</strong>場合。違いに<strong>見合った</strong>待遇であればよいが、不合理な差は許されない。</li>
+      <li><strong>②＝均等待遇</strong>：条件が<strong>同じ</strong>場合。同じ扱いにしなければならない。</li>
+    </ul>
+    <p>①のほうが適用される場面がはるかに広い。実務上の争いはほとんど①をめぐって起きる。</p>
+  </div>
+
+  <h4>③ 賃金・福利厚生施設・説明義務</h4>
+  <div class="card">
+    <ul>
+      <li><strong>賃金</strong>：通常の労働者との均衡を図る。</li>
+      <li><strong>福利厚生施設</strong>：健康の保持または業務の円滑な遂行に資するものとして省令に定めるもの（給食施設、休憩室、更衣室）については、<strong>利用の機会を与えなければならない</strong>。これは努力義務ではなく義務である。</li>
+      <li><strong>説明義務</strong>：<strong>雇入れ時</strong>、および<strong>労働者から求めがあったとき</strong>に、待遇の内容と決定にあたって考慮した事項を説明しなければならない。さらに、<strong>説明を求めたことを理由とする不利益取扱いは禁止</strong>されている。</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <span class="tag">なぜ不利益取扱いの禁止が必要か</span>
+    <p>説明を求めると契約を更新してもらえないかもしれない ― そう思えば、有期の労働者は説明を求めない。説明義務を置いても、求める側が萎縮すれば機能しない。だから<strong>説明を求めたこと自体を理由とする不利益取扱いを禁じる</strong>という、もう一段の手当てが必要になる。制度を設計するときには、<strong>権利を行使する側の誘因</strong>まで考えなければならない好例である。</p>
+  </div>
+
+  <h3>派遣労働者について</h3>
+  <p>派遣は構造が複雑である。派遣労働者を<strong>雇用している</strong>のは派遣元だが、<strong>指揮命令して働かせている</strong>のは派遣先だからである。比較相手を派遣先に求めるか、それとも世間相場に求めるか ― 法律は<strong>2つの方式</strong>を用意した。</p>
+
+  <div class="split">
+    <div class="card">
+      <h4>方式A：派遣先均等・均衡方式</h4>
+      <p style="font-size:14px;"><strong>原則はこちら。</strong>派遣先の通常の労働者との比較で、不合理な待遇差を禁止する。</p>
+      <ul style="font-size:14px;">
+        <li>派遣先が派遣元に、<strong>「比較対象労働者」の労働条件を情報提供</strong>する</li>
+        <li>その情報をもとに、派遣元が待遇を決める</li>
+      </ul>
+      <p style="font-size:13.5px;color:var(--muted);">課題：派遣先が変わるたびに待遇が変動しうる。</p>
+    </div>
+    <div class="card">
+      <h4>方式B：労使協定方式</h4>
+      <p style="font-size:14px;"><strong>派遣元に関係なく、一般賃金水準以上を保障する方式。</strong>次の3つをすべて満たす必要がある。</p>
+      <ul style="font-size:14px;">
+        <li><strong>過半数労働組合または過半数代表との書面による協定</strong></li>
+        <li>同種の業務に従事する労働者の<strong>平均的な賃金として省令で定める水準以上</strong>の賃金</li>
+        <li><strong>職務内容や成果、意欲、能力、経験等の向上により賃金が改善される</strong>こと</li>
+      </ul>
+      <p style="font-size:13.5px;color:var(--muted);">課題：世間相場に合わせるため、派遣先の高い待遇が反映されない。</p>
+    </div>
+  </div>
+
+  <div class="callout step2">
+    <p><strong>検討課題2の問2</strong>は、まさにこの2つの方式の違いを問うものだった。方式Aなら、派遣先が正社員時給1500円のY社に変われば、鈴木さんの時給も下がる方向に動きうる。方式Bなら、比較相手は世間相場なので、派遣先が変わっても時給は変わらない。そのうえ、経験や能力の向上によって賃金が改善される仕組みが求められている。</p>
+    <p>どちらが望ましいかは一概に言えない。方式Aは「同じ職場で同じ仕事なら同じ待遇」という直感に忠実だが、<strong>労働者自身の技能蓄積が報われにくい</strong>。方式Bは技能蓄積に報いるが、<strong>目の前の同僚との格差は残る</strong>。</p>
+  </div>
+
+  <h4>派遣元・派遣先のその他の義務</h4>
+  <div class="card">
+    <ul>
+      <li><strong>説明義務</strong>：派遣元は派遣労働者に対し、<strong>採用時</strong>、また<strong>求めがあったとき</strong>に説明しなければならない。</li>
+      <li><strong>派遣先の教育訓練措置</strong>：派遣先は、自社の労働者に実施する業務遂行に必要な教育訓練について、派遣労働者にも実施する必要がある。</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <span class="tag">参考：条文の所在</span>
+    <p>短時間・有期＝パート・有期雇用労働法 第8条（不合理な待遇の禁止）・第9条（差別的取扱いの禁止）・第12条（福利厚生施設）・第14条（説明義務）。派遣＝労働者派遣法 第26条第7項（比較対象労働者の情報提供）・第30条の3（派遣先均等・均衡方式）・第30条の4（労使協定方式）・第31条の2（説明義務）。詳細は厚生労働省の「同一労働同一賃金ガイドライン」（短時間・有期雇用労働者及び派遣労働者に対する不合理な待遇の禁止等に関する指針）を参照。</p>
+  </div>
+</section>
+
+<!-- FIRM -->
+<section id="firm">
+  <h2 class="section-title"><span class="step-badge s-firm">実務</span>企業側に求められる取り組み</h2>
+
+  <p>ここまでを企業の側から整理すると、求められることは<strong>2つ</strong>に集約される。</p>
+
+  <div class="split">
+    <div class="card">
+      <h4>1. 均等・均衡待遇</h4>
+      <p style="font-size:14px;">条件が同じなら同じ扱いに（均等）。条件が違うなら、その違いに見合った扱いに（均衡）。</p>
+    </div>
+    <div class="card">
+      <h4>2. 説明義務</h4>
+      <p style="font-size:14px;">待遇の内容と、その決定にあたって考慮した事項を、雇入れ時および求めがあったときに説明する。</p>
+    </div>
+  </div>
+
+  <h3>待遇差をどう判定するか</h3>
+  <p>正規と非正規の待遇に格差があるとき、企業はどう考えればよいか。判定の流れは次のようになる。</p>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="待遇差が不合理かどうかを判定する流れ図">
+      <defs>
+        <marker id="flw" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#6b7280"/></marker>
+      </defs>
+
+      <rect x="220" y="14" width="200" height="42" rx="10" fill="#eef2ff" stroke="#1e3a8a" stroke-width="1.5"/>
+      <text x="320" y="40" font-size="13.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">正規と非正規の待遇の格差</text>
+
+      <line x1="320" y1="56" x2="320" y2="78" stroke="#6b7280" stroke-width="1.4" marker-end="url(#flw)"/>
+      <path d="M320,84 L440,118 L320,152 L200,118 Z" fill="#fff" stroke="#4b5563" stroke-width="1.5"/>
+      <text x="320" y="123" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">格差はあるか？</text>
+
+      <line x1="200" y1="118" x2="118" y2="118" stroke="#6b7280" stroke-width="1.4" marker-end="url(#flw)"/>
+      <text x="162" y="110" font-size="12" font-weight="700" fill="#047857" text-anchor="middle">ない</text>
+      <rect x="18" y="98" width="96" height="40" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+      <text x="66" y="123" font-size="14" font-weight="900" fill="#047857" text-anchor="middle">OK</text>
+
+      <line x1="320" y1="152" x2="320" y2="176" stroke="#6b7280" stroke-width="1.4" marker-end="url(#flw)"/>
+      <text x="344" y="170" font-size="12" font-weight="700" fill="#b45309">ある</text>
+      <path d="M320,182 L470,222 L320,262 L170,222 Z" fill="#fff" stroke="#4b5563" stroke-width="1.5"/>
+      <text x="320" y="218" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">合理的な理由は</text>
+      <text x="320" y="236" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">あるか？</text>
+
+      <line x1="470" y1="222" x2="526" y2="222" stroke="#6b7280" stroke-width="1.4" marker-end="url(#flw)"/>
+      <text x="498" y="214" font-size="12" font-weight="700" fill="#047857" text-anchor="middle">ある</text>
+      <rect x="530" y="198" width="104" height="48" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+      <text x="582" y="218" font-size="13.5" font-weight="900" fill="#047857" text-anchor="middle">OK</text>
+      <text x="582" y="236" font-size="11.5" font-weight="700" fill="#047857" text-anchor="middle">＋ 説明</text>
+
+      <line x1="320" y1="262" x2="320" y2="282" stroke="#6b7280" stroke-width="1.4"/>
+      <text x="344" y="278" font-size="12" font-weight="700" fill="#b91c1c">ない</text>
+      <line x1="195" y1="282" x2="445" y2="282" stroke="#6b7280" stroke-width="1.4"/>
+
+      <rect x="90" y="292" width="210" height="58" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5"/>
+      <text x="195" y="314" font-size="13" font-weight="700" fill="#92400e" text-anchor="middle">不合理とは言えない場合</text>
+      <text x="195" y="334" font-size="12" fill="#92400e" text-anchor="middle">（違法ではない）</text>
+
+      <rect x="340" y="292" width="210" height="58" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+      <text x="445" y="314" font-size="13" font-weight="700" fill="#b91c1c" text-anchor="middle">不合理</text>
+      <text x="445" y="334" font-size="12" fill="#b91c1c" text-anchor="middle">（違法）</text>
+
+      <line x1="195" y1="282" x2="195" y2="292" stroke="#6b7280" stroke-width="1.4" marker-end="url(#flw)"/>
+      <line x1="445" y1="282" x2="445" y2="292" stroke="#6b7280" stroke-width="1.4" marker-end="url(#flw)"/>
+
+      <text x="320" y="382" font-size="12" fill="#6b7280" text-anchor="middle">※「合理的な理由がある」かどうかは、企業側がそう考えていれば良いわけではない → ガイドラインと判例が基準</text>
+    </svg>
+    <div class="caption">待遇差の判定フロー</div>
+  </div>
+
+  <div class="note">
+    <span class="tag">重要</span>
+    <p>「合理的な理由がある」かどうかは、<strong>企業側が合理的だと考えていれば良いわけではない</strong>。最終的には裁判所が判断し、その基準の予測可能性を高めるためにガイドラインが置かれている。だからこそ、<strong>労働条件決定の合理化と明確化＋説明と納得</strong>が重要になる。</p>
+    <p>裏を返せば、企業にとって最大のリスクは「格差があること」そのものではなく、<strong>格差の理由を説明できないこと</strong>である。</p>
+  </div>
+
+  <h3>3つの検討課題を、いま一度考える</h3>
+  <p>制度と判例を学んだところで、最初の3つのケースに戻ろう。以下は<strong>法的な整理の方向性</strong>であって、断定的な正解ではない。最終的な判断は個別の事情による。</p>
+
+  <div class="card">
+    <h4>検討課題1：正社員と契約社員のボーナス</h4>
+    <ul>
+      <li><strong>使う枠組み</strong>：パート・有期雇用労働法8条（不合理な待遇の禁止）。3要素で判断する。</li>
+      <li><strong>①職務の内容</strong>：同じラインで同じ作業 ─ ただし田中さんは<strong>班長の代行</strong>をすることがある（責任の程度に差）。</li>
+      <li><strong>②変更の範囲</strong>：田中さんは<strong>全国の工場への異動あり</strong>、佐藤さんは異動なし ─ ここには明確な差がある。</li>
+      <li><strong>③その他の事情</strong>：佐藤さんは1年更新ながら<strong>通算4年</strong>勤務している。正社員登用制度の有無も効いてくる。</li>
+      <li><strong>結論の分かれ目</strong>：ひねりの通り、<strong>賞与規程の書き方（目的）</strong>で議論の方向が変わる。(b)「人材の確保・定着のため」なら大阪医科薬科大学事件の論理に近づき、(a)「業績への貢献に応じて」なら、同じだけ貢献している佐藤さんに一切支給しないことの説明が難しくなる。</li>
+      <li><strong>注意</strong>：不合理とされた場合でも「正社員と同額」が自動的に正解になるわけではない。<strong>ゼロが不合理</strong>だということと、<strong>いくらが適正か</strong>は別の問題である。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>検討課題2：派遣社員の通勤手当</h4>
+    <ul>
+      <li><strong>使う枠組み</strong>：Z社は労使協定方式（方式B）なので、比較相手は派遣先B社の正社員ではなく、<strong>省令・通知で示される一般の賃金水準</strong>となる。</li>
+      <li><strong>ポイント</strong>：一般の賃金水準には<strong>通勤手当も含まれる</strong>。実費支給とするか、厚生労働省の通知が示す時間あたりの定額以上を支払うかのいずれかが必要になる。</li>
+      <li><strong>したがって</strong>：「時給に含まれている」という扱いが直ちに違法なわけではないが、<strong>時給2000円のうち通勤手当相当分がいくらなのか内訳が明示され、それが一般水準を満たしていること</strong>が必要になる。何も内訳がないまま「含まれている」と説明するだけでは足りない。答えは<strong>「条件次第」</strong>に近い。</li>
+      <li><strong>ハマキョウレックス事件</strong>では、通勤手当の不支給は不合理と判断された。通勤費は<strong>通勤に要する費用を補填する</strong>という目的であり、雇用形態によって通勤にかかる費用が変わるわけではないからである。</li>
+      <li><strong>問3（コストとやる気）</strong>：通勤手当を別建てにすると、遠方から通う人ほどコストが増える。一方、時給に含める方式では<strong>近くに住む人が得をし、遠方の人が損をする</strong>。採用できる人の範囲や、通勤時間の長い人の定着率に影響しうる。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>検討課題3：パートタイマーの昇給</h4>
+    <ul>
+      <li><strong>使う枠組み</strong>：パート・有期雇用労働法8条。ガイドラインは、基本給について<strong>「労働者の能力・経験に応じて支給するもの」「業績・成果に応じて支給するもの」「勤続年数に応じて支給するもの」</strong>と性質を分け、それぞれ<strong>その性質に応じた取扱い</strong>を求めている。昇給についても同様に、能力の向上に応じて行うものであれば、同様に向上した非正規にも同様に行うべきだとされる。</li>
+      <li><strong>山田さんの事情</strong>：勤続8年、レジ責任者の代行、新人教育も担当 ─ <strong>能力も担当業務も明らかに新人とは違う</strong>。そこで新人と同じ時給になっているのは、能力に応じた処遇になっていないことを示唆する。</li>
+      <li><strong>中村さんの事情</strong>：店舗間の異動あり、将来の店長候補 ─ <strong>②変更の範囲</strong>に差があるので、正社員とまったく同じ昇給カーブを求めるのは難しい。</li>
+      <li><strong>結論の方向</strong>：「正社員と同じカーブで」は②の違いから正当化しにくい。他方「昇給は不要」も、能力・担当業務の違いを一切処遇に反映しないという点で説明が苦しい。<strong>能力や担当業務に応じて</strong>昇給させるのが、現行の枠組みと最も整合的である。</li>
+      <li><strong>ひねりの意味</strong>：最低賃金の引き上げで新人と同額になったという事実は、法的には「正社員との格差」の問題ではなく<strong>非正規内部の処遇の圧縮</strong>の問題である。しかし、山田さんの働く意欲という観点では、こちらのほうが深刻かもしれない。<strong>同一労働同一賃金が扱う「正規 vs 非正規」という軸だけでは、こぼれ落ちる問題がある</strong>。</li>
+      <li><strong>問3</strong>：正社員の勤続に応じた昇給は、<strong>後払い賃金（年功賃金）</strong>で説明しやすい。効率賃金仮説は「市場賃金より高い水準」を説明するが、<strong>勤続とともに右上がりになる形状</strong>そのものを説明するのは後払いモデルである。そして後払いは、長期雇用が前提でなければ成立しない ─ だからこそ、有期のパートに同じカーブを適用することには無理がある。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <h2 class="section-title"><span class="step-badge summary">SUMMARY</span>まとめと再投票</h2>
+
+  <h3>本日の流れ</h3>
+  <ul>
+    <li><strong>定義</strong>：同一労働同一賃金は2020年4月（大企業）・2021年4月（全企業）から。背景には非正規の待遇改善、欧州10:8に対する日本10:6という比較、主たる家計負担者である非正規の増加があった。2026年10月には、判例を反映したガイドライン・施行規則の見直しが予定されている。</li>
+    <li><strong>一物一価</strong>：競争的な市場では裁定により価格差が消える。裏返せば、価格が違うなら別の財かもしれない。しかし労働市場では裁定が十分に働かないので、<strong>「価格差＝財の違い」とは限らない</strong>。この見分けの難しさが全体を貫く。</li>
+    <li><strong>3つの解釈</strong>：(1) 企業をまたいで同じ、(2) 企業内で同じ、(3) 条件が同じなら均等・違うなら均衡。<strong>日本が採用したのは(3)</strong>。欧州で(1)に近い結果が出るのは、職務給・時間比例・産業別交渉という3条件が揃っているから。</li>
+    <li><strong>難しさ</strong>：企業別の労働条件決定と職能給のため、(1)も(2)も難しい。さらに日本の大企業の正社員は<strong>無限定正社員（X）</strong>であり、欧州の限定正社員（Y）とは別物。「10:8 と 10:6」は<strong>分母が違う</strong>比較である。</li>
+    <li><strong>判例</strong>：3要素（職務の内容／変更の範囲／その他の事情）で、<strong>待遇ごとに個別に</strong>判断する。目的が<strong>長期の人材確保</strong>にある待遇（賞与・退職金・住宅手当）は不合理とされにくく、目的が<strong>その日その場の労働</strong>に結びつく待遇（通勤・皆勤・給食の各手当、休暇）は不合理とされやすい。</li>
+    <li><strong>法改正</strong>：短時間・有期はパート・有期雇用労働法へ（8条＝均衡、9条＝均等、14条＝説明義務）。派遣は<strong>派遣先均等・均衡方式</strong>と<strong>労使協定方式</strong>の2つ。</li>
+    <li><strong>実務</strong>：求められるのは<strong>均等・均衡待遇</strong>と<strong>説明義務</strong>の2点。企業にとって最大のリスクは、格差そのものではなく<strong>格差の理由を説明できないこと</strong>である。</li>
+  </ul>
+
+  <div class="callout">
+    <p>今回の通奏低音は、<strong>「同一労働同一賃金という言葉は、少なくとも3つの異なる意味で使われており、日本が採用したのは最も緩やかな(3)である」</strong>ということ。そして(3)まで絞ってもなお、<strong>「誰と比較して同一を議論するのか」</strong>という難問が残る。この問いに一般的な答えはなく、<strong>誰がみても不合理なものから検討し、徐々にガイドライン化を進めていく</strong>ほかない。制度が判例を追いかける形で動いているのは、その限界の表れである。</p>
+  </div>
+
+  <h3>再投票 ― 判断は変わっただろうか</h3>
+  <p>最初に書いた3つの答えを読み返したうえで、同じ問いにもう一度答えてほしい。<strong>変わらなかった</strong>のなら、それはそれでよい。大事なのは、<strong>どこで、なぜ判断が動いた（あるいは動かなかった）のか</strong>を自分の言葉で言えることである。</p>
+
+  <div class="answer-box">
+    <div class="answer-head"><span class="answer-tag">講義後の判断</span><span class="answer-id">CASE 1</span></div>
+    <div class="answer-q"><strong>検討課題1（正社員と契約社員のボーナス）</strong>：佐藤さんの賞与ゼロは不合理か。不合理だとすれば正社員の何割が妥当か。最初の答えと比べて、変わったか・変わらなかったか、その理由も書こう。</div>
+    <textarea class="answer-input" data-qid="c1post" placeholder="問1：&#10;問2：&#10;最初の答えと比べて：&#10;判断が動いた（動かなかった）理由："></textarea>
+    <span class="answer-save" data-for="c1post">未保存</span>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head"><span class="answer-tag">講義後の判断</span><span class="answer-id">CASE 2</span></div>
+    <div class="answer-q"><strong>検討課題2（派遣社員の通勤手当）</strong>：「通勤手当は時給に含まれている」という扱いに問題はあるか。派遣先を変えたら時給は下がるべきか。2つの方式の違いをふまえて答えよう。</div>
+    <textarea class="answer-input" data-qid="c2post" placeholder="問1：&#10;問2：&#10;最初の答えと比べて：&#10;判断が動いた（動かなかった）理由："></textarea>
+    <span class="answer-save" data-for="c2post">未保存</span>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head"><span class="answer-tag">講義後の判断</span><span class="answer-id">CASE 3</span></div>
+    <div class="answer-q"><strong>検討課題3（パートタイマーの昇給）</strong>：山田さんに昇給がないことは不合理か。昇給させるとしたらどんな基準がよいか。最低賃金の引き上げで新人と同額になったという事実を、どう位置づけるか。</div>
+    <textarea class="answer-input" data-qid="c3post" placeholder="問1：&#10;問2：&#10;最初の答えと比べて：&#10;判断が動いた（動かなかった）理由："></textarea>
+    <span class="answer-save" data-for="c3post">未保存</span>
+  </div>
+
+  <div class="note">
+    <span class="tag">次回までの課題</span>
+    <p>次回は、<strong>若年者と高齢者の労働</strong>について考えたい。</p>
+    <p><strong>事前学習：</strong></p>
+    <ul style="margin:6px 0;">
+      <li>日本の<strong>若年層失業率</strong>がどのような推移であったのかを調べる。</li>
+      <li><strong>高年齢者の雇用支援</strong>に関する最近の法律として、どのようなものがあるのかを調べる。</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <span class="tag">メモ</span>
+    <p>各セクションの回答欄に記入した内容は、ブラウザ内（localStorage）に自動で保存されます。同じ端末・同じブラウザでこのページを再度開けば、続きから読み直せます。</p>
+  </div>
+</section>
+
+<div class="footer">
+  労働経済論 後期第1回「同一労働同一賃金」補助教材<br>
+  日本大学 経済学部 / 安藤至大
+</div>
+
+</div>
+
+<script>
+/* =========================================
+   localStorage への保存 / 読み込み
+   ========================================= */
+const STORAGE_KEY = "labor-lecture-f01-answers";
+function loadAnswers() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveAnswers(obj) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch { /* 保存できない環境では無視 */ }
+}
+
+const answers = loadAnswers();
+document.querySelectorAll("textarea.answer-input").forEach(t => {
+  const qid = t.dataset.qid;
+  if (answers[qid]) t.value = answers[qid];
+  const indicator = document.querySelector(`.answer-save[data-for="${qid}"]`);
+  let saveTimer;
+  const setIndicator = (state) => {
+    if (!indicator) return;
+    if (state === "saved") { indicator.textContent = "保存済み"; indicator.classList.add("saved"); }
+    else if (state === "saving") { indicator.textContent = "保存中…"; indicator.classList.remove("saved"); }
+    else { indicator.textContent = "未保存"; indicator.classList.remove("saved"); }
+  };
+  if (t.value) setIndicator("saved");
+  t.addEventListener("input", () => {
+    setIndicator("saving");
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      const a = loadAnswers();
+      a[qid] = t.value;
+      saveAnswers(a);
+      setIndicator("saved");
+    }, 350);
+  });
+});
+</script>
+</body>
+</html>

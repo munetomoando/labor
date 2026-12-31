@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="安藤至大">
+<title>実証分析の手法：男女間賃金格差 | 労働経済論 12月9日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fffcf5; --surface: #ffffff; --ink: #1d2140; --muted: #4a4f6a;
+  --line: #1d2140; --shadow: #1d2140;
+  --accent: #2747d6; --accent-soft: #e6ebff;
+  --coral: #ff6f59; --coral-soft: #ffe8e3;
+  --yellow: #ffc83d; --yellow-soft: #fff4d4;
+  --pass-fill: #3ccf91; --pass-soft: #ddf7ea;
+  --code-bg: #f6f3ea; --out-bg: #ffffff; --err: #b3261e; --warn: #8a5a00;
+  --on-fill: #1d2140;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14173a; --surface: #1f2452; --ink: #fff8ea; --muted: #c3c6e0;
+    --line: #fff8ea; --shadow: #070920;
+    --accent: #8fa6ff; --accent-soft: #2a3170;
+    --coral-soft: #4a2a33; --yellow-soft: #4a3f1f; --pass-soft: #1e4a3c;
+    --code-bg: #171b44; --out-bg: #12153a; --err: #ff9b8f; --warn: #ffd27a;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 72px; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Noto Sans JP", system-ui, sans-serif; font-size: 16px; line-height: 1.85;
+}
+h1, h2, h3, .btn, .label, .status, nav { font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; }
+a { color: var(--accent); text-underline-offset: 3px; }
+code { font-family: var(--mono); font-size: .92em; background: var(--code-bg); padding: .05em .35em; border-radius: 6px; }
+
+/* ヘッダーと状態バー */
+.topbar {
+  position: sticky; top: 0; z-index: 10; background: var(--surface);
+  border-bottom: 2px solid var(--line);
+}
+.topbar-inner { max-width: 980px; margin: 0 auto; padding: 8px 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.topbar .course { font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; margin-right: auto; }
+.status { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; color: var(--muted); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); border: 2px solid var(--line); }
+.status[data-phase="ready"] .dot { background: var(--pass-fill); }
+.status[data-phase="starting"] .dot, .status[data-phase="busy"] .dot { background: var(--yellow); animation: blink 1s steps(2) infinite; }
+.status[data-phase="failed"] .dot { background: var(--coral); }
+@keyframes blink { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .dot { animation: none !important; } }
+@media (max-width: 600px) { .topbar { position: static; } html { scroll-padding-top: 0; } }
+
+.wrap { max-width: 980px; margin: 0 auto; padding: 24px 20px 80px; }
+.hero { margin: 16px 0 28px; }
+.hero .date { display: inline-block; font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; background: var(--yellow); color: var(--on-fill); border: 2px solid var(--line); border-radius: 999px; padding: 2px 14px; }
+.hero h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.3; margin: 12px 0 8px; font-weight: 900; }
+.hero p { color: var(--muted); margin: 0; max-width: 72ch; }
+
+.card { background: var(--surface); border: 2px solid var(--line); border-radius: 24px; box-shadow: 5px 5px 0 var(--shadow); padding: 20px 24px; margin: 20px 0; }
+.card h2 { margin-top: 0; }
+.howto { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.howto > div { border-radius: 16px; padding: 12px 16px; }
+.howto .local { background: var(--accent-soft); }
+.howto .web { background: var(--yellow-soft); }
+.howto h3 { margin: 0 0 4px; font-size: 17px; }
+.howto ul { margin: 4px 0 0; padding-left: 1.2em; }
+@media (max-width: 720px) { .howto { grid-template-columns: 1fr; } }
+
+nav.toc ol { margin: 0; padding-left: 0; list-style: none; counter-reset: sec; }
+nav.toc li { padding-left: 2.2em; position: relative; }
+nav.toc li:not(.tocpart)::before { counter-increment: sec; content: counter(sec) "."; position: absolute; left: .4em; color: var(--muted); }
+nav.toc li.tocpart { padding-left: 0; margin-top: 8px; font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; color: var(--accent); }
+nav.toc li { font-weight: 700; }
+
+
+section { margin-top: 48px; }
+.part { margin: 64px 0 0; padding: 16px 20px; border: 2px solid var(--line); border-radius: 20px; background: var(--yellow); color: var(--on-fill); box-shadow: 5px 5px 0 var(--shadow); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.part .partno { font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; font-size: 15px; border: 2px solid var(--on-fill); border-radius: 999px; padding: 0 12px; background: #fff; }
+.part .parttitle { font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; font-size: 22px; }
+.part .partnote { flex-basis: 100%; font-size: 14px; }
+h2 { font-size: 26px; font-weight: 900; line-height: 1.4; margin: 0 0 12px; padding-bottom: 6px; border-bottom: 4px solid var(--coral); display: inline-block; }
+h3 { font-size: 20px; font-weight: 700; margin: 32px 0 8px; }
+.prose { max-width: 72ch; }
+.prose p { margin: .4em 0 .8em; }
+ol.steps { padding-left: 1.4em; max-width: 72ch; }
+ol.steps > li { margin-bottom: 10px; }
+
+.note, .warnbox, .tip { border: 2px solid var(--line); border-radius: 16px; padding: 12px 16px; margin: 16px 0; max-width: 78ch; }
+.note { background: var(--accent-soft); }
+.tip { background: var(--pass-soft); }
+.warnbox { background: var(--coral-soft); }
+.note > .label, .warnbox > .label, .tip > .label { font-weight: 900; display: block; margin-bottom: 2px; }
+.warnbox ul, .note ul, .tip ul { margin: 4px 0; padding-left: 1.2em; }
+
+/* 画像 */
+figure { margin: 12px 0 20px; max-width: 720px; }
+figure img { display: block; width: 100%; height: auto; border: 2px solid var(--line); border-radius: 12px; background: #fff; }
+figcaption { font-size: 14px; color: var(--muted); margin-top: 4px; }
+details.shots { margin: 8px 0 20px; max-width: 760px; }
+details.shots > summary { cursor: pointer; font-weight: 700; color: var(--accent); font-family: "Zen Maru Gothic", sans-serif; }
+details.shots[open] > summary { margin-bottom: 8px; }
+.shotgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.shotgrid figure { margin: 0; }
+.img-missing { border: 2px dashed var(--muted); border-radius: 12px; padding: 16px; color: var(--muted); font-size: 14px; }
+
+/* RStudio の画面構成図 */
+.panes { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: 8px; max-width: 640px; margin: 12px 0 20px; border: 2px solid var(--line); border-radius: 16px; padding: 8px; background: var(--surface); }
+.pane { border: 2px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.6; min-height: 92px; }
+.pane b { display: block; font-family: "Zen Maru Gothic", sans-serif; font-size: 15px; }
+.pane.src { background: var(--yellow-soft); }
+figure.shot { max-width: 760px; margin: 12px 0 16px; }
+.shotbox { position: relative; }
+.shotbox img { display: block; width: 100%; height: auto; border: 2px solid var(--line); border-radius: 12px; }
+.badge { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; font-size: clamp(11px, 2vw, 16px); color: #1d2140; border: 2px solid #1d2140; border-radius: 999px; padding: 2px 12px; box-shadow: 3px 3px 0 #1d2140; }
+.badge.b1 { background: #ffe9a8; } .badge.b2 { background: #cfd9ff; } .badge.b3 { background: #bdf0d6; } .badge.b4 { background: #ffd2c9; }
+.pane.con { background: var(--accent-soft); }
+.pane.env { background: var(--pass-soft); }
+.pane.files { background: var(--coral-soft); }
+
+/* コード */
+.code { border: 2px solid var(--line); border-radius: 16px; background: var(--code-bg); margin: 12px 0 18px; overflow: hidden; max-width: 860px; }
+.code-bar { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 14px; border-bottom: 2px solid var(--line); background: var(--surface); flex-wrap: wrap; }
+.code-bar .where { font-size: 13px; font-weight: 700; color: var(--muted); margin-right: auto; font-family: "Zen Maru Gothic", sans-serif; }
+.btn { font-weight: 700; font-size: 14px; border: 2px solid var(--line); border-radius: 999px; padding: 3px 14px; cursor: pointer; background: var(--surface); color: var(--ink); box-shadow: 2px 2px 0 var(--shadow); }
+.btn:active { transform: translate(2px, 2px); box-shadow: none; }
+.btn:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btn.copy { background: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) { .btn.copy { color: #14173a; } }
+.btn.run { background: var(--yellow-soft); }
+.btn[disabled] { opacity: .55; cursor: wait; }
+.code textarea {
+  display: block; width: 100%; border: 0; resize: vertical; background: transparent; color: var(--ink);
+  font-family: var(--mono); font-size: 14.5px; line-height: 1.6; padding: 12px 14px; tab-size: 2; white-space: pre; overflow-x: auto;
+}
+.out { border-top: 2px dashed var(--line); background: var(--out-bg); padding: 10px 14px; }
+.out pre { margin: 0; font-family: var(--mono); font-size: 13.5px; line-height: 1.5; white-space: pre; overflow-x: auto; }
+.out .echo { color: var(--muted); }
+.out .err { color: var(--err); font-weight: 700; }
+.out .warn { color: var(--warn); }
+.out .msg { color: var(--muted); }
+.out .note-line { color: var(--muted); font-style: italic; }
+.out .hint { font-family: "Noto Sans JP", sans-serif; white-space: normal; background: var(--coral-soft); border-radius: 10px; padding: 6px 10px; margin: 6px 0; font-size: 14px; color: var(--ink); }
+.out canvas { display: block; max-width: 100%; height: auto; margin: 8px 0; border: 1px solid var(--muted); border-radius: 8px; background: #fff; }
+.out img.plot { display: block; max-width: 100%; height: auto; margin: 8px 0; border: 1px solid var(--muted); border-radius: 8px; background: #fff; }
+.filenote { max-width: 980px; margin: 12px auto 0; padding: 0 20px; }
+.out .running { color: var(--muted); font-size: 14px; }
+.viewer { margin: 8px 0; }
+.viewer .vt { font-weight: 700; font-size: 14px; margin-bottom: 4px; font-family: "Zen Maru Gothic", sans-serif; }
+.viewer .scroll { max-height: 380px; overflow: auto; border: 1px solid var(--muted); border-radius: 8px; }
+.viewer table { border-collapse: collapse; font-family: var(--mono); font-size: 13px; }
+.viewer th, .viewer td { padding: 2px 10px; border-bottom: 1px solid rgba(127,127,127,.25); white-space: nowrap; text-align: right; }
+.viewer th { position: sticky; top: 0; background: var(--surface); }
+.viewer td:first-child, .viewer th:first-child { color: var(--muted); }
+.out-tools { display: flex; justify-content: flex-end; margin-top: 6px; }
+.out-tools button { font-size: 12px; padding: 1px 10px; box-shadow: none; }
+
+.quizbox { border: 2px solid var(--line); border-radius: 16px; padding: 12px 16px; margin: 16px 0; max-width: 78ch; background: var(--yellow-soft); }
+.quizbox > .label { font-weight: 900; display: block; margin-bottom: 2px; }
+.quizbox ul { margin: 4px 0; padding-left: 1.2em; }
+.src { font-size: 13px; color: var(--muted); margin: 6px 0 0; max-width: 78ch; line-height: 1.6; }
+.tablewrap { overflow-x: auto; max-width: 78ch; margin: 12px 0; }
+table.vars { border-collapse: collapse; font-size: 14.5px; width: 100%; background: var(--surface); border: 2px solid var(--line); border-radius: 12px; }
+table.vars.nums td { text-align: right; font-family: var(--mono); }
+table.vars.nums thead th:not(:first-child) { text-align: right; }
+table.vars.nums td:first-child { text-align: left; font-family: inherit; }
+table.vars th, table.vars td { text-align: left; padding: 6px 12px; border-bottom: 1px solid rgba(127,127,127,.3); vertical-align: top; }
+table.vars th { font-family: "Zen Maru Gothic", sans-serif; background: var(--accent-soft); }
+.formula { font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; text-align: center; background: var(--surface); border: 2px dashed var(--line); border-radius: 12px; padding: 10px 16px; margin: 12px 0; max-width: 72ch; }
+.kbd { font-family: var(--mono); font-size: 13px; border: 1.5px solid var(--line); border-bottom-width: 3px; border-radius: 6px; padding: 0 6px; background: var(--surface); }
+footer { margin-top: 64px; color: var(--muted); font-size: 14px; border-top: 2px solid var(--line); padding-top: 16px; }
+.code[data-local] .code-bar .where::after { content: "（ブラウザ版では実行できません）"; font-weight: 400; }
+.quizbox details.shots { margin: 6px 0 2px; }
+.submitform { border: 2px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 4px 4px 0 var(--shadow); padding: 16px 18px; margin: 16px 0; max-width: 78ch; }
+.sf-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.sf-row label { font-weight: 700; font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; }
+.sf-row input, .sf-row select, .sf-row textarea { font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 10px; padding: 6px 10px; width: 100%; }
+.sf-row textarea { resize: vertical; line-height: 1.7; }
+.sf-row input:focus-visible, .sf-row select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sf-count { font-size: 13px; color: var(--muted); align-self: flex-end; }
+.sf-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.btn.primary { background: var(--accent); color: #fff; font-size: 16px; padding: 6px 22px; }
+@media (prefers-color-scheme: dark) { .btn.primary { color: #14173a; } }
+.sf-status { font-weight: 700; }
+.sf-status.ok { color: var(--ink); background: var(--pass-soft); border-radius: 8px; padding: 2px 10px; }
+.sf-status.ng { color: var(--err); }
+a.btn { display: inline-block; text-decoration: none; }
+.switchbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 14px; border-top: 2px dashed var(--line); background: var(--surface); }
+.switchbar .swlabel { font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; font-size: 14px; color: var(--muted); margin-right: 4px; }
+.btn.sw[aria-pressed="true"] { background: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) { .btn.sw[aria-pressed="true"] { color: #14173a; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="course">労働経済論　12月9日</span>
+    <span class="status" id="rstatus" data-phase="idle" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="rstatus-text">ブラウザ版R：未起動</span></span>
+    <button class="btn" id="btn-start" type="button">ブラウザ版Rを準備</button>
+    <button class="btn" id="btn-restart" type="button" hidden>再起動</button>
+  </div>
+</div>
+
+<div class="filenote" id="filenote" hidden><div class="note" style="margin:0"><span class="label">このページはファイルとして直接開かれています</span>この開き方では「ブラウザで実行」が動きません（特にSafari）。授業のWebページ（https:// で始まるURL）から開いてください。</div></div>
+
+
+<main class="wrap">
+  <header class="hero">
+    <span class="date">2026年12月9日</span>
+    <h1>実証分析の手法：男女間賃金格差</h1>
+    <p>2026年4月から、従業員101人以上の企業に「男女間賃金差異」の公表が義務づけられました。三崎実業株式会社（社員120人）も対象です。今日は三崎実業のデータで、まず法律どおりの指標（男性を100としたときの女性の賃金）を計算し、次に前回のミンサー型賃金関数に<b>女性ダミー</b>を加えて「同じ条件の男女」を比べます。最後に、格差を「説明できる部分」と「説明できない部分」に分ける<b>ブランダー＝オハカ分解</b>を、Rで一歩ずつ計算します。</p>
+  </header>
+
+  <div class="card" id="howto">
+    <h2>このページの使い方</h2>
+    <div class="howto">
+      <div class="web">
+        <h3>授業中：このページ（ブラウザ）で</h3>
+        <ul>
+          <li>コードの右上の「<b>▶ ブラウザで実行</b>」を押すと、このページ上でRが動く。インストールは不要</li>
+          <li>上から順に実行する。途中で作った変数や結果を、あとのコードで使う</li>
+          <li>初回はパッケージの読み込みに数十秒かかる。動かなくなったら上の「再起動」。ページを閉じると結果は消える</li>
+        </ul>
+      </div>
+      <div class="local">
+        <h3>復習：講義のあとに自分のRStudioで</h3>
+        <ul>
+          <li>コードの右上の「<b>コピー</b>」を押して、RStudioのRスクリプトに貼り付け、同じ作業をもう一度やってみる（実行は <span class="kbd">Ctrl</span>＋<span class="kbd">Enter</span>、Macは <span class="kbd">⌘</span>＋<span class="kbd">Return</span>）</li>
+          <li>作ったRスクリプトは保存しておく。次回以降の分析でも使う</li>
+        </ul>
+      </div>
+    </div>
+    <p class="prose" style="margin:12px 0 0">コードは書き換えて実行できます（「元に戻す」で元のコードに戻ります）。説明変数を入れ替えて、女性ダミーの係数がどう変わるかを試してみましょう。</p>
+  </div>
+
+  <nav class="card toc" aria-label="目次">
+    <ol>
+      <li class="tocpart">準備</li>
+      <li><a href="#law">男女間賃金差異を公表する義務</a></li>
+      <li><a href="#prep">パッケージとデータの読み込み</a></li>
+      <li class="tocpart">男女の差を測る</li>
+      <li><a href="#desc">男女別に平均を比べる</a></li>
+      <li><a href="#scatter">散布図で男女の違いを見る</a></li>
+      <li><a href="#ratio">法律が求める指標：男性を100としたときの女性の賃金</a></li>
+      <li class="tocpart">同じ条件の男女を比べる</li>
+      <li><a href="#dummy">ダミー変数で男女の差を測る</a></li>
+      <li><a href="#adjusted">ミンサー型賃金関数に女性ダミーを加える</a></li>
+      <li><a href="#interaction">交差項：賃金の決まり方は男女で同じか</a></li>
+      <li class="tocpart">格差を分解する</li>
+      <li><a href="#oaxaca">ブランダー＝オハカ分解</a></li>
+      <li><a href="#policy">必要な対策は何か</a></li>
+      <li class="tocpart">応用</li>
+      <li><a href="#task">課題：説明変数を段階的に増やす</a></li>
+      <li><a href="#apply">応用課題（自宅）：50人のデータで分解する</a></li>
+      <li><a href="#summary">まとめと次回予告</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <section id="law">
+    <h2>1. 男女間賃金差異を公表する義務</h2>
+    <div class="prose">
+      <p>2022年7月8日から、常時雇用する労働者が301人以上の企業には、<b>男女間賃金差異</b>（男性の賃金を100としたときの女性の賃金）を公表する義務が課された。さらに女性活躍推進法の改正により、2026年4月1日からは公表の義務が101人以上の企業に広がり、<b>女性管理職比率</b>も必ず公表する項目になった（100人以下の企業は努力義務）。</p>
+    </div>
+    <div class="tablewrap">
+      <table class="vars">
+        <thead><tr><th>企業の規模</th><th>改正前</th><th>改正後（2026年4月1日から）</th></tr></thead>
+        <tbody>
+          <tr><td>301人以上</td><td>男女間賃金差異に加えて、2項目以上を公表</td><td>男女間賃金差異と<b>女性管理職比率</b>に加えて、2項目以上を公表</td></tr>
+          <tr><td>101〜300人</td><td>1項目以上を公表</td><td><b>男女間賃金差異と女性管理職比率</b>に加えて、1項目以上を公表</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">出典：厚生労働省・各労働局「女性活躍推進法の改正ポイント」（2025年6月公布、2026年4月1日施行）。男女間賃金差異は、正規雇用・非正規雇用・全労働者の3つに分けて公表する。</p>
+
+    <h3>企業による公表の例</h3>
+    <div class="prose">
+      <ul>
+        <li><b>資生堂</b>は<a href="https://corp.shiseido.com/jp/sustainability/performance/social/" target="_blank" rel="noopener">社会データ</a>のページで、男性を100としたときの女性の賃金などを公表している。2025年の数字では、非管理職で男性100に対して女性95。美容職に限ると100対112で、女性の方が高い</li>
+        <li><b>メルカリ</b>は2023年9月に公開した「Impact Report」で、世界標準と同じ手法を使って「<b>説明できない男女間の賃金差異</b>」を評価した。5%の有意水準で5%以上の説明できない差異があるとき、改善が必要としている</li>
+        <li>2024年6月13日、米<b>アップル</b>の女性従業員2人が、男女の賃金格差をめぐる集団訴訟をサンフランシスコの州裁判所に起こした（<a href="https://www.cohenmilstein.com/case-study/apple-gender-pay-discrimination-litigation/" target="_blank" rel="noopener">原告側弁護士による情報</a>）。不当な格差は、企業にとって莫大な損害につながりうる</li>
+      </ul>
+    </div>
+
+    <h3>法的な義務と自主的な開示</h3>
+    <div class="prose">
+      <p>法律が求めているのは、男性を100としたときの女性の賃金という<b>1つの数字</b>だけである。しかし、例えば「100対84」という数字だけでは、その差に正当な理由があるのか、それとも説明のつかない不当なものなのかを判断できない。女性の方が若い社員が多ければ、年功的な賃金制度のもとでは差が出るのは自然かもしれない。</p>
+      <p>そこで、差がなぜ生じているのかを<b>要因分析</b>して丁寧に説明することが、訴訟を避けるためだけでなく、人材の採用や離職の抑制にも役立つ。今日はその要因分析を自分の手でやってみる。</p>
+    </div>
+    <div class="quizbox"><span class="label">今日の場面設定</span>三崎実業の本社正社員は120人なので、2026年4月から男女間賃金差異の公表が義務になった。人事部のあなたは社長から、「公表する数字を計算してほしい。そして、男女の差に正当な理由があるのかを説明してほしい」と頼まれた。</div>
+  </section>
+
+  <!-- 2 -->
+  <section id="prep">
+    <h2>2. パッケージとデータの読み込み</h2>
+    <div class="prose">
+      <p>前回と同じ三崎実業（架空の会社・架空のデータ）の社員120人のデータを使う。授業中は、下のコードをそのまま「▶ ブラウザで実行」すればよい（パッケージとデータはこのページが自動で用意する）。</p>
+    </div>
+    <div class="note"><span class="label">データのファイル</span><ul><li><b>授業中（▶ ブラウザで実行）：</b>ダウンロードは不要。データはこのページが自動で用意する</li><li><b>復習（RStudio）：</b>配布した <code>misaki_employees.csv</code> を使う。手元にない人は <a href="https://munetomoando.github.io/labor24/misaki_employees.csv" download>ここからダウンロード</a> し、Rスクリプトと同じフォルダに保存し、作業ディレクトリにしておく（右下の <b>Files</b> タブ → 歯車マーク → <b>Set As Working Directory</b>）</li></ul></div>
+    <div class="code" data-where="Rのコード" data-needs="tidyverse"><textarea rows="7">library(tidyverse)   # パッケージを読み込む（RStudioを起動するたびに必要）
+
+# 作業ディレクトリにある CSV ファイルを読み込み、misaki という名前を付ける
+misaki <- read_csv("misaki_employees.csv")
+
+# ファイルが見つからないと言われたら、Web上のファイルを直接読み込んでもよい
+# misaki <- read_csv("https://munetomoando.github.io/labor24/misaki_employees.csv")</textarea></div>
+    <div class="code" data-where="Rのコード（RStudioを起動するたびに実行）" data-needs="tidyverse"><textarea rows="6">library(showtext)
+font_add_google("Noto Sans JP", "notosansjp")   # 日本語フォントを取り込み、notosansjp として登録
+showtext_auto()                                  # 登録したフォントを図で使えるようにする
+
+# これから描く図のテーマ、文字の大きさ、フォントをまとめて決める
+theme_set(theme_minimal(base_size = 13, base_family = "notosansjp"))</textarea></div>
+    <div class="note"><span class="label">うまくいかないとき</span><code>font_add_google()</code> がエラーになる場合は上の3行は飛ばして、Windowsなら <code>theme_set(theme_minimal(base_size = 13))</code>、Macなら <code>theme_set(theme_minimal(base_size = 13, base_family = "Hiragino Sans"))</code> を実行する。</div>
+    <div class="prose"><p>前回と同じく、時給の自然対数 <code>ln_wage</code>、教育年数 <code>educ</code>、潜在経験年数 <code>exper</code> とその二乗 <code>exper2</code> を作っておく。前回のRスクリプトがあれば、その部分をそのまま使ってよい。</p></div>
+    <div class="code" data-where="Rのコード" data-needs="tidyverse" data-pre="misaki"><textarea rows="13"># 前回と同じ変数を作る
+misaki <- misaki |>
+  mutate(
+    ln_wage = log(wage_hourly),                          # 時給の自然対数
+    educ = case_when(                                    # 学歴から教育年数を作る
+      educ_level == "高校"             ~ 12,
+      educ_level == "短大・高専・専門" ~ 14,
+      educ_level == "大学"             ~ 16,
+      educ_level == "大学院"           ~ 18
+    ),
+    exper  = age - educ - 6,                             # 潜在経験年数
+    exper2 = exper^2                                     # 潜在経験年数の二乗
+  )</textarea></div>
+    <div class="tablewrap">
+      <table class="vars">
+        <thead><tr><th>変数名</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td><code>sex</code></td><td>性別（男性／女性）。今日の主役</td></tr>
+          <tr><td><code>ln_wage</code></td><td>時給（<code>wage_hourly</code>、円）の自然対数</td></tr>
+          <tr><td><code>educ</code>・<code>exper</code>・<code>exper2</code></td><td>教育年数・潜在経験年数・潜在経験年数の二乗（前回と同じ）</td></tr>
+          <tr><td><code>tenure</code></td><td>勤続年数（三崎実業に入社してからの年数）</td></tr>
+          <tr><td><code>dept</code>・<code>workstyle</code></td><td>部署（8つ）・勤務形態（完全出社／ハイブリッド）</td></tr>
+          <tr><td><code>annual_income</code></td><td>年収（円）。三崎実業では、時給 × 2,640時間</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="part"><span class="partno">PART 1</span><span class="parttitle">男女の差を測る</span><span class="partnote">まずは単純に、男女の平均を比べる。法律が公表を求めている数字もここで計算する。</span></div>
+
+  <!-- 3 -->
+  <section id="desc">
+    <h2>3. 男女別に平均を比べる</h2>
+    <div class="prose"><p><code>group_by(sex)</code> で男女に分けて、人数と主な変数の平均を求める。データの特徴を数字で要約したものを<b>記述統計</b>と呼ぶ。</p></div>
+    <div class="code" data-where="Rのコード" data-needs="tidyverse" data-pre="misaki ln mincer"><textarea rows="10"># 男女別の人数と、主な変数の平均
+misaki |>
+  group_by(sex) |>
+  summarise(人数 = n(),
+            平均時給 = round(mean(wage_hourly)),
+            平均年齢 = round(mean(age), 1),
+            平均教育年数 = round(mean(educ), 1),
+            平均経験年数 = round(mean(exper), 1),
+            平均勤続年数 = round(mean(tenure), 1))</textarea></div>
+    <div class="prose">
+      <p>女性は44人、男性は76人。平均時給は女性3,159円、男性3,750円で、約600円の差がある。ただし、女性は平均年齢が約5歳若く（36.7歳と41.7歳）、経験年数も勤続年数も約5年短い。一方、教育年数はほとんど同じ（16.2年と16.3年）である。</p>
+      <p>勤務形態と部署の構成も男女で比べておく。</p>
+    </div>
+    <div class="code" data-where="Rのコード" data-needs="tidyverse" data-pre="misaki"><textarea rows="9"># 勤務形態の男女別の割合
+misaki |>
+  count(sex, workstyle) |>
+  group_by(sex) |>
+  mutate(割合 = round(n / sum(n), 2))
+
+# 部署別の男女の人数
+misaki |>
+  count(dept, sex) |>
+  pivot_wider(names_from = sex, values_from = n)</textarea></div>
+    <div class="prose">
+      <p>ハイブリッド勤務の人は、女性では45%、男性では26%。女性の方がハイブリッド勤務を選ぶ割合が高い。部署では、営業や物流管理に男性が多く、財務経理・総務人事・海外事業は男女がほぼ同数である。</p>
+    </div>
+    <div class="note"><span class="label">データの点検</span>実際の人事データには、定年後の再雇用者のように、他の正社員と雇用形態が違う人が含まれていることがある。その場合は、比べる対象として適切でないので分析から除く。三崎実業の定年は60歳で、このデータは本社の正社員だけを含む。<code>filter(misaki, age &gt; 60)</code> を実行して、該当者が0人であることを確かめておこう。分析の前に「比べてよい人たちか」を確かめるのは、実証分析の大切な手順である。</div>
+  </section>
+
+  <!-- 4 -->
+  <section id="scatter">
+    <h2>4. 散布図で男女の違いを見る</h2>
+    <div class="prose"><p>経験年数と対数時給の散布図を、男女で色と形を変えて描く。<code>aes()</code> の中で <code>color = sex, shape = sex</code> と書くと、性別ごとに色と点の形が変わる。</p></div>
+    <div class="code" data-where="Rのコード" data-needs="tidyverse" data-pre="misaki ln mincer theme" data-plot="760x500"><textarea rows="9">ggplot(misaki, aes(x = exper, y = ln_wage, color = sex, shape = sex)) +
+  geom_point(size = 3, alpha = 0.7) +
+  scale_color_manual(values = c(男性 = "#2747d6", 女性 = "#e8553f")) +   # 男女の色を決める
+  labs(title = "経験年数と時給の関係（男女別）",
+       x = "潜在経験年数",
+       y = "時給（自然対数）",
+       color = "性別",
+       shape = "性別")</textarea></div>
+    <div class="quizbox"><span class="label">考えてみよう</span>
+      <ul>
+        <li>同じくらいの経験年数のところで比べると、赤（女性）の点は青（男性）の点より上にあるか、下にあるか</li>
+        <li>経験年数が長い右側には、どちらの点が多いか。それは男女の平均時給の差にどう影響するか</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section id="ratio">
+    <h2>5. 法律が求める指標：男性を100としたときの女性の賃金</h2>
+    <div class="prose"><p>公表が義務づけられている数字を計算する。男女別の平均を求め、<code>pull()</code> で数字を取り出して割り算する。</p></div>
+    <div class="code" data-where="Rのコード" data-needs="tidyverse" data-pre="misaki"><textarea rows="15"># 1. 男女別の平均時給と平均年収
+wage_by_sex <- misaki |>
+  group_by(sex) |>
+  summarise(平均時給 = mean(wage_hourly),
+            平均年収 = mean(annual_income),
+            人数 = n())
+wage_by_sex
+
+# 2. 男性と女性の平均時給を取り出す
+mean_male   <- wage_by_sex |> filter(sex == "男性") |> pull(平均時給)
+mean_female <- wage_by_sex |> filter(sex == "女性") |> pull(平均時給)
+
+# 3. 男性を100としたときの女性の賃金
+round(mean_female / mean_male * 100, 1)</textarea></div>
+    <div class="prose">
+      <p>男性を100としたとき、女性の賃金は<b>84.2</b>。三崎実業が公表する数字は「100対84.2」になる。</p>
+    </div>
+    <div class="note"><span class="label">法律上の計算方法</span>法律にもとづく公表では、年間の賃金総額を人数で割った<b>平均年間賃金</b>を男女で比べる。三崎実業のデータでは年収が「時給 × 2,640時間」で計算されているので、年収で計算しても同じ84.2になる（上のコードの <code>平均時給</code> を <code>平均年収</code> に書き換えて確かめよう）。実際の企業では、労働時間の男女差（短時間勤務など）によって、時給で比べた場合と年収で比べた場合の数字がずれることが多い。</div>
+    <div class="quizbox"><span class="label">考えてみよう</span>社長に「100対84.2」とだけ報告したら、「この差は不当なのか？」と聞き返された。3.の記述統計の結果から、差が生じている理由としてどんなことが考えられるか。</div>
+  </section>
+
+  <div class="part"><span class="partno">PART 2</span><span class="parttitle">同じ条件の男女を比べる</span><span class="partnote">回帰分析を使えば、教育年数や経験年数が同じ男女を比べたときの差を測れる。</span></div>
+
+  <!-- 6 -->
+  <section id="dummy">
+    <h2>6. ダミー変数で男女の差を測る</h2>
+    <div class="prose">
+      <p>回帰分析では、「男性か女性か」のようなカテゴリを、0か1の数値で表す<b>ダミー変数</b>にして使う。例えば<b>女性ダミー</b>は、女性なら1、男性なら0をとる変数である。</p>
+      <p>Rでは、変数を <b>factor型</b>（カテゴリを表す型）にしておくと、<code>lm()</code> が自動でダミー変数を作ってくれる。そのとき、<b>基準になるカテゴリ</b>（ダミー変数が0になる側）を <code>relevel()</code> で指定する。ここでは男性を基準にして、女性ダミーが作られるようにする。</p>
+    </div>
+    <div class="code" data-where="Rのコード" data-needs="tidyverse" data-pre="misaki"><textarea rows="6"># 性別を factor 型にして、男性を基準のカテゴリにする（女性ダミーが作られる）
+misaki <- misaki |>
+  mutate(sex = factor(sex) |> relevel(ref = "男性"))
+
+# カテゴリの順番を確認する。1番目が基準のカテゴリ
+levels(misaki$sex)</textarea></div>
+    <div class="prose"><p>まずは女性ダミーだけで、対数時給を説明してみる。</p></div>
+    <div class="code" data-where="Rのコード" data-needs="tidyverse" data-pre="misaki ln sexf"><textarea rows="6"># 女性ダミーだけの回帰分析
+model_raw <- lm(ln_wage ~ sex, data = misaki)
+summary(model_raw)
+
+# 比べてみよう：男女別の対数時給の平均
+misaki |> group_by(sex) |> summarise(平均対数時給 = mean(ln_wage))</textarea></div>
+    <div class="formula">ln(時給) ＝ 8.2143 − 0.1676 × 女性ダミー</div>
+    <div class="prose">
+      <p>結果には <code>sex女性</code> という行が表示される。これが女性ダミーの係数で、−0.1676。切片8.2143は男性（女性ダミー＝0）の対数時給の平均、切片＋係数（8.2143−0.1676＝8.0468）は女性の平均に一致する。<b>説明変数がダミー変数だけの回帰分析は、2つのグループの平均の差を求めているのと同じ</b>である。</p>
+      <p>対数の差は、変化率とほぼ同じだった（前回の「4.」）。女性の時給は男性より約17%低い、と読める。ただし、教育年数や経験年数の違いを考えていない、<b>素の（調整前の）格差</b>である。</p>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section id="adjusted">
+    <h2>7. ミンサー型賃金関数に女性ダミーを加える</h2>
+    <div class="prose"><p>前回推定したミンサー型賃金関数に、女性ダミーを加える。こうすると、<b>教育年数と経験年数が同じ男女を比べたときの</b>時給の差を測れる。</p></div>
+    <div class="formula">ln(時給) ＝ β<sub>0</sub> ＋ γ × 女性ダミー ＋ β<sub>1</sub> × 教育年数 ＋ β<sub>2</sub> × 経験年数 ＋ β<sub>3</sub> × 経験年数<sup>2</sup> ＋ u</div>
+    <div class="code" data-where="Rのコード" data-needs="tidyverse" data-pre="misaki ln mincer sexf"><textarea rows="3"># ミンサー型賃金関数 ＋ 女性ダミー
+model_gap <- lm(ln_wage ~ sex + educ + exper + exper2, data = misaki)
+summary(model_gap)</textarea></div>
+    <div class="tablewrap">
+      <table class="vars">
+        <thead><tr><th>変数</th><th>係数（Estimate）</th><th>P値</th><th>解釈</th></tr></thead>
+        <tbody>
+          <tr><td>女性ダミー（<code>sex女性</code>）</td><td>−0.0938</td><td>*** （&lt;0.001）</td><td>教育年数・経験年数が同じでも、女性の時給は男性より約9%低い</td></tr>
+          <tr><td>教育年数（<code>educ</code>）</td><td>＋0.0402</td><td>*** （&lt;0.001）</td><td>教育年数が1年長いと、時給が約4%高い</td></tr>
+          <tr><td>経験年数（<code>exper</code>）</td><td>＋0.0394</td><td>*** （&lt;0.001）</td><td>働き始めのころは、経験1年で時給が約4%上がる</td></tr>
+          <tr><td>経験年数の二乗（<code>exper2</code>）</td><td>−0.000639</td><td>*** （&lt;0.001）</td><td>経験による賃金の伸びは、次第に鈍くなる</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <p>女性ダミーの係数は、調整前の−0.168から<b>−0.094</b>へと、ほぼ半分になった。素の格差の一部は、女性の方が経験年数が短いことで説明できるからである。それでも約9%の差が残り、P値も非常に小さい。調整済み決定係数は0.7371で、前回の女性ダミーなしのモデル（0.6845）より高い。</p>
+    </div>
+
+    <h3>図で見る：女性ダミーは賃金カーブを平行に下げる</h3>
+    <div class="prose">
+      <p>女性ダミーがどう効いているかを図で確かめる。経験年数と対数時給の散布図に、推定した <code>model_gap</code> の回帰曲線を男女1本ずつ重ねる。教育年数は、社員の4分の3を占める大学卒（16年）に固定して予測し、点も大学卒の社員だけを表示する。経験年数の二乗が入っているので、直線ではなく山なりの曲線になる。</p>
+      <p>図の下のボタンで、「男性だけ」「女性だけ」「両方」を切り替えられる（ボタンを押すと、コードの1行目の <code>show_sex</code> が書き換わって実行される。RStudioでは、この行を自分で書き換えて実行する）。</p>
+    </div>
+    <div class="code" data-where="Rのコード" data-needs="tidyverse" data-pre="misaki ln mincer sexf model_gap theme" data-plot="760x500" data-switch="sexfig"><textarea rows="31"># 図に表示する性別（"男性" だけ、"女性" だけにもできる）
+show_sex <- c("男性", "女性")
+
+# 大学卒（教育年数16年）の男女について、model_gap で対数時給を予測する
+pred_gap <- expand_grid(sex = c("男性", "女性"), exper = 0:38) |>
+  mutate(educ = 16, exper2 = exper^2)
+pred_gap$ln_wage_hat <- predict(model_gap, newdata = pred_gap)
+
+# 経験年数20年のところで、男女の予測値を取り出す（2本の曲線の差を矢印で示すため）
+y_m <- pred_gap |> filter(sex == "男性", exper == 20) |> pull(ln_wage_hat)
+y_f <- pred_gap |> filter(sex == "女性", exper == 20) |> pull(ln_wage_hat)
+round(as.numeric(y_m - y_f), 4)   # 2本の曲線の差 = 女性ダミーの係数の大きさ
+
+# 点も、曲線と同じ大学卒の社員だけにする
+misaki_univ <- filter(misaki, educ == 16)
+
+ggplot() +
+  geom_point(data = filter(misaki_univ, sex %in% show_sex),
+             aes(x = exper, y = ln_wage, color = sex, shape = sex), size = 2.5, alpha = 0.6) +
+  geom_line(data = filter(pred_gap, sex %in% show_sex),
+            aes(x = exper, y = ln_wage_hat, color = sex), linewidth = 1.2) +
+  # 両方を表示するときだけ、2本の差を示す矢印を描く
+  { if (length(show_sex) == 2) annotate("segment", x = 20, xend = 20, y = y_m, yend = y_f,
+                                         arrow = arrow(length = unit(0.2, "cm"), ends = "both")) } +
+  scale_color_manual(values = c(男性 = "#2747d6", 女性 = "#e8553f")) +
+  scale_shape_manual(values = c(男性 = 16, 女性 = 17)) +
+  coord_cartesian(xlim = c(0, 38), ylim = c(7.65, 8.55)) +   # 切り替えても目盛りが変わらないように固定する
+  labs(title = "女性ダミーを加えたミンサー型賃金関数（大学卒）",
+       subtitle = "2本の曲線の差は、どの経験年数でも女性ダミーの係数の大きさ（0.094）",
+       x = "潜在経験年数", y = "時給（自然対数）",
+       color = "性別", shape = "性別")</textarea></div>
+    <div class="prose">
+      <p>まず「男性だけ」「女性だけ」に切り替えてみよう。青の曲線は青（男性）の点の、赤の曲線は赤（女性）の点の、ちょうど真ん中を通っている。曲線より上の点と下の点が、おおよそ同じくらいずつある。</p>
+      <p>「両方」に戻すと、青（男性）と赤（女性）の曲線は同じ形をしていて、赤の曲線は青の曲線を<b>ちょうど0.094だけ下に平行移動したもの</b>になっている。経験年数が0年でも、20年でも、38年でも、2本の差は0.094で変わらない。</p>
+      <p>式で確かめておこう。女性ダミーは男性なら0、女性なら1なので、2本の曲線は次のようになる。違うのは切片だけで、教育年数・経験年数・経験年数の二乗の係数は男女で共通である。</p>
+    </div>
+    <div class="formula">男性：ln(時給) ＝ β<sub>0</sub> ＋ β<sub>1</sub> × 教育年数 ＋ β<sub>2</sub> × 経験年数 ＋ β<sub>3</sub> × 経験年数<sup>2</sup><br>女性：ln(時給) ＝ <b>(β<sub>0</sub> ＋ γ)</b> ＋ β<sub>1</sub> × 教育年数 ＋ β<sub>2</sub> × 経験年数 ＋ β<sub>3</sub> × 経験年数<sup>2</sup></div>
+    <div class="quizbox"><span class="label">考えてみよう</span>
+      <ul>
+        <li>このモデルでは、男女の差はどの経験年数でも同じ0.094だと<b>仮定</b>している。散布図の点を見て、男女の差は経験の短い若手と、経験の長いベテランとで同じくらいに見えるだろうか</li>
+        <li>もし「経験を積むほど男女の差が広がる」のだとしたら、2本の曲線はどんな形になるはずか。それを表すには、モデルをどう変えればよいか（→「8.」へ）</li>
+      </ul>
+    </div>
+
+    <h3>係数を「%」に直す：厳密な計算</h3>
+    <div class="prose">
+      <p>対数の差を変化率とみなせるのは、差が小さいときだけである。係数の絶対値が0.1を超えるくらいになると、そのまま%と読むと誤差が大きくなる。厳密には、係数を γ として「(e<sup>γ</sup> − 1) × 100」%と計算する。</p>
+    </div>
+    <div class="code" data-where="Rのコード" data-needs="tidyverse" data-pre="misaki ln mincer sexf model_raw model_gap"><textarea rows="9">gamma_raw <- coef(model_raw)["sex女性"]   # 調整前の女性ダミーの係数
+gamma_adj <- coef(model_gap)["sex女性"]   # 調整後（ミンサー型）の女性ダミーの係数
+
+# 厳密な格差（%）
+round((exp(c(調整前 = gamma_raw, 調整後 = gamma_adj)) - 1) * 100, 2)
+
+# 女性ダミーの係数の95%信頼区間
+confint(model_gap)["sex女性", ]</textarea></div>
+    <div class="prose">
+      <p>厳密に計算すると、調整前の格差は<b>−15.43%</b>、調整後は<b>−8.95%</b>。係数が−0.094程度なら、そのまま読んだ「約9%」との違いは小さいが、−0.168では「約17%」と「15.4%」の違いが無視できない。95%信頼区間は−0.132〜−0.056で、0を含まない。</p>
+    </div>
+    <div class="warnbox"><span class="label">メルカリの基準に当てはめると</span>「5%の有意水準で、5%以上の説明できない差異があるとき、改善が必要」という基準に照らすと、三崎実業の約9%の差は有意で、5%を上回る。三崎実業は<b>改善が必要</b>と判定される。ただし、ここで考えているのは教育年数と経験年数だけである。他の要因を加えるとどうなるかは「11.」の課題で確かめる。</div>
+  </section>
+
+  <!-- 8 -->
+  <section id="interaction">
+    <h2>8. 交差項：賃金の決まり方は男女で同じか</h2>
+    <div class="prose">
+      <p>「7.」の図では、男女の2本の曲線は平行だった。教育年数や経験年数の効果（係数）が男女で<b>同じ</b>だと仮定していたからである。女性ダミーにできるのは、賃金カーブを上下に平行移動させることだけである。しかし、例えば「教育年数が1年長いと時給が何%上がるか」や「経験を1年積むと時給が何%上がるか」が、男女で違うかもしれない。そうであれば、2本の曲線は平行にならず、形そのものが違ってくる。</p>
+      <p>これを調べるには、説明変数と女性ダミーを掛け合わせた<b>交差項</b>を加える。<code>lm()</code> の式で <code>(educ + exper + exper2) * sex</code> と書くと、それぞれの変数と、女性ダミーとの交差項がまとめて入る。</p>
+    </div>
+    <div class="code" data-where="Rのコード" data-needs="tidyverse" data-pre="misaki ln mincer sexf"><textarea rows="3"># 交差項を入れたモデル：係数が男女で違ってよい
+model_int <- lm(ln_wage ~ (educ + exper + exper2) * sex, data = misaki)
+summary(model_int)</textarea></div>
+    <div class="tablewrap">
+      <table class="vars">
+        <thead><tr><th>変数</th><th>係数</th><th>P値</th><th>解釈</th></tr></thead>
+        <tbody>
+          <tr><td><code>educ</code></td><td>＋0.0574</td><td>***</td><td><b>男性</b>の教育の収益率：教育年数1年で時給が約5.7%高い</td></tr>
+          <tr><td><code>educ:sex女性</code></td><td>−0.0326</td><td>.（0.066）</td><td>女性の教育の収益率は、男性より約3.3%ポイント低い（女性は 0.0574−0.0326 ≒ 約2.5%）。10%水準で有意</td></tr>
+          <tr><td><code>exper:sex女性</code>・<code>exper2:sex女性</code></td><td>＋0.0056・−0.0002</td><td>0.48・0.27</td><td>経験年数の効果には、男女で有意な違いはない</td></tr>
+          <tr><td><code>sex女性</code></td><td>＋0.4159</td><td>0.149</td><td>教育年数0年・経験年数0年の男女の差。そういう人はいないので、この数字だけを読んでも意味がない</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warnbox"><span class="label">交差項があるときの女性ダミーの読み方</span>交差項を入れると、女性ダミーの係数は「すべての説明変数が0のとき」の男女差になる。「女性ダミーの係数がプラスになったから、女性の方が賃金が高い」と読んではいけない。男女差は、教育年数や経験年数の値によって変わる。</div>
+    <div class="prose">
+      <p>大学卒（教育年数16年）の人について、男女別の賃金カーブを描いて、「7.」の平行な2本と比べてみよう。男女それぞれのデータで、ミンサー型賃金関数を別々に推定する（交差項をすべて入れたモデルと同じ係数になる）。</p>
+    </div>
+    <div class="code" data-where="Rのコード" data-needs="tidyverse" data-pre="misaki ln mincer sexf theme" data-plot="760x500"><textarea rows="20"># 男女別にミンサー型賃金関数を推定する
+model_m <- lm(ln_wage ~ educ + exper + exper2, data = filter(misaki, sex == "男性"))
+model_f <- lm(ln_wage ~ educ + exper + exper2, data = filter(misaki, sex == "女性"))
+
+# 大学卒（教育年数16年）の男女について、経験年数0〜38年の対数時給を予測する
+pred <- expand_grid(sex = c("男性", "女性"), exper = 0:38) |>
+  mutate(educ = 16, exper2 = exper^2)
+pred$ln_wage_hat <- ifelse(pred$sex == "男性",
+                           predict(model_m, newdata = pred),
+                           predict(model_f, newdata = pred))
+
+ggplot() +
+  geom_point(data = misaki, aes(x = exper, y = ln_wage, color = sex), size = 2.5, alpha = 0.4) +
+  geom_line(data = pred, aes(x = exper, y = ln_wage_hat, color = sex), linewidth = 1.2) +
+  scale_color_manual(values = c(男性 = "#2747d6", 女性 = "#e8553f")) +
+  labs(title = "男女別に推定した賃金カーブ（大学卒）",
+       x = "潜在経験年数", y = "時給（自然対数）", color = "性別")</textarea></div>
+    <div class="prose">
+      <p>大学卒の場合、2本の曲線の差（対数）は、経験0年で約0.10、10年で約0.07、20年で約0.08、30年で約0.14。「7.」ではどこでも0.094だった差が、経験年数によって変わるようになった。どの経験年数でも女性の曲線が下にあり、経験が長くなると差が開いていく。</p>
+      <p>ただし、3つの交差項がまとめて0かどうかを検定すると（<code>anova(model_gap, model_int)</code> を実行してみよう）、P値は0.148で、「賃金の決まり方は男女で同じ」という仮説を棄却できない。120人のデータでは、係数の違いを見分けるには人数が足りない可能性もある。</p>
+    </div>
+  </section>
+
+  <div class="part"><span class="partno">PART 3</span><span class="parttitle">格差を分解する</span><span class="partnote">男女の格差のうち、何割が属性の違いで説明でき、何割が説明できないのかを計算する。</span></div>
+
+  <!-- 9 -->
+  <section id="oaxaca">
+    <h2>9. ブランダー＝オハカ分解</h2>
+    <div class="prose">
+      <p>男女の平均対数時給の差（0.1676）を、次の2つに分ける方法が<b>ブランダー＝オハカ（Blinder-Oaxaca）分解</b>である。1973年に、経済学者のブラインダー（Alan Blinder）とオハカ（Ronald Oaxaca）がそれぞれ提案した。</p>
+      <ul>
+        <li><b>説明できる部分（属性の差）：</b>男女で教育年数や経験年数などの<b>属性</b>が違うことによる差。「女性が男性と同じ属性を持っていたら、なくなる差」</li>
+        <li><b>説明できない部分（報酬構造の差）：</b>同じ属性に対する<b>評価（係数）</b>が男女で違うことによる差。「属性を同じにしても残る差」。差別のほか、データにない要因（職位、労働時間など）の影響も含まれる</li>
+      </ul>
+    </div>
+    <div class="formula">格差 ＝ 説明できる部分 ＋ 説明できない部分<br>説明できる部分 ＝（男性の属性の平均 − 女性の属性の平均）× 男女の係数の平均<br>説明できない部分 ＝ 男女の属性の平均 ×（男性の係数 − 女性の係数）</div>
+    <div class="prose">
+      <p>ここでは、男女の係数の平均を「基準となる報酬の決まり方」とする方法を使う（<code>oaxaca</code> パッケージで <code>group.weight = 0.5</code> とした場合と同じ計算）。Rの関数1つで計算することもできるが、今日は中身が分かるように、一歩ずつ計算する。</p>
+    </div>
+
+    <h3>手順1：男女別に回帰分析をして、係数を取り出す</h3>
+    <div class="code" data-where="Rのコード" data-needs="tidyverse" data-pre="misaki ln mincer sexf"><textarea rows="7"># 男女別にミンサー型賃金関数を推定する（「8.」と同じ）
+model_m <- lm(ln_wage ~ educ + exper + exper2, data = filter(misaki, sex == "男性"))
+model_f <- lm(ln_wage ~ educ + exper + exper2, data = filter(misaki, sex == "女性"))
+
+b_m <- coef(model_m)   # 男性の係数（男性の賃金の決まり方）
+b_f <- coef(model_f)   # 女性の係数（女性の賃金の決まり方）
+cbind(男性 = b_m, 女性 = b_f) |> round(5)</textarea></div>
+
+    <h3>手順2：男女別に、説明変数の平均を求める</h3>
+    <div class="code" data-where="Rのコード" data-needs="tidyverse" data-pre="misaki ln mincer sexf bo_coef"><textarea rows="8"># 男女別に、説明変数の平均を求める（先頭の 1 は切片の分）
+vars <- c("educ", "exper", "exper2")
+x_m <- c(切片 = 1, colMeans(filter(misaki, sex == "男性")[vars]))
+x_f <- c(切片 = 1, colMeans(filter(misaki, sex == "女性")[vars]))
+rbind(男性 = x_m, 女性 = x_f) |> round(2)
+
+# 確かめよう：「平均 × 係数」の合計は、男女それぞれの平均対数時給に一致する
+c(男性 = sum(x_m * b_m), 女性 = sum(x_f * b_f))</textarea></div>
+    <div class="prose"><p>男性8.2143、女性8.0468。最小二乗法で推定した回帰直線は、必ず説明変数と被説明変数の平均の点を通るからである。この2つの差0.1676が、分解したい格差である。</p></div>
+
+    <h3>手順3：格差を2つに分ける</h3>
+    <div class="code" data-where="Rのコード" data-needs="tidyverse" data-pre="misaki ln mincer sexf bo_coef bo_mean"><textarea rows="11">b_s <- (b_m + b_f) / 2   # 男女の係数の平均（基準となる賃金の決まり方）
+x_s <- (x_m + x_f) / 2   # 男女の属性の平均
+
+gap         <- sum(x_m * b_m) - sum(x_f * b_f)   # 格差（平均対数時給の差）
+explained   <- sum((x_m - x_f) * b_s)            # 説明できる部分：属性の差 × 平均的な係数
+unexplained <- sum(x_s * (b_m - b_f))            # 説明できない部分：平均的な属性 × 係数の差
+
+c(格差 = gap, 説明できる部分 = explained, 説明できない部分 = unexplained) |> round(4)
+
+# 格差全体に占める割合（%）
+round(100 * c(説明できる部分 = explained, 説明できない部分 = unexplained) / gap, 1)</textarea></div>
+    <div class="tablewrap">
+      <table class="vars nums">
+        <thead><tr><th></th><th>対数の差</th><th>格差に占める割合</th></tr></thead>
+        <tbody>
+          <tr><td>格差（男性 − 女性）</td><td>0.1676</td><td>100%</td></tr>
+          <tr><td>説明できる部分（属性の差）</td><td>0.0702</td><td>41.9%</td></tr>
+          <tr><td>説明できない部分（報酬構造の差）</td><td>0.0973</td><td>58.1%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <p>男女の時給の格差のうち、<b>約42%は教育年数と経験年数の違いで説明でき、残りの約58%は説明できない</b>。もし女性が男性と同じ教育年数・経験年数を持っていても、対数で約0.097（約10%）の差が残る、ということである。</p>
+    </div>
+
+    <h3>手順4：変数ごとの内訳を見る</h3>
+    <div class="code" data-where="Rのコード" data-needs="tidyverse" data-pre="misaki ln mincer sexf bo_coef bo_mean bo_split"><textarea rows="4"># 変数ごとの内訳（各列の合計が、手順3の2つの部分になる）
+data.frame(説明できる部分   = (x_m - x_f) * b_s,
+           説明できない部分 = x_s * (b_m - b_f)) |>
+  round(4)</textarea></div>
+    <div class="tablewrap">
+      <table class="vars">
+        <thead><tr><th>変数</th><th>説明できる部分</th><th>解釈</th></tr></thead>
+        <tbody>
+          <tr><td>経験年数（<code>exper</code> と <code>exper2</code> の合計）</td><td>＋0.0636</td><td>男性の方が平均して経験年数が約5年長いため、その違いだけで格差が約6.4%ポイント広がっている。説明できる部分のほとんどがこれ</td></tr>
+          <tr><td>教育年数（<code>educ</code>）</td><td>＋0.0066</td><td>教育年数は男女でほぼ同じなので、ほとんど格差を生んでいない</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warnbox"><span class="label">説明できない部分の内訳は、そのまま読まない</span>説明できない部分の列を見ると、切片が−0.416、教育年数が＋0.530と、格差全体（0.168）よりはるかに大きな数字が打ち消し合っている。「8.」で見たように、女性は教育の収益率が低い代わりに切片が高い。こうした変数ごとの数字は、「教育年数0年」のように、どこを基準（0）にするかで大きく変わってしまう。説明できない部分は、<b>合計（0.097）だけを読む</b>のが安全である。変数ごとの内訳から言えるのは、「教育年数の評価のされ方が男女で違うかもしれない」という手がかりまでである。</div>
+    <div class="quizbox"><span class="label">考えてみよう</span>説明できる部分の中心は「経験年数の差」だった。では、女性の経験年数が短いことは「正当な理由」と言えるだろうか。女性が若い社員に多い理由（採用の歴史、出産・育児による退職など）まで考えると、どう説明するのがよいだろうか。</div>
+
+    <details class="shots"><summary>参考：パッケージを使って分解する（RStudioのみ）</summary>
+      <div class="prose"><p><code>oaxaca</code> パッケージを使うと、1つの関数で分解でき、標準誤差も計算される（ブートストラップという方法を使うので、少し時間がかかる）。ブラウザ版では実行できないので、興味のある人は復習のときにRStudioで試してみよう。</p></div>
+      <div class="code" data-where="RStudioで実行" data-local="1"><textarea rows="10"># install.packages("oaxaca")   # 最初の1回だけ
+library(oaxaca)
+
+# 女性=1、男性=0 の数値のダミー変数を作る
+misaki <- misaki |> mutate(female = ifelse(sex == "女性", 1, 0))
+
+# 「| female」の右側に、グループを分ける変数を書く（female = 0 の男性がグループA）
+result <- oaxaca(ln_wage ~ educ + exper + exper2 | female, data = misaki, R = 100)
+
+result$twofold$overall   # group.weight が 0.5 の行が、手順3の計算に対応する</textarea></div>
+    </details>
+  </section>
+
+  <!-- 10 -->
+  <section id="policy">
+    <h2>10. 必要な対策は何か</h2>
+    <div class="prose">
+      <p>架空のデータの分析なので、本来は社内のルールや運用を調べ、社員への聞き取りも行って実態を確かめる必要がある。そのうえで、分析結果から考えられる対策を、分解の2つの部分に対応させて整理する。</p>
+    </div>
+    <div class="tablewrap">
+      <table class="vars">
+        <thead><tr><th>分析結果</th><th>考えられる背景</th><th>対策の例</th></tr></thead>
+        <tbody>
+          <tr><td><b>説明できる部分（約42%）</b><br>男性の方が経験年数が約5年長い</td><td>女性の採用が増えたのが比較的最近である。出産・育児などで退職し、経験が積み上がりにくい</td><td>
+            <ul>
+              <li>育児・介護休業からの復帰支援、短時間勤務やフレックスタイムを、キャリアで不利にならない形で整える</li>
+              <li>メンター制度やハラスメント対策など、長く働き続けやすい職場づくり</li>
+            </ul></td></tr>
+          <tr><td><b>説明できない部分（約58%）</b><br>同じ教育年数・経験年数でも女性の時給が約10%低い。教育の収益率が女性で低い可能性</td><td>経験やスキルが昇進・昇給に同じように結びついていない。評価のバイアス。昇進の遅れや、賃金の伸びにくい職務への配置</td><td>
+            <ul>
+              <li>評価基準と賃金決定のプロセスを明確にし、社員に公開する</li>
+              <li>評価者（管理職）に、無意識のバイアス（アンコンシャス・バイアス）の研修を行う</li>
+              <li>職位・等級の男女差を調べ、昇進の基準を点検する</li>
+            </ul></td></tr>
+          <tr><td><b>モニタリングと開示</b></td><td>是正の効果を確かめ、社内外に説明する必要がある</td><td>
+            <ul>
+              <li>毎年、今日のような分解分析を行い、<b>説明できない部分がどれだけ縮んだか</b>を主要な指標として追いかける</li>
+              <li>法律で求められる「100対84.2」に加えて、分解の結果も自主的に開示する</li>
+            </ul></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section id="task">
+    <h2>11. 課題：説明変数を段階的に増やす</h2>
+    <div class="prose">
+      <p>実際の分析では、1つの大きなモデルだけを推定するのではなく、<b>説明変数を段階的に増やしながら、女性ダミーの係数（説明できない格差）がどう縮むか</b>を見るのが、国際的にもよく使われる方法である。三崎実業のデータで、次の4つのモデルを比べてみよう。</p>
+    </div>
+    <div class="tablewrap">
+      <table class="vars">
+        <thead><tr><th>モデル</th><th>説明変数</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>女性ダミー ＋ 教育年数・経験年数・経験年数の二乗（「7.」の <code>model_gap</code>）</td></tr>
+          <tr><td>B</td><td>A ＋ 勤続年数（<code>tenure</code>）</td></tr>
+          <tr><td>C</td><td>B ＋ 部署（<code>dept</code>）</td></tr>
+          <tr><td>D</td><td>C ＋ 勤務形態（<code>workstyle</code>）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="code" data-where="Rのコード" data-needs="tidyverse" data-pre="misaki ln mincer sexf"><textarea rows="15">model_A <- lm(ln_wage ~ sex + educ + exper + exper2, data = misaki)
+model_B <- lm(ln_wage ~ sex + educ + exper + exper2 + tenure, data = misaki)
+model_C <- lm(ln_wage ~ sex + educ + exper + exper2 + tenure + dept, data = misaki)
+model_D <- lm(ln_wage ~ sex + educ + exper + exper2 + tenure + dept + workstyle, data = misaki)
+
+# 女性ダミーの係数・P値・調整済み決定係数を、4つのモデルで並べる
+models <- list(A = model_A, B = model_B, C = model_C, D = model_D)
+sapply(models, function(m) {
+  c(女性ダミー = unname(coef(m)["sex女性"]),
+    P値 = summary(m)$coefficients["sex女性", 4],
+    調整済み決定係数 = summary(m)$adj.r.squared)
+}) |> round(4)
+
+summary(model_D)   # いちばん大きいモデルの結果</textarea></div>
+    <div class="quizbox"><span class="label">課題</span>結果を見て、次の問いに2〜3行ずつで答えよう。
+      <ul>
+        <li>勤続年数（モデルB）や部署（モデルC）を加えると、女性ダミーの係数は変わったか。それはなぜか（3.の記述統計や、前回の勤続年数の分析を思い出そう）</li>
+        <li>勤務形態（モデルD）を加えると、女性ダミーの係数はどう変わったか。<code>workstyle完全出社</code> の係数は何を意味しているか</li>
+        <li>勤務形態は、説明変数に「入れるべき」だろうか。ハイブリッド勤務を選ぶ理由が男女で違うかもしれないことを踏まえて考えよう</li>
+      </ul>
+      <details class="shots"><summary>答えの例</summary>
+        <div class="tablewrap">
+          <table class="vars nums">
+            <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+            <tbody>
+              <tr><td>女性ダミー</td><td>−0.0938</td><td>−0.0939</td><td>−0.0856</td><td>−0.0781</td></tr>
+              <tr><td>P値</td><td>0.0000</td><td>0.0000</td><td>0.0000</td><td>0.0001</td></tr>
+              <tr><td>調整済み決定係数</td><td>0.7371</td><td>0.7348</td><td>0.7327</td><td>0.7475</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><b>勤続年数・部署：</b>勤続年数を加えても女性ダミーはほとんど変わらず、調整済み決定係数は下がる。前回見たように、三崎実業では勤続年数と経験年数がほぼ同じ情報を持っているからである。部署を加えると女性ダミーは−0.086へと少し縮むが、部署の係数はどれも有意でなく、調整済み決定係数も下がる。部署の違いで格差を説明できる部分は小さい</li>
+          <li><b>勤務形態：</b>女性ダミーは−0.078へと縮み、調整済み決定係数は0.7475に上がる。<code>workstyle完全出社</code> の係数は＋0.071（P値0.008）で、他の条件が同じなら、完全出社の人はハイブリッド勤務の人より時給が約7%高い。女性の方がハイブリッド勤務の割合が高い（45%と26%）ので、その分だけ格差が「説明」された</li>
+          <li><b>入れるべきか：</b>ハイブリッド勤務を選ぶのが育児などの事情によるものなら、勤務形態で格差を「説明」しても、それが正当だとは限らない。むしろ「ハイブリッド勤務だと賃金が低くなる仕組み」自体が、男女間の格差を生んでいる可能性がある（テレワークの回を思い出そう）。このように、性別の影響を受けて決まる変数を加えると、格差を小さく見せてしまうことがある。どの変数を「正当な理由」とみなすかは、統計だけでは決まらない</li>
+        </ul>
+        <p>余力があれば、モデルDの説明変数で「9.」の分解をしてみよう（部署や勤務形態はカテゴリなので、<code>model.matrix()</code> を使ってダミー変数の平均を求める）。説明できる部分は約51%に増え、その内訳は経験年数が約0.059、勤務形態が約0.013、勤続年数が約0.006、教育年数が約0.007で、部署はほぼ0になる。</p>
+      </details>
+    </div>
+    <div class="quizbox"><span class="label">考えてみよう</span>三崎実業のデータにはないが、男女間の賃金格差を分析するなら、他にどんな情報がほしいか。例：職位・等級、管理職かどうか、職種、実労働時間や残業時間、短時間勤務かどうか、人事評価、研修の受講、婚姻状態、子どもの人数と年齢、産休・育休の回数と長さ。それぞれを加えると、説明できない部分はどう変わりそうか。</div>
+  </section>
+
+  <!-- 12 -->
+  <section id="apply">
+    <h2>12. 応用課題（自宅）：50人のデータで分解する</h2>
+    <div class="prose">
+      <p>前回の応用課題で使った、ある会社の社員50人のデータ（<code>wagedata01.csv</code>、架空のデータ）で、今日と同じ分析をしてみよう。前回の課題6では、性別を加えると「男性の方が約3.9%高い（P値0.057）」という結果だった。</p>
+    </div>
+    <div class="note"><span class="label">データのファイル</span><ul><li><b>授業中（▶ ブラウザで実行）：</b>ダウンロードは不要。データはこのページが自動で用意する</li><li><b>復習（RStudio）：</b><a href="https://munetomoando.github.io/labor25/wagedata01.csv" download>ここから wagedata01.csv をダウンロード</a> し、作業ディレクトリに保存しておく</li></ul></div>
+    <div class="code" data-where="Rのコード" data-needs="tidyverse"><textarea rows="12"># 50人のデータを読み込み、前回と同じ変数を作る
+df_wage <- read_csv("wagedata01.csv") |>
+  mutate(
+    ln_wage = log(時給),
+    educ = case_when(
+      学歴 == "高卒以下"              ~ 12,
+      学歴 %in% c("高専卒", "短大卒") ~ 14,
+      学歴 == "大卒"                  ~ 16
+    ),
+    exper  = 年齢 - educ - 6,
+    exper2 = exper^2
+  )</textarea></div>
+    <div class="quizbox"><span class="label">課題</span>
+      <ol>
+        <li>男性を100としたときの女性の平均時給を計算しよう</li>
+        <li>「9.」の手順1〜3のコードを、データの名前（<code>misaki</code> → <code>df_wage</code>）と変数の名前（<code>sex</code> → <code>性別</code>）を書き換えて実行し、格差を分解しよう</li>
+        <li>三崎実業の結果と比べて、説明できる部分の割合はどう違うか。その理由を、男女別の平均年齢や教育年数から考えよう</li>
+      </ol>
+      <details class="shots"><summary>答えの例</summary>
+        <div class="code" data-where="Rのコード" data-needs="tidyverse" data-pre="wage wagevars"><textarea rows="28"># 1. 男性を100としたときの女性の平均時給
+df_wage |>
+  group_by(性別) |>
+  summarise(人数 = n(), 平均時給 = mean(時給),
+            平均年齢 = mean(年齢), 平均教育年数 = mean(educ), 平均経験年数 = mean(exper))
+
+mean_male_w   <- df_wage |> filter(性別 == "男性") |> pull(時給) |> mean()
+mean_female_w <- df_wage |> filter(性別 == "女性") |> pull(時給) |> mean()
+round(mean_female_w / mean_male_w * 100, 1)
+
+# 2. ブランダー＝オハカ分解
+model_m_w <- lm(ln_wage ~ educ + exper + exper2, data = filter(df_wage, 性別 == "男性"))
+model_f_w <- lm(ln_wage ~ educ + exper + exper2, data = filter(df_wage, 性別 == "女性"))
+b_m_w <- coef(model_m_w)
+b_f_w <- coef(model_f_w)
+
+vars <- c("educ", "exper", "exper2")
+x_m_w <- c(切片 = 1, colMeans(filter(df_wage, 性別 == "男性")[vars]))
+x_f_w <- c(切片 = 1, colMeans(filter(df_wage, 性別 == "女性")[vars]))
+
+gap_w         <- sum(x_m_w * b_m_w) - sum(x_f_w * b_f_w)
+explained_w   <- sum((x_m_w - x_f_w) * (b_m_w + b_f_w) / 2)
+unexplained_w <- sum((x_m_w + x_f_w) / 2 * (b_m_w - b_f_w))
+
+c(格差 = gap_w, 説明できる部分 = explained_w, 説明できない部分 = unexplained_w) |> round(4)
+round(100 * c(説明できる部分 = explained_w, 説明できない部分 = unexplained_w) / gap_w, 1)</textarea></div>
+        <ul>
+          <li>男性を100としたとき、女性の平均時給は<b>90.3</b>。三崎実業（84.2）より差が小さい</li>
+          <li>対数の格差0.0974のうち、説明できる部分は0.0594（<b>約61%</b>）、説明できない部分は0.0381（約39%）。三崎実業（約42%と約58%）と比べて、説明できる部分の割合が大きい</li>
+          <li>50人のデータでは、女性の平均経験年数が男性より約2.7年短い（18.7年と21.4年）一方、教育年数は女性の方がわずかに長い（14.6年と14.3年）。経験年数の差が格差の多くを説明している。ただし女性は19人しかいないので、男女別の係数は不安定になりやすく、結果の確かさには注意が必要である</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- 13 -->
+  <section id="summary">
+    <h2>13. まとめと次回予告</h2>
+    <div class="tablewrap">
+      <table class="vars">
+        <thead><tr><th>やりたいこと</th><th>Rのコード</th></tr></thead>
+        <tbody>
+          <tr><td>カテゴリの変数を factor 型にし、基準を決める</td><td><code>mutate(sex = factor(sex) |&gt; relevel(ref = "男性"))</code></td></tr>
+          <tr><td>ダミー変数を入れた回帰分析</td><td><code>lm(ln_wage ~ sex + educ + exper + exper2, data = misaki)</code></td></tr>
+          <tr><td>交差項を入れた回帰分析</td><td><code>lm(ln_wage ~ (educ + exper + exper2) * sex, data = misaki)</code></td></tr>
+          <tr><td>係数を厳密な%に直す</td><td><code>(exp(係数) - 1) * 100</code></td></tr>
+          <tr><td>係数の信頼区間</td><td><code>confint(モデル)</code></td></tr>
+          <tr><td>グループごとに回帰分析する</td><td><code>lm(..., data = filter(misaki, sex == "女性"))</code></td></tr>
+          <tr><td>グループ別の値を取り出す</td><td><code>filter(sex == "男性") |&gt; pull(平均時給)</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tablewrap">
+      <table class="vars">
+        <thead><tr><th>今日分かったこと</th></tr></thead>
+        <tbody>
+          <tr><td>三崎実業では、男性を100としたときの女性の賃金は84.2。法律で公表が求められるのはこの数字だけだが、これだけでは差が正当かどうか判断できない</td></tr>
+          <tr><td>教育年数・経験年数が同じ男女を比べても、女性の時給は約9%（厳密には8.95%）低く、統計的に有意である</td></tr>
+          <tr><td>ブランダー＝オハカ分解によると、格差の約42%は経験年数を中心とする属性の差で説明でき、約58%は説明できない</td></tr>
+          <tr><td>どの変数を「正当な理由」として加えるかによって、説明できない部分の大きさは変わる。分析の結果を解釈するには、職場の実態を知ることが欠かせない</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <p>今回までは、特定の企業の人事データを使って分析してきた。次回からは<b>政策の効果の検証</b>に進む。まずは、最低賃金の引き上げが労働者にどのような影響を与えたかを、データを使って調べる。講義のあと、今日のコードを「コピー」してRStudioに貼り付け、同じ作業をやってみること。</p>
+    </div>
+  </section>
+
+  <footer>
+    作成：安藤至大（日本大学経済学部）。三崎実業株式会社は架空の会社で、データも架空のものです。ブラウザでの実行には <a href="https://docs.r-wasm.org/webr/" target="_blank" rel="noopener">webR</a> を使っています（初回のみR本体とパッケージを読み込みます。入力したコードや結果はこのブラウザの中だけで処理され、外部には送信されません）。
+  </footer>
+</main>
+
+
+<script type="module">
+const WEBR_URL = 'https://webr.r-wasm.org/v0.6.0/webr.mjs';
+
+/* ---------- 状態表示 ---------- */
+const statusEl = document.getElementById('rstatus');
+const statusText = document.getElementById('rstatus-text');
+const btnStart = document.getElementById('btn-start');
+const btnRestart = document.getElementById('btn-restart');
+function setStatus(phase, text) {
+  statusEl.dataset.phase = phase;
+  statusText.textContent = text;
+  btnStart.hidden = phase !== 'idle' && phase !== 'failed';
+  btnRestart.hidden = phase === 'idle' || phase === 'starting';
+}
+
+/* ---------- R 側の準備用コード ---------- */
+const R_SETUP = String.raw`
+local({
+  e <- new.env()
+  e$View <- function(x, title) {
+    if (missing(title)) title <- deparse(substitute(x))[1]
+    assign(".lec_view", list(x = x, title = title), envir = globalenv())
+    invisible(NULL)
+  }
+  e$lec_help <- function(topic) {
+    pk <- sub("^package:", "", grep("^package:", find(topic), value = TRUE))
+    files <- character(0)
+    for (p in pk) {
+      files <- as.character(do.call(utils::help, list(topic, package = p)))
+      if (length(files)) break
+    }
+    if (!length(files)) files <- as.character(do.call(utils::help, list(topic)))
+    if (!length(files)) {
+      cat("「", topic, "」のヘルプが見つかりませんでした。綴りと、library() でパッケージを読み込んだかを確認してください。\n", sep = "")
+      return(invisible(NULL))
+    }
+    cat("\003（ブラウザ版ではここに表示します。RStudioでは右下の Help タブに表示されます）\n")
+    tools::Rd2txt(utils:::.getHelpFile(files[1]), options = list(underline_titles = FALSE))
+    invisible(NULL)
+  }
+  e$"?" <- function(e1, e2) {
+    topic <- if (missing(e2)) deparse(substitute(e1)) else deparse(substitute(e2))
+    e$lec_help(gsub("^[\"'\x60]|[\"'\x60]$", "", topic))
+  }
+  e$help <- function(topic, ...) {
+    if (missing(topic)) { cat("help(調べたい名前) のように使います\n"); return(invisible(NULL)) }
+    topic <- deparse(substitute(topic))
+    e$lec_help(gsub("^[\"'\x60]|[\"'\x60]$", "", topic))
+  }
+  # showtext（日本語フォント）はブラウザ版では不要：ブラウザのフォントでそのまま日本語が表示される
+  e$library <- function(package, ..., character.only = FALSE) {
+    if (missing(package)) return(base::library())
+    p <- if (character.only) package else as.character(substitute(package))
+    if (p %in% c("showtext", "sysfonts")) {
+      cat("\003（ブラウザ版）", p, " はブラウザ版では使わないので、読み込みを省略しました。日本語はそのまま表示されます\n", sep = "")
+      return(invisible(NULL))
+    }
+    base::library(p, character.only = TRUE, ...)
+  }
+  e$font_add_google <- function(...) {
+    cat("\003（ブラウザ版）フォントの取り込みは省略しました。RStudioではここでGoogle Fontsからフォントを取り込みます\n")
+    invisible(NULL)
+  }
+  e$showtext_auto <- function(...) invisible(NULL)
+  e$showtext_opts <- function(...) invisible(NULL)
+  e$install.packages <- function(pkgs, ...) {
+    need <- pkgs[!nzchar(vapply(pkgs, function(p) system.file(package = p), ""))]
+    need <- setdiff(need, c("showtext", "sysfonts"))
+    if (length(need)) webr::install(need, quiet = TRUE)
+    cat("\003（ブラウザ版）", paste(pkgs, collapse = ", "), " を使える状態にしました。RStudioでは、ここでダウンロードとインストールが行われます\n", sep = "")
+    invisible(NULL)
+  }
+  e$lec_run <- function(code) {
+    exprs <- tryCatch(parse(text = code, keep.source = TRUE), error = function(err) err)
+    if (inherits(exprs, "error")) {
+      cat("Error: ", conditionMessage(exprs), "\n", sep = "", file = stderr())
+      return(invisible(NULL))
+    }
+    srcs <- attr(exprs, "srcref")
+    lines <- strsplit(code, "\n", fixed = TRUE)[[1]]
+    prev <- 0L
+    for (i in seq_along(exprs)) {
+      if (!is.null(srcs)) {
+        f <- srcs[[i]][1]; last <- srcs[[i]][3]
+        if (f > prev) {
+          pre <- if (f > prev + 1L) lines[(prev + 1L):(f - 1L)] else character(0)
+          pre <- pre[nzchar(trimws(pre))]
+          if (length(pre)) cat(paste0("\001> ", pre), sep = "\n")
+          src <- lines[f:last]
+          cat(paste0("\001", c("> ", rep("+ ", length(src) - 1)), src), sep = "\n")
+        }
+        prev <- max(prev, last)
+      } else {
+        src <- deparse(exprs[[i]])
+        cat(paste0("\001", c("> ", rep("+ ", length(src) - 1)), src), sep = "\n")
+      }
+      ok <- tryCatch({
+        r <- withVisible(eval(exprs[[i]], globalenv()))
+        if (r$visible) print(r$value)
+        TRUE
+      }, error = function(err) {
+        cl <- conditionCall(err)
+        head <- if (is.null(cl)) "Error: " else paste0("Error in ", deparse(cl, nlines = 1), " : ")
+        cat(head, conditionMessage(err), "\n", sep = "", file = stderr())
+        FALSE
+      })
+      if (!ok) break
+    }
+    invisible(NULL)
+  }
+  e$lec_run_svg <- function(code, width, height) {
+    s <- svglite::svgstring(width = width, height = height, pointsize = 12, standalone = TRUE)
+    id <- grDevices::dev.cur()
+    on.exit(if (id %in% grDevices::dev.list()) grDevices::dev.off(id))
+    e$lec_run(code)
+    if (id %in% grDevices::dev.list()) grDevices::dev.off(id)
+    on.exit()
+    out <- s()
+    out[nzchar(out)]
+  }
+  e$lec_view_tsv <- function() {
+    if (!exists(".lec_view", envir = globalenv(), inherits = FALSE)) return("")
+    v <- get(".lec_view", envir = globalenv())
+    rm(".lec_view", envir = globalenv())
+    d <- as.data.frame(v$x)
+    n <- nrow(d)
+    d <- utils::head(d, 1000)
+    m <- as.matrix(format(d))
+    m[] <- gsub("[\t\n]", " ", trimws(m))
+    paste(c(paste(v$title, n, ncol(d), sep = "\t"),
+            paste(c("", names(d)), collapse = "\t"),
+            paste(seq_len(nrow(m)), apply(m, 1, paste, collapse = "\t"), sep = "\t")),
+          collapse = "\n")
+  }
+  attach(e, name = "lecture_tools", warn.conflicts = FALSE)
+})
+options(width = 80, warn = 1)
+`;
+
+/* ---------- webR の起動と実行 ---------- */
+// ブラウザ版Rの作業ディレクトリに置いておくデータ（ページと同じ場所 → 予備のURL の順に探す）
+const DATA_FILES = [
+  ['misaki_employees.csv', 'https://munetomoando.github.io/labor24/misaki_employees.csv'],
+  ['wagedata01.csv', 'https://munetomoando.github.io/labor25/wagedata01.csv'],
+];
+async function fetchData(name, fallback) {
+  for (const u of [name, fallback]) {
+    try {
+      const r = await fetch(u, { cache: 'no-cache' });
+      if (r.ok) return new Uint8Array(await r.arrayBuffer());
+    } catch (_) {}
+  }
+  return null;
+}
+
+let webR = null, starting = null, ChannelType = null, WebRClass = null;
+// 図の取り込み方。canvas 方式が使えない・失敗した場合は svglite（SVG）方式に切り替える
+let graphicsMode = (typeof OffscreenCanvas === 'undefined') ? 'svg' : 'canvas';
+const installed = new Set();
+let queue = Promise.resolve();
+function serial(fn) { const p = queue.then(fn, fn); queue = p.catch(() => {}); return p; }
+
+async function startR() {
+  if (webR) return webR;
+  if (starting) return starting;
+  setStatus('starting', 'ブラウザ版R：起動中…（初回は数十秒かかります）');
+  starting = (async () => {
+    if (!WebRClass) {
+      const m = await import(WEBR_URL);
+      WebRClass = m.WebR; ChannelType = m.ChannelType;
+    }
+    const w = new WebRClass({ channelType: ChannelType.PostMessage, interactive: false });
+    await w.init();
+    await w.evalRVoid(R_SETUP);
+    // 三崎実業のデータを、ブラウザ版Rの作業ディレクトリに置いておく（RStudioで作業ディレクトリに置いたのと同じ状態にする）
+    for (const [name, fallback] of DATA_FILES) {
+      const csv = await fetchData(name, fallback);
+      if (csv) await w.FS.writeFile('/home/web_user/' + name, csv);
+    }
+    webR = w;
+    setStatus('ready', 'ブラウザ版R：準備完了');
+    return w;
+  })();
+  starting.catch((e) => {
+    starting = null;
+    setStatus('failed', 'ブラウザ版R：起動できませんでした（' + (e?.message ?? e) + '）');
+  });
+  return starting;
+}
+
+async function restartR() {
+  try { webR?.close(); } catch (_) {}
+  webR = null; starting = null; installed.clear(); queue = Promise.resolve();
+  await startR();
+}
+
+function detectPackages(code) {
+  const pk = new Set();
+  const lib = /\b(?:library|require)\(\s*["']?([A-Za-z][A-Za-z0-9.]*)["']?/g;
+  let m; while ((m = lib.exec(code))) pk.add(m[1]);
+  const ins = /install\.packages\(([^)]*)\)/g;
+  while ((m = ins.exec(code))) for (const q of m[1].matchAll(/["']([A-Za-z][A-Za-z0-9.]*)["']/g)) pk.add(q[1]);
+  ['showtext', 'sysfonts'].forEach((p) => pk.delete(p));   // ブラウザ版では使わない
+  return [...pk];
+}
+
+async function ensurePackages(w, pkgs) {
+  const todo = [];
+  for (const p of pkgs) {
+    if (installed.has(p)) continue;
+    const has = await w.evalRString(`nzchar(system.file(package = "${p}")) |> as.character()`);
+    if (has === 'TRUE') installed.add(p); else todo.push(p);
+  }
+  if (!todo.length) return;
+  setStatus('busy', `ブラウザ版R：パッケージを読み込み中（${todo.join(', ')}）…`);
+  await w.installPackages(todo, { quiet: true, mount: true });
+  todo.forEach((p) => installed.add(p));
+}
+
+async function condText(o) {
+  try { const msg = await o.data.get('message'); return (await msg.toArray()).join(''); }
+  catch (_) { return String(o.data); }
+}
+
+// ブロックの前提（先に実行していなくても、ブラウザ版では自動で用意する）
+// need：TRUE のとき前提が満たされていない、code：そのとき実行するコード、label：利用者に見せる説明
+const MINCER_EDUC = 'dplyr::case_when(educ_level == "高校" ~ 12, educ_level == "短大・高専・専門" ~ 14, educ_level == "大学" ~ 16, educ_level == "大学院" ~ 18)';
+const PRE = {
+  misaki: {
+    need: '!exists("misaki", envir = globalenv(), inherits = FALSE)',
+    code: 'misaki <- readr::read_csv("misaki_employees.csv", show_col_types = FALSE)',
+    label: 'misaki <- read_csv("misaki_employees.csv")',
+  },
+  ln: {
+    need: '!"ln_wage" %in% names(misaki)',
+    code: 'misaki <- dplyr::mutate(misaki, ln_wage = log(wage_hourly))',
+    label: '「2.」の ln_wage を作るコード',
+  },
+  mincer_educ: {
+    need: '!"educ" %in% names(misaki)',
+    code: 'misaki <- dplyr::mutate(misaki, educ = ' + MINCER_EDUC + ')',
+    label: '「2.」の教育年数 educ を作るコード',
+  },
+  mincer: {
+    need: '!all(c("educ", "exper", "exper2") %in% names(misaki))',
+    code: 'misaki <- dplyr::mutate(misaki, educ = ' + MINCER_EDUC + ', exper = age - educ - 6, exper2 = exper^2)',
+    label: '「2.」の教育年数 educ・経験年数 exper・exper2 を作るコード',
+  },
+  sexf: {
+    need: '!is.factor(misaki$sex) || levels(misaki$sex)[1] != "男性"',
+    code: 'misaki <- dplyr::mutate(misaki, sex = relevel(factor(sex), ref = "男性"))',
+    label: '「6.」の sex を factor 型にして男性を基準にするコード',
+  },
+  model_raw: {
+    need: '!exists("model_raw", envir = globalenv(), inherits = FALSE)',
+    code: 'model_raw <- lm(ln_wage ~ sex, data = misaki)',
+    label: 'model_raw <- lm(ln_wage ~ sex, data = misaki)',
+  },
+  model_gap: {
+    need: '!exists("model_gap", envir = globalenv(), inherits = FALSE)',
+    code: 'model_gap <- lm(ln_wage ~ sex + educ + exper + exper2, data = misaki)',
+    label: 'model_gap <- lm(ln_wage ~ sex + educ + exper + exper2, data = misaki)',
+  },
+  bo_coef: {
+    need: '!all(vapply(c("b_m", "b_f"), exists, logical(1), envir = globalenv(), inherits = FALSE))',
+    code: 'model_m <- lm(ln_wage ~ educ + exper + exper2, data = dplyr::filter(misaki, sex == "男性")); model_f <- lm(ln_wage ~ educ + exper + exper2, data = dplyr::filter(misaki, sex == "女性")); b_m <- coef(model_m); b_f <- coef(model_f)',
+    label: '「9.」手順1（男女別の回帰分析と係数 b_m・b_f）',
+  },
+  bo_mean: {
+    need: '!all(vapply(c("x_m", "x_f"), exists, logical(1), envir = globalenv(), inherits = FALSE))',
+    code: 'vars <- c("educ", "exper", "exper2"); x_m <- c(切片 = 1, colMeans(dplyr::filter(misaki, sex == "男性")[vars])); x_f <- c(切片 = 1, colMeans(dplyr::filter(misaki, sex == "女性")[vars]))',
+    label: '「9.」手順2（男女別の平均 x_m・x_f）',
+  },
+  bo_split: {
+    need: '!all(vapply(c("b_s", "x_s"), exists, logical(1), envir = globalenv(), inherits = FALSE))',
+    code: 'b_s <- (b_m + b_f) / 2; x_s <- (x_m + x_f) / 2',
+    label: '「9.」手順3の b_s・x_s を作るコード',
+  },
+  wage: {
+    need: '!exists("df_wage", envir = globalenv(), inherits = FALSE)',
+    code: 'df_wage <- readr::read_csv("wagedata01.csv", show_col_types = FALSE)',
+    label: 'df_wage <- read_csv("wagedata01.csv")',
+  },
+  wagevars: {
+    need: '!all(c("ln_wage", "educ", "exper", "exper2") %in% names(df_wage))',
+    code: 'df_wage <- dplyr::mutate(df_wage, ln_wage = log(時給), educ = dplyr::case_when(学歴 == "高卒以下" ~ 12, 学歴 %in% c("高専卒", "短大卒") ~ 14, 学歴 == "大卒" ~ 16), exper = 年齢 - educ - 6, exper2 = exper^2)',
+    label: '「12.」の ln_wage・educ・exper・exper2 を作るコード',
+  },
+  theme: {
+    need: 'local({ t <- ggplot2::theme_get(); identical(t$text$family, "") && identical(t$text$size, 11) })',
+    code: 'ggplot2::theme_set(ggplot2::theme_minimal(base_size = 13, base_family = "notosansjp"))',
+    label: 'theme_set(theme_minimal(base_size = 13, base_family = "notosansjp"))',
+  },
+};
+
+function runCode(code, needs, plot, pre = []) {
+  return serial(async () => {
+    const w = await startR();
+    const notes = [];
+    try {
+      await ensurePackages(w, [...new Set([...needs, ...detectPackages(code)])]);
+      // このブロックの前提（データ・変数・図のテーマ）が未実行なら、先に用意しておく
+      for (const v of pre) {
+        const p = PRE[v]; if (!p) continue;
+        const need = await w.evalRString(`isTRUE(${p.need}) |> as.character()`);
+        if (need === 'TRUE') {
+          await w.evalRVoid(p.code);
+          notes.push(`（前提として ${p.label} を実行しました）`);
+        }
+      }
+      for (const p of needs) {
+        const att = await w.evalRString(`("package:${p}" %in% search()) |> as.character()`);
+        if (att !== 'TRUE' && !new RegExp(`library\\(\\s*["']?${p.replace('.', '\\.')}`).test(code)) {
+          await w.evalRVoid(`suppressPackageStartupMessages(library("${p}", character.only = TRUE))`);
+          notes.push(`（前提として library(${p}) を実行しました）`);
+        }
+      }
+    } catch (e) {
+      return { lines: [{ type: 'error', text: 'パッケージを読み込めませんでした：' + (e?.message ?? e) }], images: [], svgs: [], view: '', notes, fatal: true };
+    }
+    setStatus('busy', 'ブラウザ版R：実行中…');
+    await w.objs.globalEnv.bind('.lec_code', code);
+    const shelter = await new w.Shelter();
+    const opts = { withAutoprint: false, captureStreams: true, captureConditions: true };
+    try {
+      let cap = null, images = [], svgs = [];
+      if (graphicsMode === 'canvas') {
+        try {
+          cap = await shelter.captureR('lec_run(.lec_code)', {
+            ...opts, captureGraphics: { width: plot[0], height: plot[1], pointsize: 14, bg: 'white' },
+          });
+          images = cap.images;
+        } catch (e) {
+          console.warn('canvas 方式で失敗したため SVG 方式に切り替えます', e);
+          graphicsMode = 'svg';
+          cap = null;
+        }
+      }
+      if (!cap) {
+        try {
+          await ensurePackages(w, ['svglite']);
+          setStatus('busy', 'ブラウザ版R：実行中…');
+          cap = await shelter.captureR(`lec_run_svg(.lec_code, ${plot[0] / 96}, ${plot[1] / 96})`, { ...opts, captureGraphics: false });
+          svgs = await cap.result.toArray();
+        } catch (e) {
+          return { lines: [{ type: 'error', text: 'このブラウザではRを実行できませんでした（' + (e?.name ? e.name + ': ' : '') + (e?.message ?? e) + '）' }],
+                   images: [], svgs: [], view: '', notes, fatal: true };
+        }
+      }
+      const lines = [];
+      for (const o of cap.output) {
+        if (o.type === 'stdout' || o.type === 'stderr') lines.push({ type: o.type, text: String(o.data) });
+        else lines.push({ type: o.type, text: (await condText(o)).replace(/\n$/, '') });
+      }
+      const view = await w.evalRString('lec_view_tsv()');
+      return { lines, images, svgs, view, notes };
+    } catch (e) {
+      return { lines: [{ type: 'error', text: String(e?.message ?? e) }], images: [], svgs: [], view: '', notes, fatal: true };
+    } finally {
+      await shelter.purge();
+      await w.evalRVoid('rm(list = intersect(".lec_code", ls(globalenv(), all.names = TRUE)), envir = globalenv())').catch(() => {});
+      setStatus('ready', 'ブラウザ版R：準備完了');
+    }
+  });
+}
+
+/* ---------- エラーの手がかり ---------- */
+function hintFor(t) {
+  let m;
+  if ((m = /could not find function ["“]([^"”]+)["”]/.exec(t))) {
+    let s = `関数「${m[1]}」が見つかりません。綴り（大文字・小文字も区別されます）を確認し、その関数を含むパッケージを library() で読み込んだか確認しましょう。`;
+    if (/^(ggplot|%>%|read_csv|mutate|summarise|group_by|filter|pivot_longer|glimpse|aes|case_when|expand_grid|count|select)$/.test(m[1])) s += ' この関数は tidyverse に入っています。library(tidyverse) を先に実行しましょう。';
+    return s;
+  }
+  if ((m = /object ['‘]([^'’]+)['’] not found/.exec(t))) {
+    let s = `「${m[1]}」という名前のデータや変数が見つかりません。綴りを確認し、それを作る行を先に実行したか確認しましょう。`;
+    if (m[1] === 'misaki') s += ' 「2.」の read_csv() の行を先に実行しましょう。';
+    if (/^(ln_wage|educ|exper|exper2)$/.test(m[1])) s += ' 「2.」の ln_wage・educ・exper・exper2 を作るコード（mutate() の部分）を先に実行しましょう。';
+    if (/^model_[mf]$/.test(m[1]) || /^(b_m|b_f)$/.test(m[1])) s += ' 「9.」手順1のコードを先に実行しましょう。';
+    else if (/^model_/.test(m[1])) s += ` ${m[1]} を lm() で推定するコードを先に実行しましょう。`;
+    if (/^(x_m|x_f|vars)$/.test(m[1])) s += ' 「9.」手順2のコードを先に実行しましょう。';
+    if (/^(b_s|x_s|gap|explained|unexplained)$/.test(m[1])) s += ' 「9.」手順3のコードを先に実行しましょう。';
+    if (m[1] === 'wage_by_sex') s += ' 「5.」の wage_by_sex を作るコードを先に実行しましょう。';
+    if (m[1] === 'df_wage') s += ' 「12.」の read_csv("wagedata01.csv") のコードを先に実行しましょう。';
+    if (/[぀-ヿ一-鿿]/.test(m[1])) s += ' 日本語の変数名は、表示されている名前と一字一句同じに書きましょう（全角スペースや似た漢字に注意）。50人のデータでは性別の変数名は「性別」、三崎実業では「sex」です。';
+    return s;
+  }
+  if (/does not exist in current working directory|cannot open file|No such file/.test(t))
+    return 'ファイルが見つかりません。作業ディレクトリ（Files タブの歯車 → Set As Working Directory）が、misaki_employees.csv や wagedata01.csv を置いたフォルダになっているか確認しましょう。うまくいかなければ、コメントにある Web 上のファイルを読み込む行を使いましょう。';
+  if (/unexpected '>'/.test(t))
+    return 'パイプ |> が使えないのは、Rのバージョンが古い（4.1より前）ためかもしれません。Rを新しくするか、|> を %>% に置き換えて実行しましょう。';
+  if (/font family/.test(t))
+    return '日本語フォントが登録されていません。「2.」の日本語の設定のコード（showtext）を先に実行しましょう。';
+  if ((m = /there is no package called ['‘]([^'’]+)['’]/.exec(t)))
+    return `パッケージ「${m[1]}」がインストールされていません。先に install.packages("${m[1]}") を実行しましょう。`;
+  if (/unexpected/.test(t))
+    return '書き方の誤りです。括弧「(」「)」の数、引用符「"」の閉じ忘れ、カンマの過不足、全角文字（全角スペースや全角の括弧）が混ざっていないかを確認しましょう。';
+  if (/Unicode|invalid multibyte|\\u3000/.test(t))
+    return '全角文字が混ざっている可能性があります。全角スペースや全角の記号を半角に直しましょう。';
+  return '';
+}
+
+/* ---------- 表示 ---------- */
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+function renderView(tsv) {
+  const rows = tsv.split('\n');
+  const [title, n, k] = rows[0].split('\t');
+  const box = el('div', 'viewer');
+  box.append(el('div', 'vt', `View(${title})：${n}行 × ${k}列` + (Number(n) > 1000 ? '（先頭1000行を表示）' : '') + '　※RStudioでは左上に表示されます'));
+  const sc = el('div', 'scroll'); sc.tabIndex = 0;
+  const table = el('table');
+  const thead = el('thead'); const trh = el('tr');
+  rows[1].split('\t').forEach((h) => trh.append(el('th', null, h)));
+  thead.append(trh); table.append(thead);
+  const tb = el('tbody');
+  for (const r of rows.slice(2)) { const tr = el('tr'); r.split('\t').forEach((c) => tr.append(el('td', null, c))); tb.append(tr); }
+  table.append(tb); sc.append(table); box.append(sc);
+  return box;
+}
+
+function renderResult(out, res) {
+  out.replaceChildren();
+  const pre = el('pre');
+  const add = (cls, text) => { pre.append(el('span', cls, text + '\n')); };
+  for (const n of res.notes) add('note-line', n);
+  const hints = new Set();
+  for (const ln of res.lines) {
+    if (ln.type === 'stderr' || ln.type === 'error') { const h = hintFor(ln.text); if (h) hints.add(h); }
+    const parts = ln.text.replace(/\n$/, '').split('\n');
+    parts.forEach((p, j) => {
+      if (p.startsWith('\u0001')) add('echo', p.slice(1));
+      else if (p.startsWith('\u0003')) add('note-line', p.slice(1));
+      else if (ln.type === 'stdout') add('', p);
+      else if (ln.type === 'warning') add('warn', (j === 0 ? 'Warning: ' : '') + p);
+      else if (ln.type === 'message') add('msg', p);
+      else add('err', p);
+    });
+  }
+  out.append(pre);
+  for (const h of hints) out.append(el('div', 'hint', '💡 ' + h));
+  if (res.view) out.append(renderView(res.view));
+  for (const svg of res.svgs || []) {
+    const im = document.createElement('img');
+    im.className = 'plot'; im.alt = 'Rで描いた図';
+    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    out.append(im);
+  }
+  if (res.fatal) {
+    out.append(el('div', 'hint', location.protocol === 'file:'
+      ? '💡 このページをファイルとして直接開いているため、ブラウザ版Rが動かない可能性があります。授業のWebページ（URL）から開き直してください。それでも動かない場合は、Google Chrome か Microsoft Edge で開いてください。'
+      : '💡 ページを再読み込みしてもう一度試してください。それでも動かない場合は、Google Chrome か Microsoft Edge で開いてください。'));
+  }
+  for (const img of res.images) {
+    const c = document.createElement('canvas');
+    c.width = img.width; c.height = img.height;
+    c.getContext('2d').drawImage(img, 0, 0);
+    c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Rで描いた図');
+    out.append(c);
+  }
+  const tools = el('div', 'out-tools');
+  const clear = el('button', 'btn', '結果を消す'); clear.type = 'button';
+  clear.addEventListener('click', () => { out.hidden = true; out.replaceChildren(); });
+  tools.append(clear); out.append(tools);
+}
+
+/* ---------- 図の切り替えボタン ---------- */
+// data-switch で指定したブロックに、コードの1行（変数への代入）を書き換えて実行するボタンを付ける
+const SWITCHES = {
+  sexfig: {
+    label: '図の表示：',
+    variable: 'show_sex',
+    options: [
+      ['男性だけ', '"男性"'],
+      ['女性だけ', '"女性"'],
+      ['両方', 'c("男性", "女性")'],
+    ],
+  },
+};
+
+/* ---------- コードブロックの組み立て ---------- */
+function autosize(ta) { ta.style.height = 'auto'; ta.style.height = (ta.scrollHeight + 4) + 'px'; }
+
+async function copyText(text, btn) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch (_) {
+    const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select();
+    try { ok = document.execCommand('copy'); } catch (_) {} t.remove();
+  }
+  const old = btn.textContent; btn.textContent = ok ? 'コピーしました' : 'コピーできませんでした';
+  setTimeout(() => { btn.textContent = old; }, 1500);
+}
+
+document.querySelectorAll('.code').forEach((block) => {
+  const ta = block.querySelector('textarea');
+  ta.spellcheck = false; ta.setAttribute('autocapitalize', 'off'); ta.setAttribute('autocomplete', 'off');
+  ta.setAttribute('aria-label', 'Rのコード（編集できます）');
+  const original = ta.value;
+  const bar = el('div', 'code-bar');
+  bar.append(el('span', 'where', block.dataset.where || 'R'));
+  const reset = el('button', 'btn', '元に戻す'); reset.type = 'button'; reset.hidden = true;
+  const copy = el('button', 'btn copy', 'コピー'); copy.type = 'button';
+  const run = el('button', 'btn run', '▶ ブラウザで実行'); run.type = 'button';
+  bar.append(reset, copy, run);
+  if (block.dataset.local) run.hidden = true;   // RStudio でだけ意味のあるコード
+  block.prepend(bar);
+  const out = el('div', 'out'); out.hidden = true; out.setAttribute('aria-live', 'polite');
+  block.append(out);
+  const needs = (block.dataset.needs || '').split(/\s+/).filter(Boolean);
+  const pre = (block.dataset.pre || '').split(/\s+/).filter(Boolean);
+  const plot = (block.dataset.plot || '720x480').split('x').map(Number);
+
+  ta.addEventListener('input', () => { autosize(ta); reset.hidden = ta.value === original; });
+  reset.addEventListener('click', () => { ta.value = original; autosize(ta); reset.hidden = true; });
+  copy.addEventListener('click', () => copyText(ta.value, copy));
+
+  async function doRun() {
+    run.disabled = true;
+    out.hidden = false;
+    out.replaceChildren(el('div', 'running', webR ? '実行中…' : 'ブラウザ版Rを起動しています…（初回は数十秒かかります）'));
+    try {
+      const res = await runCode(ta.value, needs, plot, pre);
+      renderResult(out, res);
+    } catch (e) {
+      out.replaceChildren(el('pre', 'err', 'ブラウザ版Rを起動できませんでした：' + (e?.message ?? e) + '\n通信環境を確認して、ページを再読み込みしてください。'));
+    } finally { run.disabled = false; }
+  }
+  run.addEventListener('click', doRun);
+
+  const sw = SWITCHES[block.dataset.switch];
+  if (sw) {
+    const lineRe = new RegExp('^' + sw.variable + ' <- .*$', 'm');
+    const bar2 = el('div', 'switchbar');
+    bar2.setAttribute('role', 'group'); bar2.setAttribute('aria-label', sw.label);
+    bar2.append(el('span', 'swlabel', sw.label));
+    const btns = sw.options.map(([label, value]) => {
+      const b = el('button', 'btn sw', label); b.type = 'button';
+      b.addEventListener('click', () => {
+        if (lineRe.test(ta.value)) {
+          ta.value = ta.value.replace(lineRe, `${sw.variable} <- ${value}`);
+          autosize(ta); reset.hidden = ta.value === original;
+        }
+        mark();
+        doRun();
+      });
+      bar2.append(b);
+      return [b, value];
+    });
+    const mark = () => {
+      const m = lineRe.exec(ta.value);
+      const cur = m ? m[0].slice(sw.variable.length + 4).trim() : '';
+      btns.forEach(([b, v]) => b.setAttribute('aria-pressed', String(v === cur)));
+    };
+    ta.addEventListener('input', mark);
+    reset.addEventListener('click', mark);
+    mark();
+    block.insertBefore(bar2, out);
+  }
+  ta.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); doRun(); }
+    else if (ev.key === 'Tab' && !ev.shiftKey && !ev.altKey) {
+      ev.preventDefault();
+      const s = ta.selectionStart, e2 = ta.selectionEnd;
+      ta.setRangeText('  ', s, e2, 'end'); ta.dispatchEvent(new Event('input'));
+    }
+  });
+  requestAnimationFrame(() => autosize(ta));
+});
+
+if (location.protocol === 'file:') document.getElementById('filenote').hidden = false;
+
+btnStart.addEventListener('click', () => { startR().catch(() => {}); });
+btnRestart.addEventListener('click', () => {
+  document.querySelectorAll('.out').forEach((o) => { o.hidden = true; o.replaceChildren(); });
+  restartR().catch(() => {});
+});
+
+/* 読み込めなかった画像は案内に差し替える */
+document.querySelectorAll('figure img').forEach((img) => {
+  img.addEventListener('error', () => {
+    const d = el('div', 'img-missing', '（画像を読み込めませんでした：' + (img.alt || '') + '）');
+    img.replaceWith(d);
+  }, { once: true });
+});
+</script>
+</body>
+</html>

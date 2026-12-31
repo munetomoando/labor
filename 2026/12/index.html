@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>最低賃金制度 ― 価格規制・買手独占・実証と貧困対策 丸わかり | 労働経済論 第12回</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+  chtml: { scale: 1.05 }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+<style>
+:root {
+  --ink: #1f2937;
+  --ink-soft: #4b5563;
+  --muted: #6b7280;
+  --accent: #1e3a8a;
+  --accent-2: #0e7490;
+  --accent-3: #b45309;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --line: #e5e7eb;
+  --line-soft: #f1f1ec;
+  --highlight: #fef3c7;
+  --good: #047857;
+  --danger: #b91c1c;
+}
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "palt";
+  color: var(--ink-soft);
+  background: var(--bg);
+  line-height: 1.75;
+}
+.page { max-width: 880px; margin: 0 auto; padding: 32px 24px 80px; }
+@media (max-width: 620px) { .page { padding: 20px 14px 60px; } }
+
+.cover {
+  border-left: 6px solid var(--accent);
+  padding: 20px 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7fc 100%);
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+  margin-bottom: 24px;
+}
+.cover .eyebrow { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .2em; margin-bottom: 6px; }
+.cover h1 { font-size: 28px; font-weight: 900; color: var(--accent); margin: 0 0 6px; line-height: 1.3; letter-spacing: .02em; }
+.cover .sub { font-size: 14px; color: var(--muted); }
+
+section { margin: 40px 0; }
+.section-title {
+  font-size: 22px; font-weight: 900; color: var(--ink);
+  margin: 0 0 16px; padding-bottom: 10px;
+  border-bottom: 2px solid var(--line);
+  display: flex; align-items: center; gap: 10px;
+  line-height: 1.3; letter-spacing: .02em;
+}
+h3 { font-size: 17px; font-weight: 700; color: var(--accent); margin: 28px 0 10px; line-height: 1.3; }
+h4 { font-size: 15px; font-weight: 700; color: var(--ink); margin: 18px 0 8px; }
+p { margin: 10px 0; font-size: 15px; }
+strong { color: var(--ink); }
+ul, ol { padding-left: 20px; }
+li { margin: 4px 0; font-size: 15px; }
+
+.step-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 56px; height: 26px; padding: 0 10px;
+  border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: white;
+}
+.step-badge.intro   { background: var(--accent); }
+.step-badge.summary { background: var(--accent); }
+.step-badge.s-inst { background: var(--accent-2); }
+.step-badge.s-comp { background: var(--accent-3); }
+.step-badge.s-mono { background: var(--accent-2); }
+.step-badge.s-num  { background: var(--accent-3); }
+.step-badge.s-when { background: var(--accent-2); }
+.step-badge.s-emp  { background: var(--accent-3); }
+
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0 8px; }
+@media (max-width: 620px) { .toc { grid-template-columns: 1fr; } }
+.toc a {
+  display: block; padding: 14px 16px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 14px;
+  text-decoration: none; color: var(--ink); transition: all .15s;
+}
+.toc a:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(30, 58, 138, .08); border-color: #c7d2fe; }
+.toc .num { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .2em; }
+.toc .ttl { font-size: 15px; font-weight: 700; color: var(--accent); margin: 4px 0 2px; }
+.toc .desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 18px 22px; margin: 16px 0; box-shadow: 0 1px 3px rgba(15, 23, 42, .04);
+}
+.callout { background: #ecfeff; border-left: 4px solid var(--accent-2); border-radius: 4px 10px 10px 4px; padding: 12px 16px; margin: 14px 0; }
+.callout.step2 { background: #fff7ed; border-left-color: var(--accent-3); }
+.callout.intro { background: #eef2ff; border-left-color: var(--accent); }
+.callout p { margin: 6px 0; font-size: 14.5px; }
+.callout ul { margin: 6px 0; }
+
+.note { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 14px 16px; font-size: 14.5px; margin: 14px 0; }
+.note .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; color: #92400e; margin-right: 8px; }
+.note p { margin: 4px 0; }
+
+.math-block { background: #f8f8f3; border: 1px dashed #d6d3c7; border-radius: 10px; padding: 14px 18px; margin: 14px 0; font-size: 16px; overflow-x: auto; }
+
+.discuss { background: #ecfeff; border-left: 4px solid var(--accent-2); border-radius: 4px 12px 12px 4px; padding: 14px 18px; margin: 18px 0; }
+.discuss-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.discuss-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #fff; background: var(--accent-2); padding: 3px 10px; border-radius: 999px; }
+.discuss-time { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+.discuss-q { font-size: 15px; font-weight: 700; color: var(--ink); margin: 4px 0; line-height: 1.7; }
+.discuss-hint { font-size: 13.5px; color: var(--ink-soft); margin-top: 6px; }
+.discuss-hint details { margin-top: 6px; }
+.discuss-hint summary { cursor: pointer; font-weight: 700; color: var(--accent-2); font-size: 13px; }
+.discuss-hint summary:hover { color: var(--accent); }
+.discuss-hint .body { padding: 8px 0 0; font-size: 13.5px; }
+
+.answer-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
+.answer-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.answer-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #92400e; background: #fef3c7; padding: 3px 10px; border-radius: 999px; }
+.answer-id { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; color: var(--accent-3); letter-spacing: .06em; }
+.answer-q { font-size: 14px; color: var(--ink); margin: 4px 0 8px; line-height: 1.7; font-weight: 500; }
+textarea.answer-input {
+  width: 100%; min-height: 90px; padding: 10px 12px;
+  border: 1px solid #e5d99c; border-radius: 8px; background: #fffef9;
+  font-family: inherit; font-size: 14px; color: var(--ink); resize: vertical; line-height: 1.6;
+}
+textarea.answer-input:focus { outline: none; border-color: var(--accent-3); background: #ffffff; }
+.answer-save { display: inline-block; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+.answer-save.saved { color: var(--good); font-weight: 700; }
+
+.graph-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 18px 0; }
+.graph-title { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .06em; margin-bottom: 10px; }
+canvas { display: block; width: 100%; height: 280px; background: #fff; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 14px 24px; margin-top: 14px; padding: 12px 14px; background: #fafaf7; border-radius: 10px; }
+.control { display: flex; flex-direction: column; gap: 4px; min-width: 200px; flex: 1; }
+.control label { font-size: 12px; font-weight: 700; color: var(--ink-soft); display: flex; justify-content: space-between; align-items: center; }
+.control input[type=range] { width: 100%; accent-color: var(--accent); }
+.readout { font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: var(--ink); background: #f5f5ef; border-radius: 6px; padding: 2px 7px; display: inline-block; }
+.readout-panel { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 10px 14px; margin-top: 10px; background: #f8fafc; border-radius: 10px; font-size: 13px; }
+.readout-panel .item { display: inline-flex; gap: 6px; align-items: center; }
+.readout-panel .k { font-weight: 700; color: var(--ink-soft); }
+.readout-panel .v { font-family: "JetBrains Mono", monospace; color: var(--accent); }
+
+.verdict { margin-top: 12px; padding: 12px 14px; background: #ecfeff; border: 1px solid #a5f3fc; border-radius: 10px; font-size: 14px; line-height: 1.7; }
+.verdict strong { color: var(--accent); }
+.verdict .ok { color: var(--good); font-weight: 700; }
+.verdict .ng { color: var(--danger); font-weight: 700; }
+.verdict.bad { background: #fef2f2; border-color: #fecaca; }
+.verdict.good { background: #ecfdf5; border-color: #a7f3d0; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.legend .item { display: inline-flex; align-items: center; gap: 6px; }
+.legend .sw { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
+.legend .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 14px 0; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: center; }
+th { background: #f5f5ef; font-weight: 700; }
+td.lead { text-align: left; font-weight: 700; color: var(--ink); }
+td.left { text-align: left; }
+td.highlight { background: var(--highlight); font-weight: 700; }
+.table-wrap { overflow-x: auto; }
+
+.static-graph { background: #fcfcfa; border: 1px solid var(--line-soft); border-radius: 10px; padding: 12px; margin: 14px 0; }
+.static-graph svg { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+.caption { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 6px; }
+
+.goal-list { list-style: none; padding: 0; margin: 12px 0; }
+.goal-list li { background: #ffffff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; font-size: 14px; }
+.goal-list li .gnum {
+  display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+  color: #fff; background: var(--accent); padding: 2px 8px; border-radius: 999px; margin-right: 8px; letter-spacing: .04em;
+}
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+@media (max-width: 620px) { .split { grid-template-columns: 1fr; } }
+.split .card { margin: 0; }
+.split .card h4 { margin-top: 0; }
+.split3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 14px 0; }
+@media (max-width: 620px) { .split3 { grid-template-columns: 1fr; } }
+.split3 .card { margin: 0; }
+
+.kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+@media (max-width: 620px) { .kv-grid { grid-template-columns: 1fr; } }
+.kv { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.kv .big { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; color: var(--accent-2); }
+.kv .lbl { font-size: 12.5px; color: var(--muted); }
+
+.fill { display: inline-block; min-width: 90px; border-bottom: 1.5px solid var(--accent-3); text-align: center; color: var(--accent-3); font-weight: 700; }
+
+.footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); text-align: center; }
+a.inline-link { color: var(--accent-2); }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="eyebrow">労働経済論 第12回 補助教材</div>
+  <h1>最低賃金制度 ― 価格規制・買手独占・実証と貧困対策 丸わかり</h1>
+  <div class="sub">最低賃金は「悪い規制」なのか「必要な規制」なのか ― 市場の姿しだいで答えが変わることを、図と数式で確かめる</div>
+</div>
+
+<!-- TOC -->
+<nav class="toc">
+  <a href="#intro">
+    <div class="num">00 / INTRO</div>
+    <div class="ttl">前回の復習と本日のゴール</div>
+    <div class="desc">昇進競争（トーナメント）から価格規制へ</div>
+  </a>
+  <a href="#inst">
+    <div class="num">01 / 制度</div>
+    <div class="ttl">最低賃金制度とは</div>
+    <div class="desc">価格規制の一例／日本の制度／現在の水準</div>
+  </a>
+  <a href="#comp">
+    <div class="num">02 / 競争市場</div>
+    <div class="ttl">完全競争市場での価格下限規制</div>
+    <div class="desc">失業と死荷重 ― なぜ望ましくないのか</div>
+  </a>
+  <a href="#mono">
+    <div class="num">03 / 買手独占</div>
+    <div class="ttl">買手独占と最低賃金</div>
+    <div class="desc">賃金も雇用も増やせる ― 逆転する結論</div>
+  </a>
+  <a href="#num">
+    <div class="num">04 / 数値例</div>
+    <div class="ttl">買手独占と最低賃金の数値例</div>
+    <div class="desc">総余剰を最大にする最低賃金を求める</div>
+  </a>
+  <a href="#when">
+    <div class="num">05 / 必要なとき</div>
+    <div class="ttl">最低賃金が必要になる状況・国際比較</div>
+    <div class="desc">情報の非対称・波及効果／各国の水準／米領サモアの反例</div>
+  </a>
+  <a href="#emp">
+    <div class="num">06 / 実証と貧困対策</div>
+    <div class="ttl">経済への影響と貧困対策</div>
+    <div class="desc">Card–Krueger／Stigler／代替政策</div>
+  </a>
+  <a href="#summary">
+    <div class="num">07 / SUMMARY</div>
+    <div class="ttl">まとめと次回への課題</div>
+    <div class="desc">市場の姿を見きわめて政策を評価する</div>
+  </a>
+</nav>
+
+<!-- INTRO -->
+<section id="intro">
+  <h2 class="section-title"><span class="step-badge intro">INTRO</span>前回の復習と本日のゴール</h2>
+
+  <p>第11回では<strong>昇進競争（トーナメント）</strong>を学んだ。努力そのものを立証できなくても、<strong>相対的な順位</strong>にもとづいて大きな賃金差（昇進）をつければ努力を引き出せる、という仕組みだった。今回（第12回）は視点を変えて、政府が賃金に直接介入する<strong>最低賃金制度</strong>を扱う。ここでのカギは、<strong>「同じ政策でも、労働市場の姿しだいで良い規制にも悪い規制にもなる」</strong>という点だ。</p>
+
+  <h3>前回の穴埋め ― 言葉を思い出そう</h3>
+  <div class="card">
+    <ul>
+      <li>努力を直接立証できなくても、<span class="fill">相対業績</span>（順位）に応じて報酬を払えば努力を引き出せる。その代表例が <span class="fill">昇進競争</span> である。</li>
+      <li>トーナメントで努力を左右するのは、賞金の絶対額よりも <span class="fill">賞金の差</span>（勝者と敗者の格差）である。</li>
+      <li>運の要素（ノイズ）が大きいほど、努力しても順位に反映されにくいので、努力水準は <span class="fill">下がる</span>。</li>
+      <li>複数の人が同じ結果を出したときに勝者が確率的に決まる仕組みは、<span class="fill">コンテスト成功関数</span>（$p_A=e_A^{\,r}/(e_A^{\,r}+e_B^{\,r})$）で表せた。</li>
+    </ul>
+  </div>
+
+  <div class="callout intro">
+    <p>ここまでの講義では、<strong>「賃金は労使のやり取りの中で決まる」</strong>という見方を積み上げてきた。今回はそこに<strong>政府による下限規制（最低賃金）</strong>が入る。まず「価格規制は一般に望ましくない」という基本を確認し、次に<strong>その常識がひっくり返る状況（買手独占）</strong>を丁寧に見ていく。</p>
+  </div>
+
+  <h3>本日のゴール</h3>
+  <ol class="goal-list">
+    <li><span class="gnum">G1</span>最低賃金が<strong>価格規制（下限規制）</strong>の一例であることを理解し、日本の制度（地域別・産業別、時給表示）と現在の水準を説明できる</li>
+    <li><span class="gnum">G2</span><strong>完全競争市場</strong>で最低賃金が均衡より高いと、<strong>失業と死荷重</strong>が生じることを需給図で示せる</li>
+    <li><span class="gnum">G3</span><strong>買手独占</strong>のもとでは、適切な最低賃金が<strong>賃金と雇用の両方を増やし</strong>、総余剰を高めうることを説明できる</li>
+    <li><span class="gnum">G4</span>買手独占の<strong>数値例</strong>で、総余剰を最大にする最低賃金を求められる</li>
+    <li><span class="gnum">G5</span>最低賃金の<strong>実証研究</strong>（Card–Krueger など）と<strong>貧困対策としての限界</strong>・代替政策（EITC 等）を知り、政策を多面的に評価できる</li>
+  </ol>
+</section>
+
+<!-- INST -->
+<section id="inst">
+  <h2 class="section-title"><span class="step-badge s-inst">制度</span>最低賃金制度とは</h2>
+
+  <h3>最低賃金は「価格規制」の一例</h3>
+  <p>最低賃金とは、<strong>労働力の取引価格（賃金）に下限を設ける規制</strong>である。財・サービスの世界でも価格の上限規制はよく見られる（水道、鉄道・バスなど、ネットワーク部分が<strong>自然独占</strong>の場合など）。労働市場では、<strong>買い手（企業）に強い交渉力があるとき</strong>に、賃金の下限規制が意味を持つ。</p>
+  <div class="callout">
+    <p>基本の考え方：<strong>完全競争市場の条件が満たされ、交換の利益（＝余剰）の最大化が目的なら、価格規制は望ましくない。</strong>しかし前提条件が崩れていれば、価格規制が<strong>必要になることもある</strong>。今回は「どんなときに問題で、どんなときに必要か」を見きわめる。</p>
+  </div>
+
+  <h3>日本の制度 ― 法律で読む</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>条文</th><th>内容の要点</th></tr></thead>
+    <tbody>
+      <tr><td class="lead">労働基準法 第28条</td><td class="left">賃金の最低基準は<strong>最低賃金法</strong>（昭和34年＝1959年）の定めるところによる。</td></tr>
+      <tr><td class="lead">最低賃金法 第3条</td><td class="left">最低賃金額は<strong>時間（時給）</strong>によって定める。</td></tr>
+      <tr><td class="lead">最低賃金法 第4条</td><td class="left">使用者は最低賃金額<strong>以上</strong>の賃金を支払わなければならない。下回る労働契約はその部分が<strong>無効</strong>となり、最低賃金額を定めたものとみなす。</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>日本の最低賃金には、都道府県ごとの<strong>地域別最低賃金</strong>と、特定の産業に適用される<strong>特定（産業別）最低賃金</strong>がある。中心となるのは地域別で、近年は<strong>ほぼ毎年改定</strong>されている。</p>
+
+  <h3>現在の最低賃金（2025年度）</h3>
+  <div class="kv-grid">
+    <div class="kv"><div class="big">1,121円</div><div class="lbl">全国加重平均額（2025年10月〜、前年 +66円で過去最大の引き上げ）</div></div>
+    <div class="kv"><div class="big">1,226円</div><div class="lbl">最高額（東京都）。今回の改定で全都道府県が1,000円以上に</div></div>
+    <div class="kv"><div class="big">2023年度</div><div class="lbl">全国加重平均が初めて1,000円を超えた年度（1,004円）</div></div>
+    <div class="kv"><div class="big">10/1〜翌3/31</div><div class="lbl">2025年度改定の発効日。都道府県により時期が異なる</div></div>
+  </div>
+  <div class="note">
+    <span class="tag">やってみよう</span>
+    <p>自分の<strong>出身地の最低賃金</strong>を、厚生労働省「地域別最低賃金の全国一覧」で調べてみよう。東京と比べてどのくらい差があるだろうか。</p>
+  </div>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg">
+      <!-- axes -->
+      <line x1="64" y1="24" x2="64" y2="205" stroke="#4b5563" stroke-width="1.3"/>
+      <line x1="64" y1="205" x2="612" y2="205" stroke="#4b5563" stroke-width="1.3"/>
+      <!-- y ticks: 900,1000,1100,1200  y=196-(val-900)*0.52 -->
+      <g font-size="11" fill="#6b7280" text-anchor="end" font-family="JetBrains Mono, monospace">
+        <text x="56" y="200">900</text>
+        <text x="56" y="148">1000</text>
+        <text x="56" y="96">1100</text>
+        <text x="56" y="44">1200</text>
+      </g>
+      <text x="34" y="115" font-size="11" fill="#6b7280" text-anchor="middle" transform="rotate(-90 34 115)">（円／時）</text>
+      <!-- 1000 line -->
+      <line x1="64" y1="144" x2="612" y2="144" stroke="#eceae3" stroke-width="1"/>
+      <text x="608" y="140" font-size="10" fill="#9ca3af" text-anchor="end">1,000円ライン</text>
+      <!-- 東京都 地域別最低賃金：2016:932,2018:985,2019:1013,2020:1013,2021:1041,2022:1072,2023:1113,2024:1163,2025:1226 -->
+      <polyline fill="none" stroke="#0e7490" stroke-width="2.6"
+        points="96,179 209,152 266,137 323,137 379,123 436,107 493,85 549,59 606,27"/>
+      <g fill="#0e7490">
+        <circle cx="96" cy="179" r="3.2"/>
+        <circle cx="209" cy="152" r="3.2"/>
+        <circle cx="266" cy="137" r="3.6"/>
+        <circle cx="323" cy="137" r="3.2"/>
+        <circle cx="379" cy="123" r="3.2"/>
+        <circle cx="436" cy="107" r="3.2"/>
+        <circle cx="493" cy="85" r="3.2"/>
+        <circle cx="549" cy="59" r="3.6"/>
+        <circle cx="606" cy="27" r="4.5" stroke="#fff" stroke-width="1.6"/>
+      </g>
+      <text x="266" y="130" font-size="10" fill="#0e7490" text-anchor="middle" font-family="JetBrains Mono, monospace">1013</text>
+      <text x="606" y="20" font-size="10.5" fill="#0e7490" text-anchor="end" font-family="JetBrains Mono, monospace">1226</text>
+      <!-- x labels -->
+      <g font-size="10" fill="#6b7280" text-anchor="middle">
+        <text x="96" y="222">2016</text>
+        <text x="266" y="222">2019</text>
+        <text x="379" y="222">2021</text>
+        <text x="493" y="222">2023</text>
+        <text x="606" y="222">2025</text>
+      </g>
+      <text x="338" y="245" font-size="11" fill="#374151" text-anchor="middle">（年度）</text>
+    </svg>
+    <div class="caption"><strong>東京都</strong>の地域別最低賃金の推移。2019年度に1,000円を超え、2025年度は<strong>1,226円</strong>（全国最高額）。出所：東京労働局・厚生労働省の公表値をもとに作成。</div>
+  </div>
+
+  <h3>どんな人が最低賃金の近くで働いているのか</h3>
+  <p>最低賃金の影響を受けやすいのは、傾向として<strong>女性・若年層・地方勤務・小売／卸売／飲食などのサービス業・パートやアルバイト</strong>で働く人に多い。この「誰が影響を受けるか」は、後で<strong>貧困対策としての最低賃金</strong>を評価するときに重要になる。</p>
+</section>
+
+<!-- COMP -->
+<section id="comp">
+  <h2 class="section-title"><span class="step-badge s-comp">競争市場</span>完全競争市場での価格下限規制</h2>
+
+  <p>まず教科書どおりの<strong>完全競争的な労働市場</strong>を考える。売り手（労働者）はたくさんいて、買い手（企業）もたくさんいる。<strong>労働需要</strong>は賃金が高いほど減り、<strong>労働供給</strong>は賃金が高いほど増える。両者が一致する点で<strong>均衡賃金 $w^{*}$・均衡雇用量 $L^{*}$</strong> が決まる。</p>
+
+  <div class="callout">
+    <p>この節から後の図では、話を具体的にするため次の直線を使う（数値例と共通）。</p>
+    <div class="math-block" style="margin:8px 0 2px;">
+    $$\text{労働需要（限界価値）：}\ w = 120 - 2L, \qquad \text{労働供給：}\ w = L$$
+    </div>
+    <p style="margin-top:8px;">交点（均衡）は $120-2L=L \Rightarrow L^{*}=40,\ w^{*}=40$。</p>
+  </div>
+
+  <p>ここに、均衡より高い<strong>最低賃金 $\bar{w}>w^{*}$</strong> を課すとどうなるか。賃金が上がると企業は雇用を減らし（需要 $L_d$）、働きたい人は増える（供給 $L_s$）。実際に成立する雇用は<strong>少ない方（需要側）</strong>で決まり、$L_s-L_d$ だけの<strong>失業</strong>が生じる。下の図で $\bar{w}$ を動かしてみよう。</p>
+
+  <div class="graph-wrap">
+    <div class="graph-title">完全競争市場と最低賃金 ― 失業と死荷重</div>
+    <canvas id="cv-comp"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>最低賃金 $\bar{w}$ <span class="readout" id="rc-w">50</span></label>
+        <input type="range" id="sc-w" min="20" max="90" step="1" value="50">
+      </div>
+    </div>
+    <div class="legend">
+      <span class="item"><span class="sw" style="background:#0e7490"></span>労働需要 $w=120-2L$</span>
+      <span class="item"><span class="sw" style="background:#b45309"></span>労働供給 $w=L$</span>
+      <span class="item"><span class="dot" style="background:#1e3a8a"></span>均衡 $(40,40)$</span>
+      <span class="item"><span class="sw" style="background:#dc2626"></span>最低賃金 $\bar{w}$</span>
+    </div>
+    <div class="readout-panel">
+      <span class="item"><span class="k">雇用量（＝需要）：</span><span class="v" id="oc-emp">—</span></span>
+      <span class="item"><span class="k">失業（供給−需要）：</span><span class="v" id="oc-unemp">—</span></span>
+      <span class="item"><span class="k">死荷重：</span><span class="v" id="oc-dwl">—</span></span>
+    </div>
+    <div class="verdict" id="vc">—</div>
+  </div>
+
+  <div class="note">
+    <span class="tag">読み解き</span>
+    <p>最低賃金が均衡 $w^{*}=40$ <strong>以下</strong>なら何も起きない（規制が「効いていない」）。$40$ を<strong>超える</strong>と、雇用は $L_d=(120-\bar{w})/2$ まで減り、$L_s-L_d$ の失業が発生する。取引されなくなった雇用のぶんだけ、需要曲線と供給曲線に挟まれた<strong>死荷重（三角形）</strong>が生まれる。完全競争市場では、最低賃金は<strong>総余剰を減らす</strong>のだ。</p>
+  </div>
+
+  <div class="discuss">
+    <div class="discuss-head">
+      <span class="discuss-tag">話し合い 1</span>
+      <span class="discuss-time">目安：4 分</span>
+    </div>
+    <div class="discuss-q">同じ最低賃金の引き上げでも、<strong>雇用が大きく減る市場</strong>と<strong>あまり減らない市場</strong>がある。どんな労働者・産業で雇用の減り方が大きくなりそうか。「労働需要の反応の強さ（弾力性）」という言葉を使って話し合ってみよう。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>考えるヒント</summary>
+        <div class="body">
+          ・機械や海外委託で置き換えやすい仕事ほど、賃金上昇に対して雇用が減りやすい（需要が弾力的）<br>
+          ・代わりがきかない仕事、人手が要る対人サービスなどは、比較的減りにくい（需要が非弾力的）<br>
+          ・図でいえば、<strong>需要曲線が緩やか（水平に近い）ほど、同じ $\bar{w}$ でも失業と死荷重が大きくなる</strong>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- MONO -->
+<section id="mono">
+  <h2 class="section-title"><span class="step-badge s-mono">買手独占</span>買手独占と最低賃金</h2>
+
+  <p>ここからが本題だ。労働市場で<strong>買い手（企業）が強い交渉力を持つ</strong>状況を<strong>買手独占（monopsony）</strong>という。地方で大きな雇い主が一社しかない、転職コストが高い、労働者が十分に探し回れない――こうしたとき、企業は「賃金を上げれば人はもっと集まる」ことを知っているので、<strong>わざと雇用を絞り、低い賃金しか払わない</strong>。</p>
+
+  <h3>なぜ雇用を絞るのか ― 労働の限界費用</h3>
+  <p>買手独占企業がもう一人多く雇うと、その人の賃金だけでなく<strong>すでに雇っている全員の賃金も引き上げねばならない</strong>（同じ賃金を払うなら）。だから追加雇用の<strong>本当の費用（労働の限界費用 $MC$）は、供給曲線よりも高い</strong>ところにある。</p>
+  <div class="math-block">
+  $$\text{供給：}\ w=L \ \Rightarrow\ \text{総労働費用}=wL=L^{2}\ \Rightarrow\ MC=\frac{d(L^{2})}{dL}=2L$$
+  </div>
+  <p>企業は「限界価値 $MV$ ＝ 労働の限界費用 $MC$」で雇用量を決める。$120-2L=2L \Rightarrow L_m=30$。その人数を集めるのに必要な賃金は供給曲線から $w_m=30$。競争均衡 $(40,40)$ と比べ、<strong>雇用も賃金も低い</strong>。</p>
+
+  <div class="callout step2">
+    <p><strong>ここに最低賃金を課すと何が起きるか。</strong>最低賃金 $\bar{w}$ を設けると、企業にとっての労働費用は「その人数を集めるまでは $\bar{w}$ で頭打ち（＝追加雇用してもすでに雇っている人の賃金を上げずに済む）」になる。すると企業は $MV=\bar{w}$ まで雇用を増やそうとする。$w_m<\bar{w}\le w^{*}$ の範囲なら、<strong>賃金も雇用も同時に増える</strong>。競争水準 $\bar{w}=w^{*}=40$ に設定すると、雇用は $L^{*}=40$ まで回復し、<strong>総余剰が最大</strong>になる。</p>
+  </div>
+
+  <div class="graph-wrap">
+    <div class="graph-title">買手独占と最低賃金 ― 賃金も雇用も増やせる</div>
+    <canvas id="cv-mono"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>最低賃金 $\bar{w}$ <span class="readout" id="rm-w">40</span></label>
+        <input type="range" id="sm-w" min="20" max="90" step="1" value="40">
+      </div>
+    </div>
+    <div class="legend">
+      <span class="item"><span class="sw" style="background:#0e7490"></span>限界価値 $MV=120-2L$</span>
+      <span class="item"><span class="sw" style="background:#b45309"></span>労働供給 $w=L$</span>
+      <span class="item"><span class="sw" style="background:#64748b;height:0;border-top:2px dashed #64748b"></span>限界費用 $MC=2L$</span>
+      <span class="item"><span class="dot" style="background:#b91c1c"></span>独占 $(30,30)$</span>
+      <span class="item"><span class="dot" style="background:#047857"></span>雇用点</span>
+    </div>
+    <div class="readout-panel">
+      <span class="item"><span class="k">雇用量：</span><span class="v" id="om-emp">—</span></span>
+      <span class="item"><span class="k">賃金：</span><span class="v" id="om-wage">—</span></span>
+      <span class="item"><span class="k">独占時（30）からの雇用増：</span><span class="v" id="om-gain">—</span></span>
+    </div>
+    <div class="verdict" id="vm">—</div>
+  </div>
+
+  <div class="note">
+    <span class="tag">ここが核心</span>
+    <p>完全競争市場では「最低賃金＝雇用が減る悪い規制」だった。ところが<strong>買手独占では、適切な最低賃金は賃金と雇用を同時に増やし、総余剰を高める良い規制になりうる</strong>。<strong>同じ需要・供給曲線でも、市場の姿（誰に交渉力があるか）で結論が正反対になる</strong>――これが今回いちばん大事なメッセージだ。ただし最低賃金を競争水準 $40$ より高くしすぎると、今度は競争市場と同じく雇用が減り始める点にも注意。</p>
+  </div>
+
+  <div class="discuss">
+    <div class="discuss-head">
+      <span class="discuss-tag">話し合い 2</span>
+      <span class="discuss-time">目安：4 分</span>
+    </div>
+    <div class="discuss-q">現実の労働市場は、どのくらい「買手独占」に近いだろうか。企業が賃金を低く抑えられてしまう状況（買い手に交渉力が生まれる状況）には、どんなものがあるか挙げてみよう。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>考えるヒント</summary>
+        <div class="body">
+          ・地方や特定業種で、実質的に雇い主が限られている<br>
+          ・転職には引っ越し・人間関係・企業特殊的技能の喪失などの<strong>コスト</strong>がかかる<br>
+          ・求人情報が乏しく、労働者が他社の条件を十分に知らない（情報の非対称）<br>
+          ・こうした<strong>摩擦</strong>があると、企業は競争市場より低い賃金を提示できてしまう（動学的独占）
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- NUM -->
+<section id="num">
+  <h2 class="section-title"><span class="step-badge s-num">数値例</span>買手独占と最低賃金の数値例</h2>
+
+  <p>いまの図を数式で確かめよう。<strong>限界価値 $MV=120-2L$</strong>、<strong>逆労働供給 $w=L$</strong> のもとで、（1）総余剰を最大にする取引量と賃金、（2）買手独占が選ぶ賃金、（3）総余剰を最大にする最低賃金、を順に求める。</p>
+
+  <h3>Step 1 ― 総余剰を最大にする水準（効率的な取引）</h3>
+  <p>総余剰は、需要曲線（価値）と供給曲線（機会費用）に挟まれた面積。雇用量 $L$ での総余剰 $TS(L)$ は次のとおり。</p>
+  <div class="math-block">
+  $$TS(L)=\int_0^{L}\big[(120-2x)-x\big]\,dx=\int_0^{L}(120-3x)\,dx=120L-\tfrac{3}{2}L^{2}$$
+  </div>
+  <p>$\dfrac{dTS}{dL}=120-3L=0 \Rightarrow L^{*}=40$、賃金は供給曲線から $w^{*}=40$。このときの総余剰は</p>
+  <div class="math-block">
+  $$TS(40)=120\cdot40-\tfrac{3}{2}\cdot40^{2}=4800-2400=\mathbf{2400}$$
+  </div>
+
+  <h3>Step 2 ― 買手独占が選ぶ賃金</h3>
+  <p>企業は利潤最大化のため $MV=MC$ で雇用を決める。$MC=2L$ だから、</p>
+  <div class="math-block">
+  $$120-2L=2L \ \Rightarrow\ L_m=30,\qquad w_m=L_m=30$$
+  </div>
+  <p>このときの総余剰は $TS(30)=120\cdot30-\tfrac{3}{2}\cdot900=3600-1350=\mathbf{2250}$。効率的な $2400$ より $150$ だけ小さい（＝買手独占による<strong>死荷重</strong>）。企業が選ぶ賃金 $w_m=30$ は、総余剰を最大にする $w^{*}=40$ より低い。</p>
+
+  <h3>Step 3 ― 総余剰を最大にする最低賃金を探す</h3>
+  <p>横軸に<strong>成立する賃金 $\bar{w}$</strong>（最低賃金）、縦軸に<strong>総余剰 $TS$</strong> を取る。$w_m=30 \le \bar{w}\le 40$ の範囲では雇用が供給曲線に沿って増え（$L=\bar{w}$）、$\bar{w}=40$ で $TS$ が最大 $2400$。それより高くすると雇用が需要側で決まり ($L=(120-\bar{w})/2$)、総余剰は再び減っていく。下の計算機で確かめよう。</p>
+
+  <div class="graph-wrap">
+    <div class="graph-title">最低賃金 w̄ と総余剰 TS ― 山型のグラフ</div>
+    <canvas id="cv-surp"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>最低賃金 $\bar{w}$ <span class="readout" id="rs-w">40</span></label>
+        <input type="range" id="ss-w" min="30" max="90" step="1" value="40">
+      </div>
+    </div>
+    <div class="readout-panel">
+      <span class="item"><span class="k">雇用量 $L$：</span><span class="v" id="os-emp">—</span></span>
+      <span class="item"><span class="k">総余剰 $TS$：</span><span class="v" id="os-ts">—</span></span>
+      <span class="item"><span class="k">独占時 $TS=2250$ からの改善：</span><span class="v" id="os-gain">—</span></span>
+    </div>
+    <div class="verdict" id="vs">—</div>
+  </div>
+
+  <div class="callout">
+    <ul>
+      <li>企業が選ぶ $w_m=30$ <strong>より低い</strong>最低賃金は意味がない（企業はどのみち $30$ を選ぶ）。</li>
+      <li>$w_m=30$ から $w^{*}=40$ へ最低賃金を上げると、<strong>賃金・雇用・総余剰がすべて改善</strong>する。</li>
+      <li>最適な $w^{*}=40$ <strong>より高く</strong>すると、今度は雇用が減り、総余剰も減ってしまう。</li>
+    </ul>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q1</span>
+    </div>
+    <div class="answer-q">この数値例で、最低賃金を $30 \to 40$ に引き上げると、雇用量・賃金・総余剰はそれぞれどう変わるか（数値で）。そして「完全競争市場なら $\bar{w}=40$ を超える最低賃金は望ましくないのに、買手独占では $\bar{w}=40$ が最適になる」のはなぜか、自分の言葉で説明しよう。</div>
+    <textarea class="answer-input" data-qid="q1" placeholder="雇用量：30 → 40、賃金：30 → 40、総余剰：2250 → 2400。&#10;買手独占では企業が雇用を絞っているので、最低賃金で賃金を上げても …"></textarea>
+    <span class="answer-save" data-for="q1">未保存</span>
+  </div>
+
+  <div class="note">
+    <span class="tag">課題</span>
+    <p>この数値例の計算（総余剰の最大化、買手独占の $L_m$、最適な最低賃金）を、<strong>何も見ずに自分で再現</strong>できるようにしよう。図に描いて説明できて、はじめて「理解した」と言える。</p>
+  </div>
+</section>
+
+<!-- WHEN -->
+<section id="when">
+  <h2 class="section-title"><span class="step-badge s-when">必要なとき</span>最低賃金が必要になる状況・国際比較</h2>
+
+  <h3>買手独占以外にも、必要とされる理由がある</h3>
+  <p>最低賃金が意味を持つのは買手独占だけではない。厚生労働省の調査研究などでは、次のような状況が挙げられている。</p>
+  <div class="split">
+    <div class="card">
+      <h4>情報の非対称があるとき</h4>
+      <p>他社や他職種の労働条件を労働者が十分に知らないと、企業は低い賃金を提示できてしまう。下限規制が下支えになる。</p>
+    </div>
+    <div class="card">
+      <h4>波及効果が期待できるとき</h4>
+      <p>産業間で労働者の奪い合いがあると、最低賃金の引き上げが<strong>他の職種・企業の賃金にも波及</strong>し、賃金分布全体を底上げしうる。</p>
+    </div>
+    <div class="card">
+      <h4>労働者が近視眼的なとき</h4>
+      <p>十分に探し回らず（サーチ不足）、目先の条件で決めてしまう労働者が多いと、賃金が本来より低く沈む。</p>
+    </div>
+    <div class="card">
+      <h4>中間層の底上げが目的のとき</h4>
+      <p>多少の失業を伴っても、低賃金層の生活水準を引き上げること自体を政策目的とする立場もある。</p>
+    </div>
+  </div>
+  <p class="caption" style="text-align:left;">出所：厚生労働省「最低賃金に関する調査研究等事業」などをもとに整理。</p>
+
+  <h3>国際比較 ― 最低賃金は世界に広く存在する</h3>
+  <p>最低賃金制度は日本だけのものではない。<strong>一定の合理性があるからこそ世界的に存在している</strong>と考えることもできる。主要国の水準を見てみよう（円換算は概算）。</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>国・地域</th><th>水準</th><th>時期・備考</th></tr></thead>
+    <tbody>
+      <tr><td class="lead">アメリカ（連邦）</td><td>7.25 ドル</td><td class="left">2009年7月以降、全国一律。以後は据え置き。</td></tr>
+      <tr><td class="lead">米・カリフォルニア州</td><td>16.90 ドル</td><td class="left">2026年1月〜（2025年は16.50ドル）。州・市によってはさらに高い。</td></tr>
+      <tr><td class="lead">米・CA ファストフード</td><td class="highlight">20.00 ドル</td><td class="left">2024年4月〜。全米60店舗以上のチェーンの労働者に適用。</td></tr>
+      <tr><td class="lead">フランス（SMIC）</td><td>12.31 ユーロ</td><td class="left">2026年6月〜（約2,277円）。物価連動で自動改定。</td></tr>
+      <tr><td class="lead">ドイツ</td><td>13.90 ユーロ</td><td class="left">2026年1月〜（約2,571円）。2027年に14.60ユーロへ引き上げ予定。</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note">
+    <span class="tag">補足</span>
+    <p>政府が最低賃金を法定せず、<strong>経営者団体と産業別労働組合の交渉</strong>で最低水準を決める国もある（デンマーク、イタリア、オーストリア、フィンランド、スウェーデン、ノルウェー、スイスなど）。「法定最低賃金がない＝低賃金を放置」ではなく、<strong>別の仕組みで下支え</strong>している点に注意。</p>
+  </div>
+
+  <h3>反例 ― 米領サモアの教訓</h3>
+  <div class="card">
+    <p>アメリカ領サモアは、<strong>民間部門雇用の約8割（総労働力の約1/4）をツナ缶詰産業が支える</strong>島だった。アメリカは本土並みの保護のため、<strong>毎年50セント程度ずつ、缶詰産業などの低い最低賃金（2007年当時は時給3ドル台）を本土並みの7.25ドルへ引き上げる計画</strong>を進めた。</p>
+    <p>結果、コスト高となった<strong>ツナ缶工場が撤退し、多数の雇用が失われて経済は大打撃</strong>を受けた。2012年にはオバマ政権下で引き上げが凍結され、現在は3年ごとに小刻みに改定する方式となっている（缶詰産業の最低賃金は2024年9月末から時給6.36ドル）。</p>
+  </div>
+  <div class="callout step2">
+    <p>教訓：<strong>実態に合わない急激な最低賃金の引き上げは、雇用と経済に大きな打撃を与えうる。</strong>「買手独占なら最低賃金は良い規制になりうる」という話と、「引き上げは何でも正しい」という話は<strong>まったく別</strong>だ。適切な水準・スピードが決定的に重要になる。</p>
+  </div>
+</section>
+
+<!-- EMP -->
+<section id="emp">
+  <h2 class="section-title"><span class="step-badge s-emp">実証と貧困対策</span>経済への影響と貧困対策</h2>
+
+  <p>理論では「競争市場なら雇用が減る／買手独占なら増えうる」という<strong>両方の可能性</strong>が出てきた。では現実のデータはどちらを支持するのか。</p>
+
+  <h3>実証研究 ― 最低賃金は本当に雇用を減らすのか</h3>
+  <div class="split">
+    <div class="card">
+      <h4>Card &amp; Krueger（1994, 1995）</h4>
+      <p>1992年に<strong>ニュージャージー州</strong>が最低賃金を引き上げ、隣接する<strong>ペンシルベニア州</strong>は据え置いた。両州の州境のファストフード店を比較する<strong>自然実験</strong>を行ったところ、引き上げた州で<strong>雇用は減っていなかった</strong>。「最低賃金＝必ず雇用減」という通説に一石を投じ、活発な論争を呼んだ。</p>
+    </div>
+    <div class="card">
+      <h4>日本の研究（川口・森 2009 ほか）</h4>
+      <p>日本のデータでは、最低賃金の影響を受けやすい<strong>10代男性や既婚中年女性</strong>で雇用が減る傾向が報告されている。効果は<strong>誰を見るか</strong>で異なる。</p>
+    </div>
+  </div>
+  <div class="note">
+    <span class="tag">論争のその後</span>
+    <p>Card–Krueger には<strong>反論（Neumark &amp; Wascher ほか）</strong>もあり論争が続いた。近年の研究（多数の引き上げ事例を集めた分析など）では、<strong>現行水準の近くでの緩やかな引き上げなら、雇用への負の効果は小さい</strong>とする結果が多い。これは、現実の労働市場に<strong>買手独占的な要素（摩擦）</strong>があることを示唆するとも解釈され、理論の「買手独占モデル」と接続する。一方で、<strong>急激・大幅な引き上げ</strong>は雇用を減らしうる（サモアの例）。「水準しだい」という理解が重要だ。</p>
+  </div>
+
+  <h3>貧困対策として、最低賃金は有効か</h3>
+  <div class="callout intro">
+    <p><strong>Stigler（1946）の指摘：</strong>最低賃金で働く人が<strong>必ずしも貧困家庭にいるわけではない</strong>（学生アルバイト、共働き世帯の第2稼得者などを含む）。また最低賃金の引き上げは非熟練労働者の雇用を減らしうる。したがって<strong>最低賃金は「貧困対策」としては的が絞りにくい</strong>。</p>
+  </div>
+  <p>では、低所得の人を助けたいなら何をすればよいのか。最低賃金以外にも、いくつかの政策がある。それぞれに長所と短所がある。</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>政策</th><th>ねらい</th><th>主な弱点・注意</th></tr></thead>
+    <tbody>
+      <tr><td class="lead">賃金補助・給付付き税額控除（EITC）</td><td class="left">働く低所得者の手取りを税・給付で直接底上げ。<strong>雇用を減らさず</strong>所得を支援できる。</td><td class="left">財源が必要。制度設計が複雑。世帯所得の把握が要る。</td></tr>
+      <tr><td class="lead">教育訓練</td><td class="left">技能を高め、そもそもの賃金を引き上げる。</td><td class="left">効果が出るまで時間がかかる。</td></tr>
+      <tr><td class="lead">年代別の最低賃金</td><td class="left">若年層の雇用機会を守りつつ底支え。</td><td class="left">年齢による差別との線引きが難しい。</td></tr>
+      <tr><td class="lead">就職活動時の専門家支援</td><td class="left">より良い条件の仕事とのマッチングを助ける。</td><td class="left">支援体制の整備コスト。</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout">
+    <p>とくに<strong>給付付き税額控除（EITC）</strong>は、経済学では最低賃金の有力な代替・補完策として重視される。最低賃金が「雇う側に負担を課す」のに対し、EITC は「税・給付を通じて社会全体で低所得者を支える」。両者は<strong>組み合わせて使う</strong>ことも多い。</p>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q2</span>
+    </div>
+    <div class="answer-q">「最低賃金の引き上げ」と「給付付き税額控除（EITC）」は、低所得者を助ける手段としてどう違うか。<strong>誰が費用を負担するか</strong>と<strong>雇用への影響</strong>という2つの観点から比較しよう。あなたはどちらを（どう組み合わせて）使うべきだと考えるか。</div>
+    <textarea class="answer-input" data-qid="q2" placeholder="最低賃金：費用を負担するのは …、雇用への影響は …&#10;EITC：費用を負担するのは …、雇用への影響は …&#10;私の考え：…"></textarea>
+    <span class="answer-save" data-for="q2">未保存</span>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q3</span>
+    </div>
+    <div class="answer-q">最低賃金について、<strong>「引き上げに賛成／反対」を単純に決められない理由</strong>を、今回学んだこと（市場の姿・水準・貧困対策としての限界）を使って、知らない人にも分かるように説明しよう。</div>
+    <textarea class="answer-input" data-qid="q3" placeholder="市場が競争的か買手独占的かで結論が変わる：…&#10;同じ制度でも「水準・スピード」が重要：…&#10;貧困対策として見ると：…"></textarea>
+    <span class="answer-save" data-for="q3">未保存</span>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <h2 class="section-title"><span class="step-badge summary">SUMMARY</span>まとめと次回への課題</h2>
+
+  <h3>本日の流れ</h3>
+  <ul>
+    <li><strong>制度</strong>：最低賃金は賃金の<strong>下限規制（価格規制）</strong>。日本は最低賃金法（1959年）にもとづき、時給・地域別・産業別で定める。2025年度の全国加重平均は<strong>1,121円</strong>。</li>
+    <li><strong>完全競争市場</strong>：均衡より高い最低賃金は<strong>失業と死荷重</strong>を生む。総余剰を減らす「望ましくない規制」。</li>
+    <li><strong>買手独占</strong>：企業が雇用を絞って低賃金を払う。ここに適切な最低賃金を課すと<strong>賃金と雇用が同時に増え</strong>、総余剰が高まる。$\bar{w}=w^{*}=40$ で最大。</li>
+    <li><strong>数値例</strong>：$MV=120-2L,\ w=L$ で、効率的 $TS=2400$、買手独占 $TS=2250$。最低賃金を $30\to40$ にすると効率を回復。</li>
+    <li><strong>実証と貧困対策</strong>：Card–Krueger（NJ 対 PA）は雇用減なしを示し論争に。現行水準近くの緩やかな引き上げは負の効果が小さいとの結果が多い。ただし急激な引き上げは危険（サモア）。貧困対策としては的が絞りにくく、<strong>EITC</strong> などの代替・補完策が重要。</li>
+  </ul>
+
+  <div class="callout">
+    <p>今回の通奏低音は、<strong>「同じ最低賃金という政策でも、労働市場の姿しだいで良い規制にも悪い規制にもなる」</strong>ということ。競争的なら雇用を減らし、買手独占的なら雇用を増やしうる。だからこそ、<strong>市場の姿を見きわめ、適切な水準・スピードで運用すること</strong>が決定的に重要になる。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">次回の予告</span>
+    <p>次回は、賃金や労働条件をめぐる<strong>労使関係・労働組合</strong>など、これまで学んだ「価格（賃金）の決まり方」をさらに広げるテーマに進む。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">参考</span>
+    <p>最低賃金制度のこれまでの議論や資料は、厚生労働省の特設ページ（「最低賃金」で検索）にまとまっている。制度の最新の数字は必ず一次情報で確認しよう。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">メモ</span>
+    <p>各セクションに記入した内容はブラウザ内（localStorage）に自動で保存されます。同じ端末・同じブラウザでこのページを再度開けば、続きから読み直せます。</p>
+  </div>
+</section>
+
+<div class="footer">
+  労働経済論 第12回「最低賃金制度 ― 価格規制・買手独占・実証と貧困対策」補助教材<br>
+  日本大学 経済学部 / 安藤至大
+</div>
+
+</div>
+
+<script>
+/* =========================================
+   localStorage への保存 / 読み込み
+   ========================================= */
+const STORAGE_KEY = "labor-lecture-s12-answers";
+function loadAnswers() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveAnswers(obj) { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
+
+const answers = loadAnswers();
+document.querySelectorAll("textarea.answer-input").forEach(t => {
+  const qid = t.dataset.qid;
+  if (answers[qid]) t.value = answers[qid];
+  const indicator = document.querySelector(`.answer-save[data-for="${qid}"]`);
+  let saveTimer;
+  const setIndicator = (state) => {
+    if (!indicator) return;
+    if (state === "saved") { indicator.textContent = "保存済み"; indicator.classList.add("saved"); }
+    else if (state === "saving") { indicator.textContent = "保存中…"; indicator.classList.remove("saved"); }
+    else { indicator.textContent = "未保存"; indicator.classList.remove("saved"); }
+  };
+  if (t.value) setIndicator("saved");
+  t.addEventListener("input", () => {
+    setIndicator("saving");
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      const a = loadAnswers();
+      a[qid] = t.value;
+      saveAnswers(a);
+      setIndicator("saved");
+    }, 350);
+  });
+});
+
+/* =========================================
+   共通のモデル定数（需要 w=120-2L, 供給 w=L）
+   ========================================= */
+const A = 120, B = 2, C = 1;         // MV = A - B L, 供給 w = C L
+const Lstar = A / (B + C);           // 競争均衡 40
+const Wstar = C * Lstar;             // 40
+const Lm = A / (B + 2 * C);          // 買手独占 30
+const Wm = C * Lm;                   // 30
+const Ld = w => (A - w) / B;         // 需要から決まる雇用
+const Ls = w => w / C;               // 供給から決まる雇用
+const TSof = L => A * L - (B + C) / 2 * L * L;  // 総余剰 120L - 1.5 L^2
+
+/* 高DPI 描画の共通ヘルパ */
+function fitCanvas(canvas) {
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = canvas.clientWidth * dpr;
+  canvas.height = canvas.clientHeight * dpr;
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, W: canvas.clientWidth, H: canvas.clientHeight };
+}
+
+/* =========================================
+   グラフ1：完全競争市場と最低賃金（失業・死荷重）
+   ========================================= */
+(function() {
+  const sW = document.getElementById("sc-w");
+  if (!sW) return;
+  const rW = document.getElementById("rc-w");
+  const oEmp = document.getElementById("oc-emp"), oUn = document.getElementById("oc-unemp"), oDwl = document.getElementById("oc-dwl");
+  const v = document.getElementById("vc");
+  const canvas = document.getElementById("cv-comp");
+  const Lmax = 60, Wmax = 120;
+
+  function draw() {
+    const wbar = +sW.value;
+    rW.textContent = wbar;
+    const binding = wbar > Wstar + 1e-9;
+    const emp = binding ? Ld(wbar) : Lstar;      // 短い方＝需要
+    const sup = binding ? Ls(wbar) : Lstar;
+    const unemp = Math.max(0, sup - emp);
+    // 死荷重 = 需要と供給に挟まれた三角形（emp から L* まで）
+    const dwl = binding ? TSof(Lstar) - TSof(emp) : 0;
+    oEmp.textContent = emp.toFixed(1);
+    oUn.textContent = unemp.toFixed(1);
+    oDwl.textContent = dwl.toFixed(0);
+
+    if (!binding) {
+      v.className = "verdict good";
+      v.innerHTML = `最低賃金 $\\bar{w}=${wbar}$ は均衡 $w^{*}=40$ <strong>以下</strong>なので<span class="ok">効いていない</span>。雇用は均衡の $40$ のまま、失業も死荷重もゼロ。`;
+    } else {
+      v.className = "verdict bad";
+      v.innerHTML = `最低賃金 $\\bar{w}=${wbar}$ が均衡を上回る。雇用は $${emp.toFixed(1)}$ に<span class="ng">減少</span>し、$${unemp.toFixed(1)}$ の<strong>失業</strong>が発生。<strong>死荷重 ${dwl.toFixed(0)}</strong> が生じる。`;
+    }
+    if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([v]);
+
+    const { ctx, W, H } = fitCanvas(canvas);
+    ctx.clearRect(0, 0, W, H);
+    const padL = 46, padR = 16, padT = 14, padB = 34;
+    const x0 = padL, x1 = W - padR, y0 = H - padB, y1 = padT;
+    const X = L => x0 + (x1 - x0) * (L / Lmax);
+    const Y = w => y0 - (y0 - y1) * (w / Wmax);
+
+    // 軸
+    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
+    ctx.fillStyle = "#6b7280"; ctx.font = "10.5px 'JetBrains Mono', monospace";
+    ctx.textAlign = "center";
+    [0, 20, 40, 60].forEach(L => ctx.fillText(L, X(L), y0 + 15));
+    ctx.textAlign = "right";
+    [0, 40, 80, 120].forEach(w => ctx.fillText(w, x0 - 6, Y(w) + 4));
+    ctx.textAlign = "center"; ctx.fillStyle = "#6b7280"; ctx.font = "11px 'Noto Sans JP', sans-serif";
+    ctx.fillText("雇用量 L →", (x0 + x1) / 2, y0 + 30);
+    ctx.save(); ctx.translate(13, (y0 + y1) / 2); ctx.rotate(-Math.PI / 2);
+    ctx.fillText("賃金 w", 0, 0); ctx.restore();
+
+    const wbarBind = binding ? wbar : Wstar;
+    // 死荷重の塗り（需要・供給・emp〜L* に囲まれた三角形）
+    if (binding) {
+      ctx.fillStyle = "rgba(220,38,38,0.13)";
+      ctx.beginPath();
+      ctx.moveTo(X(emp), Y(A - B * emp));   // 需要上（emp, wbar）
+      ctx.lineTo(X(Lstar), Y(Wstar));       // 均衡
+      ctx.lineTo(X(emp), Y(C * emp));       // 供給上（emp）
+      ctx.closePath(); ctx.fill();
+    }
+
+    // 需要曲線 MV = 120 - 2L （teal）
+    ctx.strokeStyle = "#0e7490"; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(X(0), Y(A)); ctx.lineTo(X(Lmax), Y(A - B * Lmax)); ctx.stroke();
+    // 供給曲線 w = L （amber）
+    ctx.strokeStyle = "#b45309"; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(Lmax), Y(C * Lmax)); ctx.stroke();
+
+    // 均衡点
+    ctx.fillStyle = "#1e3a8a"; ctx.beginPath(); ctx.arc(X(Lstar), Y(Wstar), 4.5, 0, 7); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(X(Lstar), Y(Wstar), 4.5, 0, 7); ctx.stroke();
+
+    // 最低賃金の水平線（red）
+    ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+    ctx.beginPath(); ctx.moveTo(x0, Y(wbar)); ctx.lineTo(x1, Y(wbar)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#dc2626"; ctx.textAlign = "left"; ctx.font = "10.5px 'JetBrains Mono', monospace";
+    ctx.fillText("w̄=" + wbar, x1 - 44, Y(wbar) - 6);
+
+    if (binding) {
+      // 雇用点（需要側）と 失業の幅
+      ctx.fillStyle = "#047857"; ctx.beginPath(); ctx.arc(X(emp), Y(wbar), 4, 0, 7); ctx.fill();
+      ctx.fillStyle = "#b45309"; ctx.beginPath(); ctx.arc(X(sup), Y(wbar), 4, 0, 7); ctx.fill();
+      // 失業帯
+      ctx.strokeStyle = "#b91c1c"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(X(emp), Y(wbar)); ctx.lineTo(X(sup), Y(wbar)); ctx.stroke();
+      ctx.fillStyle = "#b91c1c"; ctx.textAlign = "center"; ctx.font = "10px 'Noto Sans JP', sans-serif";
+      ctx.fillText("失業", (X(emp) + X(sup)) / 2, Y(wbar) + 14);
+    }
+  }
+  sW.addEventListener("input", draw);
+  window.addEventListener("resize", draw);
+  setTimeout(draw, 60);
+})();
+
+/* =========================================
+   グラフ2：買手独占と最低賃金（雇用・賃金）
+   ========================================= */
+(function() {
+  const sW = document.getElementById("sm-w");
+  if (!sW) return;
+  const rW = document.getElementById("rm-w");
+  const oEmp = document.getElementById("om-emp"), oWage = document.getElementById("om-wage"), oGain = document.getElementById("om-gain");
+  const v = document.getElementById("vm");
+  const canvas = document.getElementById("cv-mono");
+  const Lmax = 60, Wmax = 120;
+
+  // 買手独占での最低賃金 wbar のもとでの雇用量
+  function empOf(wbar) {
+    if (wbar <= Wm) return Lm;                 // 独占賃金以下なら効かない
+    return Math.min(Ld(wbar), Ls(wbar));       // 需要側と供給側の小さい方
+  }
+  function wageOf(wbar) { return wbar <= Wm ? Wm : wbar; }
+
+  function draw() {
+    const wbar = +sW.value;
+    rW.textContent = wbar;
+    const emp = empOf(wbar), wage = wageOf(wbar);
+    oEmp.textContent = emp.toFixed(1);
+    oWage.textContent = wage.toFixed(0);
+    oGain.textContent = (emp - Lm >= 0 ? "+" : "") + (emp - Lm).toFixed(1);
+
+    if (wbar <= Wm) {
+      v.className = "verdict";
+      v.innerHTML = `$\\bar{w}=${wbar}$ は買手独占賃金 $w_m=30$ <strong>以下</strong>。企業はもともと $30$ を払うので<strong>効果なし</strong>（雇用 $30$）。`;
+    } else if (wbar <= Wstar + 1e-9) {
+      v.className = "verdict good";
+      v.innerHTML = `$\\bar{w}=${wbar}$（$30<\\bar{w}\\le40$）。<span class="ok">賃金も雇用も同時に増える</span>：雇用 $${emp.toFixed(1)}$、賃金 $${wage}$。$\\bar{w}=40$ で競争水準に到達し総余剰が最大になる。`;
+    } else {
+      v.className = "verdict bad";
+      v.innerHTML = `$\\bar{w}=${wbar}$ は最適な $40$ を<strong>超えている</strong>。ここからは競争市場と同じで、雇用は $${emp.toFixed(1)}$ に<span class="ng">減少</span>してしまう。`;
+    }
+    if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([v]);
+
+    const { ctx, W, H } = fitCanvas(canvas);
+    ctx.clearRect(0, 0, W, H);
+    const padL = 46, padR = 16, padT = 14, padB = 34;
+    const x0 = padL, x1 = W - padR, y0 = H - padB, y1 = padT;
+    const X = L => x0 + (x1 - x0) * (L / Lmax);
+    const Y = w => y0 - (y0 - y1) * (w / Wmax);
+
+    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
+    ctx.fillStyle = "#6b7280"; ctx.font = "10.5px 'JetBrains Mono', monospace";
+    ctx.textAlign = "center";
+    [0, 20, 40, 60].forEach(L => ctx.fillText(L, X(L), y0 + 15));
+    ctx.textAlign = "right";
+    [0, 40, 80, 120].forEach(w => ctx.fillText(w, x0 - 6, Y(w) + 4));
+    ctx.textAlign = "center"; ctx.fillStyle = "#6b7280"; ctx.font = "11px 'Noto Sans JP', sans-serif";
+    ctx.fillText("雇用量 L →", (x0 + x1) / 2, y0 + 30);
+    ctx.save(); ctx.translate(13, (y0 + y1) / 2); ctx.rotate(-Math.PI / 2);
+    ctx.fillText("賃金 w", 0, 0); ctx.restore();
+
+    // 限界費用 MC = 2L （gray dashed）
+    ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.8; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(Lmax), Y(2 * C * Lmax)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#64748b"; ctx.textAlign = "left"; ctx.font = "10px 'JetBrains Mono', monospace";
+    ctx.fillText("MC=2L", X(28) , Y(2 * C * 28) - 6);
+
+    // MV 需要（teal）
+    ctx.strokeStyle = "#0e7490"; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(X(0), Y(A)); ctx.lineTo(X(Lmax), Y(A - B * Lmax)); ctx.stroke();
+    // 供給（amber）
+    ctx.strokeStyle = "#b45309"; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(Lmax), Y(C * Lmax)); ctx.stroke();
+
+    // 独占点 (30,30)
+    ctx.fillStyle = "#b91c1c"; ctx.beginPath(); ctx.arc(X(Lm), Y(Wm), 4.5, 0, 7); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(X(Lm), Y(Wm), 4.5, 0, 7); ctx.stroke();
+    ctx.fillStyle = "#b91c1c"; ctx.textAlign = "center"; ctx.font = "10px 'JetBrains Mono', monospace";
+    ctx.fillText("独占(30,30)", X(Lm), Y(Wm) + 16);
+    // 競争点 (40,40)
+    ctx.fillStyle = "#1e3a8a"; ctx.beginPath(); ctx.arc(X(Lstar), Y(Wstar), 4, 0, 7); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(X(Lstar), Y(Wstar), 4, 0, 7); ctx.stroke();
+
+    // 最低賃金の水平線
+    ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+    ctx.beginPath(); ctx.moveTo(x0, Y(wbar)); ctx.lineTo(x1, Y(wbar)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#dc2626"; ctx.textAlign = "left"; ctx.font = "10.5px 'JetBrains Mono', monospace";
+    ctx.fillText("w̄=" + wbar, x1 - 44, Y(wbar) - 6);
+
+    // 現在の雇用点（green）
+    ctx.fillStyle = "#047857"; ctx.beginPath(); ctx.arc(X(emp), Y(wage), 5, 0, 7); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(X(emp), Y(wage), 5, 0, 7); ctx.stroke();
+  }
+  sW.addEventListener("input", draw);
+  window.addEventListener("resize", draw);
+  setTimeout(draw, 60);
+})();
+
+/* =========================================
+   グラフ3：最低賃金 w̄ と総余剰 TS（山型）
+   買手独占での雇用: w̄<=30→30, 30<w̄<=40→w̄, w̄>40→(120-w̄)/2
+   ========================================= */
+(function() {
+  const sW = document.getElementById("ss-w");
+  if (!sW) return;
+  const rW = document.getElementById("rs-w");
+  const oEmp = document.getElementById("os-emp"), oTs = document.getElementById("os-ts"), oGain = document.getElementById("os-gain");
+  const v = document.getElementById("vs");
+  const canvas = document.getElementById("cv-surp");
+  const wMin = 30, wMax = 90, tsMax = 2600;
+
+  function empOf(wbar) {
+    if (wbar <= Wm) return Lm;
+    return Math.min(Ld(wbar), Ls(wbar));
+  }
+
+  function draw() {
+    const wbar = +sW.value;
+    rW.textContent = wbar;
+    const emp = empOf(wbar), ts = TSof(emp);
+    oEmp.textContent = emp.toFixed(1);
+    oTs.textContent = ts.toFixed(0);
+    const gain = ts - TSof(Lm);
+    oGain.textContent = (gain >= 0 ? "+" : "") + gain.toFixed(0);
+
+    if (Math.abs(wbar - Wstar) < 1e-9) {
+      v.className = "verdict good";
+      v.innerHTML = `$\\bar{w}=40$ で総余剰は<span class="ok">最大 2400</span>。買手独占の $2250$ から <strong>+150</strong> 改善（＝独占による死荷重を解消）。`;
+    } else if (wbar < Wstar) {
+      v.className = "verdict";
+      v.innerHTML = `$\\bar{w}=${wbar}$：総余剰 $${ts.toFixed(0)}$。まだ最適 $40$ の手前。$\\bar{w}$ を $40$ に近づけるほど総余剰は増える。`;
+    } else {
+      v.className = "verdict bad";
+      v.innerHTML = `$\\bar{w}=${wbar}$：最適 $40$ を<strong>超過</strong>。総余剰は $${ts.toFixed(0)}$ に<span class="ng">低下</span>。高すぎる最低賃金は逆効果。`;
+    }
+    if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([v]);
+
+    const { ctx, W, H } = fitCanvas(canvas);
+    ctx.clearRect(0, 0, W, H);
+    const padL = 50, padR = 16, padT = 16, padB = 34;
+    const x0 = padL, x1 = W - padR, y0 = H - padB, y1 = padT;
+    const X = w => x0 + (x1 - x0) * ((w - wMin) / (wMax - wMin));
+    const Y = t => y0 - (y0 - y1) * (t / tsMax);
+
+    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
+    ctx.fillStyle = "#6b7280"; ctx.font = "10.5px 'JetBrains Mono', monospace";
+    ctx.textAlign = "center";
+    [30, 40, 50, 60, 70, 80, 90].forEach(w => ctx.fillText(w, X(w), y0 + 15));
+    ctx.textAlign = "right";
+    [0, 1000, 2000, 2400].forEach(t => ctx.fillText(t, x0 - 6, Y(t) + 4));
+    ctx.textAlign = "center"; ctx.fillStyle = "#6b7280"; ctx.font = "11px 'Noto Sans JP', sans-serif";
+    ctx.fillText("最低賃金 w̄ →", (x0 + x1) / 2, y0 + 30);
+    ctx.save(); ctx.translate(15, (y0 + y1) / 2); ctx.rotate(-Math.PI / 2);
+    ctx.fillText("総余剰 TS", 0, 0); ctx.restore();
+
+    // 最適の縦線 w=40
+    ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1; ctx.setLineDash([2, 3]);
+    ctx.beginPath(); ctx.moveTo(X(Wstar), y0); ctx.lineTo(X(Wstar), y1); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#64748b"; ctx.textAlign = "center"; ctx.font = "10px 'JetBrains Mono', monospace";
+    ctx.fillText("w*=40", X(Wstar), y1 + 2);
+
+    // TS 曲線
+    ctx.strokeStyle = "#1e3a8a"; ctx.lineWidth = 2.8; ctx.beginPath();
+    let first = true;
+    for (let w = wMin; w <= wMax + 0.001; w += 0.5) {
+      const t = TSof(empOf(w));
+      const px = X(w), py = Y(t);
+      if (first) { ctx.moveTo(px, py); first = false; } else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // 頂点（最適）
+    ctx.fillStyle = "#047857"; ctx.beginPath(); ctx.arc(X(Wstar), Y(TSof(Lstar)), 4.5, 0, 7); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(X(Wstar), Y(TSof(Lstar)), 4.5, 0, 7); ctx.stroke();
+    // 独占（w=30）点
+    ctx.fillStyle = "#b91c1c"; ctx.beginPath(); ctx.arc(X(Wm), Y(TSof(Lm)), 4, 0, 7); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(X(Wm), Y(TSof(Lm)), 4, 0, 7); ctx.stroke();
+    ctx.fillStyle = "#b91c1c"; ctx.textAlign = "left"; ctx.font = "10px 'Noto Sans JP', sans-serif";
+    ctx.fillText("独占 2250", X(Wm) + 6, Y(TSof(Lm)) + 4);
+
+    // 現在の w̄ 点
+    ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 1.4; ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.moveTo(X(wbar), y0); ctx.lineTo(X(wbar), Y(ts)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#dc2626"; ctx.beginPath(); ctx.arc(X(wbar), Y(ts), 4.5, 0, 7); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(X(wbar), Y(ts), 4.5, 0, 7); ctx.stroke();
+  }
+  sW.addEventListener("input", draw);
+  window.addEventListener("resize", draw);
+  setTimeout(draw, 60);
+})();
+</script>
+</body>
+</html>

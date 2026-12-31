@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>雇用関係の終了 ― 解雇の経済学 丸わかり | 労働経済論 第14回</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+  chtml: { scale: 1.05 }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+<style>
+:root {
+  --ink: #1f2937;
+  --ink-soft: #4b5563;
+  --muted: #6b7280;
+  --accent: #1e3a8a;
+  --accent-2: #0e7490;
+  --accent-3: #b45309;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --line: #e5e7eb;
+  --line-soft: #f1f1ec;
+  --highlight: #fef3c7;
+  --good: #047857;
+  --danger: #b91c1c;
+}
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "palt";
+  color: var(--ink-soft);
+  background: var(--bg);
+  line-height: 1.75;
+}
+.page { max-width: 880px; margin: 0 auto; padding: 32px 24px 80px; }
+@media (max-width: 620px) { .page { padding: 20px 14px 60px; } }
+
+.cover {
+  border-left: 6px solid var(--accent);
+  padding: 20px 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7fc 100%);
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+  margin-bottom: 24px;
+}
+.cover .eyebrow { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .2em; margin-bottom: 6px; }
+.cover h1 { font-size: 28px; font-weight: 900; color: var(--accent); margin: 0 0 6px; line-height: 1.3; letter-spacing: .02em; }
+.cover .sub { font-size: 14px; color: var(--muted); }
+
+section { margin: 40px 0; }
+.section-title {
+  font-size: 22px; font-weight: 900; color: var(--ink);
+  margin: 0 0 16px; padding-bottom: 10px;
+  border-bottom: 2px solid var(--line);
+  display: flex; align-items: center; gap: 10px;
+  line-height: 1.3; letter-spacing: .02em;
+}
+h3 { font-size: 17px; font-weight: 700; color: var(--accent); margin: 28px 0 10px; line-height: 1.3; }
+h4 { font-size: 15px; font-weight: 700; color: var(--ink); margin: 18px 0 8px; }
+p { margin: 10px 0; font-size: 15px; }
+strong { color: var(--ink); }
+ul, ol { padding-left: 20px; }
+li { margin: 4px 0; font-size: 15px; }
+
+.step-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 56px; height: 26px; padding: 0 10px;
+  border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: white;
+}
+.step-badge.intro   { background: var(--accent); }
+.step-badge.summary { background: var(--accent); }
+.step-badge.s-end    { background: var(--accent-2); }
+.step-badge.s-dismiss{ background: var(--accent-3); }
+.step-badge.s-just   { background: var(--accent-2); }
+.step-badge.s-reg    { background: var(--accent-3); }
+.step-badge.s-hard   { background: var(--accent-2); }
+.step-badge.s-future { background: var(--accent-3); }
+.step-badge.s-theory { background: var(--accent-2); }
+
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0 8px; }
+@media (max-width: 620px) { .toc { grid-template-columns: 1fr; } }
+.toc a {
+  display: block; padding: 14px 16px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 14px;
+  text-decoration: none; color: var(--ink); transition: all .15s;
+}
+.toc a:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(30, 58, 138, .08); border-color: #c7d2fe; }
+.toc .num { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .2em; }
+.toc .ttl { font-size: 15px; font-weight: 700; color: var(--accent); margin: 4px 0 2px; }
+.toc .desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 18px 22px; margin: 16px 0; box-shadow: 0 1px 3px rgba(15, 23, 42, .04);
+}
+.callout { background: #ecfeff; border-left: 4px solid var(--accent-2); border-radius: 4px 10px 10px 4px; padding: 12px 16px; margin: 14px 0; }
+.callout.step2 { background: #fff7ed; border-left-color: var(--accent-3); }
+.callout.intro { background: #eef2ff; border-left-color: var(--accent); }
+.callout p { margin: 6px 0; font-size: 14.5px; }
+.callout ul { margin: 6px 0; }
+
+.note { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 14px 16px; font-size: 14.5px; margin: 14px 0; }
+.note .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; color: #92400e; margin-right: 8px; }
+.note p { margin: 4px 0; }
+
+.math-block { background: #f8f8f3; border: 1px dashed #d6d3c7; border-radius: 10px; padding: 14px 18px; margin: 14px 0; font-size: 16px; overflow-x: auto; }
+
+.discuss { background: #ecfeff; border-left: 4px solid var(--accent-2); border-radius: 4px 12px 12px 4px; padding: 14px 18px; margin: 18px 0; }
+.discuss-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.discuss-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #fff; background: var(--accent-2); padding: 3px 10px; border-radius: 999px; }
+.discuss-time { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+.discuss-q { font-size: 15px; font-weight: 700; color: var(--ink); margin: 4px 0; line-height: 1.7; }
+.discuss-hint { font-size: 13.5px; color: var(--ink-soft); margin-top: 6px; }
+.discuss-hint details { margin-top: 6px; }
+.discuss-hint summary { cursor: pointer; font-weight: 700; color: var(--accent-2); font-size: 13px; }
+.discuss-hint summary:hover { color: var(--accent); }
+.discuss-hint .body { padding: 8px 0 0; font-size: 13.5px; }
+
+.answer-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
+.answer-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.answer-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #92400e; background: #fef3c7; padding: 3px 10px; border-radius: 999px; }
+.answer-id { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; color: var(--accent-3); letter-spacing: .06em; }
+.answer-q { font-size: 14px; color: var(--ink); margin: 4px 0 8px; line-height: 1.7; font-weight: 500; }
+textarea.answer-input {
+  width: 100%; min-height: 90px; padding: 10px 12px;
+  border: 1px solid #e5d99c; border-radius: 8px; background: #fffef9;
+  font-family: inherit; font-size: 14px; color: var(--ink); resize: vertical; line-height: 1.6;
+}
+textarea.answer-input:focus { outline: none; border-color: var(--accent-3); background: #ffffff; }
+.answer-save { display: inline-block; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+.answer-save.saved { color: var(--good); font-weight: 700; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.legend .item { display: inline-flex; align-items: center; gap: 6px; }
+.legend .sw { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
+.legend .box { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,.08); }
+.legend .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 14px 0; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: center; }
+th { background: #f5f5ef; font-weight: 700; }
+td.lead { text-align: left; font-weight: 700; color: var(--ink); }
+td.left { text-align: left; }
+td.highlight { background: var(--highlight); font-weight: 700; }
+.table-wrap { overflow-x: auto; }
+
+.static-graph { background: #fcfcfa; border: 1px solid var(--line-soft); border-radius: 10px; padding: 12px; margin: 14px 0; }
+.static-graph svg { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+.caption { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 6px; }
+
+.goal-list { list-style: none; padding: 0; margin: 12px 0; }
+.goal-list li { background: #ffffff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; font-size: 14px; }
+.goal-list li .gnum {
+  display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+  color: #fff; background: var(--accent); padding: 2px 8px; border-radius: 999px; margin-right: 8px; letter-spacing: .04em;
+}
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+@media (max-width: 620px) { .split { grid-template-columns: 1fr; } }
+.split .card { margin: 0; }
+.split .card h4 { margin-top: 0; }
+.split3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 14px 0; }
+@media (max-width: 620px) { .split3 { grid-template-columns: 1fr; } }
+.split3 .card { margin: 0; }
+.split3 .card h4 { margin-top: 0; }
+
+.kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+@media (max-width: 620px) { .kv-grid { grid-template-columns: 1fr; } }
+.kv { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.kv .big { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; color: var(--accent-2); }
+.kv .lbl { font-size: 12.5px; color: var(--muted); }
+
+.fill { display: inline-block; min-width: 60px; border-bottom: 1.5px solid var(--accent-3); text-align: center; color: var(--accent-3); font-weight: 700; padding: 0 4px; }
+
+.quote { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 4px 10px 10px 4px; padding: 12px 16px; margin: 14px 0; font-size: 14.5px; color: var(--ink); }
+.quote .src { display: block; font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+.model-link {
+  display: block; text-decoration: none; margin: 18px 0;
+  border: 1px solid #c7d2fe; border-left: 6px solid var(--accent);
+  border-radius: 4px 14px 14px 4px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7fc 100%);
+  padding: 18px 22px; transition: all .15s;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+}
+.model-link:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(30, 58, 138, .12); }
+.model-link .ml-tag { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: var(--accent-2); letter-spacing: .16em; }
+.model-link .ml-ttl { font-size: 17px; font-weight: 900; color: var(--accent); margin: 4px 0 4px; }
+.model-link .ml-desc { font-size: 13.5px; color: var(--ink-soft); }
+.model-link .ml-go { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--accent-2); }
+
+.footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); text-align: center; }
+a.inline-link { color: var(--accent-2); }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="eyebrow">労働経済論 第14回 補助教材</div>
+  <h1>雇用関係の終了 ― 解雇の経済学 丸わかり</h1>
+  <div class="sub">雇用はどのように終わるのか。「解雇規制」とは何を規制しているのか ― 法学と経済学の視点の違いに注目し、正当な解雇と不当な解雇を見分けるルールがなぜ必要かを、制度と理論モデルの両面から解き明かす</div>
+</div>
+
+<!-- TOC -->
+<nav class="toc">
+  <a href="#intro">
+    <div class="num">00 / INTRO</div>
+    <div class="ttl">前回の復習と本日のゴール</div>
+    <div class="desc">労働組合（団体交渉）から雇用関係の終了（解雇）へ</div>
+  </a>
+  <a href="#end">
+    <div class="num">01 / 終了</div>
+    <div class="ttl">雇用関係の終了 ― 4つのパターン</div>
+    <div class="desc">満了・合意解約・自己都合離職・解雇／注目されるのは解雇</div>
+  </a>
+  <a href="#dismiss">
+    <div class="num">02 / 解雇とは</div>
+    <div class="ttl">解雇の定義 ― 有期と無期</div>
+    <div class="desc">一方的な契約解除／無期雇用は実質的な長期雇用</div>
+  </a>
+  <a href="#just">
+    <div class="num">03 / 正当・不当</div>
+    <div class="ttl">正当な解雇と不当な解雇</div>
+    <div class="desc">懲戒・普通・整理解雇／高知放送事件で考える</div>
+  </a>
+  <a href="#reg">
+    <div class="num">04 / 規制</div>
+    <div class="ttl">解雇規制とは何を規制しているのか</div>
+    <div class="desc">不当な解雇の禁止／整理解雇の4要件／無限定正社員</div>
+  </a>
+  <a href="#hard">
+    <div class="num">05 / 難しさ</div>
+    <div class="ttl">「解雇は難しい」の正体</div>
+    <div class="desc">裁判費用と誤判定／法学者と経済学者の視点の違い</div>
+  </a>
+  <a href="#future">
+    <div class="num">06 / 課題</div>
+    <div class="ttl">ジョブ型雇用と完全補償ルール</div>
+    <div class="desc">これからの解雇ルールをどう設計するか</div>
+  </a>
+  <a href="#theory">
+    <div class="num">07 / 理論分析</div>
+    <div class="ttl">解雇リスクと予備的貯蓄</div>
+    <div class="desc">2期間の消費・余暇モデル（インタラクティブ教材）</div>
+  </a>
+  <a href="#summary">
+    <div class="num">08 / SUMMARY</div>
+    <div class="ttl">まとめと次週の試験について</div>
+    <div class="desc">効率と分配のバランス／第15週は対面試験</div>
+  </a>
+</nav>
+
+<!-- INTRO -->
+<section id="intro">
+  <h2 class="section-title"><span class="step-badge intro">INTRO</span>前回の復習と本日のゴール</h2>
+
+  <p>第13回では<strong>労働組合と団体交渉</strong>を扱った。労働組合の問題は「労使の対立」だけでなく「労働者どうしの利害の不一致」の問題でもあった。今回は前期の締めくくりとして、<strong>雇用関係の終了 ― とくに解雇</strong>を扱う。前期は、賃金と労働時間について学んだうえで、雇用関係の<strong>開始から終了まで</strong>をひととおり見わたしてきたことになる。</p>
+
+  <h3>前回の穴埋め ― 言葉を思い出そう</h3>
+  <div class="card">
+    <ul>
+      <li>労働組合は賃金など<span class="fill">労働条件</span>について、使用者側と<span class="fill">集団的（団体的）</span>な交渉を行う。</li>
+      <li>労働組合の推定組織率は2025年6月末で<span class="fill">16.0</span>％であり、過去最低だった2024年（16.1%）を下回った。</li>
+      <li>労働組合の<span class="fill">結成（参加）</span>は自由であり、<span class="fill">脱退</span>も自由である。</li>
+      <li><span class="fill">ユニオンショップ</span>協定とは、採用後に労働組合に入らなかった労働者や脱退した労働者を、使用者が解雇する義務を負うもの。</li>
+      <li>この協定は、労働者による<span class="fill">消極的団結</span>権（＝団結しない権利）を侵害するが、労使双方に一定のメリットがあることから有効とされている。</li>
+      <li>日本では<span class="fill">少数組合</span>にも独自の団体交渉権が認められている。</li>
+    </ul>
+    <ul>
+      <li>競争的な労働市場において労働組合ができると、組合は社会的余剰が最大化される水準よりも<span class="fill">高い</span>賃金を要求して、雇用量が<span class="fill">過少</span>になる。</li>
+      <li>企業側のみ独占的（買手独占）であり労働者が多数の場合には、そのままでは社会的最適よりも<span class="fill">低い</span>賃金が設定されてしまうが、労働者側が<span class="fill">組合（集団）</span>として行動することで総余剰が<span class="fill">増加</span>する可能性がある。</li>
+      <li>労働者に多様性がある場合には、労使対立だけでなく、労働者間の<span class="fill">利害の不一致</span>にも注目する必要がある。</li>
+      <li>政府の視点からは、実質的に強制加入の労働組合を法的に許すと、企業が採用面で<span class="fill">同質的</span>になるというデメリットも存在する。</li>
+    </ul>
+  </div>
+
+  <div class="callout intro">
+    <p>今回のカギは<strong>「解雇規制とは、解雇を禁止する規制ではなく、正当な解雇のふりをした不当な解雇を見分けるための仕組みである」</strong>ということ。そして、正当な解雇まで難しくすることには社会的な損失があり、<strong>効率（総余剰）と分配（誰が被害を受けるか）のバランス</strong>を考えたルール設計が必要になる ― これが本日の中心テーマである。</p>
+  </div>
+
+  <h3>本日のゴール</h3>
+  <ol class="goal-list">
+    <li><span class="gnum">G1</span>雇用関係が終了する<strong>4つのパターン</strong>を挙げ、政策的に注目されるのが「解雇」であることを説明できる</li>
+    <li><span class="gnum">G2</span>解雇の定義（有期・無期の違い）と、<strong>正当な解雇（懲戒・普通・整理）と不当な解雇</strong>の区別を説明できる</li>
+    <li><span class="gnum">G3</span><strong>解雇規制</strong>が本来「不当な解雇の禁止」であり、契約を守るという原則の当然の帰結であることを説明できる</li>
+    <li><span class="gnum">G4</span><strong>整理解雇の4要件</strong>と「無限定正社員」の解雇の難しさを、正当／不当を見分ける基準として理解できる</li>
+    <li><span class="gnum">G5</span>「解雇は難しい」という認識の背景（裁判費用・誤判定）を説明し、<strong>法学者と経済学者の視点の違い</strong>を対比できる</li>
+    <li><span class="gnum">G6</span>解雇リスクが労働者の<strong>労働・消費・貯蓄</strong>にどう影響するかを、2期間モデル（理論分析）で確かめられる</li>
+  </ol>
+</section>
+
+<!-- END / 4 PATTERNS -->
+<section id="end">
+  <h2 class="section-title"><span class="step-badge s-end">終了</span>雇用関係の終了 ― 4つのパターン</h2>
+
+  <p>雇用関係が終わるのはどんなときだろうか。まず契約期間が満了する場合があり、契約期間の途中で終わる場合には、<strong>誰の意思で終わるのか</strong>によっていくつかに分かれる。整理すると、雇用関係の終了には次の<strong>4パターン</strong>がある。</p>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 640 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="契約の開始から満了までの雇用関係のタイムライン">
+      <defs>
+        <marker id="arw" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L7,3 L0,6 z" fill="#4b5563"/>
+        </marker>
+      </defs>
+      <text x="70" y="34" font-size="13" fill="#0e7490" font-weight="700" text-anchor="middle">使用者</text>
+      <text x="570" y="34" font-size="13" fill="#b45309" font-weight="700" text-anchor="middle">労働者</text>
+      <line x1="70" y1="80" x2="600" y2="80" stroke="#4b5563" stroke-width="1.6" marker-end="url(#arw)"/>
+      <line x1="70" y1="72" x2="70" y2="88" stroke="#4b5563" stroke-width="1.6"/>
+      <line x1="560" y1="72" x2="560" y2="88" stroke="#4b5563" stroke-width="1.6"/>
+      <text x="70" y="66" font-size="12.5" fill="#1f2937" text-anchor="middle">契約の開始</text>
+      <text x="560" y="66" font-size="12.5" fill="#1f2937" text-anchor="middle">契約の満了</text>
+      <text x="612" y="84" font-size="13" fill="#6b7280" font-style="italic">t</text>
+      <text x="315" y="112" font-size="12.5" fill="#6b7280" text-anchor="middle">この「契約期間の途中」で誰の意思により終わるかが問題になる</text>
+    </svg>
+    <div class="caption">雇用関係のタイムライン（第14回スライドより）</div>
+  </div>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>#</th><th>パターン</th><th>誰の意思で終わるか</th><th>タイミング</th></tr></thead>
+    <tbody>
+      <tr><td>(1)</td><td class="lead">契約期間の満了</td><td class="left">あらかじめ定めた期間が来た（双方が織り込み済み）</td><td>期間満了</td></tr>
+      <tr><td>(2)</td><td class="lead">合意解約</td><td class="left">労使の合意により解約する（例：早期退職の募集への応募）</td><td>期間の途中</td></tr>
+      <tr><td>(3)</td><td class="lead">自己都合離職</td><td class="left">労働者側が一方的に離職する</td><td>期間の途中</td></tr>
+      <tr><td>(4)</td><td class="lead highlight">解雇</td><td class="left"><strong>使用者側（企業側）が一方的に</strong>雇用契約を解除する</td><td>期間の途中</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout">
+    <p><strong>政策的に注目されるのは (4) の解雇</strong>である。(1)〜(3) は当事者が納得している（あるいは労働者自身の選択による）のに対し、解雇は<strong>使用者が一方的に</strong>行うため、労働者の生活に大きな影響を与えうる。そこで「どのような解雇なら認められるのか」という考え方が重要になる。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">身近な例</span>
+    <p>2026年6月、日産自動車が国内工場の<strong>事務職を対象に早期退職を募集</strong>する方針を報じられた（追浜工場・栃木工場など、生産現場の従業員は対象外）。これは (4) の解雇ではなく、(2) の<strong>合意解約（希望退職の募集）</strong>にあたる。同じ「雇用の終了」でも、一方的な解雇とは法的な扱いがまったく異なる。（出典：日本経済新聞 2026年6月24日）</p>
+  </div>
+</section>
+
+<!-- DISMISS -->
+<section id="dismiss">
+  <h2 class="section-title"><span class="step-badge s-dismiss">解雇とは</span>解雇の定義 ― 有期と無期</h2>
+
+  <p>解雇とは、<strong>使用者側からの一方的な雇用契約の解除</strong>である。ただし複数の意味で使われる用語なので、有期雇用と無期雇用に分けて整理する。</p>
+
+  <div class="split">
+    <div class="card">
+      <h4>有期雇用の解雇</h4>
+      <p><strong>契約期間の途中</strong>で、使用者側が一方的に契約を破棄すること。</p>
+      <ul>
+        <li>労働者が契約通りに働いていれば、<strong>「やむを得ない事由がある場合でなければ」解雇できない</strong>（労働契約法 第17条）</li>
+        <li>契約通りに働いていない場合は、（一定の手順を踏んだうえで）解雇できる</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>無期雇用（期間の定めのない雇用）の解雇</h4>
+      <p>実質的には<strong>自動更新される契約の、更新をやめる（解除の申し出）</strong>こと。</p>
+      <ul>
+        <li>予告が必要：民法上は<strong>2週間前</strong>、労基法上は<strong>30日前</strong></li>
+        <li>ただし「客観的に合理的な理由を欠き、社会通念上相当であると認められない場合は、その権利を濫用したものとして<strong>無効</strong>」（労働契約法 第16条）</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>無期雇用は「実質的な長期雇用」を意味することが多い</h3>
+  <p>無期雇用は、単に期限の定めがないだけでなく、実質的に<strong>定年までの長期雇用</strong>を意味することも多い。</p>
+  <div class="card">
+    <ul>
+      <li>労働者に担当してもらう仕事があり、また労働者がその仕事をこなせる場合には、雇用が保障されている</li>
+      <li>これに対して、労働者側からの離職はいつでも可能（前ページの (3)）</li>
+      <li>法律上、有期雇用は原則<strong>3年まで</strong>（例外5年まで）であり、それ以上の長期雇用は<strong>無期雇用</strong>として実施されるのが一般的</li>
+      <li><strong>年功賃金</strong>などが採用されている場合には、貢献度に見合った賃金が<strong>後払い</strong>されるため、実質的には企業側からの長期雇用保障がある契約だと理解される</li>
+    </ul>
+  </div>
+  <div class="callout step2">
+    <p>この「年功賃金＝後払い」という論点は、後半の<strong>理論分析</strong>（Lazear型の後払い賃金モデル、および解雇リスク下の予備的貯蓄モデル）につながる。長期雇用の保障と解雇規制は、賃金の後払い構造とセットで理解する必要がある。</p>
+  </div>
+</section>
+
+<!-- JUST / UNJUST -->
+<section id="just">
+  <h2 class="section-title"><span class="step-badge s-just">正当・不当</span>正当な解雇と不当な解雇</h2>
+
+  <h3>正当な解雇 ― 3つの類型</h3>
+  <p>正当とされる解雇には、<strong>懲戒解雇・普通解雇・整理解雇</strong>の3つがある。いずれも、突きつめれば「<strong>契約通りに働けない</strong>（労働力が契約通りに提供されない）」という点で共通している。</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>類型</th><th>どんな場合か</th><th>労働者の落ち度</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="lead">懲戒解雇</td>
+        <td class="left">あらかじめ就業規則で定めた懲戒事由に該当する行為を労働者がとった場合。会社や同僚が「このような人とは一緒に働けない」と考え、<strong>信頼関係が崩れている</strong>ため契約通りに働けない</td>
+        <td>あり</td>
+      </tr>
+      <tr>
+        <td class="lead">普通解雇</td>
+        <td class="left">契約で定めた内容を労働者がこなせない場合。労災などではない病気等による長期の入院、能力不足など</td>
+        <td>あり／なし</td>
+      </tr>
+      <tr>
+        <td class="lead">整理解雇</td>
+        <td class="left">仕事がなくなってしまったために、（労働者に落ち度はなくても）契約通りに働けない場合。景気の悪化、企業経営の失敗、企業間競争での敗北、技術進歩などが理由</td>
+        <td>なし</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>不当な解雇</h3>
+  <div class="callout">
+    <p>契約通りに労働力が提供されていれば、解雇はできない。とくに<strong>労働組合への加入・性別・年齢などを理由とする解雇</strong>は、解雇権の濫用でありできない。</p>
+    <p>「客観的に合理的な理由を欠き、社会通念上相当であると認められない場合は、解雇権の濫用として<strong>無効</strong>になる」（労働契約法 第16条）。</p>
+  </div>
+
+  <h3>ケースで考える ― 高知放送事件</h3>
+  <div class="quote">
+    高知放送事件（最二小判 昭52.1.31 労判268-17）<br>
+    原告労働者Xは、放送事業を営む被告Y会社のアナウンサーであった。Xは2週間の間に2度、宿直勤務の際に寝過ごしたため、午前6時からの定時ラジオニュースを放送できず、放送が10分間ないし5分間中断されることとなった。また、Xは2度目の放送事故を直ちに上司に報告せず、後に提出した事故報告に事実と異なる記載をした。Yは就業規則15条3項の「その他、前各号に準ずる程度のやむを得ない事由があるとき」という普通解雇事由を適用してXを普通解雇し、Xは解雇の効力を争って提訴した。
+    <span class="src">※ 事実関係を要約したもの</span>
+  </div>
+
+  <div class="discuss">
+    <div class="discuss-head">
+      <span class="discuss-tag">話し合い 1</span>
+      <span class="discuss-time">3分</span>
+    </div>
+    <div class="discuss-q">この解雇は有効だろうか、無効だろうか。「放送事故を2回起こし、うその報告までした」という事実だけを見て、まず直感で判断してみよう。そのあと、下の追加情報を読むと判断は変わるだろうか。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>追加情報（もう少し細かい事実）</summary>
+        <div class="body">
+          <p>第1事故（昭42年）はファックス担当者Aと、第2事故（昭44年）は担当者Bと宿直していたが、<strong>いずれもXだけでなく相方も寝過ごしており、本来は起こすはずの担当者が起こさなかった</strong>という事情があった。事故はいずれも数分〜10分程度の放送中断にとどまり、<strong>甚大な損害が生じたわけではない</strong>。また、Xがそれまで格別の処分歴もなく勤務してきたことなども考慮された。</p>
+          <p>就業規則15条には普通解雇事由として、①「精神または身体の障害により業務に耐えられないとき」、②「天変事変その他やむを得ない事由のため事業の継続が不可能なとき」、③「その他、前各号に準ずる程度のやむを得ない事由があるとき」が定められていた。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="tag">判旨（結論）</span>
+    <p>最高裁は、解雇事由が存在するとしても、<strong>解雇はいささか苛酷にすぎ、社会通念上相当なものとは認めがたい</strong>として、この普通解雇を<strong>解雇権の濫用で無効</strong>と判断した。ポイントは「事故を起こした」という事実の有無ではなく、<strong>その事実に対して解雇というペナルティーが重すぎないか</strong>という点にある。同じ事実でも、細かい事情を加味すると評価が変わりうる ― だからこそ、正当／不当を見分ける<strong>手続き</strong>が必要になる。</p>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q1</span>
+    </div>
+    <div class="answer-q">高知放送事件で解雇が無効とされた理由を、「解雇事由があるか」と「解雇が相当か（重すぎないか）」の2段階に分けて説明してみよう。そのうえで、もし相方が寝過ごしていなかった（Xだけの落ち度だった）としたら、判断は変わると思うか。</div>
+    <textarea class="answer-input" data-qid="q1" placeholder="解雇事由：3項に形式的には該当する。しかし…&#10;相当性：損害は小さく、相方も寝過ごしており…&#10;もしXだけの落ち度なら…"></textarea>
+    <span class="answer-save" data-for="q1">未保存</span>
+  </div>
+</section>
+
+<!-- REGULATION -->
+<section id="reg">
+  <h2 class="section-title"><span class="step-badge s-reg">規制</span>解雇規制とは何を規制しているのか</h2>
+
+  <h3>「解雇規制」の本当の意味</h3>
+  <p>「日本では解雇規制が厳しく、企業は実質的に労働者を解雇できない」という主張を企業経営者が行うことがある。しかし、解雇規制とは<strong>本来、解雇をしてはいけないという規制ではない</strong>。</p>
+  <div class="callout">
+    <p>解雇規制とは、あくまで<strong>不当な解雇を禁止するもの</strong>である。契約通りに労働力を提供しているのに一方的に契約を破棄することはできない、というだけのこと。これは<strong>「契約したら守る」という原則からは当然</strong>のことである。</p>
+  </div>
+
+  <h3>なぜ解雇が「争われる」のか</h3>
+  <p>解雇規制が問題になるのは、次の2つの場合である。どちらも、使用者は「正当な解雇だ」と主張している点に注意しよう。</p>
+  <div class="split">
+    <div class="card">
+      <h4>①「正当」だと認識しているが、認められない</h4>
+      <ul>
+        <li>能力不足として普通解雇したが、客観的には能力不足とは言えない場合</li>
+        <li>非違行為による懲戒解雇だが、解雇はペナルティーとして重すぎる場合（→ 高知放送事件）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>② 実は恣意的・差別的な解雇を「装う」</h4>
+      <p>使用者も、直接「労働組合に入ったから解雇」とは言わない。不当な解雇をしたい場合でも<strong>正当な解雇を装う</strong>。</p>
+      <p class="caption" style="text-align:left;">例：社長の息子・娘との縁談を断った後に、過度に難しい仕事に配属され、能力不足と判断されて解雇されたら？</p>
+    </div>
+  </div>
+  <div class="callout step2">
+    <p>使用者が不当な解雇を「正当な解雇」に見せかける可能性がある以上、労働者が「これは不当だ」と争うなら、それを<strong>確認する手続き</strong>が必要になる。使用者の言い分がそのまま通るなら、不当な解雇がかなり自由に行えてしまうからである（ただし、評判のメカニズムによる一定の抑制はある）。</p>
+  </div>
+
+  <h3>整理解雇の4要件（4要素）</h3>
+  <p>労働者に落ち度のない整理解雇については、次の4つが判断基準として用いられる。<strong>いずれも解雇そのものを禁じているのではなく、「正当な解雇のふりをした不当な解雇」を判別するための基準</strong>と理解できる。</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>#</th><th>要件</th><th>確かめること</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td class="lead">経営上の必要性</td><td class="left">本当に人員削減が必要な経営状況か</td></tr>
+      <tr><td>2</td><td class="lead">解雇回避措置</td><td class="left">配置転換・希望退職の募集など、解雇を避ける努力を尽くしたか</td></tr>
+      <tr><td>3</td><td class="lead">人選の合理性</td><td class="left">誰を対象にするかの基準が客観的・合理的か（恣意的でないか）</td></tr>
+      <tr><td>4</td><td class="lead">手続の妥当性</td><td class="left">労働者・労働組合への説明や協議を尽くしたか</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>「無限定正社員」は解雇が比較的難しい</h3>
+  <p>正規雇用労働者のうち、<strong>職種や勤務地などが無限定</strong>の労働者の場合、普通解雇や整理解雇が比較的難しいものとされている。これも<strong>「契約したら守る」という原則の範囲内</strong>の話である。</p>
+  <div class="split">
+    <div class="card">
+      <h4>普通解雇の場合</h4>
+      <p>仕事内容を限定していない雇用であれば、現在担当している仕事がこなせないだけでは普通解雇として不十分。<strong>他の仕事をこなせるか</strong>も確認すべき。</p>
+    </div>
+    <div class="card">
+      <h4>整理解雇の場合</h4>
+      <p>現在の仕事や勤務地がなくなったとしても、<strong>他の仕事・他の事業所での勤務が可能でないか</strong>を確認すべき。</p>
+    </div>
+  </div>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="雇用と正規雇用、無限定正規雇用の関係を示すベン図">
+      <!-- LEFT: 雇用 -> 正規雇用 -->
+      <text x="160" y="24" font-size="13.5" fill="#1f2937" font-weight="700" text-anchor="middle">雇われて働く（雇用）</text>
+      <rect x="30" y="36" width="260" height="234" rx="16" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+      <circle cx="160" cy="120" r="66" fill="rgba(14,116,144,.10)" stroke="#0e7490" stroke-width="1.6"/>
+      <circle cx="120" cy="190" r="66" fill="rgba(14,116,144,.10)" stroke="#0e7490" stroke-width="1.6"/>
+      <circle cx="200" cy="190" r="66" fill="rgba(14,116,144,.10)" stroke="#0e7490" stroke-width="1.6"/>
+      <text x="160" y="80" font-size="12.5" fill="#1f2937" text-anchor="middle">無期</text>
+      <text x="86" y="214" font-size="12.5" fill="#1f2937" text-anchor="middle">直接</text>
+      <text x="232" y="214" font-size="12.5" fill="#1f2937" text-anchor="middle">フルタイム</text>
+      <text x="160" y="168" font-size="12" fill="#0e7490" font-weight="700" text-anchor="middle">正規雇用</text>
+      <!-- RIGHT: 正規雇用 -> 無限定正規雇用 -->
+      <text x="480" y="24" font-size="13.5" fill="#1f2937" font-weight="700" text-anchor="middle">正規雇用</text>
+      <rect x="350" y="36" width="260" height="234" rx="16" fill="none" stroke="#4b5563" stroke-width="1.6"/>
+      <circle cx="480" cy="120" r="66" fill="rgba(180,83,9,.10)" stroke="#b45309" stroke-width="1.6"/>
+      <circle cx="440" cy="190" r="66" fill="rgba(180,83,9,.10)" stroke="#b45309" stroke-width="1.6"/>
+      <circle cx="520" cy="190" r="66" fill="rgba(180,83,9,.10)" stroke="#b45309" stroke-width="1.6"/>
+      <text x="480" y="80" font-size="12" fill="#1f2937" text-anchor="middle">配置転換あり</text>
+      <text x="404" y="214" font-size="12.5" fill="#1f2937" text-anchor="middle">転勤あり</text>
+      <text x="556" y="210" font-size="11.5" fill="#1f2937" text-anchor="middle">時間外労働</text>
+      <text x="556" y="224" font-size="11.5" fill="#1f2937" text-anchor="middle">あり</text>
+      <text x="480" y="162" font-size="11" fill="#b45309" font-weight="700" text-anchor="middle">無限定</text>
+      <text x="480" y="176" font-size="11" fill="#b45309" font-weight="700" text-anchor="middle">正規雇用</text>
+    </svg>
+    <div class="caption">「正規雇用」＝無期・直接・フルタイムの重なり。さらに配置転換・転勤・時間外労働が無限定なら「無限定正規雇用」。無限定であるほど、企業は他の仕事・勤務地での就労可能性を確認する義務が重くなる。</div>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q2</span>
+    </div>
+    <div class="answer-q">整理解雇の4要件は、なぜ「解雇の禁止」ではなく「正当な解雇と不当な解雇を見分ける基準」だと言えるのか。4要件のうち1つを選び、それが満たされないと<strong>どんな不当な解雇</strong>を許してしまうかを説明してみよう。</div>
+    <textarea class="answer-input" data-qid="q2" placeholder="選んだ要件：（例）人選の合理性&#10;これが不要だと…（例）気に入らない労働者だけを恣意的に選んで解雇できてしまう&#10;だから4要件は…"></textarea>
+    <span class="answer-save" data-for="q2">未保存</span>
+  </div>
+</section>
+
+<!-- HARD -->
+<section id="hard">
+  <h2 class="section-title"><span class="step-badge s-hard">難しさ</span>「解雇は難しい」の正体</h2>
+
+  <p>解雇規制とは、<strong>正当な解雇はできるが、不当な解雇はできない</strong>という当然のルールである。それなのに、なぜ使用者側には「日本では解雇が実質的に難しい」という認識が生まれるのだろうか。</p>
+
+  <div class="callout">
+    <p>使用者が<strong>正当な解雇</strong>をする場合でも、労働者が争うのであれば、裁判等のプロセスを避けられない。そして、それには<strong>時間的・金銭的な費用</strong>がかかる。つまり「難しさ」の正体は、解雇の禁止そのものではなく、<strong>紛争解決にともなう費用と不確実性</strong>にある。</p>
+  </div>
+
+  <h3>もし裁判が「無料で・完全に正確」なら</h3>
+  <p>仮に、紛争になっても裁判費用がゼロで、かつ裁判所が確実に正しい判断を行うのであれば、解雇規制が企業行動を制約することはない。しかし現実には、次の2つの問題がある。</p>
+  <div class="split">
+    <div class="card">
+      <h4>問題1 ― 裁判には費用がかかる</h4>
+      <p>裁判所が適切に判断するとしても、調べるのに時間と費用がかかる。</p>
+      <ul>
+        <li>不当な解雇を減らそうと丁寧に調べれば、<strong>正当な解雇も難しく</strong>なる</li>
+        <li>逆に正当な解雇を容易にすれば、<strong>不当な解雇も増えて</strong>しまう</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>問題2 ― 判断ミスが起こりうる</h4>
+      <p>裁判所も間違えることがある。</p>
+      <ul>
+        <li>正当な解雇を「不当」と誤判定する可能性</li>
+        <li>不当な解雇を「正当」と誤判定する可能性</li>
+      </ul>
+      <p class="caption" style="text-align:left;">どちらの誤りがより大きな問題なのか？ ― ここで立場が分かれる。</p>
+    </div>
+  </div>
+
+  <h3>法学者と経済学者 ― 視点の違い</h3>
+  <div class="split">
+    <div class="card">
+      <h4>法学者の視点</h4>
+      <p><strong>不当な解雇が行われないようにする</strong>ためには、正当な解雇が多少制限されても仕方ない、と考える傾向がある。</p>
+    </div>
+    <div class="card">
+      <h4>経済学者の視点</h4>
+      <p><strong>正当な解雇が難しくなることに伴う損失</strong>も考慮する。効率性の観点からは、不当な解雇が一部に存在しても仕方ないと考える。</p>
+      <ul>
+        <li>解雇規制を強くしすぎると、かえって<strong>労働者のためにもならない</strong></li>
+        <li>不当解雇の被害は減らせても、<strong>雇用が減ったり、不安定雇用が増えたり</strong>する可能性があるから</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">
+    <span class="tag">本日の核心</span>
+    <p>大切なのは、どちらか一方が正しいということではなく、<strong>全体のバランスを考えたルール設計が必要</strong>だということ。「不当な解雇による被害」と「正当な解雇が難しくなる損失」の両方を天秤にかける ― この構図を、後半の<strong>理論分析</strong>では規制の強さ $x$ をめぐる「山型の厚生曲線」として定式化する。</p>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q3</span>
+    </div>
+    <div class="answer-q">「解雇規制を強くすると、かえって労働者のためにならない場合がある」という主張を、あなたの言葉で説明してみよう。どんな労働者（すでに雇われている人／これから就職する人）が、それぞれ得をしたり損をしたりするだろうか。</div>
+    <textarea class="answer-input" data-qid="q3" placeholder="規制を強くすると、正当な解雇も難しくなり…&#10;すでに雇われている人（インサイダー）は…&#10;これから就職する人（アウトサイダー）は…"></textarea>
+    <span class="answer-save" data-for="q3">未保存</span>
+  </div>
+</section>
+
+<!-- FUTURE -->
+<section id="future">
+  <h2 class="section-title"><span class="step-badge s-future">課題</span>ジョブ型雇用と完全補償ルール</h2>
+
+  <h3>ジョブ型雇用と解雇</h3>
+  <p>これからの課題として、<strong>ジョブ型雇用</strong>の増加がある。ジョブ型雇用とは、<strong>仕事内容や勤務地を限定した雇用契約</strong>のことである。</p>
+  <div class="card">
+    <ul>
+      <li>世界的には、<strong>契約した仕事がなくなれば解雇</strong>されるのが一般的</li>
+      <li>日本では、これまで<strong>会社内で他の仕事を探すこと</strong>が求められてきた（前ページの「無限定正社員」の考え方）</li>
+      <li>ジョブ型雇用が増える場合、解雇についてのルールは<strong>どのように設定すべきか</strong>が問われる</li>
+    </ul>
+  </div>
+
+  <h3>解雇の完全補償ルール</h3>
+  <p>解雇によって労働者が被る損害を<strong>完全に補償するなら、解雇できる</strong>というルールの検討が、法学者と経済学者の共同作業で行われた。</p>
+  <div class="quote">
+    大内伸哉・川口大司（編）(2018)『解雇規制を問い直す ─ 金銭解決の制度設計』有斐閣
+    <span class="src">法学と経済学の対話による、解雇の金銭解決の制度設計に関する研究</span>
+  </div>
+  <div class="callout step2">
+    <p>ただし、<strong>賃金を補償するだけでは不十分</strong>という意見もある。解雇は、金銭に還元できない<strong>人的なつながりや自尊感情</strong>を傷つけるからである。変化が激しい時代に、どのようなルールが必要なのかは、いまも検討が続いている。</p>
+  </div>
+
+  <div class="discuss">
+    <div class="discuss-head">
+      <span class="discuss-tag">話し合い 2</span>
+      <span class="discuss-time">4分</span>
+    </div>
+    <div class="discuss-q">「損害を完全に補償すれば解雇してよい」という金銭解決ルールに、あなたは賛成か反対か。賛成なら「補償額をどう決めるか」、反対なら「お金で埋められない損失とは何か」を具体的に挙げてみよう。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>考えるヒント</summary>
+        <div class="body">
+          <p>賛成の論拠：紛争が長引かず、労使ともに予見可能性が高まる。正当な解雇までためらう萎縮効果が減り、採用（とくにアウトサイダーの雇用機会）が増えうる。</p>
+          <p>反対の論拠：失われた賃金だけでなく、職場の人間関係・キャリアの中断・自尊感情の毀損は金額に置き換えにくい。補償額を高くしすぎれば、結局「解雇は難しい」に戻る。逆に低すぎれば、事実上の解雇の自由化になる。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- THEORY -->
+<section id="theory">
+  <h2 class="section-title"><span class="step-badge s-theory">理論分析</span>解雇リスクと予備的貯蓄 ― 2期間モデル</h2>
+
+  <p>ここまでは制度と考え方を見てきた。最後に、これらを<strong>理論分析</strong>で確かめよう。問いは次の2つである。</p>
+  <div class="callout intro">
+    <ul>
+      <li><strong>問1：</strong>解雇の可能性があるとき、労働者はどのように<strong>労働時間や消費</strong>を選択するだろうか？</li>
+      <li><strong>問2：</strong>年功賃金の場合に、企業は労働者に対してどのように振る舞うだろうか？</li>
+    </ul>
+  </div>
+
+  <h3>問1 ― 解雇リスクは労働者の選択をどう変えるか</h3>
+  <p>標準的な<strong>消費・余暇モデルを2期間に拡張</strong>し、第2期のはじめに確率 $p$ で解雇される状況を考える。第1期に貯蓄 $s$ ができるとして、<strong>後ろ向き帰納法</strong>で解くと、次のことが分かる。</p>
+  <div class="split">
+    <div class="card">
+      <h4>予備的貯蓄が生まれる</h4>
+      <p>失業状態では貯蓄の限界価値が高いため、解雇確率 $p$ が上がるほど最適貯蓄 $s^{*}$ は増える。「稼げるうちに稼ぐ」ために<strong>現在の消費が減り、現在の労働が増える</strong>。</p>
+    </div>
+    <div class="card">
+      <h4>労働は「前倒し」される</h4>
+      <p>雇用が続く限り生涯の労働総量は変わらず、<strong>若い時期に前倒し</strong>される（異時点間の代替）。失業給付 $b$ を手厚くすると $s^{*}$ は下がり、自己保険が公的保険に置き換わる。</p>
+    </div>
+  </div>
+  <div class="callout step2">
+    <p>さらにこのモデルに<strong>解雇規制の強さ $x$</strong> を組み込むと、規制は「解雇リスク $p$ を下げる便益」と「賃金 $w$ を下げる費用」の両方を持つ。副作用（賃金への転嫁 $\kappa$）がゼロなら規制は強いほどよいが、$\kappa>0$ なら労働者の生涯効用は<strong>山型</strong>になり、内点に<strong>最適な規制の強さ $x^{*}$</strong> が現れる。<strong>スライド20の「全体のバランスを考えたルール設計」は、この山の頂上を探す問題として定式化できる。</strong></p>
+  </div>
+
+  <a class="model-link" href="kaiko_2period_model.html" target="_blank" rel="noopener">
+    <div class="ml-tag">INTERACTIVE ｜ 理論分析</div>
+    <div class="ml-ttl">解雇リスクと予備的貯蓄 ― 2期間の消費・余暇モデルを開く</div>
+    <div class="ml-desc">解雇確率 $p$・失業手当 $b$・規制の強さ $x$・賃金への転嫁 $\kappa$ をスライダーで動かし、最適貯蓄・労働時間の前倒し・生涯効用の山型を確かめられるインタラクティブ教材。閉形式解の導出（後ろ向き帰納法）も収録。</div>
+    <div class="ml-go">→ 別ウィンドウで開く（kaiko_2period_model.html）</div>
+  </a>
+
+  <h3>問2 ― 年功賃金と企業の振る舞い（Lazear型の後払い賃金）</h3>
+  <p>問2は、前半で触れた「無期雇用＝実質的な長期雇用・年功賃金による後払い」の論点につながる。年功賃金は、若いうちは生産性より<strong>低い賃金</strong>、年をとってからは生産性より<strong>高い賃金</strong>を支払う<strong>後払い（deferred payment）</strong>の仕組みと理解できる（Lazear 1979）。</p>
+  <div class="card">
+    <ul>
+      <li>後払いは、労働者に<strong>まじめに働く誘因</strong>を与える（さぼって解雇されると、後半の高い賃金を失うため）</li>
+      <li>企業から見ると、<strong>不当に解雇して後払い分を踏み倒す誘因</strong>が生じうる。そこで、後払い賃金を守る装置として<strong>解雇規制や長期雇用保障</strong>が意味を持つ</li>
+      <li>つまり解雇規制は、単なる労働者保護ではなく、<strong>後払い契約を成立させるための仕組み</strong>という側面をあわせ持つ</li>
+    </ul>
+  </div>
+  <div class="note">
+    <span class="tag">補足</span>
+    <p>上のインタラクティブ教材の末尾でも、年功賃金の後払い部分を守る装置としての解雇規制（Lazear型モデル）に触れている。予備的貯蓄モデル（問1）と後払い賃金モデル（問2）は、どちらも「解雇の可能性」が労働者と企業の行動を変えるという点で共通している。</p>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <h2 class="section-title"><span class="step-badge summary">SUMMARY</span>まとめと次週の試験について</h2>
+
+  <h3>本日の流れ</h3>
+  <ul>
+    <li><strong>終了の4パターン</strong>：契約満了・合意解約・自己都合離職・解雇。政策的に注目されるのは、使用者が一方的に行う<strong>(4) 解雇</strong>。</li>
+    <li><strong>解雇の定義</strong>：使用者からの一方的な契約解除。有期は期間途中の破棄（労契法17条）、無期は自動更新の停止（労契法16条・解雇権濫用法理）。無期雇用は実質的な<strong>長期雇用＝年功賃金の後払い</strong>を意味することが多い。</li>
+    <li><strong>正当・不当</strong>：正当な解雇は懲戒・普通・整理の3類型で、共通点は「契約通りに働けない」こと。不当な解雇（組合加入・性別・年齢などを理由とする解雇）は解雇権の濫用で無効。<strong>高知放送事件</strong>は「事由の有無」ではなく「相当性（重すぎないか）」で無効とされた。</li>
+    <li><strong>解雇規制</strong>：本来は「不当な解雇の禁止」であり、契約を守る原則の当然の帰結。<strong>整理解雇の4要件</strong>も、無限定正社員の解雇の難しさも、<strong>正当な解雇のふりをした不当な解雇を見分ける基準</strong>である。</li>
+    <li><strong>難しさの正体</strong>：解雇の禁止そのものではなく、<strong>裁判費用と誤判定</strong>。法学者は不当解雇の防止を、経済学者は正当解雇の制限による損失も重視する。<strong>全体のバランス</strong>を考えたルール設計が必要。</li>
+    <li><strong>課題と理論</strong>：ジョブ型雇用の増加・金銭解決（完全補償ルール）の検討。理論分析では、解雇リスクが<strong>予備的貯蓄と労働の前倒し</strong>を生み、規制の強さには<strong>最適水準 $x^{*}$</strong>（山型の厚生）が存在することを確認した。</li>
+  </ul>
+
+  <div class="callout">
+    <p>今回の通奏低音は、<strong>「解雇規制とは、解雇を禁止する規制ではなく、正当な解雇と不当な解雇を見分けるための仕組みである」</strong>ということ。そして、正当な解雇まで難しくすると社会的な損失が生じる。制度の是非は、<strong>不当解雇の被害を防ぐ便益</strong>と<strong>正当解雇が難しくなる費用</strong>の両面 ― すなわち<strong>効率と分配のバランス</strong>から評価する必要がある。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">次週（第15週）― 対面試験について</span>
+    <p>次回は、ここまでの内容を対象とするテストを<strong>対面で実施</strong>します。</p>
+    <ul style="margin:6px 0;">
+      <li><strong>範囲：</strong>前期のすべて</li>
+      <li><strong>配点：</strong>40点満点</li>
+      <li><strong>時間：</strong>10時45分から11時45分までの60分</li>
+      <li><strong>持ち込み：</strong>不可</li>
+    </ul>
+    <p>学部要覧にも記載のとおり「本学部では，授業内試験のみならず，授業期間中に行われる全ての小テスト及びレポート課題を不正行為の対象とする。以下の行為はすべて不正行為にあたり，懲戒（停学等）の対象となるため，絶対に行わないこと。（以下略）」</p>
+    <p>解説は<strong>オンライン</strong>で提供します。Google Classroom を確認してください。解説をご覧いただくことを含めて、<strong>第15週の講義</strong>となります。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">メモ</span>
+    <p>各セクションに記入した内容はブラウザ内（localStorage）に自動で保存されます。同じ端末・同じブラウザでこのページを再度開けば、続きから読み直せます。</p>
+  </div>
+</section>
+
+<div class="footer">
+  労働経済論 第14回「雇用関係の終了 ― 解雇の経済学」補助教材<br>
+  日本大学 経済学部 / 安藤至大
+</div>
+
+</div>
+
+<script>
+/* =========================================
+   localStorage への保存 / 読み込み
+   ========================================= */
+const STORAGE_KEY = "labor-lecture-s14-answers";
+function loadAnswers() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveAnswers(obj) { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
+
+const answers = loadAnswers();
+document.querySelectorAll("textarea.answer-input").forEach(t => {
+  const qid = t.dataset.qid;
+  if (answers[qid]) t.value = answers[qid];
+  const indicator = document.querySelector(`.answer-save[data-for="${qid}"]`);
+  let saveTimer;
+  const setIndicator = (state) => {
+    if (!indicator) return;
+    if (state === "saved") { indicator.textContent = "保存済み"; indicator.classList.add("saved"); }
+    else if (state === "saving") { indicator.textContent = "保存中…"; indicator.classList.remove("saved"); }
+    else { indicator.textContent = "未保存"; indicator.classList.remove("saved"); }
+  };
+  if (t.value) setIndicator("saved");
+  t.addEventListener("input", () => {
+    setIndicator("saving");
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      const a = loadAnswers();
+      a[qid] = t.value;
+      saveAnswers(a);
+      setIndicator("saved");
+    }, 350);
+  });
+});
+</script>
+</body>
+</html>
